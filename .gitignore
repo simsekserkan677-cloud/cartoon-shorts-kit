@@ -4,3 +4,5 @@ public/tex/
 public/sky/
 __pycache__/
 *.pyc
+public/ph/
+logs/
