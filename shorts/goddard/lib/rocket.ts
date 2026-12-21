@@ -78,12 +78,17 @@ export const saturnV = (h = 110, usa?: THREE.Texture) => {
 
 /** flame: layered additive cones that flicker; scale sets the size, `on` 0..1 */
 export const flame = (len = 1, radius = 0.12) => {
-  const g = new THREE.Group(), mats: THREE.MeshBasicMaterial[] = [];
-  for (const [c, k, o] of [["#FFF6D8", 0.45, 1], ["#FFC24A", 0.75, 0.85], ["#FF6A1A", 1, 0.55]] as const) {
-    const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); mats.push(m);
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(radius * k, len * k, 24, 1, true).translate(0, -(len * k) / 2, 0).rotateX(Math.PI), m); cone.rotation.x = Math.PI; cone.userData.noClear = true; cone.renderOrder = 8; g.add(cone); }
+  // a teardrop jet: widest just below the nozzle, tapering to a point away from it (-y), three nested layers + a glow at the nozzle
+  const g = new THREE.Group();
+  const drop = (k: number) => { const pts: THREE.Vector2[] = []; for (let i = 0; i <= 16; i++) { const t = i / 16, r = radius * k * (t < 0.18 ? 0.65 + (t / 0.18) * 0.35 : Math.pow(1 - (t - 0.18) / 0.82, 0.8)); pts.push(new THREE.Vector2(Math.max(r, 0.0005), -t * len * k)); } return new THREE.LatheGeometry(pts, 24); };
+  for (const [c, k, o] of [["#FFF8E6", 0.5, 1], ["#FFC24A", 0.78, 0.8], ["#FF6A1A", 1, 0.5]] as const) {
+    const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+    const cone = new THREE.Mesh(drop(k), m); cone.userData.noClear = true; cone.renderOrder = 8; g.add(cone); }
+  const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d")!; const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,240,200,1)"); gr.addColorStop(0.35, "rgba(255,170,60,0.6)"); gr.addColorStop(1, "rgba(255,120,30,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); glow.userData.noClear = true; glow.renderOrder = 9; glow.position.y = -len * 0.12; g.add(glow);
   const light = new THREE.PointLight("#FFB050", 0, len * 8, 1.5); g.add(light);
-  const update = (f: number, on: number) => { g.visible = on > 0.01; g.children.forEach((c, i) => { if (c === light) return; const fl = 1 + 0.12 * Math.sin(f * 2.3 + i) + 0.08 * Math.sin(f * 5.1 + i * 2); c.scale.set(on * (1 + 0.05 * Math.sin(f * 3 + i)), on * fl, on * (1 + 0.05 * Math.sin(f * 3 + i))); });
+  const update = (f: number, on: number) => { g.visible = on > 0.01; g.children.forEach((ch, i) => { if (ch === light) return; if (ch === glow) { glow.scale.setScalar(on * radius * 7 * (1 + 0.1 * Math.sin(f * 2.7))); return; }
+      const fl = 1 + 0.12 * Math.sin(f * 2.3 + i) + 0.08 * Math.sin(f * 5.1 + i * 2); ch.scale.set(on * (1 + 0.05 * Math.sin(f * 3 + i)), on * fl, on * (1 + 0.05 * Math.sin(f * 3 + i))); });
     light.intensity = on * 30 * len; };
   return { g, update };
 };

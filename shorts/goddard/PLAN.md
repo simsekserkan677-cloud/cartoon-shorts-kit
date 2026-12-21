@@ -223,7 +223,8 @@ The camera was always far away, the characters small, and one wide angle repeate
 - [~] Scene 2 office (`places/office.ts`, buildOffice1) is built; the round-3 fixes are in progress. Scene 4 uses buildOffice2.
 - [x] Scene 3 classroom (`places/classroom.ts`); final fixes §11e/§11f in progress.
 - [x] Scenes 1–3 approved by the user.
-- [ ] Scenes 4–13, music, full render, encode, QC.
+- [x] Scene 4 (office close-ups), 6 (street), 7 (workshop, real 1926 rocket), 8 (cabbage field launch), 9 (neighbours laughing at the fence): built, QC PASS.
+- [ ] Scenes 10–13, music, full render, encode, QC.
 
 ## 15. Technical notes
 - Render needs `--gl=swangle` and `--browser-executable=/opt/pw-browsers/chromium_headless_shell`.
@@ -231,6 +232,7 @@ The camera was always far away, the characters small, and one wide angle repeate
 - Assets are Poly Haven CC0 files in `public/ph/`.
 
 ## 16. Small-flaw backlog (fix together at the end)
+- Scene 8c: Goddard's face in the flame light: the warm light is faint and the background is the shed wall; could show the burning rocket.
 - Scene 2: small paper scraps at bottom-left in f144/f168 (check after the notepad/ZFIGHT fix).
 - Scene 1: ZFIGHT Box/Box at (2.37,2.287,-1.37) in f56 (press machinery; check, minor).
 - Scene 4 f546: BODY_IN_FRAME R3 slap hand x 0.87 (nudge D aim left a touch).
