@@ -8,20 +8,34 @@ const ink = () => new THREE.MeshBasicMaterial({ color: "#16100F", side: THREE.Ba
 export const inked = (g: THREE.BufferGeometry, m: THREE.Material, at: [number, number, number], parent: THREE.Object3D, rot?: [number, number, number], k = 1.06) => {
   const a = mesh(g, m, at, parent, rot), b = mesh(g, ink(), at, parent, rot); b.scale.setScalar(k); b.castShadow = false; return a; };
 
-/** Goddard's 1926 rocket (≈ 3 m): the motor and nozzle at the TOP, two thin pipes down to the gasoline and oxygen tanks at the bottom,
- *  a cone shield over the tanks. Origin at the bottom of the tanks. */
+/** Goddard's real 1926 liquid-fuel rocket (≈ 3 m, PLAN §11i.3): NOT a cartoon rocket. An open frame of thin metal pipes: the small motor
+ *  with its nozzle pointing down sits at the TOP; two long feed pipes, braced by cross rods, run down to the two plain metal tanks at the
+ *  BOTTOM (liquid oxygen above, gasoline below), with a flat cone deflector over the tanks. Origin at the bottom of the tanks. */
 export const rocket1926 = () => {
-  const g = new THREE.Group(), steel = std("#C9CDD2", 0.28, 0.85), brass = std("#C99A3E", 0.3, 0.8), dark = std("#3A3E44", 0.4, 0.7), red = std("#B23A2E", 0.45, 0.2);
-  inked(new THREE.CylinderGeometry(0.075, 0.075, 0.55, 24), steel, [0, 0.38, 0], g);                     // gasoline tank
-  inked(new THREE.CylinderGeometry(0.07, 0.07, 0.4, 24), red, [0, 0.92, 0], g);                          // oxygen tank
-  inked(new THREE.ConeGeometry(0.12, 0.28, 24), steel, [0, 1.25, 0], g);                                 // the cone shield
-  for (const s of [-1, 1]) inked(new THREE.CylinderGeometry(0.012, 0.012, 1.55, 8), brass, [s * 0.11, 1.75, 0], g, undefined, 1.25);   // feed pipes
-  for (const s of [-1, 1]) inked(new THREE.CylinderGeometry(0.01, 0.01, 0.24, 8), brass, [s * 0.055, 0.1 + 0.02, 0], g, [0, 0, s * 1.1], 1.25);
-  inked(new THREE.CylinderGeometry(0.06, 0.05, 0.16, 20), dark, [0, 2.6, 0], g);                          // the motor
-  inked(new THREE.CylinderGeometry(0.04, 0.09, 0.16, 20, 1, true), steel, [0, 2.46, 0], g);              // nozzle, pointing down
-  for (const s of [-1, 1]) inked(new THREE.CylinderGeometry(0.01, 0.01, 0.2, 6), brass, [s * 0.11, 2.55, 0], g, [0, 0, s * 0.8], 1.25);
-  inked(new THREE.TorusGeometry(0.065, 0.008, 6, 20).rotateX(Math.PI / 2), brass, [0, 2.68, 0], g, undefined, 1.3);
-  g.userData.nozzle = new THREE.Vector3(0, 2.38, 0); return g;
+  const g = new THREE.Group(), steel = std("#B9BEC4", 0.3, 0.85), alu = std("#D3D6D9", 0.38, 0.75), copper = std("#B8743E", 0.3, 0.85), dark = std("#3A3E44", 0.4, 0.7), asb = std("#D8D2C4", 0.85);
+  const rod = (a: THREE.Vector3, b: THREE.Vector3, r = 0.008, m: THREE.Material = steel) => { const d = b.clone().sub(a), L = d.length(), geo = new THREE.CylinderGeometry(r, r, L, 8);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()), e = new THREE.Euler().setFromQuaternion(q);
+    const mid = a.clone().add(b).multiplyScalar(0.5); inked(geo, m, [mid.x, mid.y, mid.z], g, [e.x, e.y, e.z], 1.35); };
+  const V = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z);
+  // the tanks at the bottom: gasoline (lower, bigger), liquid oxygen (upper), plain metal with seam rings
+  inked(new THREE.CylinderGeometry(0.075, 0.075, 0.46, 28), alu, [0, 0.33, 0], g, undefined, 1.05);
+  inked(new THREE.CylinderGeometry(0.065, 0.065, 0.3, 28), alu, [0, 0.8, 0], g, undefined, 1.05);
+  for (const y of [0.11, 0.55, 0.66, 0.94]) inked(new THREE.TorusGeometry(y < 0.6 ? 0.076 : 0.066, 0.005, 6, 28).rotateX(Math.PI / 2), dark, [0, y, 0], g, undefined, 1.15);
+  inked(new THREE.CylinderGeometry(0.028, 0.028, 0.12, 14), dark, [0, 0.605, 0], g, undefined, 1.15);   // the coupling between the tanks
+  // the flat cone deflector over the tanks (shields them from the jet)
+  inked(new THREE.ConeGeometry(0.13, 0.07, 28), asb, [0, 1.0, 0], g, undefined, 1.06);
+  // the motor at the top: a small copper chamber, the nozzle pointing DOWN, igniter wires
+  const top = 2.55;
+  inked(new THREE.CylinderGeometry(0.045, 0.045, 0.12, 22), copper, [0, top, 0], g, undefined, 1.1);
+  inked(new THREE.SphereGeometry(0.045, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), copper, [0, top + 0.06, 0], g, undefined, 1.1);
+  inked(new THREE.CylinderGeometry(0.022, 0.06, 0.13, 22, 1, true), steel, [0, top - 0.125, 0], g, undefined, 1.1);
+  // two long feed pipes from the tanks up to the motor, braced by cross rods: the pipe frame
+  for (const s of [-1, 1]) { rod(V(s * 0.085, 1.0, 0), V(s * 0.085, top + 0.04, 0), 0.01); rod(V(s * 0.085, top + 0.04, 0), V(s * 0.04, top + 0.04, 0), 0.008);
+    rod(V(s * 0.07, 0.72, 0), V(s * 0.085, 1.0, 0), 0.008); rod(V(0, 0.5, s * 0.07), V(0, 0.55, s * 0.12), 0.006, dark); }
+  for (const y of [1.35, 1.8, 2.25]) rod(V(-0.085, y, 0), V(0.085, y, 0), 0.006);
+  for (const [y0, y1] of [[1.35, 1.8], [1.8, 2.25]] as const) rod(V(-0.085, y0, 0), V(0.085, y1, 0), 0.005);
+  rod(V(0.03, top - 0.2, 0.03), V(0.07, top - 0.45, 0.06), 0.003, dark);   // igniter wire
+  g.userData.nozzle = new THREE.Vector3(0, top - 0.19, 0); return g;
 };
 /** the launch frame of pipes (≈ 3.4 m), open at the front */
 export const launchFrame = () => {

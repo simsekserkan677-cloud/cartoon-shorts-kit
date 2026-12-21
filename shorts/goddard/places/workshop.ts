@@ -82,8 +82,9 @@ export const buildWorkshop = async (scene: THREE.Scene, gl: THREE.WebGLRenderer)
   const rk = rocket1926(); rk.position.set(RK[0], 0.12, RK[2]); root.add(rk);
   const sp = sparks(80); root.add(sp.g);
   // the paper he drops: "MOON MAN"
-  const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.42), pageMat({ headline: ["\u201CMOON MAN\u201D", "STILL DREAMS"], photo: "moon", seed: 21, date: "NEW YORK, WEDNESDAY, JANUARY 14, 1920" }));
-  paper.userData.noClear = true; root.add(paper);
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.56), pageMat({ headline: ["\u201CMOON MAN\u201D", "STILL DREAMS"], photo: "moon", seed: 21, date: "NEW YORK, WEDNESDAY, JANUARY 14, 1920" }));
+  { const back = new THREE.Mesh(new THREE.PlaneGeometry(0.43, 0.59), new THREE.MeshBasicMaterial({ color: "#1A1214", side: THREE.DoubleSide })); back.position.z = -0.004; back.userData.noClear = true; paper.add(back); }
+  paper.userData.noClear = true; paper.userData.paper = true; paper.name = "held paper"; root.add(paper);
   const wrench = await model("adjustable_wrench"); wrench.scale.setScalar(0.6); root.add(wrench); wrench.traverse((o) => { o.userData.noClear = true; o.castShadow = false; });
 
   // ---------------- Goddard ----------------
@@ -99,8 +100,8 @@ export const buildWorkshop = async (scene: THREE.Scene, gl: THREE.WebGLRenderer)
       const working = f >= C1, turn = working ? 0.75 : 0.25, hips: V3 = [toD(GP[0]), 1.21, toD(GP[1])], L = (r: number, u: number, fw: number) => local(hips, turn, r, u, fw);
       const nozzle = new THREE.Vector3(RK[0], 0.12 + 2.38, RK[2]), tank = new THREE.Vector3(RK[0], 0.12 + 1.0, RK[2]);
       const wob = 0.03 * Math.sin(f / 2.2);
-      const handR: V3 = working ? [toD(tank.x - 0.16), toD(tank.y + 0.1 + wob), toD(tank.z + 0.12)] : f < DROP ? L(0.25, 0.75, 0.42) : L(0.32, 0.25, 0.1);
-      const handL: V3 = working ? [toD(tank.x - 0.14), toD(tank.y - 0.18), toD(tank.z + 0.16)] : f < DROP ? L(-0.25, 0.75, 0.42) : L(-0.32, 0.25, 0.1);
+      const handR: V3 = working ? [toD(tank.x - 0.16), toD(tank.y + 0.1 + wob), toD(tank.z + 0.12)] : f < DROP ? L(0.36, 0.5, 0.85) : L(0.32, 0.25, 0.1);
+      const handL: V3 = working ? [toD(tank.x - 0.14), toD(tank.y - 0.18), toD(tank.z + 0.16)] : f < DROP ? L(-0.36, 0.5, 0.85) : L(-0.32, 0.25, 0.1);
       const face = working ? F.godDetermined : F.godSerious;
       const pose = stance({ at: [hips[0], hips[2]], turn, weight: 1, open: 0.1, handR: [0, 0, 0], handL: [0, 0, 0], handRAt: handR, handLAt: handL, face: { ...face, blink: blinkAt(f, [S0 + 8, DROP + 10, C2 + 4]) }, head: { turn, tilt: working ? -0.06 : 0 } });
       const gHead = headOf(pose);
@@ -108,11 +109,12 @@ export const buildWorkshop = async (scene: THREE.Scene, gl: THREE.WebGLRenderer)
       let cam: Cam;
       if (f < C1) cam = move(f, S0, C1, faceShot(gHead, { az: 0.05, el: 0.1, ry: 0.12, fx: 0.48, fy: 0.3, fov: 44 }), faceShot(gHead, { az: -0.15, el: 0.06, ry: 0.165, fx: 0.48, fy: 0.3, fov: 44 }), (x) => 0.4 * x + 0.6 * easeInOut(x));
       else if (f < C2) { const p = new THREE.Vector3(tank.x - 0.1, tank.y + 0.05, tank.z + 0.12);   // 7b: the insert on the hands, the wrench and the sparks
-        cam = move(f, C1, C2, { pos: [p.x - 0.95, p.y + 0.45, p.z + 1.05], target: [p.x + 0.05, p.y + 0.12, p.z], fov: 42 }, { pos: [p.x - 0.78, p.y + 0.38, p.z + 0.9], target: [p.x + 0.05, p.y + 0.1, p.z], fov: 40 }, easeOut); }
+        cam = move(f, C1, C2, { pos: [RK[0] + 0.25, 0.95, RK[2] + 1.75], target: [RK[0] - 0.05, 1.05, RK[2]], fov: 46 }, { pos: [RK[0] + 0.15, 1.6, RK[2] + 1.6], target: [RK[0], 2.15, RK[2]], fov: 46 }, easeInOut); void p; }   // tilt up the real 1926 rocket: tanks, hands and sparks → pipe frame → motor
       else cam = move(f, C2, S1, faceShot(gHead, { az: -0.55, el: 0.14, ry: 0.085, fx: 0.32, fy: 0.3, fov: 50 }), faceShot(gHead, { az: -0.3, el: 0.12, ry: 0.1, fx: 0.32, fy: 0.3, fov: 50 }), (x) => 0.5 * x + 0.5 * easeInOut(x));
       // ---- props driven by the solved hands ----
       const hr = jointOf(pose, "handR", cam.pos), hl = jointOf(pose, "handL", cam.pos);
-      if (f < DROP) { paper.visible = true; paper.position.set((hr[0] + hl[0]) / 2, (hr[1] + hl[1]) / 2 + 0.12, (hr[2] + hl[2]) / 2 + 0.03); paper.lookAt(cam.pos[0], paper.position.y, cam.pos[2]); }
+      if (f < DROP) { paper.visible = true; const m = new THREE.Vector3((hr[0] + hl[0]) / 2, (hr[1] + hl[1]) / 2 + 0.1, (hr[2] + hl[2]) / 2), toC = new THREE.Vector3(cam.pos[0] - m.x, 0, cam.pos[2] - m.z).normalize();
+        paper.position.copy(m.addScaledVector(toC, 0.04)); paper.lookAt(cam.pos[0], paper.position.y, cam.pos[2]); }
       else { const t = Math.min(1, (f - DROP) / 9), bx = -1.45, bz = -2.6; paper.position.set(hr[0] + (bx - hr[0]) * t, hr[1] + (0.75 - hr[1]) * t - 0.2 * Math.sin(t * Math.PI) * 0, hr[2] + (bz - hr[2]) * t); paper.rotation.set(-0.5 - t * 1.0, 0.4, t * 2); paper.visible = t < 1; }
       wrench.visible = working; if (working) { wrench.position.set(hr[0] + 0.06, hr[1], hr[2] + 0.02); wrench.rotation.set(0.2, 0.4, -0.9 + 0.25 * Math.sin(f / 2.2)); }
       sp.g.position.set(hr[0] + 0.12, hr[1] + 0.02, hr[2] + 0.02); sp.update(f, working ? 1 : 0, new THREE.Vector3(-0.6, 0.5, 0.7));

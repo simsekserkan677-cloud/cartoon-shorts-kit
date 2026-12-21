@@ -198,6 +198,11 @@ The camera was always far away, the characters small, and one wide angle repeate
   - safe-area violations;
   - non-English text.
 
+## 11i. User notes after scenes 6–7 (do with the next scenes, no approval needed)
+1. **Scene 6 street: DO NOT TOUCH** (user, latest: leave it exactly as it is; the earlier scene-6 note is withdrawn).
+2. **Scene 7 workshop:** the paper in Goddard's hands looks blurry and half see-through, as if it passes into his body. The paper must be sharp, opaque and stand cleanly in front of the body. Apply the opacity check to papers too (QC).
+3. **Rocket design:** the red pointed rocket looks like a cartoon rocket. Make it like Goddard's real 1926 rocket: a frame of thin metal pipes, the motor at the top, the fuel tanks at the bottom. The scene 8 cabbage-field rocket uses the same design.
+
 ## 13. Workflow (LATEST: the user is asleep; replaces all earlier gates)
 - **Do NOT wait for approval.** Build scenes 5–13 one after another, then music, the final 61 s render and the MP4.
 - **Speed must not cost quality:** scenes 5–13 must look as good as scenes 1–4. Follow every rule in PLAN.md:

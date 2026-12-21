@@ -114,6 +114,16 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
         if (n0.dot(rz.ray.direction) > -0.05 || n1.dot(rz.ray.direction) > -0.05 || n0.dot(n1) < 0.95) continue;   // only two visible, parallel surfaces fight
         const nm = (o: THREE.Object3D) => { let q: THREE.Object3D | null = o, n = ""; while (q && !n) { n = q.name; q = q.parent; } return n || (o as THREE.Mesh).geometry.type; };
         const key = `${nm(h[0].object)}/${nm(b.object)}`; if (!seen.has(key)) { seen.add(key); fail.push(`ZFIGHT ${key} @(${h[0].point.x.toFixed(2)},${h[0].point.y.toFixed(3)},${h[0].point.z.toFixed(2)})`); } } }
+    // PAPER (PLAN §11i.2): every paper (userData.paper) must be opaque, and a held paper must stand in front of the body: of 5 points
+    // on it, at most one may be hidden by a character (a hand over a corner is fine; the coat over the sheet is not)
+    scene.traverse((m) => { const pm = m as THREE.Mesh; if (!pm.isMesh || !pm.userData.paper) return; let vis = true; for (let q: THREE.Object3D | null = pm; q; q = q.parent) if (!q.visible) vis = false; if (!vis) return;
+      const mt = pm.material as THREE.Material; if (mt.transparent || mt.opacity < 1) fail.push(`PAPER_OPAQUE ${pm.name || "paper"}`);
+      const bb = (pm.geometry.boundingBox ?? (pm.geometry.computeBoundingBox(), pm.geometry.boundingBox))!, c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+      let hidden = 0; const rr = new THREE.Raycaster(), chars: THREE.Object3D[] = []; G.traverse((q) => { const qm = q as THREE.Mesh, qt = qm.material as THREE.Material; if (qm.isMesh && q.visible && qt && !qt.transparent && qt.side !== THREE.BackSide && qt.depthTest !== false) chars.push(q); });
+      for (const [u, v] of [[0, 0], [-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]]) { const w = new THREE.Vector3(c.x + u * sz.x, c.y + v * sz.y, c.z).applyMatrix4(pm.matrixWorld), d = w.clone().sub(p);
+        if (toScr(w).x < 0 || toScr(w).x > 1 || toScr(w).y < 0 || toScr(w).y > 1) continue; rr.set(p, d.clone().normalize()); rr.far = d.length() - 0.003;
+        if (rr.intersectObjects(chars, false).length) hidden++; }
+      if (hidden >= 2) fail.push(`PAPER_BEHIND_BODY ${pm.name || "paper"} (${hidden}/5 hidden)`); });
     console.log("QC " + JSON.stringify(out));
   };
   const R_gs = () => ref.current.gs;

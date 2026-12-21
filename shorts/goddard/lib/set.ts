@@ -31,7 +31,7 @@ export const daylightWindow = (w: number, h: number, o: { frame?: string; panes?
   const pane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: canvasTex(c), toneMapped: false, color: new THREE.Color(1, 1, 1).multiplyScalar(o.glow ?? 1.25) }));
   g.add(pane);
   const bar = 0.05;
-  for (let i = 0; i <= nx; i++) mesh(new THREE.BoxGeometry(bar, h + bar, 0.08), fm, [-w / 2 + (w * i) / nx, 0, 0.03], g);
+  for (let i = 0; i <= nx; i++) mesh(new THREE.BoxGeometry(bar, h + bar, 0.084), fm, [-w / 2 + (w * i) / nx, 0, 0.032], g);   // 2 mm proud of the rails: no z-fight
   for (let j = 0; j <= ny; j++) mesh(new THREE.BoxGeometry(w + bar, bar, 0.08), fm, [0, -h / 2 + (h * j) / ny, 0.03], g);
   mesh(new THREE.BoxGeometry(w + 0.3, 0.12, 0.25), std("#6A5E52", 0.7), [0, -h / 2 - 0.06, 0.08], g);   // sill
   return g;
