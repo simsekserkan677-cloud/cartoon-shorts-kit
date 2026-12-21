@@ -105,10 +105,11 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
     // ZFIGHT (PLAN §11h.2): two different opaque surfaces less than 1.5 mm apart along a view ray flicker and tear ("torn paper").
     // A grid of rays over the frame; the first two opaque hits on different meshes must be clearly apart.
     { if (!zMeshes.current) { zMeshes.current = []; scene.traverse((m) => { const mm = m as THREE.Mesh, mt = mm.material as THREE.Material;
-        if (mm.isMesh && !isUnder(mm, G) && mm.visible && !(mt && (mt as THREE.Material).transparent) && mm.renderOrder < 5) zMeshes.current!.push(mm); }); }
+        if (mm.isMesh && !isUnder(mm, G) && mm.visible && !(mt && (mt as THREE.Material).transparent) && !(mt && (mt as THREE.Material).side === THREE.BackSide) && mm.renderOrder < 5) zMeshes.current!.push(mm); /* ink hulls (back faces) are outlines, not surfaces */ }); }
       const rz = new THREE.Raycaster(), seen = new Set<string>();
       for (let gx = 0; gx < 12; gx++) for (let gy = 0; gy < 20; gy++) { rz.setFromCamera(new THREE.Vector2(((gx + 0.5) / 12) * 2 - 1, 1 - ((gy + 0.5) / 20) * 2), cam);
-        const h = rz.intersectObjects(zMeshes.current, false); if (h.length < 2) continue;
+        const shown = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q; q = q.parent) if (!q.visible) return false; return true; };
+        const h = rz.intersectObjects(zMeshes.current, false).filter((q) => shown(q.object)); if (h.length < 2) continue;
         const b = h.find((q) => q.object !== h[0].object); if (!b || b.distance - h[0].distance > 0.0015 || !h[0].face || !b.face) continue;
         const nw = (q: THREE.Intersection) => q.face!.normal.clone().transformDirection(q.object.matrixWorld), n0 = nw(h[0]), n1 = nw(b);
         if (n0.dot(rz.ray.direction) > -0.05 || n1.dot(rz.ray.direction) > -0.05 || n0.dot(n1) < 0.95) continue;   // only two visible, parallel surfaces fight

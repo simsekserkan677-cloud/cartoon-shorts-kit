@@ -12,7 +12,7 @@ import { ramp, mix } from "../../../kit/character/motion";
 // ---------------------------------------------------------------- cast ----
 const SKIN = "#FFFFFF", SHADE: [number, number, number] = [0.9, 0.88, 0.95];
 const B = { stripeA: "#fff", stripeB: "#fff", bandana: "#fff", dots: "#fff", skin: SKIN, skinShade: SHADE, hat: null, clothes: [{ t: "plain" as const, color: "#888" }] };
-export type Extras = { glasses?: boolean; mustache?: boolean; grin?: number; tears?: number; sweat?: number; blush?: number; sparkle?: number; hat?: Fedora | null; seed?: number };
+export type Extras = { glasses?: boolean; mustache?: boolean; grey?: boolean; grin?: number; tears?: number; sweat?: number; blush?: number; sparkle?: number; hat?: Fedora | null; seed?: number };
 export type Fedora = { t: "fedora"; color: string; band: string; card?: boolean } | { t: "visor"; color: string } | { t: "paper" } | { t: "cap"; color: string };
 /** clothes painted by this short on the kit's torso (same UV layout as the kit's clothes texture): coat or vest, shirt V, tie, lapels, buttons, belt, pockets */
 export type Outfit = { coat: string; shirt: string; tie?: string; tieStripe?: string; trousers: string; belt?: string; buckle?: string; buttons?: string;
@@ -23,8 +23,8 @@ const W_BODY = 1.26;
 
 /** Robert Goddard: charcoal three-piece suit, white shirt, dark red tie, gold watch chain; dark hair, round glasses, thin moustache */
 export const goddard = (age = 0): Member => ({
-  style: { ...B, width: W_BODY * 0.97, hair: { color: age > 0.5 ? "#DAD7D3" : "#3A2A22", theta: 0.62, vol: 0.01 } },
-  extras: { glasses: true, mustache: true, hat: null },
+  style: { ...B, width: W_BODY * 0.97, hair: { color: age > 0.5 ? "#A8A7A6" : "#3A2A22", theta: 0.62, vol: 0.01 } },
+  extras: { glasses: true, mustache: true, hat: null, grey: age > 0.5 },
   outfit: { coat: "#3A4152", vest: "#4C5466", shirt: "#F6F3EC", tie: "#8E1F2C", tieStripe: "#C9A64A", trousers: "#2C313E", belt: "#1E1A1C", buckle: "#C9A64A", buttons: "#C9A64A", lapels: true, pocketSq: "#F6F3EC", chain: true },
 });
 
@@ -301,8 +301,8 @@ export function drawOverlay(ex: Extras, face: Face, dx: number, dy: number, comp
       x.bezierCurveTo(0.06, 0.014, 0.03, 0.006, 0, 0.012);
       x.bezierCurveTo(-0.03, 0.006, -0.06, 0.014, -0.092, 0.017); x.bezierCurveTo(-0.11, 0.016, -0.12, 0.004, -0.112, -0.008);
       x.bezierCurveTo(-0.075, -0.034, -0.03, -0.036, 0, -0.022); x.closePath(); };
-    shape(); x.lineWidth = 0.024; x.strokeStyle = "#120A0C"; x.stroke(); x.fillStyle = "#3B2418"; x.fill();
-    x.globalAlpha = 0.35; x.strokeStyle = "#8A6248"; x.lineWidth = 0.007; x.beginPath(); x.moveTo(-0.075, -0.018); x.quadraticCurveTo(-0.035, -0.026, -0.01, -0.016); x.moveTo(0.075, -0.018); x.quadraticCurveTo(0.035, -0.026, 0.01, -0.016); x.stroke();
+    shape(); x.lineWidth = 0.024; x.strokeStyle = "#120A0C"; x.stroke(); x.fillStyle = ex.grey ? "#B2B0AC" : "#3B2418"; x.fill();
+    x.globalAlpha = 0.35; x.strokeStyle = ex.grey ? "#EEECE8" : "#8A6248"; x.lineWidth = 0.007; x.beginPath(); x.moveTo(-0.075, -0.018); x.quadraticCurveTo(-0.035, -0.026, -0.01, -0.016); x.moveTo(0.075, -0.018); x.quadraticCurveTo(0.035, -0.026, 0.01, -0.016); x.stroke();
     x.restore(); });
   // --- bright eyes (excited): a white catch-light and a small second glint on each eye, under the glasses ---
   if ((ex.sparkle ?? 0) > 0 && blink < 0.5) inHead(() => { for (const s of [-1, 1]) { const cx = dx + (s * sep) / 2; x.save(); x.translate(cx, ey); x.scale(comp, 1); x.globalAlpha = ex.sparkle!;
