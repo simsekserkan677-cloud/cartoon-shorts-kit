@@ -143,8 +143,11 @@ export const buildDesert = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): 
       let cam: Cam, hero: { i: number; minH: number } | undefined, cast: Actor[] = [{ m: who, pose }];
       if (f < C1) { // 10a: from the top of the tower down to Goddard walking towards us
         const end = faceShot(gHead, { az: 0.1 - 0.15 * Math.min(1, (f - S0) / (C1 - S0)), el: 0.08, ry: 0.115 + 0.02 * Math.min(1, (f - S0) / (C1 - S0)), fx: 0.48, fy: 0.3, fov: 48 });
-        cam = move(f, S0, S0 + 34, { pos: [gHead[0] + 1.2, 1.0, gHead[2] + 4.5], target: [T[0], TH * 0.85, T[2]], fov: 56 }, end, easeInOut);
-        if (f >= S0 + 34) hero = { i: 0, minH: 0.34 };
+        // the tower alone (low beside its foot, tilting down from the top), then a cut to Goddard on "never": a tilt that ran on down
+        // to him brought his face up through the bottom edge and under the caption (final per-frame QC f1172–1176)
+        const TC = wf(104);
+        if (f < TC) cam = move(f, S0, TC, { pos: [T[0] - 3.4, 0.5, T[2] + 3.0], target: [T[0], TH * 0.95, T[2]], fov: 58 }, { pos: [T[0] - 3.6, 0.7, T[2] + 3.3], target: [T[0], TH * 0.45, T[2]], fov: 58 }, easeInOut);
+        else { cam = move(f, TC, C1, faceShot(gHead, { az: 0.05, el: 0.08, ry: 0.12, fx: 0.48, fy: 0.3, fov: 48 }), end, easeOut); hero = { i: 0, minH: 0.34 }; }
       } else if (f < L1) { // 10b-1: low beside the pad, the first rocket lifts, tilt up
         const r = RK[0].position; cam = move(f, C1, L1, { pos: [T[0] + 3.2, 0.7, T[2] + 4.2], target: [T[0], 2.2, T[2]], fov: 54 }, { pos: [T[0] + 3.0, 1.0, T[2] + 4.0], target: [T[0], Math.max(2.2, r.y + 1.5), T[2]], fov: 54 }, easeIn2); cast = [];
       } else if (f < L2) { // 10b-2: the other side, a bigger one

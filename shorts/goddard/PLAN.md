@@ -224,7 +224,10 @@ The camera was always far away, the characters small, and one wide angle repeate
 - [x] Scene 3 classroom (`places/classroom.ts`); final fixes §11e/§11f in progress.
 - [x] Scenes 1–3 approved by the user.
 - [x] Scene 4 (office close-ups), 6 (street), 7 (workshop, real 1926 rocket), 8 (cabbage field launch), 9 (neighbours laughing at the fence): built, QC PASS.
-- [ ] Scenes 10–13, music, full render, encode, QC.
+- [x] Scene 10 (desert: tower, launches, ageing, memorial), 11 (Apollo 11 launch), 12 (1969 newsroom: TV, zoom to the tiny correction, two ashamed reporters), 13 (Moon: flag, lunar module, Earth): built, QC PASS.
+- [x] Music: `tools/music.py` (original synthesized score that follows the story; level-ridden so every 3 s stretch sits about half the voice; overall exactly -6.0 dB vs voice; mix -14 LUFS, -1.3 dBTP). Stems in out/g/audio/.
+- [x] Full render (`tools/render.mjs`, resumable chunks, per-frame QC on all 1830 frames), encoded H.264 CRF 18 + AAC 192k: `shorts/goddard/goddard_short.mp4` (1080×1920, 30 fps, 1830 frames, 61.000 s, -14.0 LUFS, peak -1.2 dBFS). Contact sheets per scene: `shorts/goddard/review/`.
+- [x] Per-frame QC fixes after the full render: 10a (tower shot, then a cut to Goddard on "never"; the tilt used to bring his face up through the bottom edge and the camera passed through a box) and 12a (a pull back from the TV; the pan used to bring the reporters in through the right edge).
 
 ## 15. Technical notes
 - Render needs `--gl=swangle` and `--browser-executable=/opt/pw-browsers/chromium_headless_shell`.
@@ -236,4 +239,9 @@ The camera was always far away, the characters small, and one wide angle repeate
 - Scene 2: small paper scraps at bottom-left in f144/f168 (check after the notepad/ZFIGHT fix).
 - Scene 1: ZFIGHT Box/Box at (2.37,2.287,-1.37) in f56 (press machinery; check, minor).
 - Scene 4 f546: BODY_IN_FRAME R3 slap hand x 0.87 (nudge D aim left a touch).
-- Scene 6c: the pointing man's arm doesn't read as pointing (hand near chest); make it a clear outstretched point.
+- Scene 6c: the pointing man's arm doesn't read as pointing (hand near chest); make it a clear outstretched point. (The user later said: DO NOT touch scene 6.)
+- Scene 10a: the tilt down the tower takes until about f1190 before Goddard appears (a long establishing shot).
+- Scene 12: the newsroom has two reporters, not three: a three-shot cannot keep three bodies inside the vertical frame (QC BODY_IN_FRAME).
+- Scene 13: the lunar module is a simplified model (gold descent stage, grey ascent stage); fine at this distance.
+- Per-frame QC leftovers (all brief, mostly mid-move): scene 2 f176–184 (caption touches a face edge, hat over a cheek); scene 4 f538–559 (a reporter's hand/face at the right edge, a second head cut at the right for 3 frames); scene 6 f675–727 (faces at the edges: the user said do not touch scene 6); scene 7 f750–757 (hand at x 0.86–0.88; paper 3/5 behind the body for 2 frames); scene 8 f856–863 (Goddard enters at the left edge in the crane move); scene 9 f1106–1108 (first 3 frames: a face at the left edge); scene 10 f1195–1208 tower-leg/rocket ZFIGHT and f1318–1357 boulder on the ground (not visible).
+- Scene 1 f2–f5: BODY_IN_FRAME hand x 0.85–0.86 (just at the edge); f16–f45 ZFIGHT on the press machinery boxes at (2.45, 2.29, 0.33).

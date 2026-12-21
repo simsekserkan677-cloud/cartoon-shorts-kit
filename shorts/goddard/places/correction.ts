@@ -118,9 +118,11 @@ export const buildCorrection = async (scene: THREE.Scene, gl: THREE.WebGLRendere
       const mid: V3 = [(heads[0][0] + heads[1][0]) / 2, (heads[0][1] + heads[1][1]) / 2, (heads[0][2] + heads[1][2]) / 2];
       const pg = page.position;
       let cam: Cam, keep;
-      if (f < C1) { // 12a: from the TV replaying the launch, pull back and pan to the three reporters reading
-        const tvP = tv.localToWorld(new THREE.Vector3(-0.06, 0.88, 0.24));
-        cam = move(f, S0, C1, { pos: [tvP.x + 0.55, tvP.y + 0.08, tvP.z + 0.75], target: [tvP.x, tvP.y, tvP.z], fov: 44 }, faceShot(mid, { az: -0.05, el: 0.06, dist: 3.5, fx: 0.46, fy: 0.32, fov: 46 }), (x) => 0.2 * x + 0.8 * easeInOut(x));
+      if (f < C1) { // 12a: the TV still replaying the launch; a slow pull back from the screen to the set on its cart in the newsroom
+        // (a pan on to the reporters brought them in through the right edge: final per-frame QC f1559–1566; they are seen in 12d)
+        const tvP = tv.localToWorld(new THREE.Vector3(-0.06, 0.88, 0.24)), n = new THREE.Vector3(Math.sin(tv.rotation.y), 0, Math.cos(tv.rotation.y));
+        cam = move(f, S0, C1, { pos: [tvP.x + n.x * 0.62, tvP.y + 0.05, tvP.z + n.z * 0.62], target: [tvP.x, tvP.y, tvP.z], fov: 44 },
+          { pos: [tvP.x + n.x * 1.75 - 0.25, tvP.y + 0.3, tvP.z + n.z * 1.75 + 0.2], target: [tvP.x - 0.05, tvP.y - 0.12, tvP.z], fov: 46 }, (x) => 0.3 * x + 0.7 * easeOut(x));
       } else if (f < C2) { // 12b: over the desk onto the front page; a slow push down towards the bottom of the page
         const corr = new THREE.Vector3(pg.x + 0.1, pg.y, pg.z + 0.2);
         cam = move(f, C1, C2, { pos: [pg.x + 0.05, pg.y + 0.95, pg.z + 0.55], target: [pg.x, pg.y, pg.z - 0.06], fov: 44 }, { pos: [corr.x + 0.02, pg.y + 0.62, corr.z + 0.32], target: [corr.x, pg.y, corr.z - 0.07], fov: 42 }, easeInOut);

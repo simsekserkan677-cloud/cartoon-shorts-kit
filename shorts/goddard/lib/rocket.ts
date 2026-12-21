@@ -80,7 +80,7 @@ export const saturnV = (h = 110, usa?: THREE.Texture) => {
 export const flame = (len = 1, radius = 0.12, lightK = 1) => {
   // a teardrop jet: widest just below the nozzle, tapering to a point away from it (-y), three nested layers + a glow at the nozzle
   const g = new THREE.Group();
-  const drop = (k: number) => { const pts: THREE.Vector2[] = []; for (let i = 0; i <= 16; i++) { const t = i / 16, r = radius * k * (t < 0.18 ? 0.65 + (t / 0.18) * 0.35 : Math.pow(1 - (t - 0.18) / 0.82, 0.8)); pts.push(new THREE.Vector2(Math.max(r, 0.0005), -t * len * k)); } return new THREE.LatheGeometry(pts, 24); };
+  const drop = (k: number) => { const pts: THREE.Vector2[] = []; for (let i = 0; i <= 16; i++) { const t = i / 16, r = radius * k * (t < 0.18 ? 0.65 + (t / 0.18) * 0.35 : Math.pow(Math.max(0, 1 - (t - 0.18) / 0.82), 0.8)); pts.push(new THREE.Vector2(Math.max(r, 0.0005), -t * len * k)); } return new THREE.LatheGeometry(pts, 24); };
   for (const [c, k, o] of [["#FFF8E6", 0.5, 1], ["#FFC24A", 0.78, 0.62], ["#FF7A2A", 1, 0.32]] as const) {
     const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: k < 0.6 ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });   // coloured outer layers (normal) read on a bright sky too
     const cone = new THREE.Mesh(drop(k), m); cone.userData.noClear = true; cone.renderOrder = 8; g.add(cone); }
