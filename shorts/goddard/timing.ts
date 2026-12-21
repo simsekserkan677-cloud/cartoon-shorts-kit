@@ -17,8 +17,8 @@ export const SCENES = {
   press: [0, wf(5) - 2],                               // 1  "In 1920, America's biggest newspaper"
   laugh1: [wf(5) - 2, wf(19) - 2],                  // 2  "made fun of one professor … high school science."
   classroom: [wf(19) - 2, wf(38) + 0],             // 3  "His name was Robert Goddard … to the Moon."
-  laugh2: [wf(38), wf(51) - 2],                  // 4  "The New York Times laughed. Rockets need air … they wrote."
-  space: [wf(51) - 2, wf(57) - 4],           // 5  "In space, there's nothing to push."
+  laugh2: [wf(38), wf(57) - 4],                  // 4  "The New York Times laughed. Rockets need air … they wrote. In space, there's nothing to push."
+  space: [wf(57) - 4, wf(57) - 4],           // 5  (folded into scene 4 by the user's note, PLAN §11g: fast cuts to the laughing reporters on this line)
   street: [wf(57) - 4, wf(66) - 3],             // 6  "Newspapers called him the Moon Man. Everyone was laughing."
   workshop: [wf(66) - 3, wf(73) - 1],                // 7  "So Goddard stopped talking... and started building."
   field: [wf(73) - 1, wf(99) - 3],               // 8  "In 1926 … About twelve meters high."

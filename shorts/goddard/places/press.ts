@@ -17,7 +17,7 @@ export const HEADLINE = { masthead: "The Times", date: "NEW YORK, TUESDAY, JANUA
 
 const PRESSMAN: Member = {
   style: { stripeA: "#fff", stripeB: "#fff", bandana: "#fff", dots: "#fff", skin: "#FFFFFF", skinShade: [0.9, 0.88, 0.95], hat: null, width: 1.36, clothes: [{ t: "plain", color: "#888" }] },
-  extras: { hat: { t: "paper" } },
+  extras: { hat: { t: "cap", color: "#6B5E50" } },
   outfit: { coat: "#3E6E9E", shirt: "#EDE6D6", trousers: "#3A3530", belt: "#2A1D16", buckle: "#E0B84A", apron: "#7A5A40", collarOnly: true },
 };
 
@@ -138,7 +138,7 @@ export const buildPress = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): P
   const paperAt = (f: number) => {   // world centre of the paper + its facing
     const lift = ramp(f, S0 + 10, S0 + 30), hold = ramp(f, S0 + CUT - 2, S0 + CUT + 8);
     const hips: V3 = [MAN_AT[0], 1.21, MAN_AT[1]];
-    const onBelt = local(hips, TURN, 0.1, -0.05, 0.95), chest = local(hips, TURN, 0, 0.5, 0.62), shown = local(hips, TURN, 0, 0.36, 0.9);
+    const onBelt = local(hips, TURN, 0.1, -0.05, 0.95), chest = local(hips, TURN, 0, 0.5, 0.62), shown = local(hips, TURN, 0, -0.46, 0.64);   // held low by its top edge: the caption sits between face and paper (PLAN §11b.3)
     const p = mix3(mix3(onBelt, chest, lift), shown, hold);
     return { p: [p[0] * D_SCALE, p[1] * D_SCALE, p[2] * D_SCALE] as V3, tilt: mix(-1.35, -0.12, lift) + 0.08 * hold };
   };
@@ -159,23 +159,28 @@ export const buildPress = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): P
       // pressman: proud of the fresh copy; lifts it from the belt, then holds it up to us
       const lift = ramp(f, S0 + 10, S0 + 30), hold = ramp(f, S0 + CUT - 2, S0 + CUT + 8);
       const c: V3 = [pa.p[0] / D_SCALE, pa.p[1] / D_SCALE, pa.p[2] / D_SCALE], right: V3 = [Math.cos(TURN), 0, -Math.sin(TURN)];
-      const w = 0.42 / D_SCALE / 2 - 0.02, hr: V3 = [c[0] - right[0] * w, c[1] + 0.05, c[2] - right[2] * w], hl: V3 = [c[0] + right[0] * w, c[1] + 0.05, c[2] + right[2] * w];
+      const w = 0.42 / D_SCALE / 2 - 0.02, gy = c[1] + 0.05 + 0.44 * hold, hr: V3 = [c[0] - right[0] * w, gy, c[2] - right[2] * w], hl: V3 = [c[0] + right[0] * w, gy, c[2] + right[2] * w];
       const face = f < S0 + 14 ? F.reading : { ...F.smug, blink: f > S0 + 50 && f < S0 + 54 ? 1 : 0 };
       const pose = stance({ at: MAN_AT, turn: TURN, weight: 1, open: 0.08, lean: [0.05 * (1 - lift), 0.1 * (1 - lift)], handR: [0.4, 0.4, 0.3], handL: [-0.4, 0.4, 0.3], handRAt: hr, handLAt: hl,
         head: { turn: TURN - 0.15, tilt: 0.06 * Math.sin(f / 9) + 0.05 * hold, dy: -0.04 * (1 - lift) }, face });
       // camera: S1a races along the press (wide angle, low), S1b fast zoom into the headline
       let cam: Cam;
       if (f < S0 + CUT) {
-        const a: Cam = { pos: [-2.6, 3.3, 2.5], target: [-1.3, 1.7, -0.5], fov: 74 }, b: Cam = { pos: [1.4, 2.4, 3.4], target: [2.55, 1.15, 1.0], fov: 68 };
-        cam = move(f, S0 - 6, S0 + CUT + 4, a, b, (x) => 0.35 * x + 0.65 * easeInOut(x));
+        // the race along the press (the pressman whole in frame from the first frame) lands on him early (f≈24) and then drifts: he stays in the middle, out of the right 15 % (PLAN §11c.10)
+        const a: Cam = { pos: [-3.0, 3.0, 4.5], target: [2.0, 0.9, -0.4], fov: 74 }, b: Cam = { pos: [1.4, 2.1, 3.4], target: [2.68, 0.8, 1.32], fov: 62 }, b2: Cam = { pos: [1.75, 2.0, 3.05], target: [2.66, 0.82, 1.3], fov: 60 };
+        cam = f < S0 + 22 ? move(f, S0 - 6, S0 + 22, a, b, (x) => 0.3 * x + 0.7 * easeInOut(x)) : move(f, S0 + 22, S0 + CUT + 2, b, b2, (x) => x);
       } else {
         const a: Cam = { pos: orbit([MAN_AT[0] * D_SCALE, 1.1, MAN_AT[1] * D_SCALE], TURN + 0.35, 2.3, 0.25), target: [MAN_AT[0] * D_SCALE, 1.08, MAN_AT[1] * D_SCALE], fov: 62 };
-        const b: Cam = { pos: headlineAt(0.72), target: headlineAt(0, 0.15), fov: 46 };
-        const c2: Cam = { pos: headlineAt(0.62, 0.165), target: headlineAt(0, 0.16), fov: 45 };
+        const b: Cam = { pos: headlineAt(1.85, 0.6), target: headlineAt(0, 0.54), fov: 46 };   // face above, headline above the caption band
+        const c2: Cam = { pos: headlineAt(1.7, 0.58), target: headlineAt(0, 0.52), fov: 45 };
         const zoom = (x: number) => easeOut(x);
         cam = f < S0 + CUT + 18 ? move(f, S0 + CUT, S0 + CUT + 18, a, b, (x) => easeInOut(x) * 0.85 + 0.15 * zoom(x)) : move(f, S0 + CUT + 18, S1 + 4, b, c2, (x) => x);
       }
-      return { cam, cast: [{ m: PRESSMAN, pose }], light: K.dir, chars, shadow: "#3A2A26", shadowStrength: 0.45, site: { color: "#FFF6E8", ambient: "#F4F0FA" } };
+      const keep = [[-0.17, 0.21], [0.17, 0.21], [-0.17, 0.1], [0.17, 0.1]].map(([x, y], i) => ({ name: `headline${i}`, p: [endPaper.p[0] + Math.cos(TURN) * x, endPaper.p[1] + y, endPaper.p[2] - Math.sin(TURN) * x] as V3 }));
+      // the held paper (four corners) must stay fully inside the frame once he holds it (must-keep)
+      const pc = paperAt(f), hw = 0.21, hh = 0.295, ct = Math.cos(TURN), st = Math.sin(TURN);
+      const paperKeep = [[-hw, hh], [hw, hh], [-hw, -hh], [hw, -hh]].map(([x, y], i) => ({ name: `paper${i}`, must: true, p: [pc.p[0] + ct * x, pc.p[1] + y, pc.p[2] - st * x] as V3 }));
+      return { keep: [...(f >= S0 + CUT ? keep : []), ...(f >= S0 + 18 && f < S0 + CUT ? paperKeep : [])], cam, cast: [{ m: PRESSMAN, pose }], light: K.dir, chars, shadow: "#3A2A26", shadowStrength: 0.45, site: { color: "#FFF6E8", ambient: "#F4F0FA" } };
     },
   };
 };

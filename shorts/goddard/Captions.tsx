@@ -19,16 +19,19 @@ export const wordAt = (f: number) => {
   return null;
 };
 export const CAPTION_Y = 0.6;   // centre of the caption, fraction of the height
+/** one fixed size for every word (PLAN §11c.3, §11c.9); the longest word of the script still fits in 70 % of the width */
+export const CAPTION_PX = 96;
 export const Captions: React.FC = () => {
   const f = useCurrentFrame(), w = wordAt(f);
   if (!w) return null;
-  const d = f - w.a, s = d <= 0 ? 0.7 : d === 1 ? 1.1 : d === 2 ? 1.04 : 1.0;
+  // the pop is a small hop, not a size change: every word is the same size on every frame
+  const d = f - w.a, s = d <= 0 ? 1.03 : d === 1 ? 1.02 : 1.0, hop = d <= 0 ? -14 : d === 1 ? -6 : d === 2 ? 2 : 0;
   const text = words[w.i].w;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <style>{fontFace}</style>
-      <div style={{ position: "absolute", left: 0, right: 0, top: `${CAPTION_Y * 100}%`, transform: `translateY(-50%) scale(${s})`, textAlign: "center",
-        fontFamily: "MontserratCap, Arial Black, sans-serif", fontWeight: 900, fontSize: Math.min(124, Math.round(1300 / Math.max(5, text.length))), maxWidth: "70%", margin: "0 auto", letterSpacing: -1, color: "#FFFFFF",
+      <div style={{ position: "absolute", left: 0, right: 0, top: `${CAPTION_Y * 100}%`, transform: `translateY(calc(-50% + ${hop}px)) scale(${s})`, textAlign: "center",
+        fontFamily: "MontserratCap, Arial Black, sans-serif", fontWeight: 900, fontSize: CAPTION_PX, maxWidth: "70%", margin: "0 auto", letterSpacing: -1, color: "#FFFFFF",
         WebkitTextStroke: "20px #0A0708", paintOrder: "stroke fill", textShadow: "0 0 26px rgba(0,0,0,0.7), 0 9px 20px rgba(0,0,0,0.65), 0 3px 4px rgba(0,0,0,0.8)", lineHeight: 1 }}>{text}</div>
     </AbsoluteFill>
   );

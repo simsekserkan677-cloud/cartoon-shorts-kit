@@ -5,10 +5,10 @@ import { Stage, type PlaceBuilder } from "./lib/stage";
 import { Captions } from "./Captions";
 import { SCENES, type SceneId } from "./timing";
 import { buildPress } from "./places/press";
-// OFFICE_IMPORT
-// CLASS_IMPORT
+import { buildOffice1, buildOffice2 } from "./places/office";
+import { buildClassroom } from "./places/classroom";
 
-export const PLACES: Partial<Record<SceneId, PlaceBuilder>> = { press: buildPress, };
+export const PLACES: Partial<Record<SceneId, PlaceBuilder>> = { press: buildPress, laugh1: buildOffice1, classroom: buildClassroom, laugh2: buildOffice2 };
 
 export const Main: React.FC<{ captions?: boolean }> = ({ captions = true }) => (
   <AbsoluteFill style={{ backgroundColor: "#141012" }}>

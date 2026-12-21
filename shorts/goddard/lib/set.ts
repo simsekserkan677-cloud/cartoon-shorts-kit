@@ -78,8 +78,10 @@ export const room = (o: { w: number; d: number; h: number; floor: THREE.Material
     if (o.skip?.includes(name as "back")) continue;
     const wm = mesh(new THREE.PlaneGeometry(len, h), o.wall, p, g, [0, ry, 0]); wm.castShadow = false;
     if (o.wainscot) { const wh = o.wainH ?? 1.0, n = new THREE.Vector3(Math.sin(ry), 0, Math.cos(ry));
-      mesh(new THREE.BoxGeometry(len, wh, 0.04), o.wainscot, [p[0] + n.x * 0.02, wh / 2, p[2] + n.z * 0.02], g, [0, ry, 0]);
-      mesh(new THREE.BoxGeometry(len, 0.06, 0.08), o.wainscot, [p[0] + n.x * 0.04, wh, p[2] + n.z * 0.04], g, [0, ry, 0]); }
+      // side walls stop short of the corners: overlapping panels and rails there share faces and z-fight (QC ZFIGHT, PLAN §11h.2)
+      const side = Math.abs(Math.sin(ry)) > 0.5, L = side ? len - 0.2 : len, L2 = side ? len - 0.2 : len;
+      mesh(new THREE.BoxGeometry(L, wh, 0.04), o.wainscot, [p[0] + n.x * 0.02, wh / 2, p[2] + n.z * 0.02], g, [0, ry, 0]);
+      mesh(new THREE.BoxGeometry(L2, 0.06, 0.08), o.wainscot, [p[0] + n.x * 0.04, wh + (side ? 0.002 : 0), p[2] + n.z * 0.04], g, [0, ry, 0]); }
   }
   if (o.ceil) { const c = mesh(new THREE.PlaneGeometry(w, d), o.ceil, [0, h, 0], g, [Math.PI / 2, 0, 0]); c.castShadow = false; }
   return g;

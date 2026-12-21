@@ -117,3 +117,67 @@ export function printedWeb(): HTMLCanvasElement {
   for (let p = 0; p < 4; p++) { const x0 = p * 512; x.fillStyle = "#1B1716"; x.fillRect(x0 + 30, 30, 452, 40); x.fillRect(x0 + 30, 90, 300, 22); columns(x, x0 + 30, 130, 452, 350, 3, p * 7 + 3, 9); }
   return c;
 }
+
+/** a 1920s school poster: the Sun and the planets on their orbits, titled in English */
+export function solarPoster(W = 768, H = 1024): HTMLCanvasElement {
+  const c = cv(W, H), x = c.getContext("2d")!;
+  x.fillStyle = "#EFE3C4"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1800; i++) { x.fillStyle = `rgba(120,90,50,${0.05 * rnd(i)})`; x.fillRect(rnd(i * 3) * W, rnd(i * 7) * H, 2, 2); }
+  x.fillStyle = "#1E2A44"; x.fillRect(40, 150, W - 80, H - 270);
+  for (let i = 0; i < 160; i++) { x.fillStyle = `rgba(255,250,230,${0.4 + 0.6 * rnd(i * 5)})`; x.beginPath(); x.arc(40 + rnd(i * 11) * (W - 80), 150 + rnd(i * 13) * (H - 270), 1 + 1.6 * rnd(i), 0, Math.PI * 2); x.fill(); }
+  const cx = W / 2, cy = 150 + (H - 270) / 2;
+  const sun = x.createRadialGradient(cx, cy, 6, cx, cy, 70); sun.addColorStop(0, "#FFF2B0"); sun.addColorStop(1, "#F0A020"); x.fillStyle = sun; x.beginPath(); x.arc(cx, cy, 58, 0, Math.PI * 2); x.fill();
+  const pl: [number, number, string, number][] = [[95, 7, "#B9A48A", 0.3], [130, 11, "#E8C27A", 2.2], [170, 12, "#4F8FD8", 4.1], [210, 9, "#D0613A", 5.3], [260, 24, "#D9A86A", 1.1], [305, 20, "#E3CB8A", 3.0]];
+  for (const [r, s, col, a] of pl) { x.strokeStyle = "rgba(240,230,200,0.35)"; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, cy, r, r * 0.78, 0, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = col; x.beginPath(); x.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.78, s, 0, Math.PI * 2); x.fill(); }
+  x.strokeStyle = "rgba(240,220,170,0.9)"; x.lineWidth = 3; x.beginPath(); x.ellipse(cx + 305 * Math.cos(3.0), cy + 305 * 0.78 * Math.sin(3.0), 36, 9, -0.3, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = "#3A2418"; x.textAlign = "center"; x.font = "bold 64px Playfair, serif"; x.fillText("THE SOLAR SYSTEM", W / 2, 105);
+  x.font = "34px OldStd, serif"; x.fillText("Eight Worlds Around the Sun", W / 2, H - 70);
+  x.strokeStyle = "#3A2418"; x.lineWidth = 6; x.strokeRect(14, 14, W - 28, H - 28);
+  return c;
+}
+/** a hand-painted globe map (equirectangular): ocean, rough continents, a graticule */
+export function globeMap(W = 1024, H = 512): HTMLCanvasElement {
+  const c = cv(W, H), x = c.getContext("2d")!;
+  x.fillStyle = "#6FA3C2"; x.fillRect(0, 0, W, H);
+  const land = "#D8C38E";
+  const blob = (pts: [number, number][]) => { x.fillStyle = land; x.strokeStyle = "#7A5E3A"; x.lineWidth = 2; x.beginPath(); pts.forEach(([u, v], i) => (i ? x.lineTo(u * W, v * H) : x.moveTo(u * W, v * H))); x.closePath(); x.fill(); x.stroke(); };
+  blob([[0.12, 0.2], [0.28, 0.16], [0.32, 0.3], [0.26, 0.42], [0.22, 0.5], [0.17, 0.4], [0.1, 0.3]]);          // N America
+  blob([[0.25, 0.52], [0.32, 0.55], [0.34, 0.68], [0.29, 0.85], [0.26, 0.7]]);                               // S America
+  blob([[0.46, 0.2], [0.56, 0.18], [0.58, 0.28], [0.52, 0.32], [0.47, 0.3]]);                                 // Europe
+  blob([[0.48, 0.36], [0.58, 0.36], [0.6, 0.5], [0.55, 0.72], [0.51, 0.6], [0.47, 0.46]]);                    // Africa
+  blob([[0.58, 0.16], [0.8, 0.14], [0.9, 0.26], [0.82, 0.4], [0.7, 0.44], [0.62, 0.34]]);                     // Asia
+  blob([[0.8, 0.62], [0.9, 0.6], [0.92, 0.72], [0.83, 0.74]]);                                                // Australia
+  x.strokeStyle = "rgba(40,50,60,0.35)"; x.lineWidth = 1.5;
+  for (let i = 1; i < 12; i++) { x.beginPath(); x.moveTo((i * W) / 12, 0); x.lineTo((i * W) / 12, H); x.stroke(); }
+  for (let j = 1; j < 6; j++) { x.beginPath(); x.moveTo(0, (j * H) / 6); x.lineTo(W, (j * H) / 6); x.stroke(); }
+  return c;
+}
+
+/** deep space for an inside-out sky sphere: navy-to-black gradient, soft nebulae and ~3500 stars (a few with glow crosses) */
+export function spaceSky(W = 4096, H = 2048): HTMLCanvasElement {
+  const c = cv(W, H), x = c.getContext("2d")!;
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#04050E"); g.addColorStop(0.5, "#0B1030"); g.addColorStop(1, "#05060F"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 14; i++) { const px = rnd(i * 5 + 1) * W, py = H * (0.25 + 0.5 * rnd(i * 7 + 3)), r = 200 + 520 * rnd(i * 11), col = ["120,70,180", "40,120,170", "190,80,140", "60,90,200"][i % 4];
+    const rg = x.createRadialGradient(px, py, 0, px, py, r); rg.addColorStop(0, `rgba(${col},0.22)`); rg.addColorStop(1, `rgba(${col},0)`); x.fillStyle = rg; x.fillRect(px - r, py - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 3500; i++) { const px = rnd(i * 3.1) * W, py = rnd(i * 5.7 + 2) * H, b = rnd(i * 9.3), s = b > 0.985 ? 3.2 : b > 0.93 ? 2.1 : 1.2;
+    x.fillStyle = `rgba(${b > 0.6 ? "255,250,235" : "210,225,255"},${0.35 + 0.65 * b})`; x.beginPath(); x.arc(px, py, s, 0, Math.PI * 2); x.fill();
+    if (b > 0.993) { x.strokeStyle = "rgba(255,250,230,0.55)"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(px - 14, py); x.lineTo(px + 14, py); x.moveTo(px, py - 14); x.lineTo(px, py + 14); x.stroke(); } }
+  return c;
+}
+
+/** the Earth seen from space: deep blue oceans, green-brown continents with soft coasts, swirls of white cloud (no globe grid) */
+export function earthMap(W = 2048, H = 1024): HTMLCanvasElement {
+  const c = cv(W, H), x = c.getContext("2d")!;
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1F4E86"); g.addColorStop(0.5, "#1C5FA3"); g.addColorStop(1, "#1F4E86"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const blob = (pts: [number, number][], col: string) => { x.fillStyle = col; x.beginPath(); pts.forEach(([u, v], i) => { const px = u * W, py = v * H; if (i) { const [pu, pv] = pts[i - 1]; x.quadraticCurveTo(pu * W, pv * H, (px + pu * W) / 2, (py + pv * H) / 2); } else x.moveTo(px, py); }); x.closePath(); x.fill(); };
+  const lands: [number, number][][] = [[[0.12, 0.2], [0.28, 0.15], [0.33, 0.3], [0.26, 0.43], [0.22, 0.5], [0.16, 0.4], [0.09, 0.3]], [[0.25, 0.52], [0.33, 0.55], [0.35, 0.68], [0.29, 0.86], [0.26, 0.7]],
+    [[0.46, 0.2], [0.56, 0.17], [0.59, 0.28], [0.52, 0.33], [0.47, 0.3]], [[0.47, 0.36], [0.58, 0.35], [0.61, 0.5], [0.55, 0.73], [0.51, 0.6], [0.46, 0.46]],
+    [[0.58, 0.15], [0.8, 0.13], [0.91, 0.26], [0.83, 0.41], [0.7, 0.45], [0.62, 0.34]], [[0.8, 0.62], [0.9, 0.6], [0.93, 0.72], [0.83, 0.75]], [[0.0, 0.92], [1.0, 0.92], [1.0, 1.0], [0.0, 1.0]]];
+  x.filter = "blur(6px)"; lands.forEach((p, i) => blob(p, i === 6 ? "#EEF3F8" : "#4E8A3E")); x.filter = "none";
+  lands.slice(0, 6).forEach((p, i) => { for (let k = 0; k < 40; k++) { const [u, v] = p[k % p.length], px = (u + (rnd(i * 50 + k) - 0.5) * 0.05) * W, py = (v + (rnd(i * 70 + k) - 0.5) * 0.05) * H;
+    x.fillStyle = k % 3 ? "rgba(150,120,70,0.35)" : "rgba(40,90,40,0.35)"; x.beginPath(); x.arc(px, py, 10 + 25 * rnd(k * 3 + i), 0, Math.PI * 2); x.fill(); } });
+  x.filter = "blur(5px)"; for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(255,255,255,${0.35 + 0.4 * rnd(i * 13)})`; x.lineWidth = 8 + 20 * rnd(i * 7); x.beginPath();
+    const px = rnd(i * 3.3) * W, py = H * (0.12 + 0.76 * rnd(i * 4.4)), r = 40 + 140 * rnd(i * 5.5); x.arc(px, py, r, rnd(i) * 6, rnd(i) * 6 + 1.5 + 2 * rnd(i * 2)); x.stroke(); } x.filter = "none";
+  return c;
+}

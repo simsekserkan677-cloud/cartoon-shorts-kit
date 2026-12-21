@@ -12,8 +12,8 @@ import { ramp, mix } from "../../../kit/character/motion";
 // ---------------------------------------------------------------- cast ----
 const SKIN = "#FFFFFF", SHADE: [number, number, number] = [0.9, 0.88, 0.95];
 const B = { stripeA: "#fff", stripeB: "#fff", bandana: "#fff", dots: "#fff", skin: SKIN, skinShade: SHADE, hat: null, clothes: [{ t: "plain" as const, color: "#888" }] };
-export type Extras = { glasses?: boolean; mustache?: boolean; grin?: number; tears?: number; sweat?: number; blush?: number; hat?: Fedora | null; seed?: number };
-export type Fedora = { t: "fedora"; color: string; band: string; card?: boolean } | { t: "visor"; color: string } | { t: "paper" };
+export type Extras = { glasses?: boolean; mustache?: boolean; grin?: number; tears?: number; sweat?: number; blush?: number; sparkle?: number; hat?: Fedora | null; seed?: number };
+export type Fedora = { t: "fedora"; color: string; band: string; card?: boolean } | { t: "visor"; color: string } | { t: "paper" } | { t: "cap"; color: string };
 /** clothes painted by this short on the kit's torso (same UV layout as the kit's clothes texture): coat or vest, shirt V, tie, lapels, buttons, belt, pockets */
 export type Outfit = { coat: string; shirt: string; tie?: string; tieStripe?: string; trousers: string; belt?: string; buckle?: string; buttons?: string;
   lapels?: boolean; vest?: string; pocketSq?: string; chain?: boolean; braces?: string; apron?: string; sleeveless?: boolean; collarOnly?: boolean };
@@ -36,7 +36,7 @@ export const REPORTERS: Member[] = [
   J({ coat: "#5E6B3A", vest: "#7C8A4E", shirt: "#F8EFDC", tie: "#7A2338", trousers: "#3C4226", belt: "#2A2416", buckle: "#E0B84A", buttons: "#F1E6C8", braces: "#B23A2E" }, { t: "fedora", color: "#9B8466", band: "#4A2E1E", card: true }, 0.96),
   J({ coat: "#8C2F2F", shirt: "#F3EEE2", tie: "#2B4A7A", tieStripe: "#E8D9B0", trousers: "#3A2424", belt: "#1E1616", buckle: "#E0B84A", buttons: "#F1E6C8", lapels: true, pocketSq: "#FFFFFF" }, { t: "fedora", color: "#55473E", band: "#C8A24A", card: true }, 1.02),
 ];
-export const EDITOR: Member = { style: { ...B, width: W_BODY * 1.12, size: 1.05 }, extras: { hat: { t: "visor", color: "#2E9A5A" } },
+export const EDITOR: Member = { style: { ...B, width: W_BODY * 1.12, size: 1.05 }, extras: { hat: null },   // no hat and no visor in any scene (PLAN §11h.1, latest)
   outfit: { coat: "#F2EEE4", shirt: "#F2EEE4", tie: "#283C6E", tieStripe: "#B23A2E", trousers: "#4A3E34", belt: "#2A1D16", buckle: "#E0B84A", braces: "#B23A2E", collarOnly: true } };
 /** 1920s townspeople (fedoras, coats) */
 export const TOWN: Member[] = [
@@ -118,6 +118,13 @@ const outfitMat = (o: Outfit, light: V3) => { const k = JSON.stringify([o, light
 // ---------------------------------------------------------------- faces ----
 export const F = {
   serious: { eyes: "moon", lid: 0.62, mouth: "line", mouthScale: 0.8, brows: { ang: -0.2, height: -0.01 } } as Face,
+  /** Goddard: serious but determined — eyes open and steady, brows low and level (not sleepy) */
+  // (PLAN §11f.2) Goddard is serious but determined, NEVER angry: his brows stay level or raised, never pulled down in a frown
+  godSerious: { eyes: "moon", lid: 0.9, mouth: "line", mouthScale: 0.7, brows: { ang: 0.0, height: 0.012 } } as Face,
+  godDetermined: { eyes: "moon", lid: 0.9, mouth: "smirk", mouthScale: 0.85, mouthTilt: -0.04, brows: { ang: -0.04, height: 0.012 } } as Face,
+  /** Goddard excited ("his crazy idea?", "…to the Moon."): brows raised high, eyes wide and bright (sparkle extra), a slight smile */
+  godExcited: { eyes: "O", mouth: "smile", mouthScale: 1.15, brows: { ang: -0.02, height: 0.085 } } as Face,
+  godEager: { eyes: "O", mouth: "smile", mouthScale: 1.1, brows: { ang: -0.03, height: 0.07 } } as Face,
   determined: { eyes: "moon", lid: 0.5, mouth: "smirk", mouthScale: 1.1, mouthTilt: -0.05, brows: { ang: -0.28, height: -0.02 } } as Face,
   calm: { eyes: "moon", lid: 0.8, mouth: "smile", mouthScale: 0.7, brows: { ang: 0.05, height: 0.01 } } as Face,
   /** laughing: ^ ^ eyes, raised brows; the mouth is the overlay grin (the kit mouth is hidden) */
@@ -193,7 +200,7 @@ export function makeFedora(o: Fedora, light: V3): THREE.Object3D {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.125), new THREE.MeshBasicMaterial({ map: t, toneMapped: false, side: THREE.DoubleSide }));
       m.position.set(0.25, 0.12, 0.345); m.rotation.set(-0.05, 0.62, 0.12); g.add(m);
     }
-    g.position.y = 0.27; g.rotation.x = -0.06;
+    g.scale.setScalar(0.8); g.position.y = 0.38; g.rotation.x = -0.1;   // smaller and higher: the brim stays above the brows (PLAN §11c.5)
   } else if (o.t === "paper") { // the pressman's folded newspaper box hat
     const c = document.createElement("canvas"); c.width = 256; c.height = 128; const x = c.getContext("2d")!; x.fillStyle = "#EEE7D6"; x.fillRect(0, 0, 256, 128);
     x.fillStyle = "rgba(40,36,34,0.55)"; for (let yy = 10; yy < 128; yy += 9) for (let xx = 6; xx < 250; xx += 34) x.fillRect(xx, yy, 24 + ((xx * 7 + yy) % 9), 3);
@@ -204,13 +211,27 @@ export function makeFedora(o: Fedora, light: V3): THREE.Object3D {
     const sh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.3, 0.66), inkMat(INK, THREE.BackSide)); g.add(sh);
     const fold = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.05, 0.64), paintMat({ color: "#E2DAC6", shade: [0.8, 0.76, 0.86], bright: 0.04, rim: 0.08, paint: 0.3, light })); fold.position.y = -0.1; g.add(fold);
     g.position.y = 0.4; g.rotation.x = -0.12;
+  } else if (o.t === "cap") { // 1920s flat cap: a low soft crown pulled forward, a short stiff peak, a button on top
+    const ink = inkMat(INK, THREE.BackSide), cm = mat(o.color, [0.66, 0.58, 0.7]);
+    const crownGeo = new THREE.SphereGeometry(0.5, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2);
+    const crown = new THREE.Mesh(crownGeo, cm); crown.scale.set(1.04, 0.42, 1.12); crown.position.set(0, 0.0, 0.05); g.add(crown);
+    const cIn = new THREE.Mesh(crownGeo, ink); cIn.scale.set(1.04 * 1.06, 0.42 * 1.16, 1.12 * 1.06); cIn.position.copy(crown.position); g.add(cIn);
+    const peakGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.035, 40, 1, false, -Math.PI / 2, Math.PI);
+    const peak = new THREE.Mesh(peakGeo, mat(o.color, [0.55, 0.5, 0.62])); peak.scale.set(1.25, 1, 0.75); peak.position.set(0, 0.02, 0.5); peak.rotation.x = 0.22; g.add(peak);
+    const pIn = new THREE.Mesh(peakGeo, ink); pIn.scale.set(1.25 * 1.05, 1.9, 0.75 * 1.08); pIn.position.copy(peak.position); pIn.rotation.copy(peak.rotation); g.add(pIn);
+    const seam = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.012, 6, 56, Math.PI).rotateX(Math.PI / 2), inkMat(INK)); seam.scale.set(1.04, 1, 1.12); seam.position.set(0, 0.012, 0.05); g.add(seam);
+    const btn = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 8), mat(o.color)); btn.position.set(0, 0.2, 0.08); g.add(btn);
+    g.position.y = 0.37; g.rotation.x = 0.1;
   } else { // newsroom eyeshade: a translucent green visor on a band
-    const vis = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.75, 0.2, 48, 1, true, -1.1, 2.2), new THREE.MeshBasicMaterial({ color: o.color, transparent: true, opacity: 0.85, side: THREE.DoubleSide, toneMapped: false }));
+    const vis = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.75, 0.2, 48, 1, true, -1.1, 2.2), mat(o.color, [0.62, 0.58, 0.7]));   // opaque (PLAN §11c.7)
     vis.position.set(0, 0.02, 0.05); vis.rotation.x = 0.28; g.add(vis);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.022, 6, 64).rotateX(Math.PI / 2), mat("#1E5A36")); rim.position.y = 0.1; g.add(rim);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.47, 0.022, 6, 64).rotateX(Math.PI / 2), mat("#123F24")); rim.position.y = 0.1; g.add(rim);
     const edge = new THREE.Mesh(new THREE.CylinderGeometry(0.505, 0.755, 0.205, 48, 1, true, -1.1, 2.2), inkMat(INK, THREE.BackSide)); edge.position.copy(vis.position); edge.rotation.copy(vis.rotation); g.add(edge);
-    g.position.y = 0.2;
+    g.position.y = 0.4; g.rotation.x = -0.14;   // the visor sits on the forehead, its edge above the brows
   }
+  // hats draw AFTER the face layer (a see-through plane the kit puts in front of the head, renderOrder 5): otherwise the white face
+  // disc prints over brims, caps and visors and they look whitish or ghostly (PLAN §11c.11). Fully opaque all the same (alpha 1).
+  g.traverse((m) => { const mm = m as THREE.Mesh; if (!mm.isMesh) return; const mt = mm.material as THREE.Material; mt.transparent = true; mt.opacity = 1; mt.depthWrite = true; mt.depthTest = true; mm.renderOrder = 7; });
   hatCache.set(k, g); return g.clone();
 }
 
@@ -227,12 +248,28 @@ function drop(x: CanvasRenderingContext2D, px: number, py: number, r: number, an
 }
 /** draws the overlay in face coordinates (D, origin = head centre, y down), same frame as the kit's face canvas */
 export function drawOverlay(ex: Extras, face: Face, dx: number, dy: number, comp: number, f: number, seed = 0): HTMLCanvasElement | null {
-  const need = ex.glasses || ex.mustache || (ex.grin ?? 0) > 0 || (ex.tears ?? 0) > 0 || (ex.sweat ?? 0) > 0 || (ex.blush ?? 0) > 0;
+  const need = ex.hat?.t === "visor" || ex.glasses || ex.mustache || (ex.grin ?? 0) > 0 || (ex.tears ?? 0) > 0 || (ex.sweat ?? 0) > 0 || (ex.blush ?? 0) > 0 || (ex.sparkle ?? 0) > 0;
   if (!need) return null;
   const c = document.createElement("canvas"); c.width = c.height = PX; const x = c.getContext("2d")!, k = PX / OV;
   x.translate(PX / 2, PX / 2); x.scale(k, k); x.lineCap = "round"; x.lineJoin = "round";
   const ey = (face.eyesY ?? 0) + dy, sep = 0.285 * comp, blink = face.blink ?? 0;
   const inHead = (fn: () => void) => { x.save(); x.beginPath(); x.ellipse(0, 0, 0.488, 0.488 * 0.93, 0, 0, Math.PI * 2); x.clip(); fn(); x.restore(); };
+  // --- the editor's eyeshade (PLAN §11h.1): a FLAT piece painted on the face card, so it moves with the card and can never slide,
+  // be cut off or look giant. A thin dark band across the upper head and a half-moon brim hanging down-forward from it, no wider than
+  // the head; the brim's lower edge stops just above the brows of the CURRENT face, so brows, eyes, tears and mouth stay clear ---
+  if (ex.hat?.t === "visor") { const col = ex.hat.color, br = face.brows ?? { ang: 0, height: 0.03 };
+    const browTop = ey - 0.118 - br.height - 0.085 * Math.abs(Math.sin(br.ang)) - 0.018, low = browTop - 0.022;   // brim edge just above the brows
+    const cx = dx * 0.85, bandC = -0.385, bandE = -0.29, hw = 0.47 * (0.8 + 0.2 * comp);
+    x.save(); x.beginPath(); x.ellipse(0, 0, 0.488 * 1.01, 0.488 * 0.93 * 1.01, 0, 0, Math.PI * 2); x.clip();   // never wider than the head
+    const band = () => { x.beginPath(); x.moveTo(cx - hw - 0.05, bandE + 0.03); x.quadraticCurveTo(cx, bandC - 0.05, cx + hw + 0.05, bandE + 0.03); };
+    const brim = () => { x.beginPath(); x.moveTo(cx - hw, bandE + 0.035); x.quadraticCurveTo(cx, bandC - 0.035, cx + hw, bandE + 0.035);
+      x.bezierCurveTo(cx + hw * 0.8, low + 0.01, cx + hw * 0.35, low, cx, low); x.bezierCurveTo(cx - hw * 0.35, low, cx - hw * 0.8, low + 0.01, cx - hw, bandE + 0.035); x.closePath(); };
+    brim(); x.lineWidth = 0.034; x.strokeStyle = "#120A0C"; x.stroke(); x.fillStyle = col; x.fill();
+    x.save(); brim(); x.clip(); // soft shine on the upper brim, a darker underside towards the edge
+    const gr = x.createLinearGradient(0, bandC, 0, low); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,20,8,0.28)"); x.fillStyle = gr; x.fillRect(cx - 0.6, bandC - 0.1, 1.2, low - bandC + 0.2);
+    x.globalAlpha = 0.55; x.strokeStyle = "#9FE0AE"; x.lineWidth = 0.022; x.beginPath(); x.moveTo(cx - hw * 0.62, bandE + 0.035); x.quadraticCurveTo(cx - hw * 0.1, (bandC + low) / 2 - 0.02, cx + hw * 0.35, bandE + 0.0); x.stroke(); x.restore();
+    band(); x.lineWidth = 0.075; x.strokeStyle = "#120A0C"; x.stroke(); band(); x.lineWidth = 0.04; x.strokeStyle = "#0C2A18"; x.stroke();
+    x.restore(); }
   // --- blush (ashamed) ---
   if ((ex.blush ?? 0) > 0) inHead(() => { for (const s of [-1, 1]) { x.save(); x.globalAlpha = 0.55 * ex.blush!; x.fillStyle = "#FF8FA3"; x.beginPath(); x.ellipse(dx + s * (sep / 2 + 0.06), ey + 0.1, 0.075 * comp, 0.035, 0, 0, Math.PI * 2); x.fill();
     x.globalAlpha = 0.8 * ex.blush!; x.strokeStyle = "#E0506A"; x.lineWidth = 0.008; for (let i = -1; i <= 1; i++) { x.beginPath(); x.moveTo(dx + s * (sep / 2 + 0.06) + i * 0.03 - 0.012, ey + 0.115); x.lineTo(dx + s * (sep / 2 + 0.06) + i * 0.03 + 0.008, ey + 0.085); x.stroke(); } x.restore(); } });
@@ -256,9 +293,24 @@ export function drawOverlay(ex: Extras, face: Face, dx: number, dy: number, comp
     x.restore();
   });
   // --- thin moustache (works as the nose) ---
-  if (ex.mustache) inHead(() => { x.save(); x.translate(1.43 * dx, 0.105 + dy * 1.1); x.scale(comp, 1); x.fillStyle = "#2B1820";
-    for (const s of [-1, 1]) { x.beginPath(); x.moveTo(0, -0.012); x.bezierCurveTo(s * 0.05, -0.03, s * 0.1, -0.022, s * 0.125, 0.004); x.bezierCurveTo(s * 0.09, 0.0, s * 0.05, 0.008, 0, 0.006); x.closePath(); x.fill(); }
+  // Goddard's moustache (PLAN §11d.1): a short, neat 1920s moustache between the glasses and the mouth: dark brown fill,
+  // a thick black outline so it reads in far shots, a soft highlight; the same in every scene
+  if (ex.mustache) inHead(() => { x.save(); x.translate(1.43 * dx, 0.142 + dy * 1.1); x.scale(comp, 1);
+    const shape = () => { x.beginPath(); x.moveTo(0, -0.022);
+      x.bezierCurveTo(0.03, -0.036, 0.075, -0.034, 0.112, -0.008); x.bezierCurveTo(0.12, 0.004, 0.11, 0.016, 0.092, 0.017);
+      x.bezierCurveTo(0.06, 0.014, 0.03, 0.006, 0, 0.012);
+      x.bezierCurveTo(-0.03, 0.006, -0.06, 0.014, -0.092, 0.017); x.bezierCurveTo(-0.11, 0.016, -0.12, 0.004, -0.112, -0.008);
+      x.bezierCurveTo(-0.075, -0.034, -0.03, -0.036, 0, -0.022); x.closePath(); };
+    shape(); x.lineWidth = 0.024; x.strokeStyle = "#120A0C"; x.stroke(); x.fillStyle = "#3B2418"; x.fill();
+    x.globalAlpha = 0.35; x.strokeStyle = "#8A6248"; x.lineWidth = 0.007; x.beginPath(); x.moveTo(-0.075, -0.018); x.quadraticCurveTo(-0.035, -0.026, -0.01, -0.016); x.moveTo(0.075, -0.018); x.quadraticCurveTo(0.035, -0.026, 0.01, -0.016); x.stroke();
     x.restore(); });
+  // --- bright eyes (excited): a white catch-light and a small second glint on each eye, under the glasses ---
+  if ((ex.sparkle ?? 0) > 0 && blink < 0.5) inHead(() => { for (const s of [-1, 1]) { const cx = dx + (s * sep) / 2; x.save(); x.translate(cx, ey); x.scale(comp, 1); x.globalAlpha = ex.sparkle!;
+    // on the kit's wide-open "O" eye the pupil sits low (centre y +0.018): a big catch-light on it and a small second one
+    x.fillStyle = "#FFFFFF"; x.beginPath(); x.arc(-0.012, 0.004, 0.0135, 0, Math.PI * 2); x.fill(); x.beginPath(); x.arc(0.012, 0.034, 0.0065, 0, Math.PI * 2); x.fill(); x.restore(); } });
+  // --- excited: a clear smile line just under the moustache (the kit mouth sits behind the moustache) ---
+  if ((ex.sparkle ?? 0) > 0 && ex.mustache) inHead(() => { x.save(); x.translate(1.43 * dx, 0.142 + dy * 1.1); x.scale(comp, 1); x.strokeStyle = "#2B1820"; x.lineWidth = 0.018;
+    x.beginPath(); x.moveTo(-0.068, 0.04); x.quadraticCurveTo(0, 0.088, 0.068, 0.04); x.stroke(); x.lineWidth = 0.012; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(s * 0.062, 0.03); x.lineTo(s * 0.076, 0.05); x.stroke(); } x.restore(); });
   // --- round glasses: thin dark wire rims, faint lens tint and a glint, temples to the edge of the head ---
   if (ex.glasses) {
     const r = 0.098;
@@ -298,13 +350,39 @@ export function drawOverlay(ex: Extras, face: Face, dx: number, dy: number, comp
   return c;
 }
 
+/** hands as in the reference: a simple WHITE mitten ball with a thick black outline (the kit draws small dark balls) */
+const HAND_R = 0.115, HAND_INK_W = 0.035;
+const handCache = new Map<string, { white: THREE.Material; ink: THREE.Material; geo: THREE.BufferGeometry; thumb: THREE.BufferGeometry }>();
+function whiteHands(g: THREE.Group, env: Env) {
+  const jt = g.userData.joints; if (!jt) return;
+  const key = env.light.join(","); let h = handCache.get(key);
+  if (!h) { h = { white: paintMat({ color: "#FFFFFF", shade: [0.88, 0.86, 0.94], bright: 0.02, rim: 0, paint: 0.3, light: env.light }), ink: inkMat(INK, THREE.BackSide), geo: new THREE.SphereGeometry(1, 28, 18), thumb: new THREE.SphereGeometry(1, 16, 12) }; handCache.set(key, h); }
+  const balls = g.children.filter((c) => { const m = c as THREE.Mesh; return m.isMesh && Math.abs(m.scale.x - 0.08) < 0.03 && Math.abs(m.scale.x - m.scale.y) < 1e-6 && (m.position.distanceTo(jt.handR) < 1e-4 || m.position.distanceTo(jt.handL) < 1e-4); }) as THREE.Mesh[];
+  for (const b of balls) {
+    const isR = b.position.distanceTo(jt.handR) < 1e-4, el = isR ? jt.elbowR : jt.elbowL, dir = b.position.clone().sub(el).normalize();
+    const s = (b.scale.x / 0.08) * HAND_R, c = b.position.clone().addScaledVector(dir, s * 0.35);
+    b.material = h.white; b.geometry = h.geo; b.position.copy(c); b.scale.set(s, s * 0.92, s); b.renderOrder = 1;
+    const o = new THREE.Mesh(h.geo, h.ink); o.position.copy(c); o.scale.set(s + HAND_INK_W, s * 0.92 + HAND_INK_W, s + HAND_INK_W); g.add(o);
+    // a small thumb bump on the inner side
+    const side = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)); if (side.lengthSq() < 1e-4) side.set(1, 0, 0); side.normalize().multiplyScalar(isR ? -1 : 1);
+    const tp = c.clone().addScaledVector(side, s * 0.8).addScaledVector(dir, -s * 0.1), ts = s * 0.42;
+    const th = new THREE.Mesh(h.thumb, h.white); th.position.copy(tp); th.scale.setScalar(ts); g.add(th);
+    const ti = new THREE.Mesh(h.thumb, h.ink); ti.position.copy(tp); ti.scale.setScalar(ts + HAND_INK_W * 0.8); g.add(ti);
+  }
+}
+
 /** builds a kit character and adds this short's pieces: the hat on the head group and the face overlay in front of the face layer */
 export function buildMember(m: Member, pose: Pose3, env: Env, f: number, over: Partial<Extras> = {}): THREE.Group {
   const ex: Extras = { ...m.extras, ...over };
   const g = buildCharacter(pose, m.style, env);
   if (m.outfit) { const torso = g.children[0] as THREE.Mesh; torso.material = outfitMat(m.outfit, env.light); }
+  whiteHands(g, env);
   const head = g.children.find((c) => (c as THREE.Group).isGroup) as THREE.Group | undefined;
-  if (head && ex.hat) head.add(makeFedora(ex.hat, env.light));
+  if (head && ex.hat && ex.hat.t !== "visor") { const h = makeFedora(ex.hat, env.light); h.userData.hat = true;
+    // seen from above, a hat would slide over the eyes: tilt it back by the camera's elevation so it always sits above the brows (PLAN §11c.8)
+    const jt0 = g.userData.joints, el = Math.asin(Math.max(-1, Math.min(1, new THREE.Vector3(...env.cam).sub(jt0.head).normalize().y)));
+    if (el > 0) { h.rotation.x -= el * 0.9; h.position.y += el * 0.06; }
+    head.add(h); }
   // the kit's face layer: a plane with renderOrder 5; the overlay copies its frame (position, orientation, scale)
   const faceMesh = g.children.find((c) => c.renderOrder === 5) as THREE.Mesh | undefined;
   if (faceMesh) {

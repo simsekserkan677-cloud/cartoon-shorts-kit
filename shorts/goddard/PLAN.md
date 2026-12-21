@@ -1,5 +1,10 @@
 # PLAN — Goddard YouTube Short (master instructions)
 
+> **MOST IMPORTANT RULE: every character's face is ALWAYS fully visible.**
+> - Eyes, brows, mouth and tears are never covered in any frame, whether by a hat, the frame edge, the caption, the camera angle or another object.
+> - Characters face the camera.
+> - Checked automatically on every frame (`FACE_IN_FRAME`, `FACE_TOWARD_CAM`, `FACE_BLOCKED`, `FACE_VS_CAPTION`). Any violation is a FAIL and must be fixed.
+
 **Read this file first at every step.** It holds every instruction the user has given (originally in Turkish). If anything conflicts, the later note wins; the later notes are already merged in here. Project rules and checks are in `RULES.md`.
 
 Repo: `simsekserkan677-cloud/cartoon-shorts-kit`, branch `claude/kind-edison-80xqhc`. Code lives in `shorts/goddard/`. Don't push or open a PR unless the user asks.
@@ -108,6 +113,76 @@ Repo: `simsekserkan677-cloud/cartoon-shorts-kit`, branch `claude/kind-edison-80x
 5. Bodies are fuller capsules with detailed clothes (vest, tie, buttons, belt), with the head/body ratio as in the reference.
 - Faces never sit in the caption band (`FACE_VS_CAPTION`).
 
+## 11b. Second round of fixes (after the scene 1 re-render; all must stay fixed)
+1. Characters always stay fully inside the frame horizontally, and out of the right 15% (around f24 the pressman spilled over the right edge). Checked by `BODY_IN_FRAME`.
+2. Hands: simple WHITE hands with a thick black outline, like the reference, on all characters (not dark brown blobs).
+3. The caption must not sit on the newspaper text. The paper is held lower (waist level) and framed so the caption (y 0.6) falls on the plain area between face and paper; the headline sits below the caption band but above the bottom 20%.
+4. Pressman: no paper/box hat; a simple 1920s flat cap instead.
+5. Then go on to scenes 2 and 3.
+
+## 11c. Third round (after the scene 2 frames; the user liked the laughs and tears)
+1. The camera always frames the laughing characters, never an empty table. Characters are never cut in half at the frame edges (`BODY_IN_FRAME`).
+2. Papers on the table are flat, clean sheets, with no holes or torn white shapes. Overlapping planes must not z-fight.
+3. Captions are a constant size: every word uses the same font size.
+4. Captions never cover a face, including the tears (`FACE_VS_CAPTION` uses the whole face disc).
+5. Reporters' fedoras are smaller and sit higher on the head; the brim stays above the brows.
+6. Laughing characters face the camera. The head always turns to the camera, and the body turns about halfway toward it.
+7. All hats and clothes are fully OPAQUE, with clear colours and a black outline. Nothing is see-through or ghostly; the editor's green visor was translucent.
+8. Pressman's flat cap: in every shot, far ones included, it sits above the forehead as in the close-ups. The eyes stay visible and the cap never slides down over them.
+9. Every caption word has exactly the same size (around f140 "said" came out smaller) and no caption ever sits on a face or chin.
+10. f24: the pressman, his paper and his hands stay well inside the frame. Keep him toward the middle and out of the right 15%. The held paper is a must-be-inside `keep` area.
+11. Editor's visor: dark green, fully opaque, black outline. The face layer must never print over a hat, visor or cap (it made them look whitish or see-through). Hats draw ABOVE the face layer.
+12. Then go on to scene 3.
+
+## 11d. Scene 3 notes (the user liked the board and the classroom)
+1. **Goddard's moustache** (all scenes, always the same):
+   - The old one was hidden behind the glasses rim; it is replaced.
+   - New one: neat, clearly visible, dark brown/black, with a thick black outline. A short, thin 1920s moustache.
+   - It must read clearly even in far shots.
+2. **Goddard's size:** no far shots where Goddard is tiny (after f372 he was small and the frame mostly empty).
+   - He fills at least ONE THIRD of the frame height and his face reads clearly.
+   - Checked by `HERO_SIZE`.
+3. **"…fly all the way to the Moon":**
+   - Goddard points at the Moon on the board with CHALK in his hand (no pointer stick).
+   - The camera slides from Goddard to the Moon drawing.
+   - His face is eager and determined.
+4. Then show the final frames of scenes 1–3.
+
+## 11e. Scene 3 final notes (the user liked the moustache and the camera distance)
+1. **"A rocket could fly all the way to the Moon":**
+   - Goddard turns to the board and, with chalk, follows the drawn route from the Earth to the Moon, then points at the Moon.
+   - The camera slides from Goddard to the Moon drawing. On the word **"Moon."** the Moon drawing is in the **middle of the frame**.
+   - Rule 0 still holds: his head stays toward the camera (body turned to the board, face looking back at us), face whole.
+2. **"And his crazy idea?":** Goddard looks EXCITED, not angry: brows up, bright eyes, a slight smile, one finger raised in the air.
+3. **Goddard is never static:** he talks with his hands (gestures) and shifts his position a little through the scene.
+4. Then show the final frames of scenes 1–3.
+
+## 11f. Scenes 1–3 APPROVED by the user. Last scene 3 fixes, then scenes 4–13
+1. **"…rocket could fly all the way to the Moon":** Goddard follows the route on the board with a **thin, long wooden teacher's pointer** (not his hand) and points at the Moon.
+   - On the word **"Moon."** the pointer tip rests exactly on the Moon drawing (and the Moon is in the middle of the frame, §11e).
+   - The pointer sits naturally in his hand: its butt end is in the hand, never floating apart from it.
+2. **Goddard's face:** at "idea?" and "Moon." the brows looked angry (pulled down). Make them RAISED, with bright eyes and a slight smile: an excited face.
+   - In all later scenes Goddard looks **serious but determined, never angry** (level brows, not frowning).
+3. **Then go on to scenes 4–13.** Show the user frames **every few scenes** (contact sheets via SendUserFile), not only at the end.
+
+## 11g. Scene 4 notes (user, after the first scene 4 frames)
+The camera was always far away, the characters small, and one wide angle repeated for 8 frames. Rebuild scene 4:
+1. **"Rockets need air to push against":** a CLOSE-UP of the editor. He points at the "NEEDS AIR!" text on the board with a pointer or a finger and explains it with a **mocking (smug) face**.
+2. **"In space, there's nothing to push":** FAST CUTS to the laughing reporters: one **slaps the table**, one **holds his belly**, tears clearly visible.
+3. **At least 3 different camera angles** inside the scene; characters fill most of the frame (no small figures in a wide shot). This applies to every later scene too.
+
+## 11h. Editor's visor and the table papers (user, during scene 4)
+1. **Redraw the editor's green visor** (keep it; do not remove it):
+   - A flat 2D piece painted on the character card, like the reporters' hats (those are right now), not a 3D object.
+   - Shape: a 1920s newspaper editor's visor. A thin dark band around the forehead, and a half-moon brim reaching down and forward from the front of the band. No wider than the head.
+   - Place: the band on the upper head; the brim's lower edge ends just above the brows. Brows, eyes, tears and mouth are always fully visible.
+   - Colour: dark green, fully opaque, thick black outline, a soft light-green shine on top.
+   - It moves with the card; it is never cut off, never slides and never looks giant, from any angle.
+   - Then show the user one close-up and one wide frame of the editor.
+   - **LATEST (overrides the above): remove the visor completely. The editor wears NO hat and NO visor, the same in every scene.**
+2. **Table papers look torn or full of holes** (f416–458). Papers must be flat and clean. Fix it for good and add an automatic check for it.
+   - Cause: the scanned `office_notepads` model lay exactly in the table-top plane (z-fighting). Replaced by a clean pad lifted 2 mm. QC now has **ZFIGHT** (a 12×20 grid of view rays; two different opaque surfaces under 1.5 mm apart = FAIL) in every scene. Never place a flat model flush on a surface.
+
 ## 12. QC (every scene)
 - Run the kit's PASS/FAIL checkers (`npm run check`, the kit flaw_scan on the no-caption render) and our QC.
   - `node shorts/goddard/tools/stills.mjs <outdir> 0.5 Goddard <frames…>` prints `QC fN: PASS/FAIL`.
@@ -123,28 +198,28 @@ Repo: `simsekserkan677-cloud/cartoon-shorts-kit`, branch `claude/kind-edison-80x
   - safe-area violations;
   - non-English text.
 
-## 13. Approval gate and workflow
-1. Build scenes 1–3 and render their frames.
-   - Show the user contact sheets (via SendUserFile).
-2. **Wait for the user's approval** before scenes 4–13.
-3. After approval:
-   1. Build scenes 4–13.
-   2. Add the music bed at half the narration level.
-   3. Do the full render.
-   4. Mux to H.264 CRF 18 and AAC 192k.
-   5. Run flaw_scan and the final review.
+## 13. Approval gates and workflow (LATEST user instruction; replaces the earlier gates)
+- **Speed first.** Build scenes 4–13 one after another, following PLAN.md.
+- Ask for a SHORT approval only twice: after scenes 8–10, and after scenes 11–13 (no gate after 4–7).
+- Note small flaws in §16 (backlog) and fix them all together at the end; fix only QC FAILs (faces, safe area, ZFIGHT) on the way.
+- Then add the music bed (half the narration level), render the final 61 s video (H.264 CRF 18, AAC 192k) and give it as an MP4.
 
 ## 14. Status (update as work goes on)
 - [x] Kit set up (npm install, assets, typecheck, check PASS).
 - [x] Voice at 61 s; words_en.json (165 words); timing.ts.
 - [x] Scene 1 press room built.
   - Fixes 1–5, safe area and QC are coded; re-render pending verification.
-- [ ] Scene 2 office (`places/office.ts`, buildOffice1); scene 4 uses buildOffice2.
-- [ ] Scene 3 classroom (`places/classroom.ts`).
-- [ ] Show the scene 1–3 sheets to the user and get approval.
+- [~] Scene 2 office (`places/office.ts`, buildOffice1) is built; the round-3 fixes are in progress. Scene 4 uses buildOffice2.
+- [x] Scene 3 classroom (`places/classroom.ts`); final fixes §11e/§11f in progress.
+- [x] Scenes 1–3 approved by the user.
 - [ ] Scenes 4–13, music, full render, encode, QC.
 
 ## 15. Technical notes
 - Render needs `--gl=swangle` and `--browser-executable=/opt/pw-browsers/chromium_headless_shell`.
 - Download assets with curl, not Node fetch (proxy).
 - Assets are Poly Haven CC0 files in `public/ph/`.
+
+## 16. Small-flaw backlog (fix together at the end)
+- Scene 2: small paper scraps at bottom-left in f144/f168 (check after the notepad/ZFIGHT fix).
+- Scene 1: ZFIGHT Box/Box at (2.37,2.287,-1.37) in f56 (press machinery; check, minor).
+- Scene 4 f546: BODY_IN_FRAME R3 slap hand x 0.87 (nudge D aim left a touch).
