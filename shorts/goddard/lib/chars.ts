@@ -53,6 +53,14 @@ export const MODERN: Member[] = [
   { style: { ...B, width: W_BODY * 0.96, hair: { color: "#B8863E", theta: 0.85 } }, extras: { hat: null }, outfit: { coat: "#6F9C8C", shirt: "#F6F2EA", tie: "#E0B040", trousers: "#2F3B38", belt: "#1A2220", buckle: "#D8D8D8", buttons: "#F1E6C8", lapels: true } },
 ];
 
+/** 1969: the three astronauts in white suits (no hats; their clear bubble helmets are props carried under the arm) */
+const SUIT = { coat: "#F2F2EF", shirt: "#F2F2EF", trousers: "#ECECE8", belt: "#8A9098", buckle: "#C8CCD2", buttons: "#B23A2E", collarOnly: true };
+export const ASTRO: Member[] = [
+  { style: { ...B, width: W_BODY * 1.02, hair: { color: "#8A6A4A", theta: 0.66 } }, extras: { hat: null }, outfit: { ...SUIT } },
+  { style: { ...B, width: W_BODY * 1.04, hair: { color: "#6A6460", theta: 0.6 } }, extras: { hat: null }, outfit: { ...SUIT } },
+  { style: { ...B, width: W_BODY * 0.98, hair: { color: "#2E241E", theta: 0.72 } }, extras: { hat: null }, outfit: { ...SUIT } },
+];
+
 // ---------------------------------------------------------------- the outfit painter ----
 const LEN = 1.28; // the kit's torso texture runs along the spine, 0 (hem) → 1.28 D (inside the head)
 export function drawOutfit(o: Outfit): HTMLCanvasElement {

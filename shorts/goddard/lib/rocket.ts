@@ -77,27 +77,33 @@ export const saturnV = (h = 110, usa?: THREE.Texture) => {
 };
 
 /** flame: layered additive cones that flicker; scale sets the size, `on` 0..1 */
-export const flame = (len = 1, radius = 0.12) => {
+export const flame = (len = 1, radius = 0.12, lightK = 1) => {
   // a teardrop jet: widest just below the nozzle, tapering to a point away from it (-y), three nested layers + a glow at the nozzle
   const g = new THREE.Group();
   const drop = (k: number) => { const pts: THREE.Vector2[] = []; for (let i = 0; i <= 16; i++) { const t = i / 16, r = radius * k * (t < 0.18 ? 0.65 + (t / 0.18) * 0.35 : Math.pow(1 - (t - 0.18) / 0.82, 0.8)); pts.push(new THREE.Vector2(Math.max(r, 0.0005), -t * len * k)); } return new THREE.LatheGeometry(pts, 24); };
-  for (const [c, k, o] of [["#FFF8E6", 0.5, 1], ["#FFC24A", 0.78, 0.8], ["#FF6A1A", 1, 0.5]] as const) {
-    const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+  for (const [c, k, o] of [["#FFF8E6", 0.5, 1], ["#FFC24A", 0.78, 0.62], ["#FF7A2A", 1, 0.32]] as const) {
+    const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: k < 0.6 ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });   // coloured outer layers (normal) read on a bright sky too
     const cone = new THREE.Mesh(drop(k), m); cone.userData.noClear = true; cone.renderOrder = 8; g.add(cone); }
   const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d")!; const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,240,200,1)"); gr.addColorStop(0.35, "rgba(255,170,60,0.6)"); gr.addColorStop(1, "rgba(255,120,30,0)"); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); glow.userData.noClear = true; glow.renderOrder = 9; glow.position.y = -len * 0.12; g.add(glow);
   const light = new THREE.PointLight("#FFB050", 0, len * 8, 1.5); g.add(light);
-  const update = (f: number, on: number) => { g.visible = on > 0.01; g.children.forEach((ch, i) => { if (ch === light) return; if (ch === glow) { glow.scale.setScalar(on * radius * 7 * (1 + 0.1 * Math.sin(f * 2.7))); return; }
+  const update = (f: number, on: number) => { g.visible = on > 0.01; g.children.forEach((ch, i) => { if (ch === light) return; if (ch === glow) { glow.scale.setScalar(on * radius * Math.min(7, 0.6 + 2.2 / Math.max(0.05, radius) * 0.1 * 7) * (1 + 0.1 * Math.sin(f * 2.7))); return; }
       const fl = 1 + 0.12 * Math.sin(f * 2.3 + i) + 0.08 * Math.sin(f * 5.1 + i * 2); ch.scale.set(on * (1 + 0.05 * Math.sin(f * 3 + i)), on * fl, on * (1 + 0.05 * Math.sin(f * 3 + i))); });
-    light.intensity = on * 30 * len; };
+    light.intensity = on * 30 * len * lightK; };
   return { g, update };
 };
 /** billowing smoke: soft sprites that grow and drift (world units), emitted from the group origin */
 export const smokeCloud = (n = 60, size = 1, spread = 1, color = "#E8E4DE") => {
-  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d")!;
-  const gr = x.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, "rgba(255,255,255,0.95)"); gr.addColorStop(0.5, "rgba(255,255,255,0.55)"); gr.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
-  const tex = new THREE.CanvasTexture(c), g = new THREE.Group(), sp: THREE.Sprite[] = [];
-  for (let i = 0; i < n; i++) { const m = new THREE.SpriteMaterial({ map: tex, color, transparent: true, depthWrite: false, opacity: 0 }); const s = new THREE.Sprite(m); s.userData.noClear = true; g.add(s); sp.push(s); }
+  // a billowing puff: overlapping round lobes, lit from the top left (white) and shaded at the bottom right (grey), soft rim
+  const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d")!;
+  const lobes: [number, number, number][] = [[128, 140, 70], [84, 150, 50], [172, 152, 52], [110, 100, 52], [160, 108, 46], [128, 180, 56], [70, 118, 36], [192, 124, 36]];
+  x.filter = "blur(3px)";
+  for (const [lx, ly, r] of lobes) { const gr = x.createRadialGradient(lx - r * 0.35, ly - r * 0.4, r * 0.1, lx, ly, r); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.65, "rgba(236,236,238,0.97)"); gr.addColorStop(1, "rgba(190,192,200,0.0)");
+    x.fillStyle = gr; x.beginPath(); x.arc(lx, ly, r, 0, Math.PI * 2); x.fill(); }
+  x.globalCompositeOperation = "source-atop"; { const sh = x.createLinearGradient(60, 60, 200, 220); sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(120,124,138,0.35)"); x.fillStyle = sh; x.fillRect(0, 0, 256, 256); }
+  x.globalCompositeOperation = "source-over"; x.filter = "none";
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const g = new THREE.Group(), sp: THREE.Sprite[] = [];
+  for (let i = 0; i < n; i++) { const m = new THREE.SpriteMaterial({ map: tex, color, transparent: true, depthWrite: false, opacity: 0, rotation: rand(i * 11) * 6.28 }); const s = new THREE.Sprite(m); s.userData.noClear = true; g.add(s); sp.push(s); }
   /** t: frames since ignition; on: emission strength */
   const update = (t: number, on = 1) => { sp.forEach((s, i) => { const born = i * (40 / n), age = t - born, life = 70;
       if (age < 0 || on <= 0) { (s.material as THREE.SpriteMaterial).opacity = 0; return; }

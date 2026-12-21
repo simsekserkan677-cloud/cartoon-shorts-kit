@@ -11,8 +11,9 @@ import { buildStreet } from "./places/street";
 import { buildWorkshop } from "./places/workshop";
 import { buildField, buildSpectators } from "./places/field";
 import { buildDesert } from "./places/desert";
+import { buildLaunch } from "./places/launch";
 
-export const PLACES: Partial<Record<SceneId, PlaceBuilder>> = { press: buildPress, laugh1: buildOffice1, classroom: buildClassroom, laugh2: buildOffice2, street: buildStreet, workshop: buildWorkshop, field: buildField, spectators: buildSpectators, desert: buildDesert };
+export const PLACES: Partial<Record<SceneId, PlaceBuilder>> = { press: buildPress, laugh1: buildOffice1, classroom: buildClassroom, laugh2: buildOffice2, street: buildStreet, workshop: buildWorkshop, field: buildField, spectators: buildSpectators, desert: buildDesert, launch: buildLaunch };
 
 export const Main: React.FC<{ captions?: boolean }> = ({ captions = true }) => (
   <AbsoluteFill style={{ backgroundColor: "#141012" }}>
