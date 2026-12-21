@@ -7,8 +7,9 @@ import { SCENES, type SceneId } from "./timing";
 import { buildPress } from "./places/press";
 import { buildOffice1, buildOffice2 } from "./places/office";
 import { buildClassroom } from "./places/classroom";
+import { buildStreet } from "./places/street";
 
-export const PLACES: Partial<Record<SceneId, PlaceBuilder>> = { press: buildPress, laugh1: buildOffice1, classroom: buildClassroom, laugh2: buildOffice2 };
+export const PLACES: Partial<Record<SceneId, PlaceBuilder>> = { press: buildPress, laugh1: buildOffice1, classroom: buildClassroom, laugh2: buildOffice2, street: buildStreet };
 
 export const Main: React.FC<{ captions?: boolean }> = ({ captions = true }) => (
   <AbsoluteFill style={{ backgroundColor: "#141012" }}>

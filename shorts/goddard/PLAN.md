@@ -198,11 +198,17 @@ The camera was always far away, the characters small, and one wide angle repeate
   - safe-area violations;
   - non-English text.
 
-## 13. Approval gates and workflow (LATEST user instruction; replaces the earlier gates)
-- **Speed first.** Build scenes 4–13 one after another, following PLAN.md.
-- Ask for a SHORT approval only twice: after scenes 8–10, and after scenes 11–13 (no gate after 4–7).
-- Note small flaws in §16 (backlog) and fix them all together at the end; fix only QC FAILs (faces, safe area, ZFIGHT) on the way.
-- Then add the music bed (half the narration level), render the final 61 s video (H.264 CRF 18, AAC 192k) and give it as an MP4.
+## 13. Workflow (LATEST: the user is asleep; replaces all earlier gates)
+- **Do NOT wait for approval.** Build scenes 5–13 one after another, then music, the final 61 s render and the MP4.
+- **Speed must not cost quality:** scenes 5–13 must look as good as scenes 1–4. Follow every rule in PLAN.md:
+  - faces always fully visible; characters big, filling the frame;
+  - the camera always moves; at least 3 different angles in every scene;
+  - tears in the laughing scenes; clean papers; opaque hats; the safe area.
+- **After every scene, review its frames yourself.** If a frame is below the reference quality, or QC FAILs, fix it and re-render.
+- **Places must be detailed and alive, never empty or plain:** street, workshop, snowy cabbage field, desert, launch pad, Moon surface.
+- **Scene 11 (the Apollo 11 launch) and scene 12 (the ashamed reporters) are the most powerful moments: give them extra care.**
+- **In the morning, show the user** a few frames from every scene and the final video.
+- Note small flaws in §16 for a batch fix in the morning.
 
 ## 14. Status (update as work goes on)
 - [x] Kit set up (npm install, assets, typecheck, check PASS).
@@ -223,3 +229,4 @@ The camera was always far away, the characters small, and one wide angle repeate
 - Scene 2: small paper scraps at bottom-left in f144/f168 (check after the notepad/ZFIGHT fix).
 - Scene 1: ZFIGHT Box/Box at (2.37,2.287,-1.37) in f56 (press machinery; check, minor).
 - Scene 4 f546: BODY_IN_FRAME R3 slap hand x 0.87 (nudge D aim left a touch).
+- Scene 6c: the pointing man's arm doesn't read as pointing (hand near chest); make it a clear outstretched point.
