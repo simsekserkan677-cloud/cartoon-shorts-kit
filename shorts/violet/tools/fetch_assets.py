@@ -54,7 +54,11 @@ def hdri(i, r):
     get(f"https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/{r}/{i}_{r}.hdr", f"{OUT}/hdri/{i}_{r}.hdr")
 
 
-jobs = [(model, (i,)) for i in MODELS] + [(tex, (i,)) for i in TEX] + [(hdri, kv) for kv in HDRI.items()]
+# tone-mapped sky domes (CC0) of the Violet short: lib/sky.ts reads public/ph/skyjpg/<name>.jpg
+SKYJPG = ["kloofendal_48d_partly_cloudy_puresky", "table_mountain_1_puresky", "wasteland_clouds_puresky", "mud_road_puresky"]
+def skyjpg(i):
+    get(f"https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/{i}.jpg", f"{OUT}/skyjpg/{i}.jpg")
+jobs = [(model, (i,)) for i in MODELS] + [(tex, (i,)) for i in TEX] + [(hdri, kv) for kv in HDRI.items()] + [(skyjpg, (i,)) for i in SKYJPG]
 bad = 0
 with cf.ThreadPoolExecutor(8) as ex:
     fs = {ex.submit(f, *a): a for f, a in jobs}

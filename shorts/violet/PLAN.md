@@ -64,3 +64,34 @@ Commit the state before starting. Break nothing; change only these:
 1. The round windows sit on the ships' names (OLYMPIC, BRITANNIC from the side). Names fully readable; check the Titanic too.
 2. The smoke of the Olympic and the warship is pitch black like a fire: grey and half transparent like the Britannic's. The 4th funnel does not smoke: right, keep it.
 3. The thick chain-like wire from the foremast aft ends inside the smoke: thin, and joined to the after mast.
+Added by the user the same day (break nothing, do not touch the characters; show before / after for each):
+4. MOST IMPORTANT, sinking scene: no smoke or fire like a giant hose in front of the ship into the sea. The explosion comes from inside the ship, out of the deck; flame and smoke rise and do not cover the ship. The Britannic sinks with her bow going under and a list.
+5. Titanic's name is unreadable: bigger.
+6. The vertical wear marks on the hulls STAY, but more real: thin, irregular, of different lengths, rust and water, running from under portholes and the anchor. Do not overdo it; names stay readable.
+7. Night Titanic: the orange dotted reflection becomes natural and soft.
+8. An empty night sea may not be used in the video: lifeboat and people in it.
+
+Rest of the first list (arrived whole, items 4-12; only these, nothing else; characters untouched; before / after for each):
+- R4 Britannic: the red crosses in one piece; the blurred hull texture sharp; the anchor not on the green band.
+- R5 Olympic: a proper anchor.
+- R6 Warship: the side gun sits in its casemate; no brown under the bow foam.
+- R7 Right propeller: no white cloud and no block-like foam above it; natural foam.
+- R8 The rudder and the loose white plate at the stern joined to the hull.
+- R9 Sea: no dark purple, brown, grey blotches; no false red and orange dotted reflections.
+- R10 Iceberg: the turquoise lines become natural, irregular cracks.
+- R11 Night lifeboat whole in the frame, its inside visible, moonlight on it. The empty night sea frame must not stay empty.
+- R12 Sinking: as item 4 above (explosion from inside the ship, upward; bow under water).
+
+Third round (22 Dec 2026; "çok iyi olmuş", fix only these, close-up before / after for each):
+- S1 The thin white ring round the lifeboat is a fault: remove.
+- S2 People in the lifeboat stand glued on the benches: they must SIT, feet inside the boat, with shadows. The woman with the baby does not smile; all look frozen and frightened. Character design and hands unchanged.
+- S3 Titanic: remove the grey wavy line low on the hull. S4 Olympic: soften the white square patches above the water line.
+- S5 Warship: no grey patches at the water line, a clean red bottom; the undersides of the side guns grow into the hull (they look like buckets).
+- S6 Britannic's stern close-up: the white part still looks like a loose plate with sky showing through: join it.
+- S7 Night Titanic: the dark lumps under the hull look like rocks: remove. S8 Sinking: the pure white steam from the funnels a little grey and soft.
+
+State of S1-S8 (22 Dec 2026): done, waiting for the user's approval.
+- S1/S7: at night the sea takes no hard shadow map; the moon's path is dimmed by the soft reflection (`uNight`, `occ`, `gNear` in `lib/sea.ts`) and the mirror is read from its mipmaps, so windows give a soft glow without dots.
+- S2: the seat was 0.48 m above the floor, too high for the figures' legs (0.65 m), so the knees stayed straight. Now `SEAT_Y` 0.66, `FLOOR_Y` 0.36 in `lib/liner.ts`: knees bent, skirts over the lap. Rule for every seat: about 0.3 m above the floor the feet stand on.
+- S5: casemates swell out of the plating (`corbel`), red bottom up to 1.6 m. S6: hull and ribbons run round the stern (`ribbon`: each edge follows the hull at its own height).
+- `tools/clip.mjs` renders a short test clip in resumable parts. At most 3 render processes at once: four filled the memory (white frame, QC still said PASS).
