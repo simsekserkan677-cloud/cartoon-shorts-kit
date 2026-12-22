@@ -10,7 +10,7 @@ import { ADMIRALS, CHIEF, F, MITCHELL, handKit, laughing, seated, stance, type E
 import { fit, headBalls, headOf, shotCam, shotIndex, type Ball, type Shot } from "../lib/shot";
 import { battleship, shipDeck } from "../lib/ship";
 import { tinyAdmiral, toyBiplane } from "../lib/planes";
-import { gripFingers, handOf, roundRim, stick, wingFingers } from "../lib/grip";
+import { aimAt, handOf, roundHand, roundRim, stick } from "../lib/grip";
 import { docTex, framed, namePlate, navyFlagTex, poleFlag, rugTex, seaChart, seaPainting, usFlagTex } from "../lib/art";
 import { local, type Face, type Pose3, type V3 } from "../../../kit/character/skeleton";
 import { SCENES, wf } from "../timing";
@@ -159,8 +159,10 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
     else if (k === 6) { shipG.visible = true; shipG.position.set(-0.04, top, 0.12); shipG.rotation.y = PI - 0.8; } else if (k === 9) { shipG.visible = true; shipG.position.set(0.02, top, -0.36); shipG.rotation.y = PI + 0.55; } else if (k === 11 || k === 12) { shipG.visible = true; shipG.position.set(k === 11 ? 0.08 : 0.06, top, -0.4); shipG.rotation.y = PI + (k === 11 ? 0.42 : 0.72); } else shipG.visible = false; };
   const E1 = new THREE.Euler(), holdTop = (p: V3): V3 => { toy.g.updateMatrixWorld(true); const q = toy.g.localToWorld(new THREE.Vector3(...PALM_W)); return [q.x, q.y, q.z]; };
   // the hands that hold the toy: from above over the upper wing, or under the belly with the fingers in front (lib/grip.ts)
-  const PALM_W: V3 = [0.022, 0.244, 0], PALM_B: V3 = [-0.055, 0.067, -0.034], LG = KL.dir as V3, fingW = wingFingers(toy.g, LG, { zs: [-0.026, 0, 0.026], x0: 0.02, x1: 0.0875, y: 0.183, t: 0.006, r: 0.0118 }), fingB = gripFingers(toy.g, LG, { xs: [-0.079, -0.055, -0.031], thumb: -0.055, Y: 0.105, side: 1, rad: (x) => 0.034 + 0.1 * (x + 0.02), r: 0.0115 });
+  const PALM_W: V3 = [0.022, 0.244, 0], PALM_B: V3 = [-0.055, 0.067, -0.034], LG = KL.dir as V3;
   // 1a and 9c: plain round hands without fingers. 1a: the fist is closed round the front edge of the upper wing. 9c: it lies on the report's lower edge, below the last line
+  // 2c and 3b: the wings reach towards the camera, so the hand lies on the camera's side of the toy
+  const HOLD_W: V3 = [0.06, 0.17, 0], HOLD_B: V3 = [-0.07, 0.112, 0], SITE = { color: "#FFF6E8", ambient: "#FFFCF6" }, hold = roundHand(root, LG, SITE);
   const FIST_W: V3 = [0.09, 0.2, 0], HOLD_P: V3 = [0.02, -0.238, 0.05], rim = roundRim(root, LG);
   /** the held thing stays exactly where it is: the arm is aimed until the real hand lies on its point `q` */
   const holdAt = (g: THREE.Object3D, q: V3, hand: "R" | "L", cam: V3, make: (p: V3) => Actor): Actor => { g.updateMatrixWorld(true); const w = g.localToWorld(new THREE.Vector3(...q)), t = w.clone(); let a = make([t.x, t.y, t.z]); for (let i = 0; i < 5; i++) { t.add(w.clone().sub(handOf(a.pose, hand, cam))); a = make([t.x, t.y, t.z]); } return a; };
@@ -261,7 +263,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
     camAt, cuts: shots.map((s) => s.f), last: END - 1,
     frame: (f) => {
       const k = shotIndex(shots, f), cam = camAt(f), cast: Actor[] = [], r = f - shots[k].f, keep: { p: V3; name: string; must?: boolean }[] = []; smk.update(f); dust.update(f); report.visible = k === 19; easel.visible = fg9.visible = nine(k); farDoc.visible = !nine(k); loose.forEach((q, i) => { const h = k === 20 ? hop(f, i) * q.k : 0; q.o.position.y = q.y + 0.055 * h; q.o.rotation.x = q.rx + 0.09 * h * (i % 2 ? 1 : -1); q.o.rotation.z = q.rz + 0.07 * h * (i % 3 ? 1 : -1); }); if (bino) bino.visible = !nine(k);
-      setShip(k); toyAt(null); fingW.visible = k === 6; rim(null, "R", cam.pos, 0); cord.visible = k === 12; fingB.visible = k === 8; tiny.visible = false; plates.forEach((p) => { p.visible = k === 1 || k === 2 || k === 7; }); mp.visible = k === 4;
+      setShip(k); toyAt(null); rim(null, "R", cam.pos, 0); hold(null, "R", cam.pos, 0); cord.visible = k === 12; tiny.visible = false; plates.forEach((p) => { p.visible = k === 1 || k === 2 || k === 7; }); mp.visible = k === 4;
       const adms = k === 1 || k === 2 || (k >= 7 && k <= 12) || k === 14 || (k >= 17 && k <= 19), twoUp = k === 14 || k === 18; plates.forEach((p) => { p.visible = p.visible || twoUp; });
       chairs.forEach((c, i) => { c.visible = !adms ? false : k === 1 || k === 2 || twoUp ? true : k === 7 ? true : k >= 8 ? i === 0 || i === 3 : false; }); mp.position.set(0, top, 0.4); fgA.visible = adms; fgB.visible = !fgA.visible; fgA.position.z = k === 1 || k === 7 || twoUp ? 0.38 : k === 8 || k === 10 || k === 17 ? -0.52 : k === 19 ? -0.2 : k === 9 || k === 11 ? -0.36 : 0; fgB.position.z = k === 5 ? 0.42 : k === 0 || k === 4 || k === 13 ? 0.3 : k === 15 || nine(k) ? 0.42 : 0; near.forEach((c) => { c.visible = fgB.visible && !nine(k); }); { const d = k === 3 || k === 14 || k === 6 ? 2.6 : k === 1 ? 2.3 : !fgB.visible || nine(k) ? 1.9 : 1; tableG.scale.z = d; tableG.position.z = (nine(k) || k === 3 || k === 6 ? -1 : 1) * (-0.62 + 0.62 * d); }
       if (k === 0) { // the plane swoops down and lands; he lets go and straightens up
@@ -274,9 +276,9 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
       else if (k === 5) { const u = sm((r - 2) / 8), hy = 0.92 + 0.26 * u + 0.012 * Math.sin(f / 3), hand: V3 = [0.45 + 0.012 * Math.sin(f / 5), hy, 0.86]; cast.push(mitchell({ f, face: F.confident, handR: hand, handL: [-0.2, 0.84, 0.76], lean: 0.08, tilt: 0.05 * Math.sin(r / 9) })); }
       else if (k === 6) { // the toy plane circles in, dives over the ship and climbs away
         const u = r / (K.a3 - K.c2), th = -0.4 + u * 4.6, p: V3 = [0.2 + 0.12 * Math.cos(th), 0.93 + 0.07 * Math.sin(th * 1.0 + 1.9), 0.66 - 0.06 * Math.sin(th)]; toyAt(p, PI * 0.5 + 0.9 + 0.35 * Math.sin(th), 0.25 * Math.cos(th + 1.9), 0.35 * Math.sin(th), f * 1.9);
-        cast.push(mitchell({ f, face: F.confident, handR: holdTop(p), handL: [-0.3, 0.86, 0.72], lean: 0.1, turn: PI + 0.12, over: { pointL: D3(onDeck(-20)), grip: true } })); stick(toy.g, PALM_W, cast[0].pose, "R", cam.pos); keep.push({ p: onDeck(80), name: "ship bow", must: true }, { p: onDeck(-80), name: "ship stern", must: true }); }
+        const me = (h: V3) => mitchell({ f, face: F.confident, handR: h, handL: [-0.3, 0.86, 0.72], lean: 0.1, turn: PI + 0.12, over: { pointL: D3(onDeck(-20)), grip: true } }); stick(toy.g, PALM_W, me(holdTop(p)).pose, "R", cam.pos); cast.push(me(aimAt(toy.g, HOLD_W, "R", cam.pos, me))); hold(cast[0].pose, "R", cam.pos, 0.2); keep.push({ p: onDeck(80), name: "ship bow", must: true }, { p: onDeck(-80), name: "ship stern", must: true }); }
       else if (k === 7) cast.push(admiral(T_L, f), admiral({ ...T_R, amp: 1.1 }, f));
-      else if (k === 8) { const hand: V3 = [0.36, 0.93 + 0.015 * Math.sin(f / 3), -0.66]; cast.push(admiral({ ...PINCH, handL: hand, act: "belly", fold: 0.05, side: 0.12, over: { grip: true } }, f)); toyAt(hand, -0.8 + 0.12 * Math.sin(f / 6), 0.1 + 0.05 * Math.sin(f / 4), 0.05, f * 0.8); stick(toy.g, PALM_B, cast[0].pose, "L", cam.pos); keep.push({ p: [hand[0], hand[1] + 0.1, hand[2]], name: "tiny plane", must: true }); }
+      else if (k === 8) { const hand: V3 = [0.36, 0.93 + 0.015 * Math.sin(f / 3), -0.66]; const he = (h: V3) => admiral({ ...PINCH, handL: h, act: "belly", fold: 0.05, side: 0.12, over: { grip: true } }, f); toyAt(hand, -0.8 + 0.12 * Math.sin(f / 6), 0.1 + 0.05 * Math.sin(f / 4), 0.05, f * 0.8); stick(toy.g, PALM_B, he(hand).pose, "L", cam.pos); cast.push(he(aimAt(toy.g, HOLD_B, "L", cam.pos, he))); hold(cast[0].pose, "L", cam.pos, 0.3); keep.push({ p: [hand[0], hand[1] + 0.1, hand[2]], name: "tiny plane", must: true }); }
       else if (k === 9) { const t = onDeck(66); cast.push(admiral({ ...GIANT, act: "point", pointR: [t[0], t[1] + 0.02, t[2]], fold: 0.05 }, f)); keep.push({ p: onDeck(80), name: "ship bow", must: true }); }
       else if (k === 10) { const hop = 0.02 * Math.abs(Math.sin((r * PI) / 7)); cast.push(admiral({ ...BOSS, handR: [0.02, 0.98 + hop, -0.7], handL: [0.52, 0.98 + 0.03 * Math.sin(f / 4), -0.76], amp: 0.8, fold: 0.03 }, f)); }
       else if (k === 11) { // the hand sets the tiny admiral on the foredeck, then points at him
@@ -298,7 +300,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
         cast.push(me, admiral({ ...E_L, amp: 0, face: F.angry, over: { eyes: "dot", mouth: "frown" } }, f), admiral({ ...E_R, amp: 0, face: F.stern, over: { eyes: "dot", mouth: "frown" } }, f)); CORN.forEach((p, i) => keep.push({ p, name: `POSTER ${i}`, must: true })); }
       else { const eA = hA(BOSS), eB = hA(F_L), rx = (p: V3) => { const v = new THREE.Vector3(...cam.target).sub(new THREE.Vector3(...cam.pos)).normalize(), d = new THREE.Vector3(...p).sub(new THREE.Vector3(...cam.pos)).dot(v); return 0.235 / (d * Math.tan((cam.fov * PI) / 360) * (9 / 16)) / 2; }; hang(cam, f, r, 1.262, (screenX(cam, eA) + rx(eA) + screenX(cam, eB) - rx(eB)) / 2 - 0.045 * (1 - sm(r / 11))); tiny.visible = true; tiny.position.set(...tiny3f); tiny.rotation.set(0.06 * Math.sin(f * 0.9), -0.9, 0.08 * Math.sin(f * 0.7));
         cast.push(admiral({ ...BOSS, handL: [0.04, 0.96, -0.66], handR: [-0.22, 0.98, -0.74], amp: 0.8, fold: 0.05 }, f), admiral({ ...F_L, act: "point", pointR: [0.2, 1.3, -1.2] }, f)); keep.push({ p: [tiny3f[0], tiny3f[1] + 0.07, tiny3f[2]], name: "tiny admiral", must: true }); }
-      return { cam, cast, keep, light: KL.dir, chars, shadow: "#2E2A3A", shadowStrength: 0.4, site: { color: "#FFF6E8", ambient: "#FFFCF6" }, minFace: 0.05 };
+      return { cam, cast, keep, light: KL.dir, chars, shadow: "#2E2A3A", shadowStrength: 0.4, site: SITE, minFace: 0.05 };
     },
   };
 };

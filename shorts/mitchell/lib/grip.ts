@@ -2,6 +2,7 @@
 // in front of it and a thumb lies over its top. The fingers belong to the held object, the palm point comes from it too: they move as one.
 import * as THREE from "three";
 import { solvePose, type Pose3, type V3 } from "../../../kit/character/skeleton";
+import { applySiteLight, type SiteLight } from "../../../kit/character/paint";
 import { handKit } from "./chars";
 
 /** fingers round the axis (y = `Y`, along x) of an object, in its own units; `side` = the side of the camera (+1 / -1 on its z axis), `rad(x)` = its radius there */
@@ -22,5 +23,10 @@ export const handOf = (pose: Pose3, hand: "R" | "L", cam: V3) => { const h = pos
 export const roundRim = (root: THREE.Object3D, light: V3) => { const geo = new THREE.RingGeometry(0.0571, 0.075, 96), p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) * (Math.hypot(p.getX(i), p.getY(i)) < 0.06 ? 0.915 : 0.94));   // the hand ball is a little flat
   const m = new THREE.Mesh(geo, handKit(light).ink.clone()); (m.material as THREE.Material).side = THREE.DoubleSide; m.name = "hand rim"; m.userData.noClear = true; m.userData.noHull = true; m.castShadow = false; m.visible = false; root.add(m);
   return (pose: Pose3 | null, hand: "R" | "L", cam: V3, front: number) => { m.visible = !!pose; if (!pose) return; const c = handOf(pose, hand, cam), v = new THREE.Vector3(...cam).sub(c), d = v.length(); m.position.copy(c).addScaledVector(v, front / d); m.scale.setScalar((d - front) / d); m.lookAt(...cam); }; };
+/** a whole round hand in front of the thing it holds: the same white ball and black ring as the real hand, same size and place on the screen, but `front` metres nearer to the camera, so that wings, struts and wheels never cut it. The real hand and its arm stay at the held thing */
+export const roundHand = (root: THREE.Object3D, light: V3, site: SiteLight) => { const n = Math.hypot(...light), rim = roundRim(root, light), b = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 40), handKit([light[0] / n, light[1] / n, light[2] / n]).white.clone()); applySiteLight(b, site);   /* the characters' own warm light */ b.name = "hand front"; b.userData.noClear = true; b.userData.noHull = true; b.castShadow = false; b.visible = false; root.add(b);
+  return (pose: Pose3 | null, hand: "R" | "L", cam: V3, front: number) => { rim(pose, hand, cam, front + 0.035); b.visible = !!pose; if (!pose) return; const c = handOf(pose, hand, cam), v = new THREE.Vector3(...cam).sub(c), d = v.length(), k = (0.0575 * (d - front)) / d; b.position.copy(c).addScaledVector(v, front / d); b.scale.set(k, 0.92 * k, k); }; };
+/** aims an arm until the real hand lies on the point `q` (own units) of a held thing, `front` metres nearer to the camera; `make(p)` builds the character with that hand at p */
+export const aimAt = <A extends { pose: Pose3 }>(g: THREE.Object3D, q: V3, hand: "R" | "L", cam: V3, make: (p: V3) => A, front = 0): V3 => { g.updateMatrixWorld(true); const w = g.localToWorld(new THREE.Vector3(...q)); w.addScaledVector(new THREE.Vector3(...cam).sub(w).normalize(), front); const t = w.clone(); for (let i = 0; i < 6; i++) t.add(w.clone().sub(handOf(make([t.x, t.y, t.z]).pose, hand, cam))); return [t.x, t.y, t.z]; };
 /** where the palm lies (world) */
 export const palmAt = (g: THREE.Object3D, x: number, Y: number, side: 1 | -1, rad: number): V3 => { const q = g.localToWorld(new THREE.Vector3(x, Y - rad * 0.55 - 0.014, -side * (rad * 0.5 + 0.012))); return [q.x, q.y, q.z]; };

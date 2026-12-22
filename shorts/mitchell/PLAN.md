@@ -149,3 +149,11 @@ Show start / middle / end of each shot and an old/new close-up of the hand. WAIT
 **Status: built, waiting for the user's approval (no render yet).** Frames: 1a f0-35, 4d f620-653, 9c f970-1025, 13f f1806-1829.
 - `roundRim` (lib/grip.ts): whole black ring of a round hand that holds something. `holdAt` (boardroom): toy and report stay exactly where they were, the arm goes to them. 4d: `noThumb`. 13f: pilots 3 cm further apart each, inner hands 3.5 cm nearer to their own bodies.
 - After approval: delete those frames from `out/m/final4k/png` (a copy is in `backup_v1`), rerun `render4k.mjs`, encode.
+
+### USER: the 4 fixes above are APPROVED. Before the render, the same for the 3 other shots with fingers on the toy (quality before speed)
+1. "battleships" (2c): Mitchell holds the toy over the ship. 2. "A tiny plane?" (3b): the laughing admiral holds the toy. 3. "He left the Army" (11a): old Mitchell holds it with both hands; it stays a two-hand hold.
+Hands: round, no fingers, whole black outline (the user's message broke off here; same rules as for the first 4: toy stays in its place and fixed to the hand, no gap, no covered face or text, nothing else in the shot changes).
+**Status: built, waiting for approval (no render yet).** Frames: 2c f233-305, 3b f354-383, 11a f1156-1171.
+- `roundHand` (lib/grip.ts): the same hand (size, place on the screen, colour) drawn in front of the toy, so wings and struts never cut its outline; the real arm stays at the toy. 2c: on the upper wing; 3b: on the rear body; 11a: under the nose and under the tail. The toy itself has not moved.
+- Open question to the user: Mitchell's OTHER hand in 2c still points with a finger (not touched).
+- Render after approval: f0-35, 233-305, 354-383, 620-653, 970-1025, 1156-1171, 1806-1829 (269 frames).

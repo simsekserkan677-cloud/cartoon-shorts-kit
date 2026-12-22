@@ -11,7 +11,7 @@ import { balls, D3, full, mixV, person, sm, type Who } from "../lib/acting";
 import { framed, poleFlag, rugTex, seaPainting, usFlagTex } from "../lib/art";
 import { toyBiplane } from "../lib/planes";
 import { martin } from "../lib/bomber";
-import { gripFingers, palmAt } from "../lib/grip";
+import { aimAt, roundHand } from "../lib/grip";
 import { flyIn, type Box4 } from "../lib/frameplanes";
 import { Bag } from "../lib/bag";
 import type { V3 } from "../../../kit/character/skeleton";
@@ -49,8 +49,8 @@ export const buildStudy = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): P
   for (const [i, x, y, w, h] of [[3, -2.35, 1.95, 0.6, 0.4], [5, -2.35, 1.4, 0.6, 0.4]] as const) { const p = framed(seaPainting(i), w, h, 0.05, 0.2); p.position.set(x, y, z0 + 0.03); root.add(p); } for (const [i, z, y] of [[7, 1.7, 1.75], [9, -0.35, 1.85]] as const) { const p = framed(seaPainting(i), 0.74, 0.5, 0.06, 0.2); p.position.set(W / 2 - 0.03, y, z); p.rotation.y = -PI / 2; root.add(p); }
   const flag = poleFlag(usFlagTex(), 2.3); flag.position.set(W / 2 - 0.42, 0, -0.45); root.add(flag);
   await put("side_table_01", [1.52, 0, 0.62], -0.6, 1.1); const toy = toyBiplane(), ts = new THREE.Box3().setFromObject(toy.g ?? (toy as unknown as THREE.Object3D)).getSize(new THREE.Vector3()), tg = (toy.g ?? toy) as THREE.Object3D; const kT = 0.42 / Math.max(ts.x, ts.z); tg.scale.multiplyScalar(kT); tg.position.set(1.5, 0.8, 0.62); tg.traverse((m) => { m.userData.noClear = true; m.userData.zTol = 0.0001; }); root.add(tg);
-  // his hands on the fuselage: one under the nose, one under the tail (lib/grip.ts); -z of the toy faces the camera
-  const TY = 0.105, NX = 0.1, TX = -0.11, rad = (x: number) => (x > 0.05 ? 0.043 : 0.02 + 0.023 * Math.max(0, (x + 0.2) / 0.25)), LT: V3 = [0.45, 0.62, 0.66]; for (const [x, t] of [[NX, 0.102], [TX, -0.112]] as const) gripFingers(tg, LT, { xs: [x - 0.021, x, x + 0.021], thumb: t, Y: TY, side: -1, rad, r: 0.0105 });
+  // his two round hands on the fuselage: one at the nose, one at the tail (lib/grip.ts)
+  const NOSE: V3 = [0.105, 0.045, 0], TAIL: V3 = [-0.115, 0.06, 0], LT: V3 = [0.45, 0.62, 0.66], SITE = { color: "#FFF2DE", ambient: "#FFF8EE" }, handR = roundHand(root, LT, SITE), handL = roundHand(root, LT, SITE);
   const hang = [[-0.6, 2.6, -1.0], [0.6, 2.72, 0.5]].map(([x, y, z], i) => { const t = toyBiplane(), o = (t.g ?? t) as THREE.Object3D; o.scale.multiplyScalar(kT * 1.07); o.position.set(x, y, z); o.traverse((m) => { m.userData.noClear = true; m.userData.zTol = 0.0001; }); root.add(o); mesh(new THREE.CylinderGeometry(0.002, 0.002, H - y, 6), walD, [x, (H + y) / 2, z], root); void i; return o; });
   const dust = motes(90, [5, 2.4, 5], [0, 1.5, 0], 7); root.add(dust.pts); void wal;
   const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); root.add(chars);
@@ -68,9 +68,10 @@ export const buildStudy = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): P
   return { camAt, cuts: shots.map((s) => s.f), last: SCENES.s11[1] - 1,
     frame: (f) => { const k = shotIndex(shots, f), r = f - shots[k].f, cam = camAt(f), cast: Actor[] = [], keep: Keep[] = []; dust.update(f); fleet.forEach((p, i) => { p.g.visible = k === 3; p.g.position.set(...mixV(FL[i][0], FL[i][1], (f - K.d) / (SCENES.s11[1] - 1 - K.d))); p.g.rotation.set(0.1, 0.35, 0.05, "YXZ"); p.spin(f * 2 + i); }); hang.forEach((o, i) => { o.rotation.y = 0.5 + i * 2 + 0.3 * Math.sin(f / 25 + i); });
       tg.position.set(A.x - 0.29, 0.7 + 0.012 * Math.sin(f / 7), A.z + 0.31); tg.visible = k === 0; tg.rotation.set(0.04 * Math.sin(f / 9), 2.42 + 0.06 * Math.sin(f / 16), 0.05 + 0.02 * Math.sin(f / 11)); tg.updateMatrixWorld(true);   // the hands follow it
-      if (k === 0) cast.push(person({ ...A, lean: 0.05, handR: palmAt(tg, NX, TY, -1, rad(NX)), handL: palmAt(tg, TX, TY, -1, rad(TX)), over: { ...A.over, grip: true } }, f));
+      handR(null, "R", cam.pos, 0); handL(null, "L", cam.pos, 0);
+      if (k === 0) { const old = (hR: V3, hL: V3) => person({ ...A, lean: 0.05, handR: hR, handL: hL, over: { ...A.over, grip: true } }, f), a = aimAt(tg, NOSE, "R", cam.pos, (h) => old(h, h)), b = aimAt(tg, TAIL, "L", cam.pos, (h) => old(h, h)); cast.push(old(a, b)); handR(cast[0].pose, "R", cam.pos, 0.2); handL(cast[0].pose, "L", cam.pos, 0.2); }
       else if (k === 1) { cast.push(person({ ...B1, arms: "belly", over: { ...B1.over, legs: LEGS }, tilt: 0.03 * Math.sin(f / 16) }, f)); keep.push({ p: [-W / 2 + 0.03, 1.92, 0.73], name: "1936 a", must: true }, { p: [-W / 2 + 0.03, 1.92, 0.27], name: "1936 b", must: true }); }
       else if (k === 2) cast.push(person({ ...C, handL: mixV(at(C, -0.31, 0.68, 0.08), at(C, -0.1, 0.95, 0.24), sm((r - 3) / 16)), handR: at(C, 0.31, 0.68, 0.06), over: { mouth: "frown", gaze: [-1, -0.45] }, tilt: 0.03 + 0.012 * Math.sin(f / 13) }, f));
       else cast.push(person({ ...D, arms: "chin", over: { mouth: "line", gaze: [0.9, -0.8] }, tilt: -0.04 + 0.012 * Math.sin(f / 13) }, f));
-      for (const a of cast) a.over = { ...a.over, shoes: "#4A3226" }; return { cam, cast, keep, planes: fleet.map((p, i) => ({ g: p.g, name: `fleet ${i}` })), light: [0.45, 0.62, 0.66], chars, shadow: "#4A2E26", shadowStrength: 0.34, site: { color: "#FFF2DE", ambient: "#FFF8EE" }, minFace: 0.045 }; } };
+      for (const a of cast) a.over = { ...a.over, shoes: "#4A3226" }; return { cam, cast, keep, planes: fleet.map((p, i) => ({ g: p.g, name: `fleet ${i}` })), light: [0.45, 0.62, 0.66], chars, shadow: "#4A2E26", shadowStrength: 0.34, site: SITE, minFace: 0.045 }; } };
 };
