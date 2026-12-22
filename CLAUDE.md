@@ -1,0 +1,127 @@
+# CLAUDE.md — cartoon-shorts-kit
+
+Vertical cartoon shorts: flat 2D "card" characters in a detailed 3D world, rendered with three.js inside Remotion.
+The user writes in Turkish; code, docs and every on-screen word are in English.
+These rules come from the user's notes on the Goddard short (`shorts/goddard/`) and from what was learned while making it.
+They apply to every new short unless the user says otherwise. When a later user note conflicts with this file, the note wins: write it here (and in the short's PLAN.md).
+
+## 0. Working rules
+- **Read the short's `PLAN.md` first at every step.** Every new user instruction goes into it straight away.
+- **Quality before speed.** Speed must never cost quality.
+- **Review frames yourself after every scene:** contact sheets from `tools/sheet.py`, plus the QC log. Fix every FAIL before moving on.
+- **Never touch a scene the user approved or froze** (Goddard: scene 6 street "dokunma"). Note any flaws in it in PLAN §16 instead.
+- **Small flaws go into a backlog** (PLAN §16) and are fixed together later. Serious flaws are fixed now.
+- **When the user is away and says not to wait:** build everything, review it yourself, then show a few frames per scene and the final video (SendUserFile).
+- **Git:** commit on the session branch. Push only when asked. No PR unless asked.
+  - Never commit rendered videos: the final MP4 is about 120 MB, over GitHub's 100 MB limit, and `out/` is git-ignored.
+  - Never commit voice/source audio the user did not ask to commit.
+
+## 1. Format and audio
+- 1080×1920, 30 fps, exact length of the voiceover (Goddard: 61.000 s = 1830 frames). Final encode: H.264 CRF 18, yuv420p, AAC 192k 48 kHz, `+faststart`.
+- **Narration:**
+  - The user's file, untouched except a tempo change to hit the exact length (`atempo`).
+  - Word times come from faster-whisper (`words_en.json`), and every cut is looked up from them (`timing.ts`: `wf(i)` = the frame where word i starts).
+- **Music bed: HALF the narration level** (−6 dB integrated loudness vs the voice). No ducking, no compression.
+  - **Ride the level** so every 3 s stretch stays about half the voice: climaxes (launches) otherwise reach −1 dB and cover the narration. See `shorts/goddard/tools/music.py`: original synthesized score, gain limited to −8..+3 dB and smoothed.
+  - Master: one linear gain to −14 LUFS, soft limit at −1 dBTP. Check per-section levels; you cannot listen, so measure.
+- **No sound effects and no character voices** (unless the user asks). Characters never talk; laughter is visual only.
+
+## 2. Captions
+- **Placement:** word by word, centred at y = 0.6 of the height, one word at a time with a small pop.
+- **Look:** Montserrat 900, white, thick black outline and a soft dark shadow. Every word the same font size; max width 70%; never cut off.
+- **Faces:** a caption never covers a face, tears and chin included. Check: `FACE_VS_CAPTION` uses the whole face disc. Keep eyes and mouths out of the 55–65% height band.
+- **Newspaper text:** a caption never sits on readable newspaper text. Hold or frame papers so the caption falls on a plain area.
+
+## 3. Safe area (Shorts UI)
+- **Nothing important in the bottom 20% or the right 15%:** faces, newspaper text, captions.
+- **Checks:**
+  - `SAFE_AREA` covers faces plus the `keep` points a place declares (headline corners, held paper).
+  - `BODY_IN_FRAME` keeps character joints inside x 0..0.85.
+- **Characters are never cut in half by a frame edge.**
+
+## 4. Character style (identical in every scene)
+- **Faces and hands:**
+  - Big round **white heads** with a thick black outline; very simple faces (dot or line eyes, short thick brows).
+  - Simple **white hands** with a thick outline; thin-line arms.
+- **Bodies:** full capsule/bean shapes with detailed clothes (vest, tie, buttons, belt, lapels, braces, pockets).
+- **Hats and props:**
+  - Small hats, fully **opaque**, with a clear colour and a black outline.
+  - Hats draw **above** the face layer; a face layer printing over a hat made it look see-through.
+  - Brims sit above the brows; caps never slide over the eyes, in far shots too.
+  - No translucent props on characters (the editor's visor was removed entirely: the editor has no hat and no visor).
+- **Laughing:**
+  - ^^ closed curved eyes, a huge open grin with separate white teeth, blue tears squirting sideways and down the cheeks.
+  - Head tipped back, torso folded forward.
+  - Some slap the table, point or hold their bellies.
+- **Ashamed:** blush, eyes down, a sweat drop, a hand at the collar or neck.
+- **Hero (Goddard):**
+  - Glasses, a thin dark moustache with an outline that reads even far away, dark suit, no hat.
+  - Serious and determined, **never angry**: level brows, never pulled down.
+  - Excited moments get raised brows and a slight smile.
+  - He ages with grey hair and a grey moustache; he gestures and is never static.
+  - The hero fills **at least 1/3 of the frame height** (`HERO_SIZE`).
+- **Props in hands sit in the hand.** A pointer's butt is in the fist, never floating.
+
+## 5. THE face rule (most important)
+- **Every character's face is always fully visible.** Eyes, brows, mouth and tears are never covered by a hat, the frame edge, the caption, the angle or another object.
+- **Heads turn to the camera; bodies turn about halfway.**
+- **Checks:** `FACE_IN_FRAME`, `FACE_TOWARD_CAM`, `FACE_BLOCKED`, `FACE_VS_CAPTION`. Any violation is a FAIL.
+- **A face entering through a frame edge during a pan or tilt is a violation too.**
+  - Prefer a **cut** to a move that slides a character in.
+  - Examples fixed in Goddard 10a (the tower tilt brought his face up through the bottom edge, so it became the tower, then a cut on "never") and 12a (a pan onto the reporters became a pull back from the TV).
+- **Vertical frame = few people.** The visible half-width is d·tan(hfov/2), with hfov = 2·atan(tan(vfov/2)·0.5625).
+  - A three-person shot behind a desk could not keep all bodies inside the frame, so it became two people.
+  - Stage groups in depth, or cut between them.
+
+## 6. Camera
+- **Movement:**
+  - Always moving: eased push-ins, pans, orbits, cranes. No jitter, no static holds.
+  - **At least 3 different angles per scene.** Characters are big and fill the frame; no small figures in a wide shot repeated for many frames.
+  - Never frame an empty table or set while the characters are elsewhere.
+- **Never inside or through an object** (`CAM_CLEAR`: ≥ 10 cm outside every set mesh box). Check the whole path, not just its ends.
+- **Pacing:** the first ~25 s cut every 2–3 s. Cuts follow sentences and stressed words (`wf(i) - 2..4`).
+- **Helpers (`lib/shot.ts`):**
+  - `faceShot(X, {az, el, ry|dist, fx, fy, fov})`: `ry` is the face radius as a fraction of the frame height; `fx`/`fy` place the face.
+  - `headOf(pose)`, `jointOf(...)`, `move(f, f0, f1, camA, camB, ease)`.
+
+## 7. Sets and props
+- **Sets:** near-realistic, bright, detailed 3D (PBR textures, HDRI light, soft shadows, depth). **Never empty:** dress every set fully and keep it alive (smoke, motes, moving props).
+- **All on-screen text is English:** papers, signs, boards, labels, TV graphics.
+- **Real organisations:** do not imitate them. Use generic mastheads such as "The Times" in place of a real paper's name.
+- **History:**
+  - Look it up and match the real objects. Example: Goddard's 1926 rocket had a thin pipe frame, the motor on top and the tanks below (not a cartoon fin rocket).
+  - Real dates are exact: TUESDAY, January 13, 1920.
+- **Papers:**
+  - Clean, flat, **opaque**, with a dark ink back, and `userData.paper = true`. Held papers sit in front of the body at the hands' midpoint, nudged toward the camera.
+  - QC `PAPER_OPAQUE` / `PAPER_BEHIND_BODY` (≥ 2 of 5 points hidden by a character = FAIL).
+
+## 8. Z-fighting
+- **Never place a flat model flush on a surface.** Lift sheets and decals 2–4 mm; scanned flat models lying in a table plane z-fight into "torn papers".
+- **Overlapping coplanar parts:** shorten one (wall wainscots stop short of corners), offset depth, or use a cylinder instead of stacked discs.
+- **QC `ZFIGHT`:** a grid of view rays; two different opaque surfaces under 1.5 mm apart = FAIL.
+  - It ignores hidden meshes and BackSide ink hulls.
+  - For meshes that intersect on purpose (snow ridges), set `renderOrder` to silence false hits.
+
+## 9. Technical lessons
+- **Render setup:**
+  - swangle GL and `/opt/pw-browsers/chromium_headless_shell`.
+  - Stills: `node shorts/goddard/tools/stills.mjs <outdir> <scale> Goddard <frames…>` prints `QC fN: PASS/FAIL`.
+  - Full render: `node shorts/goddard/tools/render.mjs out/g/final 150 3` renders resumable 150-frame chunks at CRF 10 and logs QC for **every** frame to `qc.log`. About 1.5–2 s per frame at concurrency 3.
+  - Then concat, mux the mix and encode at CRF 18.
+- **Read the full per-frame QC log after the full render.** Sampled stills miss flaws that live between samples (faces sliding in mid-move). Fix the serious ones, then re-render only those chunks.
+- **Character scale and poses:**
+  - Characters live in a group scaled by `D_SCALE = 0.5`; convert metres with `toD`.
+  - On raised floors pass `floor: toD(y)` to `stance`; `hipY` is relative to the floor, and misusing it stretches the legs.
+- **Light:**
+  - Point lights on huge objects need tiny factors (Saturn V flames: `lightK 0.015`) or the frame washes white.
+  - Flame outer layers use normal blending so they read on bright skies.
+- **NaN guard:** `Math.pow` of a value that can go slightly negative returns NaN, which broke a LatheGeometry. Clamp with `Math.max(0, …)`.
+- **Assets:** Poly Haven CC0 in `public/ph/`. Download with curl (proxy), not Node fetch.
+- **Before every commit:** typecheck with `npx tsc --noEmit -p .` from the repo root.
+
+## 10. QC checklist (every scene)
+- **Automatic checks:** `FACE_*`, `SAFE_AREA`, `BODY_IN_FRAME`, `HERO_SIZE`, `KEEP_IN_FRAME`, `CAM_CLEAR`, `ZFIGHT`, `PAPER_*`. All PASS on dense samples, then on every frame of the full render.
+- **By eye on contact sheets:**
+  - broken characters, cut captions, empty frames, shaky camera, sync;
+  - camera inside objects, cut faces, safe area;
+  - non-English text, see-through hats or papers, torn-looking papers.
