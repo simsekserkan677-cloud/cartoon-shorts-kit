@@ -1,6 +1,7 @@
 // Mitchell short · THE STAGE (the Goddard stage with stricter checks: CHAR_VISIBLE, CHAR_SIZE, FACE_CUT, HAT_IN_FRAME, FACE_OVERLAP, CAM_STATIC): one ThreeCanvas per place (mounted only while that place is on screen, inside a <Sequence>).
 // A place is built once (async: models, textures, skies) and then answers, for every frame, where the camera is and who stands where.
 // Order inside a frame: place.frame(f) → camera → characters (kit build + this short's overlay) → render.
+import { planeQC } from "./frameplanes";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
@@ -19,7 +20,7 @@ export type Actor = { m: Member; pose: Pose3; over?: Partial<Extras>; faceCam?: 
 /** a point that must stay out of the YouTube safe area; `must`: it must also be inside the frame */
 export type Keep = { p: V3; name: string; must?: boolean };
 /** hero: the cast member who must fill at least minH of the frame height (head top to feet, clipped to the frame) */
-export type FrameOut = { /** smallest allowed radius of the biggest head (screen height) */ minFace?: number; hero?: { i: number; minH: number }; keep?: Keep[]; cam: Cam; cast: Actor[]; /** key light direction (towards the light), world */ light: V3; site?: SiteLight; shadow?: string; shadowStrength?: number; /** characters' group (scaled to D) */ chars: THREE.Object3D };
+export type FrameOut = { /** smallest allowed radius of the biggest head (screen height) */ minFace?: number; hero?: { i: number; minH: number }; keep?: Keep[]; /** aeroplanes that must be whole on the screen and clear of each other */ planes?: { g: THREE.Object3D; name: string; close?: boolean }[]; cam: Cam; cast: Actor[]; /** key light direction (towards the light), world */ light: V3; site?: SiteLight; shadow?: string; shadowStrength?: number; /** characters' group (scaled to D) */ chars: THREE.Object3D };
 export type Place = { /** pure camera function (QC CAM_STATIC); cuts = first frames of the shots */ camAt?: (f: number) => Cam; cuts?: number[]; last?: number; frame: (f: number) => FrameOut; dispose?: () => void };
 export type PlaceBuilder = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => Promise<Place>;
 
@@ -117,6 +118,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
     if (o.hero) { const g = R_gs()[o.hero.i], jt = g?.userData.joints; if (g && jt) { g.updateMatrixWorld(true); const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
       const top = toScr(g.localToWorld(jt.head.clone()).addScaledVector(up, 0.5 * D_SCALE)), foot = Math.max(toScr(g.localToWorld(jt.toeR.clone())).y, toScr(g.localToWorld(jt.toeL.clone())).y);
       const h = Math.min(1, foot) - Math.max(0, top.y); if (h < o.hero.minH) fail.push(`HERO_SIZE ${o.hero.i} ${(h * 100).toFixed(0)}% < ${(o.hero.minH * 100).toFixed(0)}%`); } }
+    if (o.planes) planeQC(o.planes, cam, fail);
     for (const k of o.keep ?? []) { const v = new THREE.Vector3(...k.p), s = toScr(v), behind = v.clone().sub(p).dot(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2)) > 0;
       const inside = !behind && s.x >= 0 && s.x <= 1 && s.y >= 0 && s.y <= 1;
       if (k.must && !inside) fail.push(`KEEP_IN_FRAME ${k.name} (${s.x.toFixed(2)},${s.y.toFixed(2)})`);

@@ -44,6 +44,8 @@ export const secAt = (K: Sec[], x: number): Sec => { let i = 0; while (i < K.len
   return [x, H(1), H(2), H(3), H(4)]; };
 const pw = (v: number, e: number) => Math.sign(v) * Math.pow(Math.abs(v), e);
 export const secPt = ([x, cy, h, w, n]: Sec, a: number, off = 0): V3 => [x, cy + (h + off) * pw(Math.sin(a), 2 / n), (w + off) * pw(Math.cos(a), 2 / n)];
+/** height of the top skin at distance z from the centre line */
+export const topY = ([, cy, h, w, n]: Sec, z: number) => cy + h * Math.pow(Math.max(0, 1 - Math.pow(Math.min(1, Math.abs(z) / w), n)), 1 / n);
 /** skin of a body between x0 and x1; a0…a1 = part of the ring (0 = +z side, π/2 = top) */
 export const hull = (K: Sec[], o: { x0?: number; x1?: number; a0?: number; a1?: number; nx?: number; seg?: number; off?: number; inside?: boolean } = {}) => { const x0 = o.x0 ?? K[0][0], x1 = o.x1 ?? K[K.length - 1][0], a0 = o.a0 ?? 0, a1 = o.a1 ?? 2 * PI, nx = o.nx ?? 48, seg = o.seg ?? 56, pos: number[] = [], idx: number[] = [], R = seg + 1;
   for (let i = 0; i <= nx; i++) { const s = secAt(K, x0 + ((x1 - x0) * i) / nx); for (let k = 0; k <= seg; k++) pos.push(...secPt(s, a0 + ((a1 - a0) * k) / seg, o.off ?? 0)); }

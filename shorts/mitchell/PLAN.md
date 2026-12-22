@@ -54,7 +54,17 @@ Code: `shorts/mitchell/`. Shared helpers come from `shorts/goddard/lib` (untouch
 - **AEROPLANES (scenes 6, 7, 11, 12, 13): realistic, detailed 3D models, never toy-like. Do NOT change how many there are.** True proportions, turning propellers, rigging wires, rivets, engine detail, real metal/fabric surfaces, light and shadow. Characters stay 2D cards.
   - 1921: Martin MB-1 type, twin-engine biplane, DARK OLIVE GREEN. 1941: period Japanese fighter (A6M), light grey, red discs on the wings. Finale: true B-25 shape (two radials, twin fins, glazed nose, olive drab, "MITCHELL").
   - (The wooden toy biplane the characters hold in scenes 1-4, 9, 11 is a toy on purpose: approved, untouched.)
-- **Scene 9 finger:** half the size of the hand, thin and in proportion (the first version was far too big).
+- **NO RAISED SINGLE FINGER ON ANYBODY, ANYWHERE** (latest note: it reads as a middle finger; overrides the two finger notes around this line). Scene 9d: Mitchell serious, no finger. Hands that point down or sideways at an object may keep theirs.
+- **Scene 9d (latest):** serious face; Mitchell holds a report from the table out towards the admirals and taps it with his other hand; the paper reads "WARNING: AIR POWER".
+- **SCENE 9d, NEWEST (replaces every earlier 9d note):** no poster in his hands, hands empty. "WARNING: AIR POWER" stands on a wooden EASEL beside and a little behind him; all of it readable, never under a hand, head or caption. One hand braced on the table, the other FIST hits the table on "kept" and on "warning"; the papers hop a little at each hit. Arms come out of the shoulders as jacket SLEEVES, as thick as the body asks for; hands never sink into the table. Face determined and worried, the mouth MOVES as he speaks (no voice). Closer camera, less empty table, Mitchell + poster fill the frame, slow push-in all the time. Caption never on the poster or the face. Audio timing and other scenes untouched. **Show 8 checked stills first; no full render before approval.**
+- **Scene 9d paper, latest (cockpits + finger approved; change NOTHING else):** hands solid white with full black outline, always IN FRONT of the paper, nothing pierces it; no hand over the text (hold at a lower corner/side edge, tap the blank lower part); "WARNING: AIR POWER" readable in every frame; paper whole in every frame incl. the first; paper inside x <= 0.85; check EVERY frame; all QC PASS. Also look at the black dot left of the caption in the "later?" frames. Show the stills again before the final render.
+- **Pearl Harbor close shot (12, "over Pearl"):** the A6Ms never pass through each other, clear distance between them, a bit higher above the water; the lollipop trees and white cylinders in the background become a realistic shore/harbour at the quality of the other scenes.
+- **All aeroplane shots:** most aeroplanes fully inside the frame, none cut in half by an edge. Same NUMBER of aeroplanes; only camera angles and aeroplane positions change.
+- The small clear windscreen in front of the 1921 pilots is right: keep it as it is.
+- **GATE again:** show ALL corrected frames together, wait for approval, then final render, MP4, push.
+- **Cockpits:** 1921 Martin: pilots sit INSIDE an open cockpit hole in the fuselage (chest up), leather helmet and goggles, Mitchell too. A6M and B-25: closed glazed canopies. Shapes and number of aeroplanes unchanged.
+- **GATE:** show stills of these scenes, wait for the user's approval, only then render the final 61 s video, deliver the MP4 and push. Nothing else may change (final cap scene included).
+- ~~Scene 9 finger~~ (superseded): half the size of the hand, thin and in proportion (the first version was far too big).
 - **Scene 13 "him.":** the admiral TAKES HIS CAP OFF with BOTH hands and holds it in front of his face (bare head visible above it, both hands on the cap); it must not look like a cap pulled down over the head.
 - **Scene 9, "Mitchell kept warning them":** NO thumbs-up look. Serious face, he WAGS HIS INDEX FINGER from side to side as a warning (long clear finger, never a thumb).
 - Scenes 4–13: same quality, no empty frame. Then deliver the MP4 and push (never the video).
@@ -66,3 +76,7 @@ Code: `shorts/mitchell/`. Shared helpers come from `shorts/goddard/lib` (untouch
 - [ ] Scenes 4–13. [ ] Music. [ ] Full render with per-frame QC. [ ] MP4 delivered, changes pushed.
 
 ## 8. Small-flaw backlog
+
+### 9d status (easel version, waiting for the user's approval)
+- Built: poster on a wooden easel, empty hands, braced left hand, right fist lands on "kept" (f1034) and "warning" (f1046), full jacket sleeves (`Extras.sleeves`), talking mouth (`mouth: "talk"`, `open`), papers hop, continuous push-in. QC PASS on every frame 1026–1049.
+- Backlog (not touched, user said leave other scenes): 9e, f1050–1053, `FACE_OVERLAP`: Mitchell's head covers part of the left admiral's face for 4 frames after the cut. Ask the user before changing it.

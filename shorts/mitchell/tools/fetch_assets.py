@@ -14,7 +14,7 @@ seadogs_compass vintage_binocular brass_goblets stationery_supplies brass_candle
 lifebuoy Barrel_01 wooden_crate_01 wooden_crate_02 metal_jerrycan_green wooden_ladder metal_toolbox life_jacket Lantern_01 painted_wooden_bench old_tyre wooden_military_crate
 street_lamp_01 mid_century_lounge_chair vintage_oil_lamp portable_searchlight tool_cart drawer_cabinet Rockingchair_01 side_table_tall_01""".split()
 TEX = """herringbone_parquet american_walnut_veneer rosewood_veneer1 painted_plaster_wall plastered_wall_04 dirty_carpet velour_velvet dark_wooden_planks
-weathered_planks wood_floor_deck concrete_floor_worn_001 grass_path_3 sparse_grass corrugated_iron plank_flooring_02 concrete_pavement marble_01 asphalt_02""".split()
+weathered_planks wood_floor_deck concrete_floor_worn_001 grass_path_3 sparse_grass corrugated_iron plank_flooring_02 concrete_pavement marble_01 asphalt_02 aerial_grass_rock aerial_beach_01""".split()
 HDRI = {"brown_photostudio_01": "1k", "kloofendal_48d_partly_cloudy_puresky": "4k", "kloppenheim_06_puresky": "4k"}
 
 

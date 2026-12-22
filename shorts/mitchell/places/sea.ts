@@ -5,7 +5,7 @@ import { hdr, model, pbr, place } from "../../goddard/lib/assets";
 import { mesh, rand, rbox, std } from "../../goddard/lib/set";
 import { signMesh, canvasTex } from "../../goddard/lib/paper";
 import { D_SCALE, keyLight, setEnv, type Actor, type Cam, type Keep, type Place } from "../lib/stage";
-import { ADMIRALS, CHIEF, F, MITCHELL, PILOTS, type Extras } from "../lib/chars";
+import { ADMIRALS, CHIEF, F, MITCHELL_FLYER, PILOTS, type Extras } from "../lib/chars";
 import { fit, shotCam, shotIndex, type Shot } from "../lib/shot";
 import { balls, mixV, person, sm, type Who } from "../lib/acting";
 import { battleship } from "../lib/ship";
@@ -70,7 +70,7 @@ export const buildSea = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): Pro
   const P5 = (w: Omit<Who, "x" | "z">, r: number, b: number): Who => { const p = at(r, b); return { y: PIER, turn: AZ, ...w, x: p[0], z: p[2] }; }, P8 = (w: Omit<Who, "x" | "z">, r: number, b: number): Who => ({ ...P5(w, r, b), y: DECK });
   const A1 = P5({ m: CHIEF, face: F.level, arms: "fold", seed: 1, over: { eyes: "dot", mouth: "smile" } }, -0.5, 0.35), A2 = P5({ m: HANDLEBAR, face: F.up, arms: "fold", seed: 2, over: { eyes: "dot", mouth: "smirk" } }, 0.52, -0.5);
   const B1 = P5({ m: MUTTON, face: F.level, arms: "fold", seed: 4, over: { eyes: "dot", mouth: "smirk" } }, 0.15, 0.4), C1 = P5({ m: CHIEF, face: F.up, arms: "fold", seed: 1, over: { eyes: "happy", mouth: "smile" } }, -1.7, 0.3);
-  const NOSE: Who = { m: MITCHELL, x: MARTIN_WELL[0].x, z: 0, y: ALT - 0.24, turn: PI / 2, face: F.confident, over: { goggles: 1 } }, PIL: Who = { m: PILOTS[0], x: MARTIN_WELL[1].x, z: 0.0, y: ALT - 0.02, turn: PI / 2, face: F.up, over: { goggles: 1, mouth: "smile" }, seed: 3 };
+  const NOSE: Who = { m: MITCHELL_FLYER, x: MARTIN_WELL[0].x, z: 0, y: ALT - 0.24, turn: PI / 2, face: F.confident, over: { goggles: 1 } }, PIL: Who = { m: PILOTS[0], x: MARTIN_WELL[1].x, z: 0.0, y: ALT - 0.02, turn: PI / 2, face: F.up, over: { goggles: 1, mouth: "smile" }, seed: 3 };
   const S1 = P8({ m: WALRUS, face: F.up, arms: "belly", seed: 5 }, -0.62, 0.0), S2 = P8({ m: MUTTON, face: F.up, arms: "belly", seed: 6 }, 0.6, -0.25), T1 = P8({ m: CHEVRON, face: F.up, arms: "cheeks", seed: 7 }, -0.1, 0.2), U1 = P8({ m: CHIEF, face: F.up, seed: 8, arms: "belly" }, 0, 0.3), V1 = P8({ m: HANDLEBAR, face: F.up, seed: 9 }, -0.52, 0.45), V2 = P8({ m: WALRUS, face: F.up, seed: 10 }, 0.52, -0.55);
   const shots: Shot[] = [
     // 5a the admirals, arms folded, the giant behind them
@@ -113,7 +113,7 @@ export const buildSea = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): Pro
         const g = G7[k - 3], ryaw = [1.25, 0.5, 0.95][k - 3]; ship.position.set(g[0] - 0.4 * r, 0, g[2]); ship.rotation.y = ryaw; wake.position.set(ship.position.x, 0.15, g[2]); wake.rotation.z = ryaw;
         SP.forEach(([x, z], i) => { spouts[i].g.position.set(x, 0, z); spouts[i].update(k === 3 ? (r - 6 - i * 5) / 30 : (r + 34 - i * 8) / 30); }); sm1.g.position.set(ship.position.x, 14, ship.position.z); sm1.update(f, k === 3 ? 0 : 0.85);
         bombs.forEach((b, i) => { const u = ((r + i * 5) % 26) / 26; b.visible = true; const from: V3 = [cam.pos[0] * 0.3 + 2 + i * 0.8, ALT - 3, i - 2], to: V3 = [ship.position.x + SP[i][0] * 0.6, 0, ship.position.z + SP[i][1] * 0.6]; const p = mixV(from, to, 0.05 + 0.75 * u * u); b.position.set(...p); b.rotation.set(0.25, i, 0.15); b.scale.setScalar(1 + 1.6 * u); });
-        const lean = k === 5 ? 0.02 : 0.05; cast.push(person({ ...NOSE, y: NOSE.y! + bob, lean, handR: [5.72, ALT + 0.72 + bob, 0.36], handL: [5.72, ALT + 0.72 + bob, -0.36], face: F.confident, over: { goggles: 1, mouth: k === 5 ? "smile" : "smirk" }, seed: 1 }, f), person({ ...PIL, y: PIL.y! + bob, handR: [3.42, ALT + 0.95 + bob, 0.3], handL: [3.42, ALT + 0.95 + bob, -0.3] }, f)); }
+        const lean = k === 5 ? 0.02 : 0.05; cast.push(person({ ...NOSE, y: NOSE.y! + bob, lean, handR: [5.52, ALT + 0.79 + bob, 0.2], handL: [5.52, ALT + 0.79 + bob, -0.2], face: F.confident, over: { goggles: 1, mouth: k === 5 ? "smile" : "smirk" }, seed: 1 }, f), person({ ...PIL, y: PIL.y! + bob, handR: [3.12, ALT + 1.03 + bob, 0.2], handL: [3.12, ALT + 1.03 + bob, -0.2] }, f)); }
       else { // the ship goes down stern first, 150 m away
         const q = sm((f - K.a8 + 14) / (K.b8 + 22 - K.a8 + 14)), away = S8[k - 6].p; ship.position.set(away[0], 2 - 104 * q * q, away[2]); ship.rotation.set(0.1, S8[k - 6].az - PI / 2 + PI - 0.95, 0.24 + 0.72 * Math.min(1, q * 1.5), "YXZ"); ship.visible = q < 0.995; wake.position.set(away[0], 0.2, away[2]); wake.scale.set(0.8, 2.6, 1); wake.rotation.z = f / 60;
         sm2.g.visible = true; sm2.g.position.set(away[0], 0, away[2]); sm2.update(f, 0.9); spouts.slice(0, 2).forEach((s, i) => { ship.remove(s.g); root.add(s.g); s.g.position.set(away[0] + R[0] * (i ? 62 : -62), 0, away[2] + R[2] * (i ? 62 : -62)); s.update(((f - K.a8 + 20 + i * 17) % 68) / 30 * (q < 0.98 ? 1 : 0.0) - (q < 0.98 ? 0 : 1)); });
