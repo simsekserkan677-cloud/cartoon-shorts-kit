@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 public/ph/
 logs/
+
+# rendered videos are never committed (too large; see CLAUDE.md)
+shorts/**/*.mp4
