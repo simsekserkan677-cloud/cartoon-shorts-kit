@@ -159,3 +159,4 @@ Hands: round, no fingers, whole black outline (the user's message broke off here
 - 11a: the toy (1.4 x) sits on both hands, under the belly and under the tail; nose, propeller and tail free.
 - Rule: a held aeroplane sits on top of a plain round hand; nothing passes through a hand.
 - Final render: only f0-35, 233-305, 354-383, 620-653, 970-1025, 1156-1171, 1806-1829 (269 frames) are drawn again; all other frames are the finished ones.
+- **DONE:** `out/m/release/mitchell_final_v2.mp4` (not in git): 1080x1920, 30 fps, 1830 frames, 61.000 s, H.264 High CRF 14 slow, AAC 320k 48 kHz, 145 MB. Per-frame QC of the 269 new frames: PASS except the known CAM_JUMP at f1156-1157 (approved camera). The other 1561 frames are byte-identical to v1.
