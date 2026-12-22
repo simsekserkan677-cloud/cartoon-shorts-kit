@@ -19,7 +19,7 @@ export type Look = { cap?: Cap; hair?: { color: string; hi: string; grey?: numbe
 export type Extras = { grin?: number; tears?: number; sweat?: number; blush?: number; seed?: number; hatHop?: number;
   /** eyes and mouth drawn by this file (they replace the kit's) */ eyes?: "dot" | "wide" | "down" | "happy"; mouth?: "line" | "smirk" | "smile" | "grin" | "frown" | "gape" | "shout" | "wavy";
   /** flying goggles: 0 on the forehead … 1 over the eyes (clear lenses, the eyes stay visible) */ goggles?: number;
-  /** D-space target the index finger points at (that hand) */ pointR?: V3; pointL?: V3; /** length of the pointing finger (1 = normal) */ finger?: number; hideFace?: boolean };
+  /** D-space target the index finger points at (that hand) */ pointR?: V3; pointL?: V3; /** length of the pointing finger (1 = normal) */ finger?: number; /** the admiral's cap in his hands: how far it is from its place on the head (D: right, down) and its tilt; the bare head shows (scene 13) */ capHeld?: [number, number, number] };
 export type Member = { name: string; style: Style3; look: Look; uniform: Uniform };
 
 /** Brig. Gen. Billy Mitchell: khaki uniform, silver pilot wings, slicked-back dark hair, no moustache; identical in every scene */
@@ -276,8 +276,8 @@ export function drawOverlay(look: Look, ex: Extras, face: Face, brows: Face["bro
     if (look.brow) for (const s of [-1, 1]) { x.save(); x.translate(dx + (s * sep) / 2, ey - 0.122 - brows.height); x.scale(comp, 1); x.rotate(s * brows.ang); const p = new Path2D(); p.moveTo(-hw, 0.012); p.quadraticCurveTo(-hw * 0.6, -th * 1.5, 0, -th * 1.6); p.quadraticCurveTo(hw * 0.6, -th * 1.5, hw, 0.012); p.quadraticCurveTo(hw * 0.5, th * 0.7, 0, th * 0.55); p.quadraticCurveTo(-hw * 0.5, th * 0.7, -hw, 0.012); p.closePath(); inked(x, p, look.brow.fill, 0.013); x.restore(); } }
   if (look.cap === "sailor") drawSailorHat(x, dx, ex.hatHop ?? 0);
   if (look.cap === "admiral") {   // grey hair at the temples, then the cap; the visor stops above the current brows
-    sideHair(x, "#D7DBE6");
-    if (ex.hideFace) { x.save(); x.translate(0, 0.52); x.rotate(-0.06); drawCap(x, 0, -0.15, 0); x.restore(); }   // he hides behind his cap (scene 13 only)
+    if (ex.capHeld) drawHair(x, dx, { color: "#C9CDD8", hi: "#F4F6FB" }); else sideHair(x, "#D7DBE6");
+    if (ex.capHeld) { x.save(); x.translate(ex.capHeld[0], ex.capHeld[1] - 0.45); x.rotate(ex.capHeld[2]); x.translate(0, 0.45); drawCap(x, 0, -0.15, 0); x.restore(); }   // both hands hold it (scene 13 only)
     else drawCap(x, dx, Math.min(-0.205, browTop - 0.022), ex.hatHop ?? 0); }
   // tears: two jets squirting sideways in arcs, a stream and drops down the cheeks
   const T = ex.tears ?? 0;
@@ -308,8 +308,8 @@ function handsAndCuffs(g: THREE.Group, env: Env, m: Member, ex: Extras) {
     add(h.ball, h.ink, c, [s + HAND_INK, s * 0.92 + HAND_INK, s + HAND_INK]);
     const tgt = isR ? ex.pointR : ex.pointL;
     if (tgt) { // a clear pointing finger towards the target
-      const d = new THREE.Vector3(...tgt).sub(c).normalize(), k = ex.finger ?? 1, r = 0.043, p = c.clone().addScaledVector(d, s * 1.35 + r * 1.25 * 2.1 * (k - 1)), q = new THREE.Quaternion().setFromUnitVectors(UP, d);
-      add(h.caps, h.white, p, [r, r * 1.25 * k, r], q); add(h.caps, h.ink, p, [r + 0.028, r * 1.25 * k + 0.02, r + 0.028], q); }
+      const d = new THREE.Vector3(...tgt).sub(c).normalize(), fin = ex.finger, r = fin ? 0.027 : 0.043, l = fin ? 0.05 * fin : r * 1.25, w = fin ? 0.02 : 0.028, p = c.clone().addScaledVector(d, fin ? s + 0.12 * fin - 2.1 * l : s * 1.35), q = new THREE.Quaternion().setFromUnitVectors(UP, d);   // `finger` = the slim one: half a hand long
+      add(h.caps, h.white, p, [r, l, r], q); add(h.caps, h.ink, p, [r + w, l + w * 0.6, r + w], q); }
     const side = new THREE.Vector3().crossVectors(dir, UP); if (side.lengthSq() < 1e-4) side.set(1, 0, 0); side.normalize().multiplyScalar(isR ? -1 : 1);
     const tp = c.clone().addScaledVector(side, s * 0.8).addScaledVector(dir, -s * 0.1), ts = s * 0.42; add(h.ball, h.white, tp, [ts, ts, ts]); add(h.ball, h.ink, tp, [ts + HAND_INK * 0.8, ts + HAND_INK * 0.8, ts + HAND_INK * 0.8]);
     // sleeve cuff in the coat's colour with the rank stripes

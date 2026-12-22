@@ -51,6 +51,11 @@ Code: `shorts/mitchell/`. Shared helpers come from `shorts/goddard/lib` (untouch
 - Scenes 1–3 are APPROVED ("çok iyi oldu"). Change only the two things below in them.
 - **Mitchell's eyes are always fully open** (never half-closed, sleepy or smug; no blinks). Confident, slight smile, as in the "Mitchell." and "claim?" frames, in every scene.
 - **Admirals' moustache:** flat and clean, white, thick black outline, a simple shape curling up at both sides. It sits ABOVE the mouth and never covers mouth or teeth, laughing included. The SAME on all admirals (no grey, no hair strokes).
+- **AEROPLANES (scenes 6, 7, 11, 12, 13): realistic, detailed 3D models, never toy-like. Do NOT change how many there are.** True proportions, turning propellers, rigging wires, rivets, engine detail, real metal/fabric surfaces, light and shadow. Characters stay 2D cards.
+  - 1921: Martin MB-1 type, twin-engine biplane, DARK OLIVE GREEN. 1941: period Japanese fighter (A6M), light grey, red discs on the wings. Finale: true B-25 shape (two radials, twin fins, glazed nose, olive drab, "MITCHELL").
+  - (The wooden toy biplane the characters hold in scenes 1-4, 9, 11 is a toy on purpose: approved, untouched.)
+- **Scene 9 finger:** half the size of the hand, thin and in proportion (the first version was far too big).
+- **Scene 13 "him.":** the admiral TAKES HIS CAP OFF with BOTH hands and holds it in front of his face (bare head visible above it, both hands on the cap); it must not look like a cap pulled down over the head.
 - **Scene 9, "Mitchell kept warning them":** NO thumbs-up look. Serious face, he WAGS HIS INDEX FINGER from side to side as a warning (long clear finger, never a thumb).
 - Scenes 4–13: same quality, no empty frame. Then deliver the MP4 and push (never the video).
 

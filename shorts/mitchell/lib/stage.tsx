@@ -72,7 +72,6 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
       if (s.z > 1 || c.clone().sub(p).dot(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2)) > 0) return; // behind the camera
       const rx = Math.abs(e.x - s.x), ry = rx * (1080 / 1920);   // screen fractions: radius in x and in y
       const onScreen = s.x + rx > 0 && s.x - rx < 1 && s.y + ry > 0 && s.y - ry < 1; if (!onScreen) return;
-      if (a.over?.hideFace) { faces.push({ i, x: s.x, y: s.y, rx, ry, d: c.distanceTo(p), hide: true }); return; }
       const eyes = s.y - 0.0 * ry, mouth = s.y + 0.32 * ry, featIn = s.x > 0 && s.x < 1 && eyes > 0 && mouth < 1;
       const tear = (a.over?.tears ?? 0) > 0 ? 1.35 : 1.0;   // the tear jets fly out sideways
       faces.push({ i, x: s.x, y: s.y, rx, ry, d: c.distanceTo(p), hide: false });

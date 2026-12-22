@@ -8,7 +8,7 @@ type E = [Member, Face, Extras];
 const [A, B2, C, D] = ADMIRALS;
 const SHEET: E[][] = [
   [[MITCHELL, F.firm, {}], [MITCHELL, F.confident, {}], [CHIEF, F.laugh, { grin: 1, tears: 1 }], [A, F.laugh, { grin: 1, tears: 1 }], [B2, F.stare, {}], [C, F.puzzled, {}]],
-  [[A, F.up, { eyes: "wide", mouth: "gape" }], [CHIEF, F.angry, { eyes: "dot", mouth: "shout" }], [B2, F.stern, { eyes: "dot", mouth: "frown" }], [aged(CHIEF), F.sad, { eyes: "down", mouth: "wavy", blush: 1, sweat: 1 }], [aged(C), F.up, { eyes: "wide", mouth: "gape", blush: 0.6 }], [aged(D), F.sad, { hideFace: true }]],
+  [[A, F.up, { eyes: "wide", mouth: "gape" }], [CHIEF, F.angry, { eyes: "dot", mouth: "shout" }], [B2, F.stern, { eyes: "dot", mouth: "frown" }], [aged(CHIEF), F.sad, { eyes: "down", mouth: "wavy", blush: 1, sweat: 1 }], [aged(C), F.up, { eyes: "wide", mouth: "gape", blush: 0.6 }], [aged(D), F.sad, { capHeld: [0, 0.72, -0.05] }]],
   [[PILOTS[0], F.level, { mouth: "smile" }], [PILOTS[1], F.up, { mouth: "grin" }], [MITCHELL, F.confident, { goggles: 0 }], [MITCHELL, F.confident, { goggles: 1 }], [PILOTS[2], F.level, { goggles: 1, mouth: "smile" }], [PILOTS[3], F.up, { eyes: "happy", mouth: "grin" }]],
   [[SAILORS[0], F.up, { eyes: "wide", mouth: "gape" }], [SAILORS[2], F.up, { eyes: "wide", mouth: "wavy" }], [JUDGES[0], F.stern, { mouth: "frown" }], [JUDGES[1], F.stern, { mouth: "frown" }], [JUDGES[2], F.stern, { mouth: "line" }], [MITCHELL_OLD, F.level, { mouth: "smile" }]],
 ];
