@@ -95,3 +95,5 @@ State of S1-S8 (22 Dec 2026): done, waiting for the user's approval.
 - S2: the seat was 0.48 m above the floor, too high for the figures' legs (0.65 m), so the knees stayed straight. Now `SEAT_Y` 0.66, `FLOOR_Y` 0.36 in `lib/liner.ts`: knees bent, skirts over the lap. Rule for every seat: about 0.3 m above the floor the feet stand on.
 - S5: casemates swell out of the plating (`corbel`), red bottom up to 1.6 m. S6: hull and ribbons run round the stern (`ribbon`: each edge follows the hull at its own height).
 - `tools/clip.mjs` renders a short test clip in resumable parts. At most 3 render processes at once: four filled the memory (white frame, QC still said PASS).
+- Found while checking: the sea showed through the lifeboat's bottom. The sea is now cut by the boat's own hull curves (`sea.boat(group)` after placing her; `inBoat` in `lib/sea.ts` must keep the same curves as `boatSkin`).
+- The wide night lifeboat shot fails `CHAR_SIZE` and `HAND_COVERED` (far hands partly behind the body): in the scenes the people must be framed much closer.
