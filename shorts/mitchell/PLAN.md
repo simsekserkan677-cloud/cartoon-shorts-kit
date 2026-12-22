@@ -155,5 +155,5 @@ Show start / middle / end of each shot and an old/new close-up of the hand. WAIT
 Hands: round, no fingers, whole black outline (the user's message broke off here; same rules as for the first 4: toy stays in its place and fixed to the hand, no gap, no covered face or text, nothing else in the shot changes).
 **Status: built, waiting for approval (no render yet).** Frames: 2c f233-305, 3b f354-383, 11a f1156-1171.
 - `roundHand` (lib/grip.ts): the same hand (size, place on the screen, colour) drawn in front of the toy, so wings and struts never cut its outline; the real arm stays at the toy. 2c: on the upper wing; 3b: on the rear body; 11a: under the nose and under the tail. The toy itself has not moved.
-- Open question to the user: Mitchell's OTHER hand in 2c still points with a finger (not touched).
+- 2c, Mitchell's OTHER hand: the user asked "what if he does not point?": it now hangs relaxed at his side (shown, waiting for approval).
 - Render after approval: f0-35, 233-305, 354-383, 620-653, 970-1025, 1156-1171, 1806-1829 (269 frames).
