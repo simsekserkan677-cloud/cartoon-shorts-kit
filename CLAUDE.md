@@ -138,3 +138,26 @@ They apply to every new short unless the user says otherwise. When a later user 
   - broken characters, cut captions, empty frames, shaky camera, sync;
   - camera inside objects, cut faces, safe area;
   - non-English text, see-through hats or papers, torn-looking papers.
+
+## 11. Newest user rules (Violet short, December 2026): they win over everything above
+- **Error check before every showing:**
+  - Look at the start, middle and end of every shot, zoomed in on hands, faces and frame edges.
+  - Report every fault found with its second, fix it, and show a "before / after" close-up.
+  - Never hide something that could not be fixed or that is uncertain.
+- **Hands:** no fingers, no thumbs, no finger lines, on anybody (background figures and hands on tables too). One plain round ball with a whole outline.
+  - Hands never overlap each other, are not too big and are never cut by the frame edge.
+  - A held thing sits exactly in the hand and is held the same way in every shot; nothing floats.
+- **Characters:** new ones in every video, each clearly different (face, hair, brows, eyes, height, body, clothes); only the drawing style stays the same.
+  - Hair, hats and beards look natural (no wig, no mask); no detached feet or parts; poses and expressions fit the event.
+- **Scenes:** never an empty moment, cuts included; characters on screen most of the time; the first 25 s very striking.
+  - The camera moves, but not fast. Places, objects and light are detailed.
+  - Nothing goes into anything else (poles, ropes, things in hands, feet in chairs or floors).
+  - Captions never cover a face, never overflow and match the voice word for word.
+  - No real photograph, film scene, song or logo.
+- **Order, waiting for approval at every step:** characters → start, middle and end frame of every scene → preview with sound → final. Never break what was approved; change only what was named.
+- **Final:** draw 2160×3840, Lanczos to 1080×1920, PNG frames, 30 fps, H.264 High, CRF 14, preset slow, yuv420p, bt709, AAC 320 kbps 48 kHz. No black or broken frame, no audio drift. Send the MP4 as a downloadable file, then commit and merge into main (never the video or the voice file).
+- **Sea, ice, smoke, sky and ships are as realistic as possible** (the characters keep the flat drawing style):
+  - Sea: waves of different sizes, no repeating pattern, foam, reflection, depth. Ships sit in the water with water at the hull and a foaming wake.
+  - Smoke is one soft volume, never separate round balls: dense at the funnel, wider and thinner higher up, blown against the ship's heading, lit and shaded, always moving, never through a funnel or mast.
+  - An iceberg is bigger than the ship: sharp peaks, cracks, blue shadows, visible under water, ice pieces around it.
+  - Ships fill the frame; no empty sea.
