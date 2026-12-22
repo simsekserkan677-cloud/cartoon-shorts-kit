@@ -32,6 +32,13 @@ export const azOf = (c: Cam) => Math.atan2(c.pos[0] - c.target[0], c.pos[2] - c.
 /** a point on the ground plane: d metres from the lens, at screen x = sx */
 export const groundAt = (c: Cam, sx: number, d: number): [number, number] => { const h = Math.atan2(c.target[0] - c.pos[0], c.target[2] - c.pos[2]), a = h - Math.atan((sx * 2 - 1) * Math.tan((c.fov * Math.PI) / 360) * (9 / 16)); return [c.pos[0] + Math.sin(a) * d, c.pos[2] + Math.cos(a) * d]; };
 
+/** where an aeroplane standing at height y (attitude `turn`, see heading) must stand so that it is `w` wide on the screen and centred at x = cx */
+export const standAt = (g: THREE.Object3D, c: Cam, y: number, turn: number, w: number, cx: number): { at: V3; yaw: number } => {
+  const { P, F, R, t } = basis(c), yaw = heading(azOf(c), turn), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), pts = hullPts(g).slice(0, 90).map((v) => v.clone().multiplyScalar(g.scale.x).applyQuaternion(q)), v = new THREE.Vector3(); let D = 40, sx = cx, x = 0, z = 0;
+  for (let k = 0; k < 90; k++) { [x, z] = groundAt(c, sx, D); let x0 = 9, x1 = -9; for (const p of pts) { v.set(x, y, z).add(p).sub(P); const s = v.dot(R) / (Math.max(0.5, v.dot(F)) * t * (9 / 16)) / 2 + 0.5; x0 = Math.min(x0, s); x1 = Math.max(x1, s); } D *= 1 + 0.5 * ((x1 - x0) / w - 1); sx += 0.6 * (cx - (x0 + x1) / 2); }
+  return { at: [x, y, z], yaw };
+};
+
 let blobT: THREE.Texture | null = null;
 /** soft shadow of a parked or low-flying aeroplane (span × length, nose to +x), laid on the ground */
 export const blob = (span: number, len: number, k = 0.5) => { if (!blobT) { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d")!; x.filter = "blur(7px)"; x.fillStyle = "#000"; x.fillRect(122, 18, 40, 220); x.beginPath(); x.ellipse(128, 128, 100, 15, 0, 0, 7); x.fill(); x.fillRect(26, 88, 22, 80); blobT = new THREE.CanvasTexture(c); }

@@ -101,3 +101,11 @@ First look at every listed frame with the current code; leave what is already ri
 8. f1670–1690, 1810: the B-25 bigger and nearer.
 ALL scenes: no hand, arm or leg inside a table, chair, floor or any object; faces, signs and captions never cover each other. Voice timing, caption text and good scenes unchanged.
 Then: 2 big frames of every fixed scene, a side view of the chair, a new contact sheet of the WHOLE video. WAIT for approval, no final render.
+
+## USER NOTES (newest, on top of the list of 8)
+**APPROVED, do not touch:** armchair (f1176–1236), courtroom with the whole MILITARY COURT plate, the take-off (scene 6), the B-25 shots of scene 13, the grey hair.
+1. f1165: the red model aeroplane sits IN the hands: both hands hold the fuselage from below and from the sides, fingers in front of it, palms behind it, no gap; it is tied to the hands and moves with them; a little smaller; it covers neither the face nor the tie, and the caption never falls on it.
+2. f1238–1262: no aeroplane at all in this shot (not in a corner, not on the floor).
+3. Same shot: Mitchell turns to the "MITCHELL FOUND GUILTY" page, looks at it sadly, slowly brings one hand to his chest, the other arm hangs naturally. The headline is fully readable, his head never covers it.
+4. f1270–1300: no smile; he looks thoughtfully out of the window at the aeroplanes.
+Whole film: nothing held in a hand may float. Voice timing unchanged. Show: 3 close-ups of the hands (1165), 6 frames of 1238–1300, then 110–130, 590, 670–690, 1350–1390, 1410–1470, 1490–1510, then a new contact sheet of the whole film. Wait for approval; NO final render.

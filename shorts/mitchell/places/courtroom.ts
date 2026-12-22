@@ -29,7 +29,7 @@ export const buildCourt = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): P
   b.box(5.6, BY, 2.5, wal, [0, BY / 2, -3.2]); b.box(4.5, BT - 0.06, 0.1, wal, [0, (BT - 0.06) / 2, BZ + 0.42], [0, 0, 0], 0.01); b.box(4.7, 0.14, 0.14, walD, [0, 0.09, BZ + 0.44]); for (let i = 0; i < 5; i++) { b.box(0.7, 0.8, 0.03, walD, [-1.72 + i * 0.86, 0.68, BZ + 0.48], [0, 0, 0], 0.01); b.box(0.54, 0.64, 0.03, wal, [-1.72 + i * 0.86, 0.68, BZ + 0.492], [0, 0, 0], 0.01); } for (const s of [-1, 1]) b.box(0.1, BT - 0.07, 0.86, wal, [s * 2.2, (BT - 0.07) / 2, BZ], [0, 0, 0], 0.01); b.box(4.6, 0.02, 0.02, brass, [0, BT - 0.075, BZ + 0.485]);
   // gallery railing and pews behind Mitchell, his table
   b.box(8.6, 0.08, 0.14, wal, [0, 0.98, 2.35], [0, 0, 0], 0.02); b.box(8.6, 0.08, 0.1, walD, [0, 0.12, 2.35]); for (let i = 0; i < 40; i++) b.cyl(0.028, 0.034, 0.82, i % 8 === 0 ? walD : cream, [-4.2 + i * 0.215, 0.55, 2.35], [0, 0, 0], 12); for (const z of [3.05, 3.8]) { b.box(6.4, 0.07, 0.42, wal, [0, 0.45, z], [0, 0, 0], 0.02); b.box(6.4, 0.62, 0.06, wal, [0, 0.78, z + 0.22], [-0.1, 0, 0], 0.02); for (const x of [-3.15, 0, 3.15]) b.box(0.06, 0.45, 0.4, walD, [x, 0.225, z]); }
-  root.add(b.build("court")); const bt = mesh(rbox(4.75, 0.06, 0.98, 0.02), top, [0, BT - 0.03, BZ + 0.02], root); bt.name = "bench top";
+  root.add(b.build("court")); const bt = mesh(rbox(4.75, 0.06, 0.74, 0.02), top, [0, BT - 0.03, BZ + 0.14], root); bt.name = "bench top";
   const tb = new THREE.Group(); root.add(tb); mesh(rbox(1.7, 0.05, 0.6, 0.02), top, [0, 0.665, 0.55], tb); mesh(rbox(1.56, 0.1, 0.48, 0.02), walD, [0, 0.59, 0.55], tb); for (const x of [-0.72, 0.72]) for (const z of [0.36, 0.74]) mesh(new THREE.CylinderGeometry(0.035, 0.026, 0.55, 14), wal, [x, 0.275, z], tb);
   const paper = (t: THREE.Texture, at: V3, ry: number, p: THREE.Object3D = root) => { const e = std("#EFE9D8", 0.9), m = mesh(new THREE.BoxGeometry(0.2, 0.003, 0.28), [e, e, new THREE.MeshStandardMaterial({ map: t, roughness: 0.9 }), e, e, e] as unknown as THREE.Material, at, p, [0, ry, 0]); m.name = "paper"; m.castShadow = false; };
   const d1 = docTex("COURT-MARTIAL", "THE CASE OF COLONEL MITCHELL", 3), d2 = docTex("COURT-MARTIAL", "VERDICT", 6, "GUILTY"); paper(d1, [-0.4, 0.695, 0.55], PI + 0.1, tb); paper(d2, [0.42, 0.695, 0.5], PI - 0.2, tb); for (const [x, r, t] of [[-0.95, 0.1, d1], [0.75, -0.12, d2], [1.55, 0.2, d1], [-1.7, -0.1, d2]] as const) paper(t, [x, BT + 0.006, BZ + 0.18], r);
@@ -42,25 +42,25 @@ export const buildCourt = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): P
   gav.traverse((m) => { m.userData.noClear = true; }); const dust = motes(90, [6, 3, 6], [0, 2, 0], 5); root.add(dust.pts); void green;
   const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); root.add(chars);
   const seatJ = BY + 0.42, J = (i: number, x: number, z: number, o: Partial<Who> = {}): Who => ({ m: JUDGES[i], x, z, y: BY, sit: seatJ, turn: 0, face: F.stern, seed: i + 1, handR: [x - 0.2, BT + 0.07, BZ + 0.12], handL: [x + 0.2, BT + 0.07, BZ + 0.12], ...o });
-  const M: Who = { m: MITCHELL, x: 0, z: 1.25, turn: PI, face: F.confident, seed: 1 }, JC = J(1, 0, -3.02), JL = J(0, -0.98, -3.12), JR = J(2, 0.98, -3.12), Mb: Who = { ...M, x: -0.1 };
-  const GB = { p: [-0.42, BT + 0.3, BZ + 0.26] as V3, r: 0.16 }; { const n = signMesh("MILITARY COURT", 1.2, 0.17, { bg: "#54301B", fg: "#F2CF74", border: "#D9A93F" }); n.position.set(0.12, 0.74, BZ + 0.53); root.add(n); }
+  const M: Who = { m: MITCHELL, x: 0, z: 1.25, turn: PI, face: F.confident, seed: 1 }, JC = J(1, 0, -3.02), JL = J(0, -0.98, -3.12), JR = J(2, 0.62, -3.18), Mb: Who = { ...M, x: -0.1 };
+  const GB = { p: [-0.42, BT + 0.3, BZ + 0.26] as V3, r: 0.16 }; let plate: THREE.Object3D; { const n = plate = signMesh("MILITARY COURT", 0.92, 0.17, { bg: "#54301B", fg: "#F2CF74", border: "#D9A93F" }); n.position.set(0.12, 0.86, BZ + 0.53); root.add(n); }
   const shots: Shot[] = [
     // 10a from the bench: Mitchell stands behind his table, head high
     { f: K.a, a: fit(balls(Mb), { az: PI + 0.42, el: 0.12, fov: 50, box: [0.22, 0.11, 0.76, 0.44] }), b: fit(balls(Mb), { az: PI + 0.24, el: 0.08, fov: 46, box: [0.19, 0.08, 0.77, 0.46] }), k: 0.4 },
     // 10b two judges stare down
-    { f: K.b, a: fit([...balls(JC), ...balls(JR)], { az: -0.2, el: 0.14, fov: 48, box: [0.08, 0.13, 0.81, 0.46] }), b: fit([...balls(JC), ...balls(JR)], { az: -0.06, el: 0.16, fov: 44, box: [0.07, 0.11, 0.82, 0.48] }), k: 0.3 },
+    { f: K.b, a: fit([...balls(JC), ...balls(JR)], { az: -0.16, el: 0.36, fov: 48, box: [0.07, 0.16, 0.82, 0.54] }), b: fit([...balls(JC), ...balls(JR)], { az: -0.02, el: 0.31, fov: 42, box: [0.03, 0.14, 0.845, 0.555] }), k: 0.3 },
     // 10c "Guilty." the gavel falls
-    { f: K.c, a: fit([...balls(JC), GB], { az: 0.16, el: 0.1, fov: 48, box: [0.07, 0.1, 0.78, 0.5] }), b: fit([...balls(JC), GB], { az: 0.08, el: 0.12, fov: 44, box: [0.05, 0.08, 0.79, 0.52] }), k: 0.3 },
+    { f: K.c, a: fit([...balls(JC), GB], { az: 0.16, el: 0.36, fov: 48, box: [0.05, 0.12, 0.82, 0.56] }), b: fit([...balls(JC), GB], { az: 0.06, el: 0.31, fov: 42, box: [0.04, 0.1, 0.84, 0.565] }), k: 0.3 },
     // 10d Mitchell does not bow
     { f: K.d, e: SCENES.s10[1], a: fit(balls(M), { az: PI - 0.3, el: -0.06, fov: 42, box: [0.14, 0.11, 0.72, 0.49] }), b: fit(balls(M), { az: PI - 0.12, el: -0.04, fov: 38, box: [0.12, 0.08, 0.72, 0.5] }), k: 0.3 },
   ];
   const camAt = shotCam(shots, SCENES.s10[1]), jd = JL; void jd;
   return { camAt, cuts: shots.map((s) => s.f), last: SCENES.s10[1] - 1,
-    frame: (f) => { const k = shotIndex(shots, f), cam = camAt(f), cast: Actor[] = [], hit = K.c + 9, up = f < hit ? sm((f - K.c + 6) / 8) * (1 - Math.pow(Math.max(0, (f - hit + 5) / 5), 2)) : 0.12 * Math.max(0, Math.sin((f - hit) / 3.2)) * Math.exp(-(f - hit) / 6); dust.update(f);
+    frame: (f) => { const k = shotIndex(shots, f), cam = camAt(f), cast: Actor[] = [], hit = K.c + 9, up = f < hit ? sm((f - K.c + 6) / 8) * (1 - Math.pow(Math.max(0, (f - hit + 5) / 5), 2)) : 0.12 * Math.max(0, Math.sin((f - hit) / 3.2)) * Math.exp(-(f - hit) / 6); dust.update(f); plate!.position.x = k === 2 ? -0.13 : 0.3; s2.visible = k === 0;
       const gx = -0.36, gy = BT + 0.15 + 0.42 * up, gz = BZ + 0.26, a = -0.75 * up; gav.position.set(gx, gy, gz); gav.rotation.set(0, 0.55, a); const h = new THREE.Vector3(0.36, 0, 0).applyEuler(gav.rotation).add(gav.position);
-      if (k === 0) cast.push(person({ ...Mb, handR: [-0.1 + 0.22, 0.76, 0.72], handL: [-0.1 - 0.16, 0.76, 0.76], face: F.level, over: { mouth: "smirk" } }, f));
-      else if (k === 1) cast.push(person({ ...JC, handR: [h.x, h.y, h.z] }, f), person({ ...JR, handR: [0.9, BT + 0.1, BZ + 0.1], handL: [1.08, BT + 0.1, BZ + 0.1] }, f));
+      if (k === 0) cast.push(person({ ...Mb, handR: [-0.1 + 0.22, 0.76, 0.72], handL: [-0.1 - 0.16, 0.76, 0.76], face: F.level, over: { mouth: "line" } }, f));
+      else if (k === 1) cast.push(person({ ...JC, handR: [h.x, h.y, h.z] }, f), person({ ...JR, handR: [0.48, BT + 0.08, BZ + 0.14], handL: [0.78, BT + 0.08, BZ + 0.12] }, f));
       else if (k === 2) cast.push(person({ ...JC, handR: [h.x, h.y, h.z], lean: f > hit - 5 ? 0.12 : 0.02, face: F.angry }, f));
-      else cast.push(person({ ...M, arms: "rest", face: F.confident, tilt: 0.02 * Math.sin(f / 12) }, f));
+      else cast.push(person({ ...M, arms: "rest", face: { ...F.level, brows: { ang: 0.2, height: 0.026 } }, over: { mouth: "frown" }, tilt: 0.02 * Math.sin(f / 12) }, f));
       return { cam, cast, keep: [], light: [-0.6, 0.66, 0.42], chars, shadow: "#3A2A24", shadowStrength: 0.34, site: { color: "#FFF6E6", ambient: "#FFFAF2" }, minFace: 0.045 }; } };
 };

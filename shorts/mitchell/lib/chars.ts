@@ -19,7 +19,7 @@ export type Look = { cap?: Cap; hair?: { color: string; hi: string; grey?: numbe
 export type Extras = { grin?: number; tears?: number; sweat?: number; blush?: number; seed?: number; hatHop?: number;
   /** eyes and mouth drawn by this file (they replace the kit's) */ eyes?: "dot" | "wide" | "down" | "happy"; mouth?: "line" | "smirk" | "smile" | "grin" | "frown" | "gape" | "shout" | "wavy" | "talk";
   /** flying goggles: 0 on the forehead … 1 over the eyes (clear lenses, the eyes stay visible) */ goggles?: number;
-  /** D-space target the index finger points at (that hand) */ pointR?: V3; pointL?: V3; /** length of the pointing finger (1 = normal) */ finger?: number; /** full jacket sleeves from the shoulders to the cuffs instead of line arms; the hand ball sits exactly at the hand point (scene 9d) */ sleeves?: boolean; /** opening of the "talk" mouth, 0..1 */ open?: number; /** the admiral's cap in his hands: how far it is from its place on the head (D: right, down) and its tilt; the bare head shows (scene 13) */ capHeld?: [number, number, number] };
+  /** D-space target the index finger points at (that hand) */ pointR?: V3; pointL?: V3; /** length of the pointing finger (1 = normal) */ finger?: number; /** leather shoes instead of the kit's hook feet */ shoes?: string; /** legs drawn through these points (D): knee, ankle; used when he sits on a real chair */ legs?: { R: [V3, V3]; L: [V3, V3]; heading: number }; /** full jacket sleeves from the shoulders to the cuffs instead of line arms; the hand ball sits exactly at the hand point (scene 9d) */ sleeves?: boolean; /** opening of the "talk" mouth, 0..1 */ open?: number; /** the admiral's cap in his hands: how far it is from its place on the head (D: right, down) and its tilt; the bare head shows (scene 13) */ capHeld?: [number, number, number] };
 export type Member = { name: string; style: Style3; look: Look; uniform: Uniform };
 
 /** Brig. Gen. Billy Mitchell: khaki uniform, silver pilot wings, slicked-back dark hair, no moustache; identical in every scene */
@@ -319,7 +319,16 @@ const kits = new Map<string, Kit>();
 const kitOf = (light: V3): Kit => { const key = light.join(","); let h = kits.get(key); if (!h) { const m = new Map<string, THREE.Material>();
   h = { white: paintMat({ color: "#FFFFFF", shade: [0.88, 0.86, 0.94], bright: 0.02, rim: 0, paint: 0.3, light }), ink: inkMat(INK, THREE.BackSide), ball: new THREE.SphereGeometry(1, 28, 18), cyl: new THREE.CylinderGeometry(1, 1, 1, 24), caps: new THREE.CapsuleGeometry(1, 2.2, 8, 16),
     col: (c) => { let q = m.get(c); if (!q) { q = paintMat({ color: c, shade: [0.82, 0.77, 0.82], bright: 0.06, rim: 0.16, paint: 0.3, light }); m.set(c, q); } return q; } }; kits.set(key, h); } return h; };
-const UP = new THREE.Vector3(0, 1, 0);
+const UP = new THREE.Vector3(0, 1, 0), legInk = inkMat(INK);
+/** legs through given knees and ankles, and shoes flat on the floor (the kit's own leg strokes are children 8–13, its hook feet 14–19) */
+function legsAndShoes(g: THREE.Group, env: Env, pose: Pose3, ex: Extras) {
+  const jt = g.userData.joints; if (!jt || (!ex.legs && !ex.shoes)) return; const h = kitOf(env.light), trash = g.userData.trash as { dispose: () => void }[];
+  if (ex.legs) { for (let i = 8; i < 14; i++) g.children[i].visible = false;
+    for (const S of ["R", "L"] as const) { const hip = jt[`hip${S}`] as THREE.Vector3, [k, a] = ex.legs[S].map((q) => new THREE.Vector3(...q)), r = 0.13, u = hip.clone().sub(k).normalize(), w = a.clone().sub(k).normalize(), p = k.clone().addScaledVector(u, r), q = k.clone().addScaledVector(w, r), m = k.clone().multiplyScalar(0.5).add(p.clone().add(q).multiplyScalar(0.25)), cv = new THREE.CatmullRomCurve3([hip.clone(), hip.clone().lerp(p, 0.5), p, m, q, q.clone().lerp(a, 0.5), a], false, "centripetal"), t = new THREE.TubeGeometry(cv, 48, 0.036, 12); trash.push(t); g.add(new THREE.Mesh(t, legInk)); jt[`knee${S}`] = k; jt[`ankle${S}`] = a; jt[`toe${S}`] = a.clone().add(new THREE.Vector3(Math.sin(ex.legs.heading), 0, Math.cos(ex.legs.heading)).multiplyScalar(0.2)); } }
+  if (ex.shoes) { for (let i = 14; i < 20; i++) g.children[i].visible = false;
+    for (const S of ["R", "L"] as const) { const a = jt[`ankle${S}`] as THREE.Vector3, t = (jt[`toe${S}`] as THREE.Vector3).clone().sub(a), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), t.clone().normalize()), c = a.clone().addScaledVector(t.normalize(), 0.075); c.y += 0.036;
+      const add = (geo: THREE.BufferGeometry, m: THREE.Material, s: V3, y = 0) => { const o = new THREE.Mesh(geo, m); o.position.copy(c); o.position.y += y; o.scale.set(...s); o.quaternion.copy(q); g.add(o); }; add(h.ball, h.col(ex.shoes), [0.098, 0.07, 0.17]); add(h.ball, h.ink, [0.12, 0.092, 0.192]); } }
+}
 function handsAndCuffs(g: THREE.Group, env: Env, m: Member, ex: Extras) {
   const jt = g.userData.joints; if (!jt) return; const h = kitOf(env.light);
   const balls = g.children.filter((c) => { const q = c as THREE.Mesh; return q.isMesh && Math.abs(q.scale.x - 0.08) < 0.03 && Math.abs(q.scale.x - q.scale.y) < 1e-6 && (q.position.distanceTo(jt.handR) < 1e-4 || q.position.distanceTo(jt.handL) < 1e-4); }) as THREE.Mesh[];
@@ -354,7 +363,7 @@ function handsAndCuffs(g: THREE.Group, env: Env, m: Member, ex: Extras) {
 export function buildMember(m: Member, pose: Pose3, env: Env, f: number, over: Extras = {}, pxPerD = 400): THREE.Group {
   const own = !!m.look.brow || !!m.look.own, brows = pose.face.brows, face: Face = own ? { ...pose.face, brows: null, ...(m.look.stache ? { mouth: "line" as const, mouthScale: 0.001 } : {}) } : pose.face;
   const g = buildCharacter({ ...pose, face }, m.style, env);
-  (g.children[0] as THREE.Mesh).material = uniformMat(m.uniform, env.light); handsAndCuffs(g, env, m, over);
+  (g.children[0] as THREE.Mesh).material = uniformMat(m.uniform, env.light); legsAndShoes(g, env, pose, over); handsAndCuffs(g, env, m, over);
   const faceMesh = g.children.find((c) => c.renderOrder === 5) as THREE.Mesh | undefined;
   if (faceMesh) { if (m.look.own || over.eyes) faceMesh.visible = false;
     const jt = g.userData.joints, toCam = new THREE.Vector3(...env.cam).sub(jt.head).normalize(), headTurn = pose.head?.turn ?? pose.turn; let rel = headTurn - Math.atan2(toCam.x, toCam.z); rel = Math.atan2(Math.sin(rel), Math.cos(rel));

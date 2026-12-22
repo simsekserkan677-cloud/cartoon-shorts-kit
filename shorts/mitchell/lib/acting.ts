@@ -22,4 +22,6 @@ export const runner = (w: Who, f: number, per = 11): Actor => { const a = person
   return { ...a, pose: { ...a.pose, hips: h, lean: [Math.sin(g) * 0.2, Math.cos(g) * 0.2], footR: foot(1, p), footL: foot(-1, p + Math.PI), kneePoleR: [Math.sin(g), 0.2, Math.cos(g)], kneePoleL: [Math.sin(g), 0.2, Math.cos(g)], handR: arm(1, p + Math.PI / 2 + Math.PI), handL: arm(-1, p + Math.PI / 2) } }; };
 /** resting head of a character for the camera solver */
 export const headAt = (w: Who, cam: V3 = [w.x, (w.y ?? 0) + 1.4, w.z + 4]): V3 => headOf(seated({ at: [toD(w.x), toD(w.z)], turn: w.turn ?? 0, seat: hipsOf(w)[1] - 0.04, handR: [0, 0, 0], handL: [0, 0, 0], face: w.face, lean: [0, 0] }), cam);
+/** the whole figure: head, body width and feet (for shots that show the character from head to toe) */
+export const full = (w: Who, half = 0.33): Ball[] => { const y = w.y ?? 0, r = [Math.cos(w.turn ?? 0), -Math.sin(w.turn ?? 0)]; return [...balls(w), ...[-1, 1].map((s) => ({ p: [w.x + r[0] * s * half, y + (w.sit !== undefined ? w.sit - y + 0.3 : 0.8), w.z + r[1] * s * half] as V3, r: 0.02 })), { p: [w.x + 0.12 * Math.sin(w.turn ?? 0), y + 0.03, w.z + 0.12 * Math.cos(w.turn ?? 0)], r: 0.03 }]; };
 export const balls = (w: Who, tears = false): Ball[] => headBalls(headAt(w), w.m, tears);
