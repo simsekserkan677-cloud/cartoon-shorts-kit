@@ -24,7 +24,7 @@ export const buildAirfield = async (scene: THREE.Scene, gl: THREE.WebGLRenderer)
   const root = new THREE.Group(); scene.add(root); const land = new THREE.Group(), apron = new THREE.Group(); root.add(land, apron);
   const [grass, conc, iron, brick, env] = await Promise.all([pbr("sparse_grass", { rep: 3, w: 900, h: 620, tint: "#D6FF9A" }), pbr("concrete_pavement", { rep: 5, w: 320, h: 220, tint: "#F4EFE4" }), pbr("corrugated_iron", { rep: 2.4, w: 26, h: 8, tint: "#D8E2E4" }), pbr("weathered_planks", { rep: 2, w: 8, h: 4, tint: "#F0D8B0" }), hdr("kloofendal_48d_partly_cloudy_puresky_4k")]);
   setEnv(scene, gl, env, { intensity: 0.95, background: true, bgIntensity: 1.0, rotY: 0.6 }); gl.toneMappingExposure = 1.08; scene.fog = new THREE.Fog("#CFE2EC", 120, 900);
-  const KL = keyLight(scene, { dir: [0.55, 0.75, 0.62], color: "#FFF0D2", intensity: 3.1, size: 8, mapSize: 4096 }); scene.add(new THREE.HemisphereLight("#E4F1FF", "#7D8A56", 0.95));
+  const KL = keyLight(scene, { dir: [0.55, 0.75, 0.62], color: "#FFF0D2", intensity: 3.1, size: 8, mapSize: 8192 }); scene.add(new THREE.HemisphereLight("#E4F1FF", "#7D8A56", 0.95));
   const flat = (w: number, d: number, m: THREE.Material, at: V3, p: THREE.Object3D, n: string) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-PI / 2); const o = mesh(g, m, at, p); o.name = n; o.castShadow = false; return o; };
   flat(900, 620, grass, [0, 0, 0], land, "grass"); flat(1800, 1400, std("#7FA653", 0.95), [0, -0.05, 0], land, "far grass");
   const white = std("#F4F1E8", 0.7), dark = std("#33373D", 0.6, 0.2), wood = std("#8A5F3A", 0.75), red = std("#C8372C", 0.65), blue = std("#2B4A8C", 0.65);

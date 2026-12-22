@@ -40,7 +40,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
   for (let i = -2; i <= 2; i++) { mesh(new THREE.BoxGeometry(0.2, 0.16, Dp - 0.4), cream, [i * 2.2, H - 0.08, 0], root); mesh(new THREE.BoxGeometry(W - 0.4, 0.14, 0.2), cream, [0, H - 0.072, i * 2], root); }
 
   // ---------------- light: sun through the tall left windows, chandelier, cool sky fill ----------------
-  const KL = keyLight(scene, { dir: [-0.62, 0.66, 0.36], color: "#FFE9C4", intensity: 3.1, size: 5.5, mapSize: 4096 }); KL.aim([0, 0.8, -0.2]);
+  const KL = keyLight(scene, { dir: [-0.62, 0.66, 0.36], color: "#FFE9C4", intensity: 3.1, size: 5.5, mapSize: 8192 }); KL.aim([0, 0.8, -0.2]);
   scene.add(new THREE.HemisphereLight("#EAF2FF", "#A57C58", 1.25));
   for (const z of [-2.9, 0, 2.9]) { const w = daylightWindow(1.35, 2.55, { panes: [2, 4], glow: 1.5, frame: "#F3EBD8", sky: "#CFE8FF" }); w.position.set(-W / 2 + 0.03, 2.7, z); w.rotation.y = PI / 2; root.add(w);
     const s = lightShaft(1.35, 2.5, 3.6, "#FFE4B0", 0.075); s.position.set(-W / 2 + 0.35, 3.2, z); s.rotation.z = -0.85; root.add(s);

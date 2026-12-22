@@ -322,6 +322,10 @@ const kitOf = (light: V3): Kit => { const key = light.join(","); let h = kits.ge
 /** white skin and ink of the hands, for fingers made elsewhere (lib/grip.ts) */
 export const handKit = (light: V3) => { const k = kitOf(light); return { white: k.white, ink: k.ink }; };
 const UP = new THREE.Vector3(0, 1, 0), legInk = inkMat(INK);
+/** the outline of a hand ball: only the bowl of the hull that lies behind the ball (seen from the camera), without its last hair-thin rim.
+ *  Same outer size as the full hull; where a hand sinks into a coat the full hull's rim showed as a broken, dotted ring. */
+const RIM = 0.17, bowl = new THREE.SphereGeometry(1 / Math.sqrt(1 - RIM * RIM), 72, 16, 0, Math.PI * 2, 0, Math.PI / 2 - Math.asin(RIM));
+const outline = (g: THREE.Group, ink: THREE.Material, p: THREE.Vector3, s: [number, number, number], cam: V3) => { const o = new THREE.Group(), m = new THREE.Mesh(bowl, ink), v = p.clone().sub(new THREE.Vector3(...cam)); o.position.copy(p); o.scale.set(...s); m.quaternion.setFromUnitVectors(UP, v.divide(o.scale).normalize()); o.add(m); g.add(o); };
 /** legs through given knees and ankles, and shoes flat on the floor (the kit's own leg strokes are children 8–13, its hook feet 14–19) */
 function legsAndShoes(g: THREE.Group, env: Env, pose: Pose3, ex: Extras) {
   const jt = g.userData.joints; if (!jt || (!ex.legs && !ex.shoes)) return; const h = kitOf(env.light), trash = g.userData.trash as { dispose: () => void }[];
@@ -345,13 +349,13 @@ function handsAndCuffs(g: THREE.Group, env: Env, m: Member, ex: Extras) {
   for (const b of balls) {
     const isR = b.position.distanceTo(jt.handR) < 1e-4, hand = b.position.clone(), dir = hand.clone().sub(isR ? jt.elbowR : jt.elbowL).normalize(), s = HAND_R, c = hand.clone().addScaledVector(dir, ex.sleeves || ex.grip ? 0 : s * 0.35);
     b.material = h.white; b.geometry = h.ball; b.position.copy(c); b.scale.set(s, s * 0.92, s); b.renderOrder = 1;
-    add(h.ball, h.ink, c, [s + HAND_INK, s * 0.92 + HAND_INK, s + HAND_INK]);
+    outline(g, h.ink, c, [s + HAND_INK, s * 0.92 + HAND_INK, s + HAND_INK], env.cam);
     const tgt = isR ? ex.pointR : ex.pointL;
     if (tgt) { // a clear pointing finger towards the target
       const d = new THREE.Vector3(...tgt).sub(c).normalize(), fin = ex.finger, r = fin ? 0.027 : 0.043, l = fin ? 0.05 * fin : r * 1.25, w = fin ? 0.02 : 0.028, p = c.clone().addScaledVector(d, fin ? s + 0.12 * fin - 2.1 * l : s * 1.35), q = new THREE.Quaternion().setFromUnitVectors(UP, d);   // `finger` = the slim one: half a hand long
       add(h.caps, h.white, p, [r, l, r], q); add(h.caps, h.ink, p, [r + w, l + w * 0.6, r + w], q); }
     const side = new THREE.Vector3().crossVectors(dir, UP); if (side.lengthSq() < 1e-4) side.set(1, 0, 0); side.normalize().multiplyScalar(isR ? -1 : 1);
-    const tp = c.clone().addScaledVector(side, s * 0.8).addScaledVector(dir, -s * 0.1), ts = s * 0.42; if (!ex.grip) add(h.ball, h.white, tp, [ts, ts, ts]); if (!ex.grip) add(h.ball, h.ink, tp, [ts + HAND_INK * 0.8, ts + HAND_INK * 0.8, ts + HAND_INK * 0.8]);
+    const tp = c.clone().addScaledVector(side, s * 0.8).addScaledVector(dir, -s * 0.1), ts = s * 0.42; if (!ex.grip) add(h.ball, h.white, tp, [ts, ts, ts]); if (!ex.grip) outline(g, h.ink, tp, [ts + HAND_INK * 0.8, ts + HAND_INK * 0.8, ts + HAND_INK * 0.8], env.cam);
     if (ex.sleeves) { const v = new THREE.Vector3(...env.cam).sub(c).normalize(), rt = new THREE.Vector3().crossVectors(UP, v).normalize(), up = new THREE.Vector3().crossVectors(v, rt); for (const i of [-1, 0, 1]) { const o = v.clone().multiplyScalar(0.8).addScaledVector(rt, i * 0.3).addScaledVector(up, -0.42).normalize(); add(h.caps, inkMat(INK), c.clone().add(new THREE.Vector3(o.x * s, o.y * s * 0.92, o.z * s)), [0.0065, 0.013, 0.0065], new THREE.Quaternion().setFromUnitVectors(UP, up)); } }   // finger creases
     // sleeve cuff in the coat's colour with the rank stripes
     const u = m.uniform, coat = u.coat ?? { navy: "#2B4C8E", army: "#CDAE6E", leather: "#8A5530", sailor: "#F4F6FB", suit: "#6E5A48" }[u.t], q = new THREE.Quaternion().setFromUnitVectors(UP, dir), L = ex.sleeves ? 0.13 : 0.2, r = ex.sleeves ? 0.122 : 0.078, p0 = hand.clone().addScaledVector(dir, -L / 2 - (ex.sleeves ? 0.075 : 0.02));

@@ -28,7 +28,7 @@ export const buildSea = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): Pro
   const root = new THREE.Group(); scene.add(root);
   const [planks, deckW, env] = await Promise.all([pbr("weathered_planks", { rep: 2.4, w: 40, h: 12, tint: "#E8CFA8" }), pbr("weathered_planks", { rep: 1.6, w: 30, h: 8, tint: "#FFE6B8" }), hdr("kloofendal_48d_partly_cloudy_puresky_4k")]);
   setEnv(scene, gl, env, { intensity: 0.95, background: true, bgIntensity: 1.0, rotY: 2.2 }); gl.toneMappingExposure = 1.05; scene.fog = new THREE.Fog("#C4DCEA", 500, 3600);
-  const KL = keyLight(scene, { dir: [0.75, 0.75, 0.5], color: "#FFF0D2", intensity: 3.0, size: 9, mapSize: 4096 }); scene.add(new THREE.HemisphereLight("#DDEFFF", "#4B7C92", 0.9));
+  const KL = keyLight(scene, { dir: [0.75, 0.75, 0.5], color: "#FFF0D2", intensity: 3.0, size: 9, mapSize: 8192 }); scene.add(new THREE.HemisphereLight("#DDEFFF", "#4B7C92", 0.9));
   const sea = ocean({ k: 1.5 }); root.add(sea.mesh);
   const ship = new THREE.Group(), hull = battleship({ hull: "#8A96A1", upper: "#A9B4BE", rails: true }); ship.add(hull); hull.traverse((m) => { m.userData.zTol = 0.0001; m.userData.noClear = true; }); root.add(ship);
   const wake = foamPatch(196, 48, 0.62); root.add(wake); const sm1 = smokeColumn(70, "#5B5A62", 1, 26, [0.5, 0.2]), sm2 = smokeColumn(110, "#3E3C44", 5, 34, [0.35, 0.25]); root.add(sm1.g, sm2.g);

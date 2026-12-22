@@ -155,7 +155,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
       if (isUnder(mm, G)) return; const mt = mm.material as THREE.Material; if (mt && (mt.transparent || (mt as THREE.MeshBasicMaterial).opacity < 1) && !mm.userData.solid) return; out.push(mm); }); return out; };
   useEffect(() => {
     let alive = true;
-    (async () => { try { await fontsReady(); const p = await build(scene, gl); if (!alive) return; ref.current.place = p; apply(f); setReady(true); } catch (e) { console.error("PLACE FAILED", e); }
+    (async () => { try { await fontsReady(); const p = await build(scene, gl); if (!alive) return; ref.current.place = p; finest(scene, gl); apply(f); setReady(true); } catch (e) { console.error("PLACE FAILED", e); }
       invalidate(); advance(performance.now()); requestAnimationFrame(() => { advance(performance.now()); requestAnimationFrame(() => { advance(performance.now()); continueRender(handle); }); }); })();
     return () => { alive = false; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -163,6 +163,9 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
   useLayoutEffect(() => { if (ref.current.place) { apply(f); invalidate(); } });
   return null;
 };
+
+/** final quality: 16x texture filtering everywhere (all other settings are the places' own) */
+const finest = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => { const A = gl.capabilities.getMaxAnisotropy(), seen = new Set<unknown>(); scene.traverse((o) => { const m = (o as THREE.Mesh).material; (Array.isArray(m) ? m : m ? [m] : []).forEach((q) => Object.values(q).forEach((t) => { const x = t as THREE.Texture; if (!x || !x.isTexture || seen.has(x)) return; seen.add(x); if (x.anisotropy < A && x.generateMipmaps) { x.anisotropy = A; x.needsUpdate = true; } })); }); };
 
 const isUnder = (o: THREE.Object3D, p: THREE.Object3D) => { let q: THREE.Object3D | null = o.parent; while (q) { if (q === p) return true; q = q.parent; } return false; };
 

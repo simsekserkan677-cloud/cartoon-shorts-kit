@@ -24,7 +24,7 @@ export const buildHarbor = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): 
   const root = new THREE.Group(); scene.add(root);
   const [conc, planks, env] = await Promise.all([pbr("concrete_pavement", { rep: 3, w: 60, h: 14, tint: "#F6EEDF" }), pbr("weathered_planks", { rep: 2, w: 4, h: 3, tint: "#FFF0D0" }), hdr("kloofendal_48d_partly_cloudy_puresky_4k")]);
   setEnv(scene, gl, env, { intensity: 0.95, background: true, bgIntensity: 1.0, rotY: 3.6 }); gl.toneMappingExposure = 1.08; scene.fog = new THREE.Fog("#D3E4EC", 350, 2200);
-  const KL = keyLight(scene, { dir: [-0.55, 0.72, 0.6], color: "#FFF0D2", intensity: 3.0, size: 7, mapSize: 4096 }); scene.add(new THREE.HemisphereLight("#E2F0FF", "#5F8A94", 0.95));
+  const KL = keyLight(scene, { dir: [-0.55, 0.72, 0.6], color: "#FFF0D2", intensity: 3.0, size: 7, mapSize: 8192 }); scene.add(new THREE.HemisphereLight("#E2F0FF", "#5F8A94", 0.95));
   const sea = ocean({ k: 0.55, deep: "#14688A", light: "#3FC0C4", foam: 0.5 }); root.add(sea.mesh);
   const white = std("#F4F1E8", 0.6), dark = std("#33373D", 0.6, 0.3), yellow = std("#F2C64B", 0.6), red = std("#C8372C", 0.65), rope = std("#CDB27C", 0.9), steel = std("#9AA5AE", 0.45, 0.4), wood = std("#8A5F3A", 0.75), g1 = std("#5E9A54", 1), g2 = std("#7FB08A", 1), g3 = std("#A3C4B4", 1);
   // the island: eroded green ridges, a beach with palms, the navy yard with concrete quays, iron warehouses and lattice cranes
