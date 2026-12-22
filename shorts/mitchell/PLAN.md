@@ -80,3 +80,24 @@ Code: `shorts/mitchell/`. Shared helpers come from `shorts/goddard/lib` (untouch
 ### 9d status (easel version, waiting for the user's approval)
 - Built: poster on a wooden easel, empty hands, braced left hand, right fist lands on "kept" (f1034) and "warning" (f1046), full jacket sleeves (`Extras.sleeves`), talking mouth (`mouth: "talk"`, `open`), papers hop, continuous push-in. QC PASS on every frame 1026–1049.
 - Backlog (not touched, user said leave other scenes): 9e, f1050–1053, `FACE_OVERLAP`: Mitchell's head covers part of the left admiral's face for 4 frames after the cut. Ask the user before changing it.
+
+### NOTE (user, after the easel version): 9d approved except the points below. Do NOT touch sleeves, fist motion, poster, voice timing. Base = version without binocular.
+- A) f1026–1049: camera up a bit so the table fills AT MOST 1/3 of the frame; Mitchell a bit right (head and arm off the left edge); poster not cut; brows more knitted and determined.
+- B) f1050–1055 (9e): same room: easel + poster and paper stack visible here too, same things on the table in both shots; Mitchell NOT smiling, serious and worried; both admirals' faces whole; no empty blue area at the bottom.
+- C) Mitchell's hair, ALL scenes: fits the head exactly (no gap, no beanie bulge, no sideways slip); hairline centred on the face; both sideburns same level and length; hair moves with the head when it tilts/turns; colour, gloss, line width unchanged; never pokes out of a hat. Face, head shape, body, clothes, animation unchanged.
+- Captions never on faces or the poster.
+- Show: hair old/new close-up side by side; 2 frames with a tilted head; 4 frames each of A and B. Then finish planes + harbour, show frames, WAIT for approval. No final render before approval.
+
+### NOTE (user, NEWEST list; do it in this order)
+APPROVED, do not touch any more: conference shots f1026–1070 (version with BOTH admirals' faces whole) and Mitchell's new hair (also the grey 1936 one, same fit).
+First look at every listed frame with the current code; leave what is already right, fix the rest in order:
+1. f1190–1230 (old Mitchell in the armchair): legs go into the chair. Hips ON the cushion, legs out over its front edge, bent down at the knee, SHOES flat on the floor, feet in frame; no leg/arm/body through any part of the chair. Check with a side render too.
+2. f750: a big bomber behind them instead of empty grass; the characters fill the frame.
+3. f1090, f1150: Mitchell must not smile in court. First serious; after "Guilty" sad but upright.
+4. f1410–1470: Japanese planes big enough to read as planes, not into each other or the ships, high above the water.
+5. f1250: the red thing by his hand is unreadable. If it is the model plane it must look like one.
+6. f110–130, 590, 670–690, 1110–1130, 1350–1390, 1490–1510, 1670–1690, 1770, 1810: the bottom of the frame is empty: camera closer or aimed higher, characters and action fill the frame.
+7. f1350–1390: three frames almost the same: clear push-in, the sailor moves.
+8. f1670–1690, 1810: the B-25 bigger and nearer.
+ALL scenes: no hand, arm or leg inside a table, chair, floor or any object; faces, signs and captions never cover each other. Voice timing, caption text and good scenes unchanged.
+Then: 2 big frames of every fixed scene, a side view of the chair, a new contact sheet of the WHOLE video. WAIT for approval, no final render.

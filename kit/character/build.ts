@@ -118,7 +118,7 @@ function hangingAxis(jt: Joints, c: Hanging, width: number) {
 export function gripOf(jt: Joints, c: Hanging, width = 1): THREE.Vector3 { const { base, dir } = hangingAxis(jt, c, width); return base.addScaledVector(dir, 0.42); }
 
 /** Fixed seed per character: the "hand-drawn" shape does not tremble between frames. */
-function seedOf(sty: Style3): number {
+export function seedOf(sty: Style3): number {
   if (sty.seed !== undefined) return sty.seed;
   const t = JSON.stringify([sty.bandana, sty.stripeA, sty.clothes ?? 0, sty.hat ?? 0, sty.hair ?? 0]); let h = 7;
   for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 9973;
@@ -126,9 +126,9 @@ function seedOf(sty: Style3): number {
 }
 function randS(s: number, i: number): number { const v = Math.sin(s * 12.9898 + i * 78.233) * 43758.5453; return v - Math.floor(v); }
 /** Head shape seen from the camera (does not turn with the body): a slightly irregular oval, 0.973 to 1.007 of the radius. */
-const headShape = (a: number, s: number) => 0.99 + 0.01 * Math.cos(2 * a - 6.283 * randS(s, 1)) + 0.007 * Math.cos(3 * a - 6.283 * randS(s, 2));
+export const headShape = (a: number, s: number) => 0.99 + 0.01 * Math.cos(2 * a - 6.283 * randS(s, 1)) + 0.007 * Math.cos(3 * a - 6.283 * randS(s, 2));
 /** Head outline thickness as measured on the target style (in D): 0.055 on the right, 0.023 on the left and 0.075 at the chin. */
-const headInkWidth = (a: number, s: number) => {
+export const headInkWidth = (a: number, s: number) => {
   const below = Math.pow(Math.max(0, -Math.sin(a)), 1.3);
   return 0.039 + 0.016 * Math.cos(a - 0.3 * (randS(s, 3) - 0.5)) + 0.036 * below * (1 + 0.45 * Math.cos(a)) + 0.003 * Math.sin(3 * a + 0.7) + 0.002 * Math.sin(5 * a + 2.1);
 };

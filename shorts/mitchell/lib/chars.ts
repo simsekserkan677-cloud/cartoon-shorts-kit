@@ -4,7 +4,7 @@
 // Caps and hair are painted ON the face card (flat 2D look), so they can never slide over the eyes; the visor's edge is computed from
 // the brows of the current face and always stops above them (CLAUDE.md §4, §5).
 import * as THREE from "three";
-import { buildCharacter, type Env, type Style3 } from "../../../kit/character/build";
+import { buildCharacter, headInkWidth, headShape, seedOf, type Env, type Style3 } from "../../../kit/character/build";
 import { paintMat, inkMat, INK } from "../../../kit/character/paint";
 import type { Face, Pose3, V3 } from "../../../kit/character/skeleton";
 export { stance, seated, laughing } from "../../goddard/lib/chars";
@@ -191,7 +191,7 @@ function drawCap(x: Cx, dx: number, low: number, hop: number) {
   const sh = new Path2D(); sh.moveTo(-0.043, -0.05); sh.lineTo(0.043, -0.05); sh.lineTo(0.043, 0.012); sh.quadraticCurveTo(0.03, 0.05, 0, 0.066); sh.quadraticCurveTo(-0.03, 0.05, -0.043, 0.012); sh.closePath(); inked(x, sh, "#F4F6FB", 0.012); x.save(); x.clip(sh); x.fillStyle = "#2F55A0"; x.fillRect(-0.05, -0.05, 0.1, 0.036); x.fillStyle = "#D23B30"; for (const k of [-0.028, 0.0, 0.028]) x.fillRect(k - 0.006, -0.014, 0.012, 0.09); x.restore();
   x.restore(); x.restore();
 }
-/** Mitchell's hair: combed straight back from a high forehead, a slight widow's peak, neat sideburns, a wet shine */
+/** the other bare heads' hair (judges, the cap-off admiral): combed straight back from a high forehead, a slight widow's peak, neat sideburns, a wet shine */
 function drawHair(x: Cx, dx: number, h: NonNullable<Look["hair"]>) {
   const s0 = dx * 0.6, p = new Path2D();
   p.moveTo(-0.468, 0.0); p.bezierCurveTo(-0.505, -0.12, -0.5, -0.3, -0.36, -0.42); p.bezierCurveTo(-0.22, -0.54, 0.02, -0.565, 0.17, -0.525); p.bezierCurveTo(0.36, -0.48, 0.5, -0.32, 0.468, 0.0);
@@ -201,6 +201,24 @@ function drawHair(x: Cx, dx: number, h: NonNullable<Look["hair"]>) {
   for (let i = 0; i < 17; i++) { const u = (i - 8) / 8, x0 = s0 + u * 0.36, y0 = -0.27 - 0.05 * Math.sin(Math.abs(u) * 3.0), hi = i % 3 === 1; x.strokeStyle = hi ? h.hi : "rgba(10,5,4,0.55)"; x.globalAlpha = hi ? 0.85 : 0.8; x.lineWidth = hi ? 0.012 : 0.008; x.beginPath(); x.moveTo(x0, y0); x.bezierCurveTo(x0 * 0.98, y0 - 0.1, x0 * 0.8 + 0.02, -0.47, x0 * 0.45 + 0.03, -0.56); x.stroke(); }
   if (h.grey) { x.globalAlpha = h.grey; x.fillStyle = "#C9C9CC"; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(s * 0.45, -0.1, 0.07, 0.2, s * 0.1, 0, 7); x.fill(); } }
   x.globalAlpha = 0.5; x.strokeStyle = "#FFFFFF"; x.lineWidth = 0.02; x.beginPath(); x.moveTo(-0.27, -0.42); x.quadraticCurveTo(-0.17, -0.495, -0.04, -0.505); x.stroke(); x.restore();
+}
+/** Mitchell's hair, fitted to the head: its outer edge IS the kit's head outline (same irregular oval, same ink ring), so there is no gap and no bulge.
+ *  The hairline is centred on the face and slides with it when the head turns (nx) or nods (ny); both sideburns end at the same height. Tilting comes with the layer.
+ *  dist = camera distance (D): the skin is a ball, so close to the lens its edge swells a little over the ring; the hair covers that too. */
+function drawHairFit(x: Cx, dx: number, ny: number, h: NonNullable<Look["hair"]>, seed: number, dist: number) {
+  const RXH = 0.495, RYH = RXH * 0.93, swell = 1 / Math.sqrt(1 - Math.min(0.2, (0.5 / dist) ** 2)), low = Math.max(-0.05, Math.min(0.1, ny)), yB = 0.004 + low;   // yB = bottom of both sideburns
+  const rim = (a: number, ink: boolean): [number, number] => { const f = headShape(a, seed), t = headInkWidth(a, seed), r = ink ? 0.5 * f + t : Math.min(0.5 * f * swell + 0.006, 0.5 * f + 0.55 * t), q = ink ? 0.465 * f + t : Math.min(0.465 * f * swell + 0.006, 0.465 * f + 0.55 * t); return [r * Math.cos(a), -q * Math.sin(a)]; };
+  // a point drawn on the front of the head, turned with it: the middle follows the face exactly, the sides less, so both sideburns stay in sight
+  const turn = (px: number, py: number): [number, number] => { const y = py + low, W = RXH * Math.sqrt(Math.max(0.05, 1 - (Math.min(0, y) / RYH) ** 2)), u = Math.max(-0.999, Math.min(0.999, px / W)), phi = Math.asin(Math.max(-0.9, Math.min(0.9, dx / W))), e = Math.min(1, Math.abs(u) / 0.9), w = 1 - 0.75 * e * e * (3 - 2 * e); return [W * Math.sin(Math.max(-1.5, Math.min(1.5, Math.asin(u) + phi * w))), y]; };
+  const bez = (a: number[], b: number[], c: number[], d: number[], n = 14) => Array.from({ length: n }, (_, i) => { const t = (i + 1) / n, m = 1 - t; return [0, 1].map((k) => m * m * m * a[k] + 3 * m * m * t * b[k] + 3 * m * t * t * c[k] + t * t * t * d[k]); });
+  const half = [[0.432, 0.004], ...bez([0.432, 0.004], [0.436, -0.06], [0.42, -0.11], [0.402, -0.14]), ...bez([0.402, -0.14], [0.408, -0.21], [0.36, -0.268], [0.27, -0.292]), ...bez([0.27, -0.292], [0.18, -0.306], [0.09, -0.295], [0, -0.248])];
+  const line = [...half, ...half.slice(0, -1).reverse().map(([a, b]) => [-a, b])].map(([a, b]) => turn(a, b));
+  const shape = (ink: boolean) => { const p = new Path2D(), a0 = Math.asin(Math.max(-0.9, Math.min(0.9, -yB / 0.465))), N = 72; for (let i = 0; i <= N; i++) { const q = rim(Math.PI - a0 - ((Math.PI - 2 * a0) * i) / N, ink); if (i) p.lineTo(...q); else p.moveTo(...q); } for (const q of line) p.lineTo(...q); p.closePath(); return p; };
+  const p = shape(false), g = x.createLinearGradient(-0.3, -0.47, 0.3, -0.04); g.addColorStop(0, h.hi); g.addColorStop(0.3, h.color); g.addColorStop(1, h.color);
+  x.save(); x.lineJoin = "round"; x.fillStyle = INK; x.fill(shape(true)); { const o = new Path2D(); for (let i = 0; i < 96; i++) { const q = rim((i * Math.PI) / 48, true); if (i) o.lineTo(...q); else o.moveTo(...q); } o.closePath(); x.clip(o); } x.strokeStyle = INK; x.lineWidth = 0.048; x.beginPath(); { const l = rim(Math.PI - Math.asin(-yB / 0.465), false), r = rim(Math.asin(-yB / 0.465), false); x.moveTo(...r); for (const q of line) x.lineTo(...q); x.lineTo(...l); } x.stroke(); x.fillStyle = g; x.fill(p);
+  x.clip(p); x.lineCap = "round";
+  for (let i = 0; i < 17; i++) { const u = (i - 8) / 8, hi = i % 3 === 1, a = turn(u * 0.36, -0.25 - 0.045 * Math.sin(Math.abs(u) * 3.0)), b = turn(u * 0.3, -0.39), c = [u * 0.17 + dx * 0.35, -0.485]; x.strokeStyle = hi ? h.hi : "rgba(10,5,4,0.55)"; x.globalAlpha = hi ? 0.85 : 0.8; x.lineWidth = hi ? 0.012 : 0.008; x.beginPath(); x.moveTo(...a); x.quadraticCurveTo(b[0], b[1], c[0], c[1]); x.stroke(); }
+  x.globalAlpha = 0.5; x.strokeStyle = "#FFFFFF"; x.lineWidth = 0.02; const sx = dx * 0.35; x.beginPath(); x.moveTo(-0.265 + sx, -0.345); x.quadraticCurveTo(-0.17 + sx, -0.415, -0.05 + sx, -0.428); x.stroke(); x.restore();
 }
 /** THE moustache of every admiral: flat white, one thick ink outline, both tips curling up. It ends 0.06 D under its centre, above any mouth */
 function drawStache(x: Cx, cx: number, cy: number, comp: number) {
@@ -243,7 +261,7 @@ function drawMouth(x: Cx, t: NonNullable<Extras["mouth"]>, tl: number, open = 0)
   x.restore();
 }
 /** the overlay in face coordinates (D, origin = head centre, y down), the same frame as the kit's face canvas; px = canvas size */
-export function drawOverlay(look: Look, ex: Extras, face: Face, brows: Face["brows"], dx: number, dy: number, comp: number, f: number, px: number): HTMLCanvasElement {
+export function drawOverlay(look: Look, ex: Extras, face: Face, brows: Face["brows"], dx: number, dy: number, comp: number, f: number, px: number, headSeed = 0, dist = 8): HTMLCanvasElement {
   const c = document.createElement("canvas"); c.width = c.height = px; const x = c.getContext("2d")!, k = px / OV, seed = ex.seed ?? 0;
   x.translate(px / 2, px / 2); x.scale(k, k); x.lineCap = "round"; x.lineJoin = "round";
   const ey = (face.eyesY ?? 0) + dy, sep = 0.285 * comp, mx = 1.2 * dx;
@@ -260,7 +278,7 @@ export function drawOverlay(look: Look, ex: Extras, face: Face, brows: Face["bro
     if (d > 0.18) { x.fillStyle = "#FFFFFF"; x.beginPath(); x.ellipse(0, d * 1.08, w * 0.2, 0.022, 0, Math.PI, 0); x.fill(); } x.restore();
     x.strokeStyle = "#2B1820"; x.lineWidth = 0.026; x.stroke(p); x.lineWidth = 0.014; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(s * (w / 2 + 0.004), -0.062); x.quadraticCurveTo(s * (w / 2 + 0.04), -0.028, s * (w / 2 + 0.012), 0.004); x.stroke(); } x.restore(); });
   if (look.cap === "flyer" && look.hair) drawHelmet(x, dx, look.hair);
-  if (look.hair && look.cap !== "flyer") { if (look.hair.bald || look.cap === "sailor") sideHair(x, look.hair.color); else drawHair(x, dx, look.hair); }
+  if (look.hair && look.cap !== "flyer") { if (look.hair.bald || look.cap === "sailor") sideHair(x, look.hair.color); else if (look.own) drawHairFit(x, dx, dy, look.hair, headSeed, dist); else drawHair(x, dx, look.hair); }
   if (ex.goggles !== undefined || look.cap === "flyer") drawGoggles(x, dx, ey, sep, comp, ex.goggles ?? 0);
   const eyes = ex.eyes ?? (look.own ? (face.eyes === "arc" ? "happy" : "dot") : undefined), mouth = ex.mouth ?? (look.own ? (face.mouth === "smirk" ? "smirk" : "line") : st ? "line" : undefined), br = brows ?? { ang: 0, height: 0.02 };
   if (eyes) for (const s of [-1, 1]) { x.save(); x.translate(dx + (s * sep) / 2, ey); x.scale(comp, 1); x.fillStyle = "#2B1820"; x.strokeStyle = "#2B1820";
@@ -342,7 +360,7 @@ export function buildMember(m: Member, pose: Pose3, env: Env, f: number, over: E
     const jt = g.userData.joints, toCam = new THREE.Vector3(...env.cam).sub(jt.head).normalize(), headTurn = pose.head?.turn ?? pose.turn; let rel = headTurn - Math.atan2(toCam.x, toCam.z); rel = Math.atan2(Math.sin(rel), Math.cos(rel));
     const a = Math.abs(rel), slide = 0.5 * Math.sin(Math.min(a, Math.PI / 3)), comp = Math.max(0.3, 1 - 0.5 * Math.min(1, Math.sin(Math.min(a, Math.PI / 2))));
     const px = Math.min(2048, Math.max(512, Math.ceil((pxPerD * OV * 1.15) / 256) * 256));
-    const t = new THREE.CanvasTexture(drawOverlay(m.look, over, pose.face, brows, (Math.sign(rel) * slide) / 2, pose.head?.faceY ?? 0, comp, f, px)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const t = new THREE.CanvasTexture(drawOverlay(m.look, over, pose.face, brows, (Math.sign(rel) * slide) / 2, pose.head?.faceY ?? 0, comp, f, px, seedOf(m.style), new THREE.Vector3(...env.cam).distanceTo(jt.head))); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, depthWrite: false }), pl = new THREE.Mesh(new THREE.PlaneGeometry(OV, OV), mat);
     pl.position.copy(faceMesh.position).addScaledVector(toCam, 0.004 * faceMesh.scale.x); pl.quaternion.copy(faceMesh.quaternion); pl.scale.copy(faceMesh.scale); pl.renderOrder = 6; g.add(pl);
     (g.userData.trash as { dispose: () => void }[]).push(t, mat, pl.geometry);
