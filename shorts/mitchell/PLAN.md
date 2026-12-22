@@ -153,7 +153,9 @@ Show start / middle / end of each shot and an old/new close-up of the hand. WAIT
 ### USER: the 4 fixes above are APPROVED. Before the render, the same for the 3 other shots with fingers on the toy (quality before speed)
 1. "battleships" (2c): Mitchell holds the toy over the ship. 2. "A tiny plane?" (3b): the laughing admiral holds the toy. 3. "He left the Army" (11a): old Mitchell holds it with both hands; it stays a two-hand hold.
 Hands: round, no fingers, whole black outline (the user's message broke off here; same rules as for the first 4: toy stays in its place and fixed to the hand, no gap, no covered face or text, nothing else in the shot changes).
-**Status: built, waiting for approval (no render yet).** Frames: 2c f233-305, 3b f354-383, 11a f1156-1171.
-- `roundHand` (lib/grip.ts): the same hand (size, place on the screen, colour) drawn in front of the toy, so wings and struts never cut its outline; the real arm stays at the toy. 2c: on the upper wing; 3b: on the rear body; 11a: under the nose and under the tail. The toy itself has not moved.
-- 2c, Mitchell's OTHER hand: the user asked "what if he does not point?": it now hangs relaxed at his side (shown, waiting for approval).
-- Render after approval: f0-35, 233-305, 354-383, 620-653, 970-1025, 1156-1171, 1806-1829 (269 frames).
+**User's notes on the first version, then APPROVED for the final render.** Frames: 2c f233-305, 3b f354-383, 11a f1156-1171.
+- 2c: the ship's masts and rigging must not touch the toy or a hand; the other hand is round too, no finger. The toy now sits ON the round hand, high beside his head (`onScreen`, `sideOn`, `aimTo`, `roundHand` in lib/grip.ts).
+- 3b: the toy sits on the palm: hand under the belly, behind the wheels.
+- 11a: the toy (1.4 x) sits on both hands, under the belly and under the tail; nose, propeller and tail free.
+- Rule: a held aeroplane sits on top of a plain round hand; nothing passes through a hand.
+- Final render: only f0-35, 233-305, 354-383, 620-653, 970-1025, 1156-1171, 1806-1829 (269 frames) are drawn again; all other frames are the finished ones.
