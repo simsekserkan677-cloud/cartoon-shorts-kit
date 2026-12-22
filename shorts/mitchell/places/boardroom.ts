@@ -73,7 +73,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
   const fgA = new THREE.Group(), fgB = new THREE.Group(); root.add(fgA, fgB);
   for (const [G, sg] of [[fgA, 1], [fgB, -1]] as const) { const z0 = sg > 0 ? 0.62 : -0.2, put = async (id: string, x: number, y: number, z: number, r: number, s = 1) => place(G, await model(id), [x, top + y, z0 + sg * z], r, s), pp = (tex: THREE.Texture, x: number, z: number, r: number, w = 0.2, h = 0.28, lift = 0) => { const m = paper(tex, w, h, [x, z0 + sg * z], (sg > 0 ? 0 : PI) + r, lift); G.add(m); };
     pp(seaChart("NORTH ATLANTIC"), 0.02, 0.14, -0.12, 0.66, 0.42); pp(doc1, -0.48, 0.22, 0.3); pp(doc2, 0.5, 0.2, -0.35, 0.2, 0.28); pp(doc3, -0.3, 0.42, -0.1, 0.2, 0.28, 0.004);
-    await put("seadogs_compass", 0.2, 0.008, 0.16, 0.4, 1.5); await put("vintage_binocular", -0.62, 0.055, 0.04, 0.9); await put("tea_set_01", 0.66, 0.0, 0.0, 0.4, 0.9);
+    await put("seadogs_compass", 0.2, 0.008, 0.16, 0.4, 1.5); await put("vintage_binocular", -0.62, 0.055, 0.04, 0.9); await put("tea_set_01", 0.66, 0.009, 0.0, 0.4, 0.9);
     for (const [x, z, r] of [[-0.12, 0.22, 0.5], [0.36, 0.34, -0.9]]) { const p = new THREE.Group(); mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.17, 8), std(x < 0 ? "#D23B30" : "#F2C64B", 0.4), [0, 0, 0], p, [0, 0, PI / 2]); mesh(new THREE.ConeGeometry(0.0045, 0.018, 8), std("#EBC79A", 0.7), [0.094, 0, 0], p, [0, 0, -PI / 2]); p.position.set(x, top + 0.0165, z0 + sg * z); p.rotation.y = r; G.add(p); } }
   // name plates: Mitchell's faces the admirals, theirs face him
   const mp = namePlate("GEN. BILLY MITCHELL", 0.42, 0.075); mp.position.set(0, top, 0.33); mp.rotation.y = PI; root.add(mp);
@@ -88,7 +88,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
     mesh(rbox(1.16, 0.036, 0.22, 0.012), std("#5A2F1B", 0.3), [0, 0.018, 0], shipG); mesh(rbox(1.18, 0.008, 0.235, 0.003), brass, [0, 0.0045, 0], shipG); for (const x of [-0.38, 0.38]) mesh(rbox(0.05, 0.05, 0.12, 0.01), brass, [x, 0.052, 0], shipG);
     for (const s2 of [1, -1]) { const p = signMesh("BATTLESHIP", 0.26, 0.024, { bg: "#E9C766", fg: "#2A1C0C" }); p.position.set(0, 0.0195, s2 * 0.1125); p.rotation.y = s2 > 0 ? 0 : PI; shipG.add(p); } }
   const toy = toyBiplane(); toy.g.scale.setScalar(1.05); root.add(toy.g); const tiny = tinyAdmiral(); tiny.scale.setScalar(1.35); root.add(tiny);
-  for (const o of [toy.g, tiny]) o.traverse((m) => { m.userData.noClear = true; });
+  for (const o of [toy.g, tiny]) o.traverse((m) => { m.userData.noClear = true; m.userData.zTol = 0.0003; });
   /** a point on the model's deck (ship metres along the keel / across) in the world */
   const onDeck = (sx: number, sz = 0): V3 => { shipG.updateMatrixWorld(true); const v = new THREE.Vector3(sx * SK, 0.118 + shipDeck(sx) * SK, sz * SK).applyMatrix4(shipG.matrixWorld); return [v.x, v.y, v.z]; };
 
@@ -99,7 +99,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
   /** books on every board of a shelf: the boards are found by a ray dropped through the model */
   const fillShelf = async (b: THREE.Object3D, ry: number) => { b.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(b), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, ray = new THREE.Raycaster(new THREE.Vector3(cx, bb.max.y + 0.1, cz), new THREE.Vector3(0, -1, 0)), ys: number[] = [];
     for (const h of ray.intersectObject(b, true)) if (h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.8 && !ys.some((y) => Math.abs(y - h.point.y) < 0.15)) ys.push(h.point.y);
-    for (const [n, y] of ys.entries()) for (const k of [0, 1]) { const e = await model("book_encyclopedia_set_01"); place(root, e, [cx - 0.24 + k * 0.48 + (n % 2) * 0.03, y + 0.002, cz], ry); } };
+    for (const [n, y] of ys.entries()) for (const k of [0, 1]) { const e = await model("book_encyclopedia_set_01"); place(root, e, [cx - 0.24 + k * 0.48 + (n % 2) * 0.03, y + 0.002, cz], ry); let q = 0; e.traverse((m) => { if ((m as THREE.Mesh).isMesh) { m.position.z += 0.0006 * q++; m.userData.zTol = 0.0002; } }); } };   // the touching books of a scanned set step 0.6 mm apart
   for (const x of [-3.0, 3.0]) { const b = await model("wooden_bookshelf_worn"); place(root, b, [x, STEP, -Dp / 2 + 0.36]); await fillShelf(b, 0); }
   const paint2 = framed(seaPainting(2), 1.2, 0.78, 0.09); paint2.position.set(-4.4, 2.55, -Dp / 2 + 0.03); root.add(paint2); const paint3 = framed(seaPainting(3), 1.2, 0.78, 0.09); paint3.position.set(4.4, 2.55, -Dp / 2 + 0.03); root.add(paint3);
   for (const x of [-1.62, 1.62]) { const [bx, bz] = [x * 1.12, -Dp / 2 + 0.12]; mesh(rbox(0.09, 0.24, 0.05, 0.02), brass, [bx, 3.0, bz - 0.04], root); mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.13, 12), cream, [bx, 3.18, bz + 0.05], root); const b = mesh(new THREE.SphereGeometry(0.03, 14, 10), new THREE.MeshBasicMaterial({ color: "#FFE9B0", toneMapped: false }), [bx, 3.27, bz + 0.05], root); b.castShadow = false; b.scale.set(0.7, 1.3, 0.7); }
@@ -130,7 +130,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
   const admiral = (a: Adm, f: number): Actor => { const at: [number, number] = [toD(a.x), toD(a.z)], turn = a.turn ?? 0, fl = a.step ? toD(STEP) : 0, y = a.sit ? toD(SEAT) + 0.04 : fl + 1.21, hips: V3 = [at[0], y, at[1]], amp = a.amp ?? 1, act = a.act ?? "belly", L = (r: number, u: number, w: number) => local(hips, turn, r, u, w);
     const tb = (r: number, fr: number, up: number): V3 => { const q = L(r, 0, fr); return [q[0], toD(TH) + 0.09 + up, q[2]]; }, bel = (r: number): V3 => { const q = L(r, 0.42 + 0.03 * Math.sin(f / 3 + a.seed), 0.5); return q; };
     let hR: V3 = bel(0.18), hL: V3 = bel(-0.18), pR = a.pointR, pL = a.pointL;
-    if (act === "slap") hR = tb(0.36, 0.98, 0.6 * slap(f, a.seed) * amp); else if (act === "both") { hR = tb(0.36, 0.98, 0.6 * slap(f, a.seed) * amp); hL = tb(-0.36, 0.98, 0.6 * slap(f, a.seed + 0.5) * amp); }
+    if (act === "slap") hR = tb(0.54, 0.98, 0.42 * slap(f, a.seed) * amp); else if (act === "both") { hR = tb(0.54, 0.98, 0.42 * slap(f, a.seed) * amp); hL = tb(-0.54, 0.98, 0.42 * slap(f, a.seed + 0.5) * amp); }
     else if (act === "rest") { hR = tb(0.26, 0.92, 0); hL = tb(-0.26, 0.92, 0); } else if (act === "spread") { hR = L(0.95, 0.95 + 0.06 * Math.sin(f / 4), 0.35); hL = L(-0.95, 0.95 + 0.06 * Math.sin(f / 4 + 1), 0.35); }
     else if (act === "point" && a.pointR) { const s = L(0.28, 0.97, 0), t = D3(a.pointR), d = Math.hypot(t[0] - s[0], t[1] - s[1], t[2] - s[2]); hR = mixV(s, t, Math.min(0.95, 0.9 + 0.05 * Math.sin(f / 4)) / d); }
     if (a.handR) hR = D3(a.handR); if (a.handL) hL = D3(a.handL); pR = a.pointR ? D3(a.pointR) : undefined; pL = a.pointL ? D3(a.pointL) : undefined;
@@ -146,7 +146,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
   // ---- who sits where in each shot ----
   const B_L: Adm = { m: HANDLEBAR, x: -0.52, z: -1.0, sit: true, seed: 1 }, B_R: Adm = { m: CHIEF, x: 0.52, z: -1.0, sit: true, seed: 2 }, B_T: Adm = { m: MUTTON, x: 0.0, z: -1.95, step: true, seed: 3 };
   const C_L: Adm = { m: CHEVRON, x: -0.52, z: 2.2, turn: PI, seed: 4, act: "point" }, C_R: Adm = { m: WALRUS, x: 0.52, z: 2.2, turn: PI, seed: 5, act: "belly" };
-  const T_L: Adm = { m: WALRUS, x: -0.37, z: -1.0, sit: true, seed: 6, act: "both" }, T_R: Adm = { m: HANDLEBAR, x: 0.37, z: -1.0, sit: true, seed: 7, act: "slap" };
+  const T_L: Adm = { m: WALRUS, x: -0.5, z: -1.0, sit: true, seed: 6, act: "both" }, T_R: Adm = { m: HANDLEBAR, x: 0.44, z: -1.9, step: true, seed: 7, act: "belly" };
   const PINCH: Adm = { m: CHEVRON, x: 0, z: -0.98, seed: 8 }, GIANT: Adm = { m: MUTTON, x: 0.05, z: -1.02, seed: 9 }, BOSS: Adm = { m: CHIEF, x: 0.12, z: -1.0, seed: 11 }, B_T2: Adm = { ...B_T, x: -0.42, z: -1.9 };
   const F_L: Adm = { m: MUTTON, x: 0.72, z: -1.95, step: true, seed: 12 };
 
@@ -166,11 +166,11 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
     // 1a low over the table: the toy plane lands in front of the lens, Mitchell's face above it
     { f: K.a1, a: fit([...mB(0, 0.98, 0.16), toyBall(LAND)], { az: PI + 0.42, el: 0.1, fov: 50, box: [0.06, 0.07, 0.8, 0.8] }), b: fit([...mB(0, 0.98, 0.1), toyBall(LAND)], { az: PI + 0.12, el: 0.02, fov: 46, box: [0.02, 0.05, 0.84, 0.8] }), k: 0.55 },
     // 1b three admirals stare across the table
-    { f: K.b1, a: fit([...aB(B_L), ...aB(B_R), ...aB(B_T)], { az: -0.2, el: 0.27, fov: 46, box: [0.02, 0.05, 0.84, 0.5] }), b: fit([...aB(B_L), ...aB(B_R), ...aB(B_T)], { az: 0.06, el: 0.25, fov: 43, box: [0.02, 0.05, 0.84, 0.51] }), k: 0.4 },
+    { f: K.b1, a: fit([...aB(B_L), ...aB(B_R), ...aB(B_T)], { az: -0.12, el: 0.34, fov: 46, box: [0.02, 0.05, 0.84, 0.5] }), b: fit([...aB(B_L), ...aB(B_R), ...aB(B_T)], { az: 0.08, el: 0.29, fov: 43, box: [0.02, 0.05, 0.84, 0.51] }), k: 0.4 },
     // … and burst out laughing, on "laughed"
-    { f: K.b2, a: fit([...aB(B_R), ...aB(B_T2)], { az: 0.34, el: 0.2, fov: 50, box: [0.05, 0.05, 0.82, 0.52] }), b: fit([...aB(B_R), ...aB(B_T2)], { az: 0.14, el: 0.17, fov: 46, box: [0.05, 0.05, 0.82, 0.53] }), k: 0.6 },
+    { f: K.b2, a: fit([...aB(B_R), ...aB(B_T2)], { az: 0.27, el: 0.19, fov: 48, box: [0.05, 0.05, 0.82, 0.52] }), b: fit([...aB(B_R), ...aB(B_T2)], { az: 0.14, el: 0.17, fov: 46, box: [0.05, 0.05, 0.82, 0.53] }), k: 0.3 },
     // 1c Mitchell stone-faced, two admirals roaring behind his back
-    { f: K.c1, a: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI - 0.22, el: 0.4, fov: 46, box: [0.05, 0.05, 0.82, 0.52] }), b: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI + 0.06, el: 0.36, fov: 42, box: [0.05, 0.05, 0.82, 0.53] }), k: 0.5 },
+    { f: K.c1, a: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI - 0.12, el: 0.4, fov: 46, box: [0.09, 0.05, 0.82, 0.52] }), b: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI + 0.06, el: 0.36, fov: 42, box: [0.09, 0.05, 0.82, 0.53] }), k: 0.5 },
     // 2a push-in on his face over the name plate
     { f: K.a2, a: fit([...mB(), ...plateB], { az: PI + 0.34, el: 0.16, fov: 44, box: [0.05, 0.08, 0.84, 0.79] }), b: fit([...mB(), ...plateB], { az: PI + 0.08, el: 0.08, fov: 38, box: [0.02, 0.05, 0.85, 0.79] }), k: 0.45 },
     // 2b low from the other side: one finger up
@@ -178,7 +178,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
     // 2c he flies the toy plane over the battleship
     { f: K.c2, a: fit([...mB(), ...ship2c], { az: PI - 0.12, el: 0.24, fov: 50, box: [0.04, 0.06, 0.82, 0.79] }), b: fit([...mB(), ...ship2c], { az: PI + 0.2, el: 0.17, fov: 48, box: [0.03, 0.05, 0.83, 0.79] }), k: 0.35 },
     // 3a two admirals pound the table
-    { f: K.a3, a: fit([...aB(T_L), ...aB(T_R)], { az: -0.38, el: 0.16, fov: 50, box: [0.03, 0.08, 0.84, 0.5] }), b: fit([...aB(T_L), ...aB(T_R)], { az: -0.1, el: 0.1, fov: 46, box: [0.02, 0.07, 0.84, 0.52] }), k: 0.5 },
+    { f: K.a3, a: fit([...aB(T_L), ...aB(T_R)], { az: -0.3, el: 0.17, fov: 48, box: [0.07, 0.06, 0.82, 0.52] }), b: fit([...aB(T_L), ...aB(T_R)], { az: -0.14, el: 0.12, fov: 44, box: [0.06, 0.05, 0.82, 0.53] }), k: 0.5 },
     // 3b "A tiny plane?" between two fingers
     { f: K.b3, a: fit(aB(PINCH), { az: 0.3, el: 0.04, fov: 46, box: [0.04, 0.06, 0.66, 0.48] }), b: fit(aB(PINCH), { az: 0.12, el: 0.02, fov: 42, box: [0.03, 0.05, 0.7, 0.51] }), k: 0.5 },
     // 3c "Sinking a steel giant?" low along the ship's bow
@@ -188,7 +188,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
     // 3e he points at the deck: the tiny admiral stands there
     { f: K.e3, a: fit([...aB(BOSS), ...ship3e], { az: -0.42, el: 0.22, fov: 48, box: [0.03, 0.06, 0.85, 0.8] }), b: fit([...aB(BOSS), ...ship3e], { az: -0.2, el: 0.16, fov: 44, box: [0.02, 0.05, 0.85, 0.8] }), k: 0.5 },
     // 3f "while Mitchell bombed it": the chief dives the toy plane on the tiny admiral, everybody roars
-    { f: K.f3, a: fit([...aB(BOSS), ...aB(F_L), ...ship3f], { az: -0.22, el: 0.3, fov: 50, box: [0.02, 0.04, 0.85, 0.8] }), b: fit([...aB(BOSS), ...aB(F_L), ...ship3f], { az: 0.04, el: 0.25, fov: 47, box: [0.01, 0.04, 0.85, 0.8] }), k: 0.4 },
+    { f: K.f3, a: fit([...aB(BOSS), ...aB(F_L), ...ship3f], { az: -0.22, el: 0.3, fov: 50, box: [0.02, 0.04, 0.83, 0.8] }), b: fit([...aB(BOSS), ...aB(F_L), ...ship3f], { az: 0.04, el: 0.25, fov: 47, box: [0.01, 0.04, 0.82, 0.8] }), k: 0.4 },
   ];
   const camAt = shotCam(shots, END);
 

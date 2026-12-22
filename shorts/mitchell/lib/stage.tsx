@@ -150,7 +150,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
   const R_gs = () => ref.current.gs;
   const rc = new THREE.Raycaster();
   /** what may hide a face: every static mesh, plus hats (not faces, overlays, limbs or tears) */
-  const blockers = (G: THREE.Object3D) => { const out: THREE.Object3D[] = []; scene.traverse((m) => { const mm = m as THREE.Mesh; if (!mm.isMesh || !mm.visible) return;
+  const blockers = (G: THREE.Object3D) => { const out: THREE.Object3D[] = []; scene.traverseVisible((m) => { const mm = m as THREE.Mesh; if (!mm.isMesh) return;
       if (isUnder(mm, G)) return; const mt = mm.material as THREE.Material; if (mt && (mt.transparent || (mt as THREE.MeshBasicMaterial).opacity < 1) && !mm.userData.solid) return; out.push(mm); }); return out; };
   useEffect(() => {
     let alive = true;
