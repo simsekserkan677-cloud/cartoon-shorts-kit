@@ -128,3 +128,11 @@ Whole film: nothing held in a hand may float. Voice timing unchanged. Show: 3 cl
 - Restore point: git commit db542dd (local tag `mitchell-approved`). Nothing else may change: no scene, character, camera, light, caption or timing.
 - 3f (f528-567, "Mitchell bombed it."): nobody holds the toy aeroplane; it hangs over the ship on one thin cord from the middle of the upper wing, straight up and out of the frame. `hang` in `places/boardroom.ts` keeps the cord exactly between the two faces in every frame; it sways a little.
 - Final render: native 1080x1920, antialiased, high bit rate; no shimmer, no flicker, nothing popping. Afterwards: one frame per scene taken from the video itself, compared with the approved stills; send the video, those frames and its length.
+
+### User note: cord scene approved, FINAL RENDER AT THE HIGHEST QUALITY
+- **Every scene is approved. The content of the scenes must not change any more.**
+- Every frame drawn at 2160x3840 (PNG, no JPEG step), Lanczos down to 1080x1920: `tools/render4k.mjs` (resumable, QC of every frame in `qc.log`).
+- Encode: `tools/encode.sh`: H.264 High, CRF 14, preset slow, yuv420p, bt709, 30 fps; AAC 320k 48 kHz.
+- Check of the finished frames: `tools/check_frames.py` (missing, black, frozen, one-frame flashes).
+- Afterwards: one full-size frame per scene from the video itself, compared with the approved frames.
+- Left as they are because the scenes are approved (small): fast first frames after a cut (f568-570, 654-657, 1142-1145, 1156-1157), the shouting admiral's hand touches the left edge (f924-933). The four ZFIGHT lines (f310, 1047, 1441, 1667) are harmless: nothing shows in the picture.

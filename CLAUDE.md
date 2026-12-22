@@ -17,7 +17,11 @@ They apply to every new short unless the user says otherwise. When a later user 
   - Never commit voice/source audio the user did not ask to commit.
 
 ## 1. Format and audio
-- 1080×1920, 30 fps, exact length of the voiceover (Goddard: 61.000 s = 1830 frames). Final encode: H.264 CRF 18, yuv420p, AAC 192k 48 kHz, `+faststart`.
+- 1080×1920, 30 fps, exact length of the voiceover (Goddard: 61.000 s = 1830 frames). 
+- **Final render, highest quality** (user's rule since the Mitchell short; time does not matter): every frame drawn at 2160×3840 as PNG, Lanczos down to 1080×1920, never an upscale, never a JPEG step, never draft settings. H.264 High, CRF 14, preset slow, yuv420p, bt709; AAC 320k 48 kHz, `+faststart`.
+  - `shorts/mitchell/tools/render4k.mjs` (resumable, ~7 s per frame), `check_frames.py`, `encode.sh`.
+  - Never render the whole video before the user has approved the frames.
+  - Afterwards take one full-size frame per scene out of the MP4 itself, compare it with the approved frames, and report resolution, frame rate, bit rate and length.
 - **Narration:**
   - The user's file, untouched except a tempo change to hit the exact length (`atempo`).
   - Word times come from faster-whisper (`words_en.json`), and every cut is looked up from them (`timing.ts`: `wf(i)` = the frame where word i starts).
@@ -61,6 +65,13 @@ They apply to every new short unless the user says otherwise. When a later user 
   - He ages with grey hair and a grey moustache; he gestures and is never static.
   - The hero fills **at least 1/3 of the frame height** (`HERO_SIZE`).
 - **Props in hands sit in the hand.** A pointer's butt is in the fist, never floating.
+- **From the Mitchell short:**
+  - Nothing held may float. Either fingers grip it (`shorts/mitchell/lib/grip.ts`: the fingers belong to the thing, the palm comes from its points) or a plain round hand is fixed to a point of it. On a held newspaper the user prefers the plain round hand.
+  - No single raised finger and no thumbs-up.
+  - The hero's eyes are always open; a confident slight smile, but serious or sad where the story is.
+  - Hair fits the head exactly (no gap, no bulge, no slip), sideburns level, and it moves with the head.
+  - The same kind of person (all admirals) has the same clean white moustache.
+  - Standing: both feet on the ground, legs of one length. Seated: hips on the cushion, legs over the front edge, shoes flat on the floor. No limb inside a table, chair or floor.
 
 ## 5. THE face rule (most important)
 - **Every character's face is always fully visible.** Eyes, brows, mouth and tears are never covered by a hat, the frame edge, the caption, the angle or another object.
@@ -86,6 +97,8 @@ They apply to every new short unless the user says otherwise. When a later user 
 
 ## 7. Sets and props
 - **Sets:** near-realistic, bright, detailed 3D (PBR textures, HDRI light, soft shadows, depth). **Never empty:** dress every set fully and keep it alive (smoke, motes, moving props).
+- **The bottom of the frame is never bare floor or grass:** bring the camera closer or aim higher.
+- **Aeroplanes, ships and cockpits are realistic and true to the year,** whole in the frame, big enough to read, never into each other.
 - **All on-screen text is English:** papers, signs, boards, labels, TV graphics.
 - **Real organisations:** do not imitate them. Use generic mastheads such as "The Times" in place of a real paper's name.
 - **History:**
