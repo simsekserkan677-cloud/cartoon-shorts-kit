@@ -1,0 +1,55 @@
+# PLAN — Billy Mitchell YouTube Short (master instructions)
+
+**Read this file first at every step.** It holds every instruction the user gave (originally in Turkish). Later notes win. General rules: `/CLAUDE.md`.
+Code: `shorts/mitchell/`. Shared helpers come from `shorts/goddard/lib` (untouched).
+
+## 1. Brief
+- 1080×1920, 30 fps, **exactly 61 s** (1830 frames). Better quality than the Goddard short; every scene goes through the automatic checks.
+- Story: in 1921 Billy Mitchell says aeroplanes can sink battleships; the admirals laugh. His bombers sink a captured German battleship, yet he is court-martialled and found guilty. In 1941 Pearl Harbor proves him right, and the B-25 bomber is named after him. Twist ending.
+- Audio: the user's MP3 (59.17 s) with `atempo=0.97` → 61.000 s. Only the narration + light music (half the voice level). **No character voices, no sound effects.**
+- Captions word by word, in sync (`words_en.json`: faster-whisper times, the user's own spelling).
+
+## 2. The user's most important rules
+1. **NO SCENE IS EVER EMPTY.** At least one character is visible in EVERY frame, in aeroplane and ship shots too (pilot, captain, watching crowd). QC: `CHAR_VISIBLE`.
+2. **Faces whole and readable in every frame:** no hat, frame edge, caption or object covers a face. QC: `FACE_*`, `HAT_IN_FRAME`.
+3. **The camera is never still** (QC `CAM_STATIC`); at least 3 different angles in every scene; characters fill the frame.
+4. **The first 25 s are very fast and eye-catching:** the picture changes every 2–3 s or faster.
+5. All on-screen text is English.
+
+## 3. Characters
+- **Billy Mitchell:** Army general, khaki uniform, pilot wings on the chest, slicked-back dark hair, NO moustache, a confident look. The same in every scene (scene 11: aged, civilian clothes).
+- **Admirals:** navy-blue uniform, white cap with a gold band, white moustaches. Laughing scenes: blue tears.
+- **Pilots:** leather jacket, flying goggles.
+
+## 4. Scenes (cuts in `timing.ts`)
+| # | Scene |
+|---|---|
+| 1 | Navy meeting room: Mitchell puts a toy plane on the table; the admirals roar with laughter, tears flying |
+| 2 | Close on Mitchell: serious, determined |
+| 3 | An admiral, laughing, points at a battleship's deck ("I'll stand on the deck"); the others slap the table |
+| 4 | Mitchell says "fine": a challenging look at the admirals |
+| 5 | Ocean: a huge grey German battleship; admirals watch from the pier, arms folded |
+| 6 | Pilots run to the planes; Mitchell in the cockpit puts on his goggles |
+| 7 | Bombers over the ship; Mitchell looks down from the cockpit; water spouts below |
+| 8 | The ship sinks; on the watching ship the admirals' smiles are frozen, mouths open |
+| 9 | Angry admirals pound the table, shouting "unfair" |
+| 10 | Courtroom: Mitchell standing, stern judges opposite, the gavel falls; Mitchell's head stays high |
+| 11 | Mitchell aged, in civilian clothes, looks at planes through the window (1936) |
+| 12 | 1941, Pearl Harbor morning: ships in the harbour, planes in the sky, astonished sailors looking up from the quay. NO violence and NO wounded: only smoke and astonished faces |
+| 13 | Finale: smiling pilots beside a B-25 with "MITCHELL" on the fuselage. At the side the once-laughing admirals, aged, ashamed and astonished; one covers his face with his cap (the only allowed covered face) |
+
+## 5. Workflow
+- **GATE: show the frames of scenes 1–3 first and WAIT for the user's approval.** Only then build 4–13.
+- At the end: give the MP4 to the user and push the changes (**never the video**, and not the voice files).
+
+## 6. Shot list, scenes 1–3 (one meeting-room set, `places/boardroom.ts`)
+- 1a "In 1921," Mitchell plants the toy biplane on the table, low camera · 1b "the US Navy laughed" admirals stare, then burst out laughing on *laughed* · 1c "at one Army general." Mitchell stone-faced between two laughing admirals
+- 2a "His name was Billy Mitchell." push-in on his face, name plate · 2b "And his crazy claim?" raised finger, other side · 2c "Airplanes could sink battleships." he flies the toy plane over the battleship model
+- 3a "The admirals laughed." two admirals slap the table · 3b "A tiny plane?" an admiral holds the toy plane between two fingers · 3c "Sinking a steel giant?" another behind the big ship model · 3d/3e "One Navy leader even offered to stand on the deck" the chief admiral points at the model's deck and puts a tiny admiral figure on it · 3f "while Mitchell bombed it." everybody laughs, the toy plane circles
+
+## 7. Status
+- [x] Voice 61.000 s, 154 words timed.
+- [x] Scenes 1–3 built; sampled stills PASS.
+- [ ] Scenes 1–3: dense QC (every 3rd frame) all PASS, then shown to the user. STOP there until approved.
+
+## 8. Small-flaw backlog

@@ -9,3 +9,7 @@ logs/
 
 # rendered videos are never committed (too large; see CLAUDE.md)
 shorts/**/*.mp4
+
+# the Mitchell narration stays local (voice audio is committed only when the user asks)
+shorts/mitchell/voice_*.wav
+shorts/mitchell/voice_*.mp3

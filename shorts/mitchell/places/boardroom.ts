@@ -1,0 +1,224 @@
+// SCENES 1–3 · THE NAVY'S MEETING ROOM, 1921: walnut panelling, tall daylight windows, a long rosewood table with a battleship model,
+// oil paintings of warships, flags, charts, a chandelier, a raised step at the back. Mitchell stands on the near side (+z) facing the
+// admirals; the admirals sit at the far side (−z) or stand on the step. Characters never talk. All text in frame is English.
+import * as THREE from "three";
+import { model, pbr, hdr, place, sizeOf } from "../../goddard/lib/assets";
+import { daylightWindow, lightShaft, mesh, motes, paperStack, rbox, room, smoke, std } from "../../goddard/lib/set";
+import { signMesh } from "../../goddard/lib/paper";
+import { D_SCALE, keyLight, setEnv, type Actor, type Place } from "../lib/stage";
+import { ADMIRALS, CHIEF, F, MITCHELL, laughing, seated, stance, type Extras, type Member } from "../lib/chars";
+import { fit, headBalls, headOf, shotCam, shotIndex, type Ball, type Shot } from "../lib/shot";
+import { battleship, shipDeck } from "../lib/ship";
+import { tinyAdmiral, toyBiplane } from "../lib/planes";
+import { docTex, framed, namePlate, navyFlagTex, poleFlag, rugTex, seaChart, seaPainting, usFlagTex } from "../lib/art";
+import { local, type Face, type Pose3, type V3 } from "../../../kit/character/skeleton";
+import { SCENES, wf } from "../timing";
+
+const [HANDLEBAR, MUTTON, CHEVRON, WALRUS] = ADMIRALS;
+const TH = 0.68, SEAT = 0.42, STEP = 0.26, PI = Math.PI, SK = 1.32 / 167;   // table, seat, step heights (m); ship model scale
+const toD = (x: number) => x / D_SCALE, D3 = (p: V3): V3 => [toD(p[0]), toD(p[1]), toD(p[2])];
+const sm = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
+const mixV = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+/** first frame of every shot (each cut 2–3 f before its word) */
+const K = { a1: 0, b1: wf(2) - 2, b2: wf(5) - 2, c1: wf(7) - 3, a2: SCENES.s02[0], b2x: wf(15) - 2, c2: wf(19) - 2, a3: SCENES.s03[0], b3: wf(26) - 2, c3: wf(29) - 2, d3: wf(33) - 2, e3: wf(38) - 2, f3: wf(43) - 2 };
+
+export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): Promise<Place> => {
+  const END = SCENES.s03[1], root = new THREE.Group(); scene.add(root); scene.background = new THREE.Color("#2b2622");
+  const W = 11, Dp = 10, H = 4.4;
+  const [floor, wall, panel, ceil, table, leather, env] = await Promise.all([pbr("herringbone_parquet", { rep: 1.6, w: W, h: Dp, rough: 0.7 }), pbr("painted_plaster_wall", { rep: 2.5, w: 10, h: 4.4, tint: "#DCEFEE" }), pbr("american_walnut_veneer", { rep: 1.4, w: 10, h: 1.2, tint: "#E0B088", rough: 0.6 }),
+    pbr("plastered_wall_04", { rep: 3, w: W, h: Dp, tint: "#F6F0E2" }), pbr("american_walnut_veneer", { rep: 1.0, w: 1, h: 1, rough: 0.5, tint: "#E8A878" }), pbr("velour_velvet", { rep: 0.5, w: 0.5, h: 0.5, tint: "#3C5C9C" }), hdr("brown_photostudio_01_1k")]); void leather;
+  setEnv(scene, gl, env, { intensity: 0.75 }); gl.toneMappingExposure = 1.2;
+  root.add(room({ w: W, d: Dp, h: H, floor, wall, wainscot: panel, wainH: 1.25, ceil }));
+  const wal = std("#7A4A2B", 0.45), walD = std("#54301B", 0.5), brass = std("#D9A93F", 0.28, 0.85), cream = std("#F3EBD8", 0.7);
+  // raised panels on the wainscot, pilasters, crown moulding, coffered ceiling
+  const wallAt = (side: "back" | "front" | "left" | "right", u: number, y: number, off: number): [V3, number] => side === "back" ? [[u, y, -Dp / 2 + off], 0] : side === "front" ? [[-u, y, Dp / 2 - off], PI] : side === "left" ? [[-W / 2 + off, y, -u], PI / 2] : [[W / 2 - off, y, u], -PI / 2];
+  for (const side of ["back", "front", "left", "right"] as const) { const len = side === "back" || side === "front" ? W : Dp, n = Math.floor(len / 1.1);
+    for (let i = 0; i < n; i++) { const u = -len / 2 + (len * (i + 0.5)) / n, [p, r] = wallAt(side, u, 0.68, 0.055); mesh(rbox(len / n - 0.22, 0.78, 0.03, 0.012), wal, p, root, [0, r, 0]); const [p2] = wallAt(side, u, 0.68, 0.066); mesh(rbox(len / n - 0.4, 0.58, 0.03, 0.012), panel, p2, root, [0, r, 0]); }
+    const [c, r] = wallAt(side, 0, H - 0.1, 0.07); mesh(new THREE.BoxGeometry(len - 0.3, 0.2, 0.14), cream, c, root, [0, r, 0]); const [c2] = wallAt(side, 0, H - 0.26, 0.04); mesh(new THREE.BoxGeometry(len - 0.3, 0.06, 0.08), brass, c2, root, [0, r, 0]); }
+  for (let i = -2; i <= 2; i++) { mesh(new THREE.BoxGeometry(0.2, 0.16, Dp - 0.4), cream, [i * 2.2, H - 0.08, 0], root); mesh(new THREE.BoxGeometry(W - 0.4, 0.14, 0.2), cream, [0, H - 0.072, i * 2], root); }
+
+  // ---------------- light: sun through the tall left windows, chandelier, cool sky fill ----------------
+  const KL = keyLight(scene, { dir: [-0.62, 0.66, 0.36], color: "#FFE9C4", intensity: 3.1, size: 5.5, mapSize: 4096 }); KL.aim([0, 0.8, -0.2]);
+  scene.add(new THREE.HemisphereLight("#EAF2FF", "#A57C58", 1.25));
+  for (const z of [-2.9, 0, 2.9]) { const w = daylightWindow(1.35, 2.55, { panes: [2, 4], glow: 1.5, frame: "#F3EBD8", sky: "#CFE8FF" }); w.position.set(-W / 2 + 0.03, 2.7, z); w.rotation.y = PI / 2; root.add(w);
+    const s = lightShaft(1.35, 2.5, 3.6, "#FFE4B0", 0.075); s.position.set(-W / 2 + 0.35, 3.2, z); s.rotation.z = -0.85; root.add(s);
+    // velvet drapes gathered at the sides with gold ties, a pelmet above
+    for (const sg of [-1, 1]) { const g = new THREE.PlaneGeometry(0.46, 2.95, 40, 24), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) / 0.46, v = p.getY(i) / 2.95, tie = 1 - 0.45 * Math.exp(-((v + 0.12) ** 2) / 0.02); p.setX(i, (u * tie + sg * (1 - tie) * 0.45) * 0.46); p.setZ(i, 0.05 * Math.sin(u * 32) * (0.6 + 0.4 * tie)); } g.computeVertexNormals();
+      mesh(g, std("#8E2B34", 0.85, 0, { side: THREE.DoubleSide }), [-W / 2 + 0.2, 2.62, z + sg * 0.83], root, [0, PI / 2, 0]); const t = mesh(new THREE.TorusGeometry(0.1, 0.018, 8, 20), brass, [-W / 2 + 0.2, 2.27, z + sg * 0.93], root, [PI / 2, 0, 0]); t.scale.set(1, 1, 1); }
+    mesh(rbox(0.2, 0.26, 2.2, 0.03), walD, [-W / 2 + 0.17, 4.05, z], root); mesh(rbox(0.21, 0.04, 2.24, 0.01), brass, [-W / 2 + 0.172, 3.92, z], root); }
+  const ch = await model("Chandelier_01"), chs = sizeOf(ch), chw = new THREE.Group(); ch.position.set(0, 0, 0); chw.add(ch); chw.scale.setScalar(1.15 / Math.max(chs.x, chs.z)); { const bb = new THREE.Box3().setFromObject(chw), c = bb.getCenter(new THREE.Vector3()); chw.position.set(-c.x, H - 0.12 - bb.max.y, -c.z - 0.3); } root.add(chw); chw.traverse((o) => { o.castShadow = false; });
+  const CL = new THREE.PointLight("#FFD39A", 7, 9, 1.5); CL.position.set(0, 3.0, -0.3); root.add(CL);
+  const fill = new THREE.PointLight("#FFE2BC", 4, 9, 1.5); fill.position.set(2.8, 2.6, 1.4); root.add(fill);
+
+  // ---------------- the rug, the step, the table and its things ----------------
+  const rug = mesh(new THREE.BoxGeometry(6.6, 0.014, 4.4), new THREE.MeshStandardMaterial({ map: rugTex(), roughness: 0.95 }), [0, 0.007, 0.35], root); rug.castShadow = false;
+  mesh(new THREE.BoxGeometry(W - 0.12, STEP, Dp / 2 - 1.62), wal, [0, STEP / 2, -(Dp / 2 + 1.62) / 2 + 0.03], root); { const run = mesh(new THREE.BoxGeometry(W - 0.4, 0.012, Dp / 2 - 1.9), std("#2B4474", 0.95), [0, STEP + 0.006, -(Dp / 2 + 1.7) / 2], root); run.castShadow = false; mesh(new THREE.BoxGeometry(W - 0.14, 0.035, 0.03), brass, [0, STEP - 0.0145, -1.592], root); }
+  const tableG = new THREE.Group(); root.add(tableG);   // deeper towards the lens in the shots of the admirals, so no bare floor shows in front of them
+  { const L = 4.2, B = 1.24, s = new THREE.Shape(), r = 0.32; s.moveTo(-L / 2 + r, -B / 2); s.lineTo(L / 2 - r, -B / 2); s.quadraticCurveTo(L / 2, -B / 2, L / 2, -B / 2 + r); s.lineTo(L / 2, B / 2 - r); s.quadraticCurveTo(L / 2, B / 2, L / 2 - r, B / 2); s.lineTo(-L / 2 + r, B / 2); s.quadraticCurveTo(-L / 2, B / 2, -L / 2, B / 2 - r); s.lineTo(-L / 2, -B / 2 + r); s.quadraticCurveTo(-L / 2, -B / 2, -L / 2 + r, -B / 2);
+    const g = new THREE.ExtrudeGeometry(s, { depth: 0.035, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.01, bevelSegments: 4, curveSegments: 16 }); g.rotateX(-PI / 2); g.translate(0, TH - 0.045, 0); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.5, uv.getY(i) * 0.8); mesh(g, table, [0, 0, 0], tableG).name = "table";
+    const a = mesh(rbox(L - 0.3, 0.09, B - 0.22, 0.03), walD, [0, TH - 0.1, 0], tableG); a.name = "apron"; mesh(new THREE.BoxGeometry(L - 0.29, 0.012, B - 0.21), brass, [0, TH - 0.125, 0], tableG);
+    for (const x of [-1.35, 1.35]) { mesh(rbox(0.34, TH - 0.2, 0.3, 0.05), walD, [x, (TH - 0.2) / 2 + 0.07, 0], root); mesh(rbox(0.5, 0.09, 0.95, 0.03), wal, [x, 0.06, 0], root); for (const sg of [-1, 1]) mesh(new THREE.SphereGeometry(0.05, 18, 12), brass, [x, 0.06, sg * 0.5], root); } }
+  const top = TH + 0.002;
+  const paper = (tex: THREE.Texture, w: number, h: number, at: [number, number], ry: number, lift = 0) => { const e = std("#EFE9D8", 0.9), m = mesh(new THREE.BoxGeometry(w, 0.0025, h), [e, e, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }), e, e, e] as unknown as THREE.Material, [at[0], top + 0.0035 + lift, at[1]], root, [0, ry, 0]); m.castShadow = false; m.name = "paper"; return m; };
+  const doc1 = docTex("NAVY DEPARTMENT", "FLEET REPORT", 3), doc2 = docTex("NAVY DEPARTMENT", "CONFIDENTIAL", 5, "SECRET"), doc3 = docTex("OFFICE OF THE ADMIRAL", "BATTLESHIP BUDGET 1921", 8);
+  paper(doc1, 0.2, 0.28, [-0.78, -0.34], 0.12); paper(doc3, 0.2, 0.28, [0.8, -0.36], -0.1); paper(doc2, 0.2, 0.28, [-1.05, 0.34], PI + 0.2); paper(doc1, 0.2, 0.28, [1.02, 0.36], PI - 0.15); paper(seaChart("NORTH ATLANTIC"), 0.62, 0.4, [-1.5, 0.02], 0.35); paper(doc2, 0.2, 0.28, [1.5, -0.1], -0.6);
+  const props = async (id: string, at: V3, ry = 0, s = 1) => { const m = await model(id); return place(root, m, at, ry, s); };
+  await props("seadogs_compass", [-1.28, top + 0.008, 0.2], 0.5); await props("vintage_binocular", [1.32, top + 0.055, 0.22], 0.9); await props("stationery_supplies", [1.02, top + 0.042, -0.42], 0.4);
+  { const st = paperStack(10, 0.3, 0.22, new THREE.MeshStandardMaterial({ map: doc3, roughness: 0.9 }), std("#E8E0CC", 0.9), 4); st.position.set(1.72, top, 0.2); root.add(st); }
+  // water carafes and glasses, an inkstand, an ashtray with a cigar
+  const glassM = new THREE.MeshPhysicalMaterial({ color: "#E6F4FA", roughness: 0.05, transparent: true, opacity: 0.35, metalness: 0.1 }), water = new THREE.MeshPhysicalMaterial({ color: "#BFE3F2", roughness: 0.05, transparent: true, opacity: 0.5 });
+  for (const [x, z] of [[-1.72, -0.28], [1.6, -0.38]]) { mesh(new THREE.LatheGeometry([[0, 0], [0.055, 0], [0.07, 0.05], [0.06, 0.11], [0.025, 0.16], [0.03, 0.21]].map(([a, b]) => new THREE.Vector2(a, b)), 28), glassM, [x, top, z], root); mesh(new THREE.CylinderGeometry(0.06, 0.055, 0.085, 24), water, [x, top + 0.05, z], root); for (const k of [-1, 1]) { mesh(new THREE.CylinderGeometry(0.03, 0.026, 0.085, 20, 1, true), glassM, [x + k * 0.12, top + 0.043, z + 0.05], root); mesh(new THREE.CylinderGeometry(0.0265, 0.0255, 0.045, 20), water, [x + k * 0.12, top + 0.026, z + 0.05], root); } }
+  mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.03, 28), brass, [-0.98, top + 0.015, -0.42], root); mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.11, 12), std("#5A3A22", 0.7), [-0.95, top + 0.038, -0.42], root, [0, 0.5, PI / 2 - 0.12]); const smk = smoke(8); smk.g.position.set(-0.9, top + 0.05, -0.44); root.add(smk.g);
+  // foreground dressing: set A lies towards a camera on Mitchell's side, set B towards a camera on the admirals' side
+  const fgA = new THREE.Group(), fgB = new THREE.Group(); root.add(fgA, fgB);
+  for (const [G, sg] of [[fgA, 1], [fgB, -1]] as const) { const z0 = sg > 0 ? 0.62 : -0.2, put = async (id: string, x: number, y: number, z: number, r: number, s = 1) => place(G, await model(id), [x, top + y, z0 + sg * z], r, s), pp = (tex: THREE.Texture, x: number, z: number, r: number, w = 0.2, h = 0.28, lift = 0) => { const m = paper(tex, w, h, [x, z0 + sg * z], (sg > 0 ? 0 : PI) + r, lift); G.add(m); };
+    pp(seaChart("NORTH ATLANTIC"), 0.02, 0.14, -0.12, 0.66, 0.42); pp(doc1, -0.48, 0.22, 0.3); pp(doc2, 0.5, 0.2, -0.35, 0.2, 0.28); pp(doc3, -0.3, 0.42, -0.1, 0.2, 0.28, 0.004);
+    await put("seadogs_compass", 0.2, 0.008, 0.16, 0.4, 1.5); await put("vintage_binocular", -0.62, 0.055, 0.04, 0.9); await put("tea_set_01", 0.66, 0.0, 0.0, 0.4, 0.9);
+    for (const [x, z, r] of [[-0.12, 0.22, 0.5], [0.36, 0.34, -0.9]]) { const p = new THREE.Group(); mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.17, 8), std(x < 0 ? "#D23B30" : "#F2C64B", 0.4), [0, 0, 0], p, [0, 0, PI / 2]); mesh(new THREE.ConeGeometry(0.0045, 0.018, 8), std("#EBC79A", 0.7), [0.094, 0, 0], p, [0, 0, -PI / 2]); p.position.set(x, top + 0.0165, z0 + sg * z); p.rotation.y = r; G.add(p); } }
+  // name plates: Mitchell's faces the admirals, theirs face him
+  const mp = namePlate("GEN. BILLY MITCHELL", 0.42, 0.075); mp.position.set(0, top, 0.33); mp.rotation.y = PI; root.add(mp);
+  mp.scale.setScalar(1.15);
+  const plates = [namePlate("ADMIRAL", 0.24, 0.055), namePlate("ADMIRAL", 0.24, 0.055)]; plates.forEach((p, i) => { p.position.set(i ? 0.4 : -0.4, top, -0.24); root.add(p); });
+  // chairs: green leather at the far side, two on the near side pushed away from Mitchell
+  const chairXs = [-1.2, -0.38, 0.38, 1.2], chairs: THREE.Object3D[] = []; for (const x of chairXs) { const c = await model("GreenChair_01"); const s = SEAT / 0.47; place(root, c, [x, 0, -1.06], 0, s); chairs.push(c); }
+  const near: THREE.Object3D[] = []; for (const x of [-1.5, 1.5]) { const c = await model("GreenChair_01"); near.push(c); place(root, c, [x, 0, 1.15], PI + (x > 0 ? 0.35 : -0.3), 0.9); }
+
+  // ---------------- the battleship model on its stand, the toy plane, the tiny admiral ----------------
+  const shipG = new THREE.Group(); root.add(shipG); { const s = battleship({ hull: "#7F8D9B", upper: "#B4C0CB", boot: "#A5342C", rails: true }); s.scale.setScalar(SK); s.position.y = 0.118; shipG.add(s); s.traverse((m) => { m.userData.zTol = 0.0003; });
+    mesh(rbox(1.16, 0.036, 0.22, 0.012), std("#5A2F1B", 0.3), [0, 0.018, 0], shipG); mesh(rbox(1.18, 0.008, 0.235, 0.003), brass, [0, 0.0045, 0], shipG); for (const x of [-0.38, 0.38]) mesh(rbox(0.05, 0.05, 0.12, 0.01), brass, [x, 0.052, 0], shipG);
+    for (const s2 of [1, -1]) { const p = signMesh("BATTLESHIP", 0.26, 0.024, { bg: "#E9C766", fg: "#2A1C0C" }); p.position.set(0, 0.0195, s2 * 0.1125); p.rotation.y = s2 > 0 ? 0 : PI; shipG.add(p); } }
+  const toy = toyBiplane(); toy.g.scale.setScalar(1.05); root.add(toy.g); const tiny = tinyAdmiral(); tiny.scale.setScalar(1.35); root.add(tiny);
+  for (const o of [toy.g, tiny]) o.traverse((m) => { m.userData.noClear = true; });
+  /** a point on the model's deck (ship metres along the keel / across) in the world */
+  const onDeck = (sx: number, sz = 0): V3 => { shipG.updateMatrixWorld(true); const v = new THREE.Vector3(sx * SK, 0.118 + shipDeck(sx) * SK, sz * SK).applyMatrix4(shipG.matrixWorld); return [v.x, v.y, v.z]; };
+
+  // ---------------- the walls ----------------
+  const paint1 = framed(seaPainting(1), 2.5, 1.5, 0.13); paint1.position.set(0, 2.55, -Dp / 2 + 0.03); root.add(paint1);
+  const sgn = signMesh("NAVY DEPARTMENT", 2.3, 0.26, { bg: "#1F3563", fg: "#FFDF8A", border: "#D9A93F", font: "Playfair" }); sgn.position.set(0, 3.68, -Dp / 2 + 0.05); root.add(sgn);
+  for (const [x, t] of [[-1.85, usFlagTex()], [1.62, navyFlagTex()]] as const) { const fl = poleFlag(t, 2.6); fl.position.set(x, STEP, -Dp / 2 + 0.42); root.add(fl); }
+  /** books on every board of a shelf: the boards are found by a ray dropped through the model */
+  const fillShelf = async (b: THREE.Object3D, ry: number) => { b.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(b), cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2, ray = new THREE.Raycaster(new THREE.Vector3(cx, bb.max.y + 0.1, cz), new THREE.Vector3(0, -1, 0)), ys: number[] = [];
+    for (const h of ray.intersectObject(b, true)) if (h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.8 && !ys.some((y) => Math.abs(y - h.point.y) < 0.15)) ys.push(h.point.y);
+    for (const [n, y] of ys.entries()) for (const k of [0, 1]) { const e = await model("book_encyclopedia_set_01"); place(root, e, [cx - 0.24 + k * 0.48 + (n % 2) * 0.03, y + 0.002, cz], ry); } };
+  for (const x of [-3.0, 3.0]) { const b = await model("wooden_bookshelf_worn"); place(root, b, [x, STEP, -Dp / 2 + 0.36]); await fillShelf(b, 0); }
+  const paint2 = framed(seaPainting(2), 1.2, 0.78, 0.09); paint2.position.set(-4.4, 2.55, -Dp / 2 + 0.03); root.add(paint2); const paint3 = framed(seaPainting(3), 1.2, 0.78, 0.09); paint3.position.set(4.4, 2.55, -Dp / 2 + 0.03); root.add(paint3);
+  for (const x of [-1.62, 1.62]) { const [bx, bz] = [x * 1.12, -Dp / 2 + 0.12]; mesh(rbox(0.09, 0.24, 0.05, 0.02), brass, [bx, 3.0, bz - 0.04], root); mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.13, 12), cream, [bx, 3.18, bz + 0.05], root); const b = mesh(new THREE.SphereGeometry(0.03, 14, 10), new THREE.MeshBasicMaterial({ color: "#FFE9B0", toneMapped: false }), [bx, 3.27, bz + 0.05], root); b.castShadow = false; b.scale.set(0.7, 1.3, 0.7); }
+  // right wall: the big chart, a fireplace with a clock, the grandfather clock, a cabinet
+  const chart = framed(seaChart("ATLANTIC OCEAN"), 2.1, 1.35, 0.09, 0.35); chart.position.set(W / 2 - 0.03, 2.6, -2.5); chart.rotation.y = -PI / 2; root.add(chart);
+  const marble = std("#EDE7DC", 0.35); for (const z of [0.25, 1.75]) mesh(rbox(0.3, 1.2, 0.26, 0.02), marble, [W / 2 - 0.25, 0.6, z], root); mesh(rbox(0.3, 0.3, 1.75, 0.02), marble, [W / 2 - 0.25, 1.32, 1], root); mesh(rbox(0.42, 0.07, 1.98, 0.02), marble, [W / 2 - 0.26, 1.51, 1], root); mesh(new THREE.BoxGeometry(0.06, 1.18, 1.24), std("#1B1614", 0.95), [W / 2 - 0.13, 0.59, 1], root);
+  { const fire = new THREE.PointLight("#FF8A3C", 3.2, 3.4, 1.6); fire.position.set(W / 2 - 0.45, 0.4, 1); root.add(fire); for (const [dy, dz, r] of [[0.1, -0.16, 0.2], [0.1, 0.15, -0.2], [0.2, 0, 0.1]]) mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.6, 12), std("#4A2C18", 0.9, 0, { emissive: "#FF5A1E", emissiveIntensity: 0.7 }), [W / 2 - 0.3, dy, 1 + dz], root, [PI / 2, 0, r]); }
+  { const mc = await model("mantel_clock_01"); place(root, mc, [W / 2 - 0.28, 1.6, 1], -PI / 2, 1.3); for (const z of [0.35, 1.65]) { const c = await model("brass_candleholders"); place(root, c, [W / 2 - 0.28, 1.547, z], -PI / 2, 0.5); } const pf = framed(seaPainting(5), 1.35, 0.85, 0.09); pf.position.set(W / 2 - 0.03, 2.7, 1); pf.rotation.y = -PI / 2; root.add(pf); const gc = await model("vintage_grandfather_clock_01"); place(root, gc, [W / 2 - 0.3, 0.12, 2.9], -PI / 2); const bu = await model("marble_bust_01"); place(root, bu, [W / 2 - 0.45, 1.0, -0.72], -PI / 2, 1.1); mesh(rbox(0.4, 0.98, 0.4, 0.03), walD, [W / 2 - 0.45, 0.49, -0.72], root); }
+  // front wall (behind Mitchell): double doors, bookcases, paintings, armchairs, plants
+  { const z = Dp / 2; mesh(rbox(1.9, 2.75, 0.1, 0.02), walD, [0, 1.375, z - 0.075], root); for (const s of [-1, 1]) { mesh(rbox(0.8, 2.5, 0.06, 0.015), panel, [s * 0.415, 1.27, z - 0.14], root); for (const y of [0.62, 1.82]) { mesh(rbox(0.58, y < 1 ? 0.8 : 1.1, 0.03, 0.012), wal, [s * 0.415, y, z - 0.172], root); mesh(rbox(0.44, y < 1 ? 0.66 : 0.96, 0.03, 0.012), panel, [s * 0.415, y, z - 0.182], root); } mesh(new THREE.SphereGeometry(0.035, 18, 12), brass, [s * 0.075, 1.18, z - 0.215], root); }
+    const s = signMesh("CONFERENCE ROOM", 1.5, 0.2, { bg: "#1F3563", fg: "#FFDF8A", border: "#D9A93F", font: "Playfair" }); s.position.set(0, 2.94, z - 0.05); s.rotation.y = PI; root.add(s);
+    for (const [x, sd] of [[-2.35, 4], [2.35, 7]] as const) { const p = framed(seaPainting(sd), 1.5, 0.95, 0.1); p.position.set(x, 2.45, z - 0.03); p.rotation.y = PI; root.add(p); const cb = await model("GothicCabinet_01"); void cb; const a = await model("ArmChair_01"); place(root, a, [x * 0.86, 0, z - 0.75], PI + (x > 0 ? 0.25 : -0.25), 1); const st = await model("side_table_01"); place(root, st, [x * 1.27, 0, z - 0.6], PI); const pl = await model("potted_plant_02"); place(root, pl, [x * 1.27, 0.61, z - 0.6], x, 0.7); }
+    for (const x of [-4.4, 4.4]) { const b = await model("wooden_bookshelf_worn"); place(root, b, [x, 0, z - 0.36], PI); await fillShelf(b, PI); } }
+  for (const [x, z] of [[-4.7, -1.45], [4.6, 3.9], [-4.7, 1.45]]) await props("potted_plant_01", [x, 0, z], x);
+  root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && (m.material as THREE.Material)?.transparent) m.castShadow = false; });
+  const dust = motes(120, [8, 3, 7], [0, 2, 0], 3); root.add(dust.pts);
+
+  // ---------------- characters ----------------
+  const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); root.add(chars);
+  const LAUGH: Extras = { grin: 1, tears: 1 };
+  const slap = (f: number, sd: number) => Math.abs(Math.sin(((f + sd * 5) * PI) / 7));
+  /** Mitchell on the near side; hands in metres (world), the body turned to the admirals */
+  const mitchell = (o: { x?: number; z?: number; turn?: number; handR?: V3; handL?: V3; face: Face; lean?: number; over?: Extras; tilt?: number; weight?: 1 | -1; f: number }): Actor => { const at: [number, number] = [toD(o.x ?? 0), toD(o.z ?? 0.98)], turn = o.turn ?? PI, hips: V3 = [at[0], 1.21, at[1]], br = 0.012 * Math.sin(o.f / 11);
+    const p = stance({ at, turn, weight: o.weight ?? 1, open: 0.05, lean: [Math.sin(turn) * (o.lean ?? 0) + br, Math.cos(turn) * (o.lean ?? 0)], handR: [0, 0, 0], handL: [0, 0, 0], handRAt: o.handR ? D3(o.handR) : local(hips, turn, 0.42, 0.18, 0.12), handLAt: o.handL ? D3(o.handL) : local(hips, turn, -0.42, 0.18, 0.12), face: o.face, head: { turn, tilt: o.tilt ?? 0.02 * Math.sin(o.f / 13) } });
+    return { m: MITCHELL, pose: p, over: { seed: 2, ...o.over } }; };
+  type Act = "slap" | "both" | "belly" | "point" | "rest" | "spread";
+  type Adm = { m: Member; x: number; z: number; sit?: boolean; step?: boolean; turn?: number; seed: number; act?: Act; amp?: number; handR?: V3; handL?: V3; pointR?: V3; pointL?: V3; face?: Face; over?: Extras; fold?: number; side?: number };
+  const admiral = (a: Adm, f: number): Actor => { const at: [number, number] = [toD(a.x), toD(a.z)], turn = a.turn ?? 0, fl = a.step ? toD(STEP) : 0, y = a.sit ? toD(SEAT) + 0.04 : fl + 1.21, hips: V3 = [at[0], y, at[1]], amp = a.amp ?? 1, act = a.act ?? "belly", L = (r: number, u: number, w: number) => local(hips, turn, r, u, w);
+    const tb = (r: number, fr: number, up: number): V3 => { const q = L(r, 0, fr); return [q[0], toD(TH) + 0.09 + up, q[2]]; }, bel = (r: number): V3 => { const q = L(r, 0.42 + 0.03 * Math.sin(f / 3 + a.seed), 0.5); return q; };
+    let hR: V3 = bel(0.18), hL: V3 = bel(-0.18), pR = a.pointR, pL = a.pointL;
+    if (act === "slap") hR = tb(0.36, 0.98, 0.6 * slap(f, a.seed) * amp); else if (act === "both") { hR = tb(0.36, 0.98, 0.6 * slap(f, a.seed) * amp); hL = tb(-0.36, 0.98, 0.6 * slap(f, a.seed + 0.5) * amp); }
+    else if (act === "rest") { hR = tb(0.26, 0.92, 0); hL = tb(-0.26, 0.92, 0); } else if (act === "spread") { hR = L(0.95, 0.95 + 0.06 * Math.sin(f / 4), 0.35); hL = L(-0.95, 0.95 + 0.06 * Math.sin(f / 4 + 1), 0.35); }
+    else if (act === "point" && a.pointR) { const s = L(0.28, 0.97, 0), t = D3(a.pointR), d = Math.hypot(t[0] - s[0], t[1] - s[1], t[2] - s[2]); hR = mixV(s, t, Math.min(0.95, 0.9 + 0.05 * Math.sin(f / 4)) / d); }
+    if (a.handR) hR = D3(a.handR); if (a.handL) hL = D3(a.handL); pR = a.pointR ? D3(a.pointR) : undefined; pL = a.pointL ? D3(a.pointL) : undefined;
+    const face = a.face ?? F.laugh, base: Pose3 = a.sit ? seated({ at, turn, seat: toD(SEAT), handR: hR, handL: hL, face, head: { turn, tilt: 0 }, lean: [0, 0] }) : stance({ at, turn, floor: fl, weight: a.seed % 2 ? 1 : -1, open: 0.08, handR: [0, 0, 0], handL: [0, 0, 0], handRAt: hR, handLAt: hL, face, head: { turn, tilt: 0 } });
+    const pose = amp > 0 ? laughing(base, f, { phase: a.seed * 3, amp, side: a.side ?? (a.seed % 2 ? 0.17 : -0.17), fold: a.fold ?? 0.1 }) : { ...base, head: { ...base.head, tilt: 0.03 * Math.sin(f / 9 + a.seed) } };
+    const hop = amp > 0 ? 0.03 * Math.abs(Math.sin(((f + a.seed * 3) * PI) / 6.5)) * amp : 0;
+    return { m: a.m, pose, over: { ...(face === F.laugh ? LAUGH : {}), hatHop: hop, seed: a.seed, pointR: pR, pointL: pL, ...a.over } }; };
+  /** resting head centre of an admiral / of Mitchell, for the camera solver */
+  const hA = (a: Adm, cam: V3 = [0, 1.6, 3]): V3 => { const y = (a.sit ? toD(SEAT) + 0.04 : (a.step ? toD(STEP) : 0) + 1.21), t = a.turn ?? 0; return headOf(seated({ at: [toD(a.x), toD(a.z)], turn: t, seat: y - 0.04, handR: [0, 0, 0], handL: [0, 0, 0], face: F.laugh, lean: [0, a.sit ? 0.06 : 0.06] }), cam); };
+  const hM = (x = 0, z = 0.98, lean = 0): V3 => headOf(seated({ at: [toD(x), toD(z)], turn: PI, seat: 1.17, handR: [0, 0, 0], handL: [0, 0, 0], face: F.firm, lean: [0, -lean] }), [0, 1.4, -2]);
+  const aB = (a: Adm) => headBalls(hA(a), a.m, true), mB = (x = 0, z = 0.98, lean = 0) => headBalls(hM(x, z, lean), MITCHELL);
+
+  // ---- who sits where in each shot ----
+  const B_L: Adm = { m: HANDLEBAR, x: -0.52, z: -1.0, sit: true, seed: 1 }, B_R: Adm = { m: CHIEF, x: 0.52, z: -1.0, sit: true, seed: 2 }, B_T: Adm = { m: MUTTON, x: 0.0, z: -1.95, step: true, seed: 3 };
+  const C_L: Adm = { m: CHEVRON, x: -0.52, z: 2.2, turn: PI, seed: 4, act: "point" }, C_R: Adm = { m: WALRUS, x: 0.52, z: 2.2, turn: PI, seed: 5, act: "belly" };
+  const T_L: Adm = { m: WALRUS, x: -0.37, z: -1.0, sit: true, seed: 6, act: "both" }, T_R: Adm = { m: HANDLEBAR, x: 0.37, z: -1.0, sit: true, seed: 7, act: "slap" };
+  const PINCH: Adm = { m: CHEVRON, x: 0, z: -0.98, seed: 8 }, GIANT: Adm = { m: MUTTON, x: 0.05, z: -1.02, seed: 9 }, BOSS: Adm = { m: CHIEF, x: 0.12, z: -1.0, seed: 11 }, B_T2: Adm = { ...B_T, x: -0.42, z: -1.9 };
+  const F_L: Adm = { m: MUTTON, x: 0.72, z: -1.95, step: true, seed: 12 };
+
+  // ---- the ship model and the toy plane, shot by shot (cheated between cuts, like props on a real set) ----
+  const LAND: V3 = [0.02, top, 0.5], TINY = 46;   // tiny admiral stands on the foredeck (ship metres)
+  const setShip = (k: number) => { if (k === 0) { shipG.position.set(-1.2, top, 0.12); shipG.rotation.y = 0.5; shipG.visible = false; } else if (k <= 3) { shipG.visible = false; }
+    else if (k === 6) { shipG.visible = true; shipG.position.set(-0.04, top, 0.12); shipG.rotation.y = PI - 0.8; } else if (k === 9) { shipG.visible = true; shipG.position.set(0.02, top, -0.36); shipG.rotation.y = PI + 0.55; } else if (k === 11 || k === 12) { shipG.visible = true; shipG.position.set(k === 11 ? 0.08 : 0.06, top, -0.4); shipG.rotation.y = PI + (k === 11 ? 0.42 : 0.72); } else shipG.visible = false; };
+  const E1 = new THREE.Euler(), holdTop = (p: V3): V3 => [p[0], p[1] + 0.25, p[2]];
+  const toyAt = (p: V3 | null, yaw = 0, pitch = 0, roll = 0, spin = 0) => { toy.g.visible = !!p; if (!p) return; toy.g.position.set(...p); toy.g.quaternion.setFromEuler(E1.set(roll, yaw, pitch, "YZX")); toy.prop.rotation.x = spin; };
+
+  // ---------------- the shots ----------------
+  setShip(6); const shipBalls = (): Ball[] => [-80, -40, 0, 40, 80].map((x) => ({ p: onDeck(x), r: 0.05 }));
+  const ship2c = shipBalls(); setShip(9); const ship3c = [onDeck(80), onDeck(40), onDeck(0)].map((p) => ({ p, r: 0.06 })); setShip(11); const tiny3e = onDeck(TINY), ship3e = [onDeck(76), onDeck(TINY), onDeck(5)].map((p) => ({ p, r: 0.06 })); setShip(12); const tiny3f = onDeck(TINY), ship3f = [onDeck(78), onDeck(30)].map((p) => ({ p, r: 0.05 }));
+  const toyBall = (p: V3): Ball => ({ p: [p[0], p[1] + 0.1, p[2]], r: 0.2 });
+  const plateB: Ball[] = [-0.2, 0.2].map((x) => ({ p: [x, top + 0.05, 0.4], r: 0.05 }));
+  const shots: Shot[] = [
+    // 1a low over the table: the toy plane lands in front of the lens, Mitchell's face above it
+    { f: K.a1, a: fit([...mB(0, 0.98, 0.16), toyBall(LAND)], { az: PI + 0.42, el: 0.1, fov: 50, box: [0.06, 0.07, 0.8, 0.8] }), b: fit([...mB(0, 0.98, 0.1), toyBall(LAND)], { az: PI + 0.12, el: 0.02, fov: 46, box: [0.02, 0.05, 0.84, 0.8] }), k: 0.55 },
+    // 1b three admirals stare across the table
+    { f: K.b1, a: fit([...aB(B_L), ...aB(B_R), ...aB(B_T)], { az: -0.2, el: 0.27, fov: 46, box: [0.02, 0.05, 0.84, 0.5] }), b: fit([...aB(B_L), ...aB(B_R), ...aB(B_T)], { az: 0.06, el: 0.25, fov: 43, box: [0.02, 0.05, 0.84, 0.51] }), k: 0.4 },
+    // … and burst out laughing, on "laughed"
+    { f: K.b2, a: fit([...aB(B_R), ...aB(B_T2)], { az: 0.34, el: 0.2, fov: 50, box: [0.05, 0.05, 0.82, 0.52] }), b: fit([...aB(B_R), ...aB(B_T2)], { az: 0.14, el: 0.17, fov: 46, box: [0.05, 0.05, 0.82, 0.53] }), k: 0.6 },
+    // 1c Mitchell stone-faced, two admirals roaring behind his back
+    { f: K.c1, a: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI - 0.22, el: 0.4, fov: 46, box: [0.05, 0.05, 0.82, 0.52] }), b: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI + 0.06, el: 0.36, fov: 42, box: [0.05, 0.05, 0.82, 0.53] }), k: 0.5 },
+    // 2a push-in on his face over the name plate
+    { f: K.a2, a: fit([...mB(), ...plateB], { az: PI + 0.34, el: 0.16, fov: 44, box: [0.05, 0.08, 0.84, 0.79] }), b: fit([...mB(), ...plateB], { az: PI + 0.08, el: 0.08, fov: 38, box: [0.02, 0.05, 0.85, 0.79] }), k: 0.45 },
+    // 2b low from the other side: one finger up
+    { f: K.b2x, a: fit(mB(), { az: PI - 0.5, el: 0.0, fov: 50, box: [0.27, 0.11, 0.8, 0.45] }), b: fit(mB(), { az: PI - 0.28, el: -0.03, fov: 46, box: [0.23, 0.07, 0.83, 0.48] }), k: 0.4 },
+    // 2c he flies the toy plane over the battleship
+    { f: K.c2, a: fit([...mB(), ...ship2c], { az: PI - 0.12, el: 0.24, fov: 50, box: [0.04, 0.06, 0.82, 0.79] }), b: fit([...mB(), ...ship2c], { az: PI + 0.2, el: 0.17, fov: 48, box: [0.03, 0.05, 0.83, 0.79] }), k: 0.35 },
+    // 3a two admirals pound the table
+    { f: K.a3, a: fit([...aB(T_L), ...aB(T_R)], { az: -0.38, el: 0.16, fov: 50, box: [0.03, 0.08, 0.84, 0.5] }), b: fit([...aB(T_L), ...aB(T_R)], { az: -0.1, el: 0.1, fov: 46, box: [0.02, 0.07, 0.84, 0.52] }), k: 0.5 },
+    // 3b "A tiny plane?" between two fingers
+    { f: K.b3, a: fit(aB(PINCH), { az: 0.3, el: 0.04, fov: 46, box: [0.04, 0.06, 0.66, 0.48] }), b: fit(aB(PINCH), { az: 0.12, el: 0.02, fov: 42, box: [0.03, 0.05, 0.7, 0.51] }), k: 0.5 },
+    // 3c "Sinking a steel giant?" low along the ship's bow
+    { f: K.c3, a: fit([...aB(GIANT), ...ship3c], { az: -0.55, el: 0.1, fov: 54, box: [0.02, 0.07, 0.85, 0.8] }), b: fit([...aB(GIANT), ...ship3c], { az: -0.25, el: 0.05, fov: 50, box: [0.0, 0.05, 0.86, 0.8] }), k: 0.45 },
+    // 3d the chief offers himself, hand on his chest
+    { f: K.d3, a: fit(aB(BOSS), { az: 0.5, el: 0.0, fov: 48, box: [0.08, 0.09, 0.8, 0.46] }), b: fit(aB(BOSS), { az: 0.24, el: 0.03, fov: 42, box: [0.03, 0.05, 0.83, 0.51] }), k: 0.5 },
+    // 3e he points at the deck: the tiny admiral stands there
+    { f: K.e3, a: fit([...aB(BOSS), ...ship3e], { az: -0.42, el: 0.22, fov: 48, box: [0.03, 0.06, 0.85, 0.8] }), b: fit([...aB(BOSS), ...ship3e], { az: -0.2, el: 0.16, fov: 44, box: [0.02, 0.05, 0.85, 0.8] }), k: 0.5 },
+    // 3f "while Mitchell bombed it": the chief dives the toy plane on the tiny admiral, everybody roars
+    { f: K.f3, a: fit([...aB(BOSS), ...aB(F_L), ...ship3f], { az: -0.22, el: 0.3, fov: 50, box: [0.02, 0.04, 0.85, 0.8] }), b: fit([...aB(BOSS), ...aB(F_L), ...ship3f], { az: 0.04, el: 0.25, fov: 47, box: [0.01, 0.04, 0.85, 0.8] }), k: 0.4 },
+  ];
+  const camAt = shotCam(shots, END);
+
+  return {
+    camAt, cuts: shots.map((s) => s.f), last: END - 1,
+    frame: (f) => {
+      const k = shotIndex(shots, f), cam = camAt(f), cast: Actor[] = [], r = f - shots[k].f, keep: { p: V3; name: string; must?: boolean }[] = []; smk.update(f); dust.update(f);
+      setShip(k); toyAt(null); tiny.visible = false; plates.forEach((p) => { p.visible = k === 1 || k === 2 || k === 7; }); mp.visible = k === 4;
+      chairs.forEach((c, i) => { c.visible = k === 1 || k === 2 ? true : k === 7 ? true : k >= 8 ? i === 0 || i === 3 : false; }); mp.position.set(0, top, 0.4); fgA.visible = k === 1 || k === 2 || k >= 7; fgB.visible = !fgA.visible; fgA.position.z = k === 1 || k === 7 ? 0.38 : k === 8 || k === 10 ? -0.52 : k === 9 || k === 11 ? -0.36 : 0; fgB.position.z = k === 5 ? 0.42 : k === 0 || k === 4 ? 0.3 : 0; near.forEach((c) => { c.visible = fgB.visible; }); { const d = !fgB.visible ? 1.9 : 1; tableG.scale.z = d; tableG.position.z = -0.62 + 0.62 * d; }
+      if (k === 0) { // the plane swoops down and lands; he lets go and straightens up
+        const u = sm((f + 2) / 15), p = mixV([0.06, top + 0.3, 0.54], LAND, u), up = 0.012 * Math.max(0, Math.sin((f - 13) / 2.2)) * Math.exp(-Math.max(0, f - 13) / 4) * (f > 13 ? 1 : 0), q: V3 = [p[0], p[1] + up, p[2]]; toyAt(q, 1.95 + 0.5 * (1 - u), -0.35 * (1 - u), 0.3 * (1 - u), f * 1.9 * Math.exp(-Math.max(0, f - 14) / 14));
+        const let_ = sm((f - 19) / 12), hand = mixV(holdTop(q), [0.27, 0.78, 0.72], let_); cast.push(mitchell({ f, handR: hand, handL: [-0.24, TH + 0.06, 0.56], face: F.confident, lean: 0.16 - 0.06 * let_, turn: PI + 0.1 })); keep.push({ p: [LAND[0], top + 0.1, LAND[2]], name: "toy plane", must: true }); }
+      else if (k === 1) { toyAt([0.02, top, 0.34], 1.9, 0, 0, 0.4); cast.push(admiral({ ...B_L, act: "rest", amp: 0, face: F.puzzled }, f), admiral({ ...B_R, act: "rest", amp: 0, face: F.stare }, f), admiral({ ...B_T, act: "belly", amp: 0, face: F.stare }, f)); }
+      else if (k === 2) { const a = Math.min(1.1, 0.35 + r / 9); toyAt([0.02, top, 0.34], 1.9, 0, 0, 0.4); cast.push(admiral({ ...B_R, act: "slap", amp: a, fold: 0.12 }, f), admiral({ ...B_T2, act: "belly", amp: a }, f)); }
+      else if (k === 3) cast.push(mitchell({ f, face: F.firm, handR: [0.2, TH + 0.06, 0.58], handL: [-0.2, TH + 0.06, 0.58], lean: 0.05 }), admiral({ ...C_L, pointR: [0.0, 1.2, 1.35] }, f), admiral(C_R, f));
+      else if (k === 4) { cast.push(mitchell({ f, face: r > 40 ? F.confident : F.firm, handR: [0.21, TH + 0.06, 0.57], handL: [-0.21, TH + 0.06, 0.57], lean: 0.05 + 0.05 * sm(r / 50) })); keep.push({ p: [0.2, top + 0.05, 0.4], name: "plate L", must: true }, { p: [-0.2, top + 0.05, 0.4], name: "plate R", must: true }); }
+      else if (k === 5) { const u = sm((r - 2) / 8), hy = 0.92 + 0.26 * u + 0.012 * Math.sin(f / 3), hand: V3 = [0.45 + 0.012 * Math.sin(f / 5), hy, 0.86]; cast.push(mitchell({ f, face: F.confident, handR: hand, handL: [-0.2, 0.84, 0.76], lean: 0.08, over: { pointR: D3([hand[0] + 0.02, hand[1] + 1, hand[2]]) }, tilt: 0.05 * Math.sin(r / 9) })); }
+      else if (k === 6) { // the toy plane circles in, dives over the ship and climbs away
+        const u = r / (K.a3 - K.c2), th = -0.4 + u * 4.6, p: V3 = [0.2 + 0.12 * Math.cos(th), 0.93 + 0.07 * Math.sin(th * 1.0 + 1.9), 0.66 - 0.06 * Math.sin(th)]; toyAt(p, PI * 0.5 + 0.9 + 0.35 * Math.sin(th), 0.25 * Math.cos(th + 1.9), 0.35 * Math.sin(th), f * 1.9);
+        cast.push(mitchell({ f, face: F.confident, handR: holdTop(p), handL: [-0.3, 0.86, 0.72], lean: 0.1, turn: PI + 0.12, over: { pointL: D3(onDeck(-20)) } })); keep.push({ p: onDeck(80), name: "ship bow", must: true }, { p: onDeck(-80), name: "ship stern", must: true }); }
+      else if (k === 7) cast.push(admiral(T_L, f), admiral({ ...T_R, amp: 1.1 }, f));
+      else if (k === 8) { const hand: V3 = [0.4, 1.0 + 0.015 * Math.sin(f / 3), -0.72]; cast.push(admiral({ ...PINCH, handL: hand, act: "belly", fold: 0.05, side: 0.12 }, f)); toyAt([hand[0] + 0.03, hand[1] + 0.06, hand[2] + 0.05], -0.5 + 0.25 * Math.sin(f / 6), 0.2 + 0.1 * Math.sin(f / 4), 0.1, f * 0.8); keep.push({ p: [hand[0], hand[1] + 0.1, hand[2]], name: "tiny plane", must: true }); }
+      else if (k === 9) { const t = onDeck(66); cast.push(admiral({ ...GIANT, act: "point", pointR: [t[0], t[1] + 0.02, t[2]], fold: 0.05 }, f)); keep.push({ p: onDeck(80), name: "ship bow", must: true }); }
+      else if (k === 10) { const hop = 0.02 * Math.abs(Math.sin((r * PI) / 7)); cast.push(admiral({ ...BOSS, handR: [0.02, 0.98 + hop, -0.7], handL: [0.52, 0.98 + 0.03 * Math.sin(f / 4), -0.76], amp: 0.8, fold: 0.03 }, f)); }
+      else if (k === 11) { // the hand sets the tiny admiral on the foredeck, then points at him
+        const u = sm((r + 6) / 13), tp = mixV([tiny3e[0] - 0.02, tiny3e[1] + 0.2, tiny3e[2] - 0.05], tiny3e, u), away = sm((r - 9) / 7), hand = mixV([tp[0], tp[1] + 0.185, tp[2]], [tiny3e[0] + 0.1, tiny3e[1] + 0.19, tiny3e[2] - 0.17], away); tiny.visible = true; tiny.position.set(...tp); tiny.rotation.y = -0.9;
+        cast.push(admiral({ ...BOSS, handR: hand, act: "belly", amp: 0.7, fold: 0.1, pointR: away > 0.35 ? [tiny3e[0], tiny3e[1] + 0.1, tiny3e[2]] : undefined }, f)); keep.push({ p: [tiny3e[0], tiny3e[1] + 0.07, tiny3e[2]], name: "tiny admiral", must: true }); }
+      else { const u = (r % 34) / 34, th = u * PI, p: V3 = mixV([0.4, 1.0, -0.6], [tiny3f[0] + 0.14, tiny3f[1] + 0.17, tiny3f[2] - 0.08], Math.sin(th)); toyAt(p, PI - 0.2, -0.35 * Math.cos(th), 0.2, f * 1.9); tiny.visible = true; tiny.position.set(...tiny3f); tiny.rotation.set(0.06 * Math.sin(f * 0.9), -0.9, 0.08 * Math.sin(f * 0.7));
+        cast.push(admiral({ ...BOSS, handL: holdTop(p), handR: [-0.22, 0.98, -0.74], amp: 0.8, fold: 0.05 }, f), admiral({ ...F_L, act: "point", pointR: [0.2, 1.3, -1.2] }, f)); keep.push({ p: [tiny3f[0], tiny3f[1] + 0.07, tiny3f[2]], name: "tiny admiral", must: true }); }
+      return { cam, cast, keep, light: KL.dir, chars, shadow: "#2E2A3A", shadowStrength: 0.4, site: { color: "#FFF6E8", ambient: "#FFFCF6" }, minFace: 0.05 };
+    },
+  };
+};
