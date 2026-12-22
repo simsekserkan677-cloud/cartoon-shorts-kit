@@ -5,9 +5,9 @@ import { hdr, model, pbr, place } from "../../goddard/lib/assets";
 import { mesh, mug, rand, rbox, std } from "../../goddard/lib/set";
 import { canvasTex, newspaper, signMesh } from "../../goddard/lib/paper";
 import { D_SCALE, keyLight, setEnv, type Actor, type Keep, type Place } from "../lib/stage";
-import { F, SAILORS, type Extras, handKit } from "../lib/chars";
+import { F, SAILORS, type Extras} from "../lib/chars";
 import { fit, shotCam, shotIndex, type Ball, type Shot, live } from "../lib/shot";
-import { balls, mixV, person, runner, sm, type Who } from "../lib/acting";
+import { balls, mixV, person, planted, runner, sm, type Who } from "../lib/acting";
 import { battleship } from "../lib/ship";
 import { zero } from "../lib/bomber";
 import { usFlagTex } from "../lib/art";
@@ -57,7 +57,7 @@ export const buildHarbor = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): 
   const flag = mesh(new THREE.PlaneGeometry(1.5, 0.85, 18, 6), new THREE.MeshStandardMaterial({ map: usFlagTex(), side: THREE.DoubleSide, roughness: 0.85 }), [-0.98, 4.4, -1.05], tower), fb = flag.geometry.attributes.position.clone();
   // props in hands: a mug, a mop, the old newspaper
   const cup = mug("#2F6FB0"); root.add(cup); const mop = new THREE.Group(); { const b = new Bag(); b.bar([0, 0.1, 0], [0, 1.13, 0], 0.018, wood, 12); b.box(0.24, 0.05, 0.08, steel, [0, 0.12, 0], [0, 0, 0], 0.01); for (let i = 0; i < 14; i++) b.bar([-0.1 + i * 0.0155, 0.11, 0], [-0.15 + i * 0.023, 0.01, 0.07 * Math.sin(i * 2.1)], 0.012, white, 6); mop.add(b.build("mop")); } root.add(mop); for (const o of [cup, mop]) o.traverse((m) => { m.userData.noClear = true; });
-  const pt = canvasTex(newspaper({ masthead: "The Times", date: "SAN ANTONIO, SEPTEMBER 1925", headline: ["MITCHELL", "WARNS AMERICA"], sub: "“The attack will come from the air,” says the flying officer", seed: 9, photo: "none", tint: "#EADFC2" })), e0 = std("#EFE9D8", 0.9), news = mesh(new THREE.BoxGeometry(0.6, 0.84, 0.004), [e0, e0, e0, e0, new THREE.MeshStandardMaterial({ map: pt, roughness: 0.9, emissive: "#ffffff", emissiveMap: pt, emissiveIntensity: 0.14 }), std("#3A3440", 0.9)] as unknown as THREE.Material, [0, 0, 0], root); news.userData.paper = true; news.userData.noClear = true; news.name = "newspaper"; { const h = handKit([-0.55, 0.72, 0.6]); for (const y of [-0.235, -0.2, -0.165]) for (const [r, m] of [[0.0145, h.white], [0.0195, h.ink]] as const) { const c = mesh(new THREE.CapsuleGeometry(r, 0.062, 8, 16), m, [-0.276, y, 0.015], news, [0, 0, PI / 2 + (y + 0.2) * 3]); c.userData.noClear = true; c.userData.zTol = 0.0001; c.castShadow = false; } }   // his fingers lie on the page, the palm is behind its edge
+  const pt = canvasTex(newspaper({ masthead: "The Times", date: "SAN ANTONIO, SEPTEMBER 1925", headline: ["MITCHELL", "WARNS AMERICA"], sub: "“The attack will come from the air,” says the flying officer", seed: 9, photo: "none", tint: "#EADFC2" })), e0 = std("#EFE9D8", 0.9), news = mesh(new THREE.BoxGeometry(0.6, 0.84, 0.004), [e0, e0, e0, e0, new THREE.MeshStandardMaterial({ map: pt, roughness: 0.9, emissive: "#ffffff", emissiveMap: pt, emissiveIntensity: 0.14 }), std("#3A3440", 0.9)] as unknown as THREE.Material, [0, 0, 0], root); news.userData.paper = true; news.userData.noClear = true; news.name = "newspaper";
 
   const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); root.add(chars); const [SA, SB, SC, SD] = SAILORS;
   const P = (m: Who["m"], x: number, z: number, o: Partial<Who> = {}): Who => ({ m, x, z, y: Q, turn: 0, face: F.confident, ...o });
@@ -101,10 +101,11 @@ export const buildHarbor = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): 
         cast.push(person({ ...B, handR: [B.x - 0.25, Q + 0.86 + lift, B.z + 0.33], handL: [B.x + 0.34 + 0.1 * wv + 0.09 * wv * Math.sin(r / 3), Q + 0.62 + 0.72 * wv, B.z + 0.12], over: { mouth: wv > 0.5 ? "grin" : "smile", eyes: wv > 0.5 ? "happy" : "dot" }, tilt: 0.08 * Math.sin(r / 7) }, f)); keep.push({ p: [-0.73, Q + 2.95, -0.92], name: "PEARL L", must: true }, { p: [0.93, Q + 2.95, -0.92], name: "PEARL R", must: true }); }
       else if (k === 2) { const up = sm((r - 4) / 6); cast.push(person({ ...C1, face: F.up, arms: "rest", ...(up > 0.05 ? { handL: [C1.x + 0.42, Q + 0.7 + 0.62 * up, C1.z + 0.12] as V3 } : {}), over: r < 8 ? { mouth: "line", eyes: "dot" } : { eyes: "wide", mouth: "gape" } }, f)); }
       else if (k === 3) cast.push(person({ ...D1, arms: "cheeks", over: { ...wide, sweat: 1 } }, f));
-      else if (k === 4) { cast.push(runner({ ...E1, over: { eyes: "wide", mouth: "wavy", sweat: 1 }, face: F.up }, f), runner({ ...E2, over: wide, face: F.up }, f)); }
+      else if (k === 4) { cast.push(planted({ ...E1, over: { eyes: "wide", mouth: "wavy", sweat: 1 }, face: F.up }, f, -1), planted({ ...E2, over: wide, face: F.up }, f, 1)); }
       else if (k === 5) cast.push(person({ ...F1, turn: 0.2, arms: "cheeks", face: F.up, over: wide }, f));
       else if (k === 6) cast.push(person({ ...G1, arms: "belly", face: F.up, over: { eyes: "wide", mouth: "wavy", sweat: 1 } }, f), person({ ...G2, arms: "cheeks", face: F.up, over: wide }, f));
       else if (k === 7) cast.push(person({ ...H1, arms: "chin", face: F.up, over: { eyes: "wide", mouth: "gape", sweat: 1 }, tilt: 0.05 }, f));
-      else { const j = 0.006 * Math.sin(f / 4); news.position.set(NP[0], NP[1] + j, NP[2]); news.rotation.set(-0.02, -0.02, 0.03 * Math.sin(f / 11)); cast.push(person({ ...I1, handL: [NP[0] - 0.315, NP[1] - 0.2 + j, NP[2] - 0.035], arms: "chin", handR: [I1.x - 0.3, Q + 0.75, I1.z + 0.24], face: F.up, over: { eyes: "wide", mouth: "wavy", grip: true } }, f)); keep.push({ p: [NP[0] - 0.27, NP[1] + 0.16, NP[2]], name: "headline L", must: true }, { p: [NP[0] + 0.27, NP[1] + 0.16, NP[2]], name: "headline R", must: true }); }
+      else { const j = 0.006 * Math.sin(f / 4); news.position.set(NP[0], NP[1] + j, NP[2]); news.rotation.set(-0.02, -0.02, 0.03 * Math.sin(f / 11)); news.updateMatrixWorld(true); const hw = news.localToWorld(new THREE.Vector3(-0.29, -0.2, 0.03)), hold: V3 = [hw.x, hw.y, hw.z];   // the round hand lies in front of the page's left edge and sways with it
+        cast.push(person({ ...I1, handL: hold, arms: "chin", handR: [I1.x - 0.3, Q + 0.75, I1.z + 0.24], face: F.up, over: { eyes: "wide", mouth: "wavy" } }, f)); keep.push({ p: [NP[0] - 0.27, NP[1] + 0.16, NP[2]], name: "headline L", must: true }, { p: [NP[0] + 0.27, NP[1] + 0.16, NP[2]], name: "headline R", must: true }); }
       return { cam, cast, keep, planes: planes.map((p, i) => ({ g: p.g, name: `zero ${i}` })), light: [-0.55, 0.72, 0.6], chars, shadow: "#2A3A48", shadowStrength: 0.32, site: { color: "#FFF8EC", ambient: "#F8FCFF" }, minFace: 0.045 }; } };
 };

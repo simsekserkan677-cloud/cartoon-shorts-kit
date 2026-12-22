@@ -111,9 +111,15 @@ Then: 2 big frames of every fixed scene, a side view of the chair, a new contact
 Whole film: nothing held in a hand may float. Voice timing unchanged. Show: 3 close-ups of the hands (1165), 6 frames of 1238–1300, then 110–130, 590, 670–690, 1350–1390, 1410–1470, 1490–1510, then a new contact sheet of the whole film. Wait for approval; NO final render.
 
 ### Status of the newest notes (built, waiting for approval)
-- Model aeroplane: `lib/grip.ts` (fingers belong to the held thing, palms come from its points); used in 11a; `wingFingers` + `stick` hold the toy by its upper wing in 1a, 2c, 3f and under the belly in 3b (the toy follows the solved hand). The UNFAIR report (9c) and the harbour newspaper is held by its edge with fingers on the page.
+- Model aeroplane: `lib/grip.ts` (fingers belong to the held thing, palms come from its points); used in 11a; `wingFingers` + `stick` hold the toy by its upper wing in 1a, 2c, 3f and under the belly in 3b (the toy follows the solved hand). The UNFAIR report (9c) is held by its edge with fingers on the page; the harbour newspaper is NOT (see below).
 - 11c: he looks at the page (head and `gaze`), hand to the chest, no aeroplane. 11d: thoughtful look at the bombers, no smile.
 - Scene 6 is now ONE shot (6a): the big Martin takes off beside the runners, two more in the air (the 8-frame flash 6b is gone).
 - Harbour: `lib/land.ts` (eroded hills, palm and broad-leaf tree lines), navy yard with quays, iron warehouses, lattice cranes; Zeros placed with `flyIn` (nine, five, three, nine), whole and clear of the masts.
 - 5b and 12b: the sign stands high, the character under it; 12b pushes in from the whole quay while the sailor lifts his mug and waves.
 - Rules learned: faces/signs/captions never overlap; the bottom of the frame is never bare floor; seated legs come over the seat's front edge; whole aeroplanes; nothing held may float.
+
+### User note: Pearl Harbor approved, two small fixes
+- **Pearl Harbor (scene 12) is APPROVED: aeroplanes, ships, mountains, sign and camera stay as they are.**
+- Newspaper (f1624-1660): the sailor's hand is the plain ROUND hand with its full outline, in front of the page's left edge (no fingers on this page). It is fixed to a point of the page, so it sways with it. Done.
+- Harbor Office (f1476-1528): both sailors stand on both feet, two legs of one length (`planted` in `lib/acting.ts`), inner hands on their bellies so they never meet. Done.
+- Backlog (not touched, scenes outside this note): f561 FACE_OVERLAP on the chief, f656 and f1157 CAM_JUMP (first frames after a cut).
