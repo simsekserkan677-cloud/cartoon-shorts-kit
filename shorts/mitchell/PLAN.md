@@ -111,7 +111,7 @@ Then: 2 big frames of every fixed scene, a side view of the chair, a new contact
 Whole film: nothing held in a hand may float. Voice timing unchanged. Show: 3 close-ups of the hands (1165), 6 frames of 1238–1300, then 110–130, 590, 670–690, 1350–1390, 1410–1470, 1490–1510, then a new contact sheet of the whole film. Wait for approval; NO final render.
 
 ### Status of the newest notes (built, waiting for approval)
-- Model aeroplane: `lib/grip.ts` (fingers belong to the held thing, palms come from its points); used only in 11a. The harbour newspaper is held by its edge with fingers on the page.
+- Model aeroplane: `lib/grip.ts` (fingers belong to the held thing, palms come from its points); used in 11a; `wingFingers` + `stick` hold the toy by its upper wing in 1a, 2c, 3f and under the belly in 3b (the toy follows the solved hand). The UNFAIR report (9c) and the harbour newspaper is held by its edge with fingers on the page.
 - 11c: he looks at the page (head and `gaze`), hand to the chest, no aeroplane. 11d: thoughtful look at the bombers, no smile.
 - Scene 6 is now ONE shot (6a): the big Martin takes off beside the runners, two more in the air (the 8-frame flash 6b is gone).
 - Harbour: `lib/land.ts` (eroded hills, palm and broad-leaf tree lines), navy yard with quays, iron warehouses, lattice cranes; Zeros placed with `flyIn` (nine, five, three, nine), whole and clear of the masts.
