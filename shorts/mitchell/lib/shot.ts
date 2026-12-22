@@ -25,7 +25,7 @@ export const fit = (balls: Ball[], o: FitOpts): Cam => {
 /** easing that never stops: a linear part keeps the camera alive at both ends */
 export const live = (k: number) => (x: number) => { const u = Math.min(1.2, Math.max(-0.2, x)), e = u <= 0 ? 0 : u >= 1 ? 1 : 1 - (1 - u) ** 3; return (1 - k) * u + k * e; };
 /** a list of shots: [first frame, camera at its start, camera at its end, easing weight 0..0.7] */
-export type Shot = { f: number; a: Cam; b: Cam; k?: number };
+export type Shot = { f: number; a: Cam; b: Cam; k?: number; /** last frame + 1, when the place leaves the screen before the next shot */ e?: number };
 export const shotIndex = (shots: Shot[], f: number) => { let i = 0; while (i + 1 < shots.length && f >= shots[i + 1].f) i++; return i; };
-export const shotCam = (shots: Shot[], end: number) => (f: number): Cam => { const i = shotIndex(shots, f), s = shots[i], e = i + 1 < shots.length ? shots[i + 1].f : end, u = live(s.k ?? 0.5)((f - s.f) / Math.max(1, e - s.f)), L = (p: number, q: number) => p + (q - p) * u;
-  return { pos: s.a.pos.map((v, j) => L(v, s.b.pos[j])) as V3, target: s.a.target.map((v, j) => L(v, s.b.target[j])) as V3, fov: L(s.a.fov, s.b.fov), roll: L(s.a.roll ?? 0, s.b.roll ?? 0) }; };
+export const shotCam = (shots: Shot[], end: number) => (f: number): Cam => { const i = shotIndex(shots, f), s = shots[i], e = s.e ?? (i + 1 < shots.length ? shots[i + 1].f : end), u = live(s.k ?? 0.5)((f - s.f) / Math.max(1, e - s.f)), L = (p: number, q: number) => p + (q - p) * u;
+  return { pos: s.a.pos.map((v, j) => L(v, s.b.pos[j])) as V3, target: s.a.target.map((v, j) => L(v, s.b.target[j])) as V3, fov: L(s.a.fov, s.b.fov), roll: L(s.a.roll ?? 0, s.b.roll ?? 0), near: s.a.near }; };

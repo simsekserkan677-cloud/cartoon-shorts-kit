@@ -47,9 +47,17 @@ Code: `shorts/mitchell/`. Shared helpers come from `shorts/goddard/lib` (untouch
 - 2a "His name was Billy Mitchell." push-in on his face, name plate · 2b "And his crazy claim?" raised finger, other side · 2c "Airplanes could sink battleships." he flies the toy plane over the battleship model
 - 3a "The admirals laughed." two admirals slap the table · 3b "A tiny plane?" an admiral holds the toy plane between two fingers · 3c "Sinking a steel giant?" another behind the big ship model · 3d/3e "One Navy leader even offered to stand on the deck" the chief admiral points at the model's deck and puts a tiny admiral figure on it · 3f "while Mitchell bombed it." everybody laughs, the toy plane circles
 
+## 6b. User notes after scenes 1–3 (they win over anything above)
+- Scenes 1–3 are APPROVED ("çok iyi oldu"). Change only the two things below in them.
+- **Mitchell's eyes are always fully open** (never half-closed, sleepy or smug; no blinks). Confident, slight smile, as in the "Mitchell." and "claim?" frames, in every scene.
+- **Admirals' moustache:** flat and clean, white, thick black outline, a simple shape curling up at both sides. It sits ABOVE the mouth and never covers mouth or teeth, laughing included. The SAME on all admirals (no grey, no hair strokes).
+- **Scene 9, "Mitchell kept warning them":** NO thumbs-up look. Serious face, he WAGS HIS INDEX FINGER from side to side as a warning (long clear finger, never a thumb).
+- Scenes 4–13: same quality, no empty frame. Then deliver the MP4 and push (never the video).
+
 ## 7. Status
 - [x] Voice 61.000 s, 154 words timed.
-- [x] Scenes 1–3 built; sampled stills PASS.
-- [ ] Scenes 1–3: dense QC (every 3rd frame) all PASS, then shown to the user. STOP there until approved.
+- [x] Scenes 1–3 built, dense QC, approved by the user.
+- [ ] Eyes and moustache notes applied, scenes 1–3 re-checked.
+- [ ] Scenes 4–13. [ ] Music. [ ] Full render with per-frame QC. [ ] MP4 delivered, changes pushed.
 
 ## 8. Small-flaw backlog

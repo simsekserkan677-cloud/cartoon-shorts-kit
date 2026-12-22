@@ -5,8 +5,8 @@ import { std } from "../../goddard/lib/set";
 import { canvasTex } from "../../goddard/lib/paper";
 
 /** US Army star of 1921: white star with a red centre on a blue disc */
-export const starTex = () => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d")!; x.fillStyle = "#1F3F86"; x.beginPath(); x.arc(128, 128, 126, 0, 7); x.fill(); x.fillStyle = "#FFFFFF"; x.beginPath();
-  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 46 : 120; x.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } x.fill(); x.fillStyle = "#D23B30"; x.beginPath(); x.arc(128, 128, 36, 0, 7); x.fill(); return canvasTex(c); };
+export const starTex = (red = true) => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d")!; x.fillStyle = "#1F3F86"; x.beginPath(); x.arc(128, 128, 126, 0, 7); x.fill(); x.fillStyle = "#FFFFFF"; x.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 46 : 120; x.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } x.fill(); if (red) { x.fillStyle = "#D23B30"; x.beginPath(); x.arc(128, 128, 36, 0, 7); x.fill(); } return canvasTex(c); };
 
 /** wing: a rounded plank with a soft aerofoil; span along z, chord along x */
 const wingGeo = (span: number, chord: number, t: number) => { const s = new THREE.Shape(), r = chord * 0.48, h = span / 2; s.moveTo(-chord / 2, -h + r); s.quadraticCurveTo(-chord / 2, -h, 0, -h); s.quadraticCurveTo(chord / 2, -h, chord / 2, -h + r * 0.8); s.lineTo(chord / 2, h - r * 0.8); s.quadraticCurveTo(chord / 2, h, 0, h); s.quadraticCurveTo(-chord / 2, h, -chord / 2, h - r); s.closePath();

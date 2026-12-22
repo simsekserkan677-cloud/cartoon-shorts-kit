@@ -9,11 +9,11 @@ import * as THREE from "three";
 import { disposeCharacter, type Env } from "../../../kit/character/build";
 import { applySiteLight, type SiteLight } from "../../../kit/character/paint";
 import type { Pose3, V3 } from "../../../kit/character/skeleton";
-import { buildMember, HAIR_TOP, HAT_TOP, type Extras, type Member } from "./chars";
+import { buildMember, hatTop, type Extras, type Member } from "./chars";
 import { fontsReady } from "../../goddard/lib/assets";
 
 export const D_SCALE = 0.5;   // 1 D (head width) = 0.5 m; a standing character ≈ 1.65 m
-export type Cam = { pos: V3; target: V3; fov: number; roll?: number };
+export type Cam = { pos: V3; target: V3; fov: number; roll?: number; /** near plane (m); raise it for shots over kilometres of sea */ near?: number };
 /** faceCam (default true): the head turns to the camera and the body turns about halfway (PLAN: faces always visible) */
 export type Actor = { m: Member; pose: Pose3; over?: Partial<Extras>; faceCam?: boolean; /** how far the body turns to the camera (0..1, default 0.5) */ bodyCam?: number };
 /** a point that must stay out of the YouTube safe area; `must`: it must also be inside the frame */
@@ -35,7 +35,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
     const R = ref.current, place = R.place; if (!place) return;
     if (R.G) R.gs.forEach((g) => { R.G!.remove(g); disposeCharacter(g); }); R.gs = [];
     const o = place.frame(fr), c = o.cam;
-    cam.position.set(...c.pos); cam.fov = c.fov; cam.near = 0.03; cam.far = 4000;
+    cam.position.set(...c.pos); cam.fov = c.fov; cam.near = c.near ?? 0.03; cam.far = 4000;
     const fwd = new THREE.Vector3(...c.target).sub(cam.position).normalize();
     cam.up.set(0, 1, 0).applyAxisAngle(fwd, THREE.MathUtils.degToRad(c.roll ?? 0)); cam.lookAt(...c.target); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     scene.userData.camera = cam;
@@ -78,8 +78,8 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
       faces.push({ i, x: s.x, y: s.y, rx, ry, d: c.distanceTo(p), hide: false });
       // FACE_CUT: no slice of a head at a frame edge, even when its eyes are outside; HAT_IN_FRAME: cap or hair whole
       if (!featIn) fail.push(`FACE_CUT ${i} ${a.m.name} (${s.x.toFixed(2)},${s.y.toFixed(2)} r${rx.toFixed(2)})`);
-      { const h = 2 * (a.m.look.cap ? HAT_TOP : HAIR_TOP); if (featIn && s.y - ry * h < -0.004) fail.push(`HAT_IN_FRAME ${i} ${a.m.name} top ${(s.y - ry * h).toFixed(3)}`);
-        if (featIn && a.m.look.cap && (s.x - rx * 1.3 < -0.004 || s.x + rx * 1.3 > 1.004)) fail.push(`HAT_IN_FRAME ${i} ${a.m.name} side`); }
+      { const h = 2 * hatTop(a.m.look); if (featIn && s.y - ry * h < -0.004) fail.push(`HAT_IN_FRAME ${i} ${a.m.name} top ${(s.y - ry * h).toFixed(3)}`);
+        if (featIn && a.m.look.cap === "admiral" && (s.x - rx * 1.3 < -0.004 || s.x + rx * 1.3 > 1.004)) fail.push(`HAT_IN_FRAME ${i} ${a.m.name} side`); }
       // FACE_IN_FRAME: the whole head (and the tears) inside the frame, at any size
       if (featIn && (s.x - rx * tear < -0.005 || s.x + rx * tear > 1.005 || s.y - ry < -0.005 || s.y + ry > 1.005)) fail.push(`FACE_IN_FRAME ${i} (${s.x.toFixed(2)},${s.y.toFixed(2)} r${rx.toFixed(2)})`);
       if (rx > 0.02 && featIn && (s.x + rx * 0.5 > 0.85 || mouth > 0.8)) fail.push(`SAFE_AREA face ${i} (${s.x.toFixed(2)},${s.y.toFixed(2)})`);
@@ -110,7 +110,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
       for (const [u, v] of [[-0.3, -0.35], [0.3, -0.35], [-0.28, 0], [0.28, 0], [0, 0.32], [-0.55, 0.15], [0.55, 0.15], [0, 0.62]]) { rc.setFromCamera(new THREE.Vector2((q.x + u * q.rx) * 2 - 1, 1 - (q.y + v * q.ry) * 2), cam); rc.near = 0.01; rc.far = q.d - 0.24;
         const h = rc.intersectObjects([...others, ...own], false)[0]; if (h) { fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} (${u},${v})`); break; } }
       // the cap of a nearer character is painted (no geometry): compare the discs
-      faces.forEach((n) => { if (n.i === q.i || n.d >= q.d || !o.cast[n.i].m.look.cap) return; const cx = n.x, cy = n.y - n.ry * 1.05; if (Math.abs(q.x - cx) < n.rx * 1.15 + q.rx * 0.6 && Math.abs(q.y - cy) < n.ry * 0.5 + q.ry * 0.6) fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} by the cap of ${o.cast[n.i].m.name}`); }); });
+      faces.forEach((n) => { if (n.i === q.i || n.d >= q.d || o.cast[n.i].m.look.cap !== "admiral") return; const cx = n.x, cy = n.y - n.ry * 1.05; if (Math.abs(q.x - cx) < n.rx * 1.15 + q.rx * 0.6 && Math.abs(q.y - cy) < n.ry * 0.5 + q.ry * 0.6) fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} by the cap of ${o.cast[n.i].m.name}`); }); });
     // CAM_STATIC: between neighbouring frames of one shot the picture must move (screen motion of the subject ≥ 0.4 px of 1920)
     if (ref.current.place?.camAt) { const P = ref.current.place, cuts = P.cuts ?? [], other = cuts.includes(fr + 1) || P.last === fr ? fr - 1 : fr + 1, a = P.camAt(fr), b = P.camAt(other), foc = faces.length ? faces.reduce((m, q) => (q.ry > m.ry ? q : m)).d : 3;
       const da = new THREE.Vector3(...a.target).sub(new THREE.Vector3(...a.pos)).normalize(), db = new THREE.Vector3(...b.target).sub(new THREE.Vector3(...b.pos)).normalize(), mv = new THREE.Vector3(...a.pos).distanceTo(new THREE.Vector3(...b.pos)) / foc + da.distanceTo(db) + Math.abs(a.fov - b.fov) * 0.01, px = (mv / (2 * Math.tan((a.fov * Math.PI) / 360))) * 1920;
