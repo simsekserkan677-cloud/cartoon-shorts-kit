@@ -136,3 +136,16 @@ Whole film: nothing held in a hand may float. Voice timing unchanged. Show: 3 cl
 - Check of the finished frames: `tools/check_frames.py` (missing, black, frozen, one-frame flashes).
 - Afterwards: one full-size frame per scene from the video itself, compared with the approved frames.
 - Left as they are because the scenes are approved (small): fast first frames after a cut (f568-570, 654-657, 1142-1145, 1156-1157), the shouting admiral's hand touches the left edge (f924-933). The four ZFIGHT lines (f310, 1047, 1441, 1667) are harmless: nothing shows in the picture.
+
+### USER TASK (newest): only 4 places, nothing else changes
+Backup of the finished state: local tag `mitchell-final-v1`, `out/m/backup_v1/` (video, all 1830 frames, qc.log).
+1. "1921" (1a): Mitchell holds the red toy in the same place, but with a ROUND hand, no fingers.
+2. "me" (4d): the same gesture at the ship with a round, finger-less hand.
+3. "called the test unfair" (9c): the hand that holds the UNFAIR report is round, no fingers.
+4. Last "Mitchell." shot (13f): the two pilots' inner hands ran into each other: pilots a little apart, a gap between the hands in every frame.
+Round hand = the sailor's hand on the newspaper: whole black outline. Toy and report stay fixed to the hand, no gap, nothing floats; the hand covers no text and no face.
+Everything else in these shots stays: faces, hair, clothes, other hands, places of things, background, light, camera, captions, sound. No change to the character file that reaches other scenes.
+Show start / middle / end of each shot and an old/new close-up of the hand. WAIT for approval. Then draw only these 4 shots again at the final settings (4K to Lanczos), reuse every other finished frame, join, check the cuts before and after, send the video and its length.
+**Status: built, waiting for the user's approval (no render yet).** Frames: 1a f0-35, 4d f620-653, 9c f970-1025, 13f f1806-1829.
+- `roundRim` (lib/grip.ts): whole black ring of a round hand that holds something. `holdAt` (boardroom): toy and report stay exactly where they were, the arm goes to them. 4d: `noThumb`. 13f: pilots 3 cm further apart each, inner hands 3.5 cm nearer to their own bodies.
+- After approval: delete those frames from `out/m/final4k/png` (a copy is in `backup_v1`), rerun `render4k.mjs`, encode.
