@@ -147,7 +147,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
 
   // ---- who sits where in each shot ----
   const B_L: Adm = { m: HANDLEBAR, x: -0.52, z: -1.0, sit: true, seed: 1 }, B_R: Adm = { m: CHIEF, x: 0.52, z: -1.0, sit: true, seed: 2 }, B_T: Adm = { m: MUTTON, x: 0.0, z: -1.95, step: true, seed: 3 };
-  const C_L: Adm = { m: CHEVRON, x: -0.52, z: 2.2, turn: PI, seed: 4, act: "point" }, C_R: Adm = { m: WALRUS, x: 0.52, z: 2.2, turn: PI, seed: 5, act: "belly" };
+  const C_L: Adm = { m: CHEVRON, x: -0.55, z: 1.75, turn: PI, seed: 4, act: "point" }, C_R: Adm = { m: WALRUS, x: 0.55, z: 1.75, turn: PI, seed: 5, act: "belly" };
   const T_L: Adm = { m: WALRUS, x: -0.5, z: -1.0, sit: true, seed: 6, act: "both" }, T_R: Adm = { m: HANDLEBAR, x: 0.44, z: -1.9, step: true, seed: 7, act: "belly" };
   const PINCH: Adm = { m: CHEVRON, x: 0, z: -0.98, seed: 8 }, GIANT: Adm = { m: MUTTON, x: 0.05, z: -1.02, seed: 9 }, BOSS: Adm = { m: CHIEF, x: 0.12, z: -1.0, seed: 11 }, B_T2: Adm = { ...B_T, x: -0.42, z: -1.9 };
   const F_L: Adm = { m: MUTTON, x: 0.72, z: -1.95, step: true, seed: 12 };
@@ -167,7 +167,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
   // the test report with the angry stamp (scene 9)
   const REP: V3 = [0.44, 1.12, -0.7], report = (() => { const c = docTex("NAVY DEPARTMENT", "BOMBING TEST", 4), im = c.image as HTMLCanvasElement, x = im.getContext("2d")!; x.save(); x.translate(310, 520); x.rotate(-0.2); x.fillStyle = "#FBF7EA"; x.fillRect(-270, -88, 540, 170); x.strokeStyle = x.fillStyle = "#C4281F"; x.lineWidth = 16; x.strokeRect(-262, -80, 524, 154); x.font = "138px Oswald"; x.textAlign = "center"; x.fillText("UNFAIR!", 0, 48, 480); x.restore();
     const e = std("#EFE9D8", 0.9), m = mesh(new THREE.BoxGeometry(0.31, 0.43, 0.004), [e, e, e, e, new THREE.MeshStandardMaterial({ map: c, roughness: 0.9, emissive: "#ffffff", emissiveMap: c, emissiveIntensity: 0.12 }), std("#3A3440", 0.9)] as unknown as THREE.Material, REP, root); m.userData.paper = true; m.userData.noClear = true; m.name = "report"; return m; })();
-  const Q_L: Adm = { m: CHIEF, x: -0.42, z: -1.0, sit: true, seed: 21 }, Q_R: Adm = { m: CHEVRON, x: 0.46, z: -1.9, step: true, seed: 22 };
+  const Q_L: Adm = { m: CHIEF, x: -0.33, z: -1.0, sit: true, seed: 21 }, Q_R: Adm = { m: CHEVRON, x: 0.36, z: -1.55, step: true, seed: 22 };
   const N_C: Adm = { m: CHIEF, x: 0, z: -1.0, seed: 31, act: "both" }, N_L: Adm = { m: HANDLEBAR, x: -0.5, z: -1.0, sit: true, seed: 32, act: "slap" }, N_R: Adm = { m: MUTTON, x: 0.44, z: -1.9, step: true, seed: 33 }, N_P: Adm = { m: WALRUS, x: -0.02, z: -0.98, seed: 34 };
   const repB: Ball = { p: REP, r: 0.24 };
   // scene 9d's last camera; the poster on its easel is placed and sized from it: right of Mitchell's head, a little behind him, inside the safe area
@@ -183,7 +183,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
     // … and burst out laughing, on "laughed"
     { f: K.b2, a: fit([...aB(B_R), ...aB(B_T2)], { az: 0.27, el: 0.19, fov: 48, box: [0.05, 0.05, 0.82, 0.52] }), b: fit([...aB(B_R), ...aB(B_T2)], { az: 0.14, el: 0.17, fov: 46, box: [0.05, 0.05, 0.82, 0.53] }), k: 0.3 },
     // 1c Mitchell stone-faced, two admirals roaring behind his back
-    { f: K.c1, a: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI - 0.12, el: 0.4, fov: 46, box: [0.09, 0.05, 0.82, 0.52] }), b: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI + 0.06, el: 0.36, fov: 42, box: [0.09, 0.05, 0.82, 0.53] }), k: 0.5 },
+    { f: K.c1, a: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI - 0.08, el: 0.44, fov: 46, box: [0.06, 0.24, 0.83, 0.535] }), b: fit([...mB(), ...aB(C_L), ...aB(C_R)], { az: PI + 0.06, el: 0.4, fov: 42, box: [0.05, 0.22, 0.83, 0.54] }), k: 0.5 },
     // 2a push-in on his face over the name plate
     { f: K.a2, a: fit([...mB(), ...plateB], { az: PI + 0.34, el: 0.16, fov: 44, box: [0.05, 0.08, 0.84, 0.79] }), b: fit([...mB(), ...plateB], { az: PI + 0.08, el: 0.08, fov: 38, box: [0.02, 0.05, 0.85, 0.79] }), k: 0.45 },
     // 2b low from the other side: one finger up
@@ -205,7 +205,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
     // 4a "So Mitchell said:" he leans on the table and looks them in the eye
     { f: K.a4, a: fit([...mB(0, 0.98, 0.1), ...plateB], { az: PI - 0.42, el: 0.12, fov: 46, box: [0.07, 0.08, 0.83, 0.76] }), b: fit([...mB(0, 0.98, 0.14), ...plateB], { az: PI - 0.2, el: 0.06, fov: 42, box: [0.05, 0.06, 0.84, 0.78] }), k: 0.4 },
     // 4b the laughter dies: two admirals stare
-    { f: K.b4, a: fit([...aB(Q_L), ...aB(Q_R)], { az: 0.2, el: 0.09, fov: 46, box: [0.05, 0.05, 0.82, 0.52] }), b: fit([...aB(Q_L), ...aB(Q_R)], { az: 0.08, el: 0.06, fov: 43, box: [0.05, 0.05, 0.82, 0.53] }), k: 0.3 },
+    { f: K.b4, a: fit([...aB(Q_L), ...aB(Q_R)], { az: 0.18, el: 0.13, fov: 46, box: [0.06, 0.19, 0.82, 0.535] }), b: fit([...aB(Q_L), ...aB(Q_R)], { az: 0.08, el: 0.1, fov: 42, box: [0.03, 0.16, 0.845, 0.54] }), k: 0.3 },
     // 4c "fine." the closest face of the scene
     { f: K.c4, a: fit(mB(0, 0.98, 0.12), { az: PI + 0.2, el: 0.02, fov: 40, box: [0.13, 0.09, 0.76, 0.48] }), b: fit(mB(0, 0.98, 0.14), { az: PI + 0.1, el: 0.0, fov: 36, box: [0.1, 0.06, 0.79, 0.51] }), k: 0.3 },
     // 4d "Give me a ship." his finger on the battleship
@@ -248,7 +248,7 @@ export const buildBoardroom = async (scene: THREE.Scene, gl: THREE.WebGLRenderer
       const k = shotIndex(shots, f), cam = camAt(f), cast: Actor[] = [], r = f - shots[k].f, keep: { p: V3; name: string; must?: boolean }[] = []; smk.update(f); dust.update(f); report.visible = k === 19; easel.visible = fg9.visible = nine(k); farDoc.visible = !nine(k); loose.forEach((q, i) => { const h = k === 20 ? hop(f, i) * q.k : 0; q.o.position.y = q.y + 0.055 * h; q.o.rotation.x = q.rx + 0.09 * h * (i % 2 ? 1 : -1); q.o.rotation.z = q.rz + 0.07 * h * (i % 3 ? 1 : -1); }); if (bino) bino.visible = !nine(k);
       setShip(k); toyAt(null); tiny.visible = false; plates.forEach((p) => { p.visible = k === 1 || k === 2 || k === 7; }); mp.visible = k === 4;
       const adms = k === 1 || k === 2 || (k >= 7 && k <= 12) || k === 14 || (k >= 17 && k <= 19), twoUp = k === 14 || k === 18; plates.forEach((p) => { p.visible = p.visible || twoUp; });
-      chairs.forEach((c, i) => { c.visible = !adms ? false : k === 1 || k === 2 || twoUp ? true : k === 7 ? true : k >= 8 ? i === 0 || i === 3 : false; }); mp.position.set(0, top, 0.4); fgA.visible = adms; fgB.visible = !fgA.visible; fgA.position.z = k === 1 || k === 7 || twoUp ? 0.38 : k === 8 || k === 10 || k === 17 ? -0.52 : k === 19 ? -0.2 : k === 9 || k === 11 ? -0.36 : 0; fgB.position.z = k === 5 ? 0.42 : k === 0 || k === 4 || k === 13 ? 0.3 : k === 15 || nine(k) ? 0.42 : 0; near.forEach((c) => { c.visible = fgB.visible && !nine(k); }); { const d = !fgB.visible || nine(k) ? 1.9 : 1; tableG.scale.z = d; tableG.position.z = (nine(k) ? -1 : 1) * (-0.62 + 0.62 * d); }
+      chairs.forEach((c, i) => { c.visible = !adms ? false : k === 1 || k === 2 || twoUp ? true : k === 7 ? true : k >= 8 ? i === 0 || i === 3 : false; }); mp.position.set(0, top, 0.4); fgA.visible = adms; fgB.visible = !fgA.visible; fgA.position.z = k === 1 || k === 7 || twoUp ? 0.38 : k === 8 || k === 10 || k === 17 ? -0.52 : k === 19 ? -0.2 : k === 9 || k === 11 ? -0.36 : 0; fgB.position.z = k === 5 ? 0.42 : k === 0 || k === 4 || k === 13 ? 0.3 : k === 15 || nine(k) ? 0.42 : 0; near.forEach((c) => { c.visible = fgB.visible && !nine(k); }); { const d = k === 3 || k === 14 ? 2.6 : !fgB.visible || nine(k) ? 1.9 : 1; tableG.scale.z = d; tableG.position.z = (nine(k) || k === 3 ? -1 : 1) * (-0.62 + 0.62 * d); }
       if (k === 0) { // the plane swoops down and lands; he lets go and straightens up
         const u = sm((f + 2) / 15), p = mixV([0.06, top + 0.3, 0.54], LAND, u), up = 0.012 * Math.max(0, Math.sin((f - 13) / 2.2)) * Math.exp(-Math.max(0, f - 13) / 4) * (f > 13 ? 1 : 0), q: V3 = [p[0], p[1] + up, p[2]]; toyAt(q, 1.95 + 0.5 * (1 - u), -0.35 * (1 - u), 0.3 * (1 - u), f * 1.9 * Math.exp(-Math.max(0, f - 14) / 14));
         const let_ = sm((f - 19) / 12), hand = mixV(holdTop(q), [0.27, 0.78, 0.72], let_); cast.push(mitchell({ f, handR: hand, handL: [-0.24, TH + 0.06, 0.56], face: F.confident, lean: 0.16 - 0.06 * let_, turn: PI + 0.1 })); keep.push({ p: [LAND[0], top + 0.1, LAND[2]], name: "toy plane", must: true }); }

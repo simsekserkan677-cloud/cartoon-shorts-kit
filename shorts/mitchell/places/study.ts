@@ -7,10 +7,11 @@ import { canvasTex, newspaper } from "../../goddard/lib/paper";
 import { D_SCALE, keyLight, setEnv, type Actor, type Keep, type Place } from "../lib/stage";
 import { F, MITCHELL_OLD, type Extras } from "../lib/chars";
 import { fit, shotCam, shotIndex, type Ball, type Shot } from "../lib/shot";
-import { balls, D3, full, mixV, person, type Who } from "../lib/acting";
+import { balls, D3, full, mixV, person, sm, type Who } from "../lib/acting";
 import { framed, poleFlag, rugTex, seaPainting, usFlagTex } from "../lib/art";
 import { toyBiplane } from "../lib/planes";
 import { martin } from "../lib/bomber";
+import { gripFingers, palmAt } from "../lib/grip";
 import { flyIn, type Box4 } from "../lib/frameplanes";
 import { Bag } from "../lib/bag";
 import type { V3 } from "../../../kit/character/skeleton";
@@ -21,6 +22,8 @@ const sunset = () => { const c = document.createElement("canvas"); c.width = 102
   for (const [y, col, a] of [[740, "#8C8FAE", 40], [800, "#6F8C74", 30], [860, "#557A4C", 18]] as const) { x.fillStyle = col; x.beginPath(); x.moveTo(0, 1024); for (let i = 0; i <= 64; i++) x.lineTo(i * 16, y + a * Math.sin(i * 0.33 + y) + a * 0.4 * Math.sin(i * 1.1)); x.lineTo(1024, 1024); x.fill(); } return canvasTex(c); };
 
 const rayDown = (rc: THREE.Raycaster, o: THREE.Object3D, x: number, z: number, y: number) => { rc.set(new THREE.Vector3(x, y, z), new THREE.Vector3(0, -1, 0)); return rc.intersectObject(o, true).filter((h) => h.face && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.5).map((h) => h.point.y); };
+/** a point beside a standing character: metres to its right, above the floor, in front of it */
+const at = (w: Who, r: number, y: number, k: number): V3 => { const t = w.turn ?? 0; return [w.x - Math.cos(t) * r + Math.sin(t) * k, (w.y ?? 0) + y, w.z + Math.sin(t) * r + Math.cos(t) * k]; };
 export const buildStudy = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): Promise<Place> => {
   const root = new THREE.Group(); scene.add(root); scene.background = new THREE.Color("#2b2622"); const W = 6.4, Dp = 6, H = 3.1, WX = 0.95, WY = 1.72, WW = 1.7, WH = 1.75;
   const [floor, wall, panel, ceil, env] = await Promise.all([pbr("herringbone_parquet", { rep: 1.6, w: W, h: Dp, rough: 0.7 }), pbr("painted_plaster_wall", { rep: 2.5, w: 6.4, h: 3.1, tint: "#CFE0C8" }), pbr("american_walnut_veneer", { rep: 1.4, w: 6.4, h: 0.8, tint: "#E0B088", rough: 0.6 }), pbr("plastered_wall_04", { rep: 3, w: W, h: Dp, tint: "#F6F0E2" }), hdr("brown_photostudio_01_1k")]);
@@ -45,28 +48,29 @@ export const buildStudy = async (scene: THREE.Scene, gl: THREE.WebGLRenderer): P
   const page = canvasTex(newspaper({ masthead: "The Times", date: "WASHINGTON, DECEMBER 18, 1925", headline: ["MITCHELL", "FOUND GUILTY"], sub: "Court suspends the flying officer for five years", seed: 5, photo: "none" })), fr = framed(page, 0.5, 0.7, 0.05, 0.2); fr.position.set(-1.32, 1.78, z0 + 0.03); root.add(fr);
   for (const [i, x, y, w, h] of [[3, -2.35, 1.95, 0.6, 0.4], [5, -2.35, 1.4, 0.6, 0.4]] as const) { const p = framed(seaPainting(i), w, h, 0.05, 0.2); p.position.set(x, y, z0 + 0.03); root.add(p); } for (const [i, z, y] of [[7, 1.7, 1.75], [9, -0.35, 1.85]] as const) { const p = framed(seaPainting(i), 0.74, 0.5, 0.06, 0.2); p.position.set(W / 2 - 0.03, y, z); p.rotation.y = -PI / 2; root.add(p); }
   const flag = poleFlag(usFlagTex(), 2.3); flag.position.set(W / 2 - 0.42, 0, -0.45); root.add(flag);
-  await put("side_table_01", [1.52, 0, 0.62], -0.6, 1.1); const toy = toyBiplane(), ts = new THREE.Box3().setFromObject(toy.g ?? (toy as unknown as THREE.Object3D)).getSize(new THREE.Vector3()), tg = (toy.g ?? toy) as THREE.Object3D; const kT = 0.5 / Math.max(ts.x, ts.z); tg.scale.multiplyScalar(kT); tg.position.set(1.5, 0.8, 0.62); tg.traverse((m) => { m.userData.noClear = true; m.userData.zTol = 0.0001; }); root.add(tg);
-  const hang = [[-0.6, 2.6, -1.0], [0.6, 2.72, 0.5]].map(([x, y, z], i) => { const t = toyBiplane(), o = (t.g ?? t) as THREE.Object3D; o.scale.multiplyScalar(kT * 0.9); o.position.set(x, y, z); o.traverse((m) => { m.userData.noClear = true; m.userData.zTol = 0.0001; }); root.add(o); mesh(new THREE.CylinderGeometry(0.002, 0.002, H - y, 6), walD, [x, (H + y) / 2, z], root); void i; return o; });
+  await put("side_table_01", [1.52, 0, 0.62], -0.6, 1.1); const toy = toyBiplane(), ts = new THREE.Box3().setFromObject(toy.g ?? (toy as unknown as THREE.Object3D)).getSize(new THREE.Vector3()), tg = (toy.g ?? toy) as THREE.Object3D; const kT = 0.42 / Math.max(ts.x, ts.z); tg.scale.multiplyScalar(kT); tg.position.set(1.5, 0.8, 0.62); tg.traverse((m) => { m.userData.noClear = true; m.userData.zTol = 0.0001; }); root.add(tg);
+  // his hands on the fuselage: one under the nose, one under the tail (lib/grip.ts); -z of the toy faces the camera
+  const TY = 0.105, NX = 0.1, TX = -0.11, rad = (x: number) => (x > 0.05 ? 0.043 : 0.02 + 0.023 * Math.max(0, (x + 0.2) / 0.25)), LT: V3 = [0.45, 0.62, 0.66]; for (const [x, t] of [[NX, 0.102], [TX, -0.112]] as const) gripFingers(tg, LT, { xs: [x - 0.021, x, x + 0.021], thumb: t, Y: TY, side: -1, rad, r: 0.0105 });
+  const hang = [[-0.6, 2.6, -1.0], [0.6, 2.72, 0.5]].map(([x, y, z], i) => { const t = toyBiplane(), o = (t.g ?? t) as THREE.Object3D; o.scale.multiplyScalar(kT * 1.07); o.position.set(x, y, z); o.traverse((m) => { m.userData.noClear = true; m.userData.zTol = 0.0001; }); root.add(o); mesh(new THREE.CylinderGeometry(0.002, 0.002, H - y, 6), walD, [x, (H + y) / 2, z], root); void i; return o; });
   const dust = motes(90, [5, 2.4, 5], [0, 1.5, 0], 7); root.add(dust.pts); void wal;
   const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); root.add(chars);
-  const M = MITCHELL_OLD, A: Who = { m: M, x: 1.95, z: 0.2, turn: -0.75, face: F.level, seed: 1, over: { mouth: "line" } }, B1: Who = { m: M, x: CH[0] + 0.03 * Math.sin(CT), z: CH[1] + 0.03 * Math.cos(CT), sit: 0.41, turn: CT, face: F.level, seed: 2, over: { mouth: "line" } }, C: Who = { m: M, x: -0.68, z: -2.25, turn: 0.1, face: F.level, seed: 3 }, D: Who = { m: M, x: 0.62, z: -2.05, turn: 0.1, face: F.confident, seed: 4 };
+  const M = MITCHELL_OLD, A: Who = { m: M, x: 1.95, z: 0.2, turn: -0.75, face: F.level, seed: 1, over: { mouth: "line" } }, B1: Who = { m: M, x: CH[0] + 0.03 * Math.sin(CT), z: CH[1] + 0.03 * Math.cos(CT), sit: 0.41, turn: CT, face: F.level, seed: 2, over: { mouth: "line" } }, C: Who = { m: M, x: -0.52, z: -2.2, turn: -0.75, look: -0.42, face: F.sad, seed: 3 }, D: Who = { m: M, x: 0.62, z: -2.05, turn: 0.5, look: 0.24, face: F.level, seed: 4 };
   const seatPt = (r: number, y: number, d: number): V3 => [CH[0] - Math.cos(CT) * r + Math.sin(CT) * d, y, CH[1] + Math.sin(CT) * r + Math.cos(CT) * d], FEET: Ball = { p: seatPt(0, 0.05, 0.5), r: 0.05 }, LEGS = { R: [D3(seatPt(0.09, 0.45, 0.375)), D3(seatPt(0.11, 0.02, 0.4))], L: [D3(seatPt(-0.09, 0.45, 0.375)), D3(seatPt(-0.11, 0.02, 0.385))], heading: CT } as Extras["legs"];   // knees past the cushion's edge, shoes on the rug
   const CAL: Ball = { p: [-W / 2 + 0.03, 1.72, 0.5], r: 0.3 }, PG: Ball = { p: [-1.32, 1.8, z0 + 0.05], r: 0.33 }, WIN: Ball = { p: [WX + 0.38, WY + 0.45, z0], r: 0.26 };
   const shots: Shot[] = [
-    { f: K.a, a: fit(balls(A), { az: -0.95, el: 0.1, fov: 50, box: [0.2, 0.13, 0.76, 0.47] }), b: fit(balls(A), { az: -0.75, el: 0.08, fov: 46, box: [0.16, 0.1, 0.78, 0.49] }), k: 0.4 },
+    { f: K.a, a: fit(balls(A), { az: -0.95, el: 0.1, fov: 50, box: [0.2, 0.17, 0.76, 0.5] }), b: fit(balls(A), { az: -0.75, el: 0.08, fov: 46, box: [0.16, 0.15, 0.78, 0.522] }), k: 0.4 },
     { f: K.b, a: fit([...full(B1, 0.3), CAL, FEET], { az: 1.44, el: 0.16, fov: 46, box: [0.1, 0.1, 0.84, 0.95] }), b: fit([...full(B1, 0.3), CAL, FEET], { az: 1.36, el: 0.13, fov: 40, box: [0.03, 0.03, 0.845, 0.965] }), k: 0.3 },
-    { f: K.c, a: fit([...balls(C), PG], { az: 0.2, el: 0.04, fov: 44, box: [0.04, 0.09, 0.8, 0.53] }), b: fit([...balls(C), PG], { az: 0.06, el: 0.03, fov: 40, box: [0.03, 0.07, 0.82, 0.54] }), k: 0.3 },
+    { f: K.c, a: fit([...balls(C), PG], { az: 0.14, el: 0.04, fov: 44, box: [0.05, 0.09, 0.81, 0.525] }), b: fit([...balls(C), PG], { az: 0.05, el: 0.03, fov: 40, box: [0.03, 0.07, 0.83, 0.53] }), k: 0.3 },
     { f: K.d, e: SCENES.s11[1], a: fit([...balls(D), WIN], { az: -0.3, el: -0.02, fov: 46, box: [0.11, 0.1, 0.84, 0.53] }), b: fit([...balls(D), WIN], { az: -0.14, el: 0.0, fov: 40, box: [0.1, 0.08, 0.84, 0.53] }), k: 0.3 },
   ];
   const camAt = shotCam(shots, SCENES.s11[1]), E11: V3 = [0.1, 0.35, 0.05];
   const FL = fleet.map((p, i) => [K.d, SCENES.s11[1] - 1].map((q, j) => flyIn(p.g, E11, camAt(q), ([[[0.2, 0.12, 0.38, 0.19], [0.32, 0.115, 0.52, 0.19]], [[0.56, 0.19, 0.74, 0.26], [0.64, 0.185, 0.84, 0.26]], [[0.63, 0.36, 0.8, 0.43], [0.66, 0.355, 0.84, 0.43]]] as Box4[][])[i][j])));   // whole aeroplanes between the window bars
   return { camAt, cuts: shots.map((s) => s.f), last: SCENES.s11[1] - 1,
     frame: (f) => { const k = shotIndex(shots, f), r = f - shots[k].f, cam = camAt(f), cast: Actor[] = [], keep: Keep[] = []; dust.update(f); fleet.forEach((p, i) => { p.g.visible = k === 3; p.g.position.set(...mixV(FL[i][0], FL[i][1], (f - K.d) / (SCENES.s11[1] - 1 - K.d))); p.g.rotation.set(0.1, 0.35, 0.05, "YXZ"); p.spin(f * 2 + i); }); hang.forEach((o, i) => { o.rotation.y = 0.5 + i * 2 + 0.3 * Math.sin(f / 25 + i); });
-      if (k === 2) tg.position.set(C.x + 0.04, 0.63 + 0.008 * Math.sin(f / 7), C.z + 0.34); else tg.position.set(1.72, 0.7 + 0.01 * Math.sin(f / 7), 0.42); tg.visible = k === 0 || k === 2; tg.rotation.set(0.05 * Math.sin(f / 9), (k === 2 ? 3.42 : 2.6) + 0.1 * Math.sin(f / 16), 0.05); tg.updateMatrixWorld(true);
-      const hold = (x: number, y: number): V3 => { const q = tg.localToWorld(new THREE.Vector3(x, y, 0)), d = new THREE.Vector3(...cam.pos).sub(q).setY(0).normalize(); return [q.x + d.x * 0.05, q.y, q.z + d.z * 0.05]; };   // his hands carry it: under the nose and under the tail
-      if (k === 0) cast.push(person({ ...A, handR: hold(0.1, 0.05), handL: hold(-0.11, 0.07) }, f));
+      tg.position.set(A.x - 0.29, 0.7 + 0.012 * Math.sin(f / 7), A.z + 0.31); tg.visible = k === 0; tg.rotation.set(0.04 * Math.sin(f / 9), 2.42 + 0.06 * Math.sin(f / 16), 0.05 + 0.02 * Math.sin(f / 11)); tg.updateMatrixWorld(true);   // the hands follow it
+      if (k === 0) cast.push(person({ ...A, lean: 0.05, handR: palmAt(tg, NX, TY, -1, rad(NX)), handL: palmAt(tg, TX, TY, -1, rad(TX)), over: { ...A.over, grip: true } }, f));
       else if (k === 1) { cast.push(person({ ...B1, arms: "belly", over: { ...B1.over, legs: LEGS }, tilt: 0.03 * Math.sin(f / 16) }, f)); keep.push({ p: [-W / 2 + 0.03, 1.92, 0.73], name: "1936 a", must: true }, { p: [-W / 2 + 0.03, 1.92, 0.27], name: "1936 b", must: true }); }
-      else if (k === 2) cast.push(person({ ...C, handR: hold(0.1, 0.05), handL: hold(-0.11, 0.07), over: { mouth: "line" } }, f));
-      else cast.push(person({ ...D, arms: "hips", over: { mouth: "smile" }, tilt: 0.03 }, f));
+      else if (k === 2) cast.push(person({ ...C, handL: mixV(at(C, -0.31, 0.68, 0.08), at(C, -0.1, 0.95, 0.24), sm((r - 3) / 16)), handR: at(C, 0.31, 0.68, 0.06), over: { mouth: "frown", gaze: [-1, -0.45] }, tilt: 0.03 + 0.012 * Math.sin(f / 13) }, f));
+      else cast.push(person({ ...D, arms: "chin", over: { mouth: "line", gaze: [0.9, -0.8] }, tilt: -0.04 + 0.012 * Math.sin(f / 13) }, f));
       for (const a of cast) a.over = { ...a.over, shoes: "#4A3226" }; return { cam, cast, keep, planes: fleet.map((p, i) => ({ g: p.g, name: `fleet ${i}` })), light: [0.45, 0.62, 0.66], chars, shadow: "#4A2E26", shadowStrength: 0.34, site: { color: "#FFF2DE", ambient: "#FFF8EE" }, minFace: 0.045 }; } };
 };
