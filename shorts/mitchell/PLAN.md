@@ -123,3 +123,8 @@ Whole film: nothing held in a hand may float. Voice timing unchanged. Show: 3 cl
 - Newspaper (f1624-1660): the sailor's hand is the plain ROUND hand with its full outline, in front of the page's left edge (no fingers on this page). It is fixed to a point of the page, so it sways with it. Done.
 - Harbor Office (f1476-1528): both sailors stand on both feet, two legs of one length (`planted` in `lib/acting.ts`), inner hands on their bellies so they never meet. Done.
 - Backlog (not touched, scenes outside this note): f561 FACE_OVERLAP on the chief, f656 and f1157 CAM_JUMP (first frames after a cut).
+
+### User note: ALL SCENES APPROVED; one last change, then the final render
+- Restore point: git commit db542dd (local tag `mitchell-approved`). Nothing else may change: no scene, character, camera, light, caption or timing.
+- 3f (f528-567, "Mitchell bombed it."): nobody holds the toy aeroplane; it hangs over the ship on one thin cord from the middle of the upper wing, straight up and out of the frame. `hang` in `places/boardroom.ts` keeps the cord exactly between the two faces in every frame; it sways a little.
+- Final render: native 1080x1920, antialiased, high bit rate; no shimmer, no flicker, nothing popping. Afterwards: one frame per scene taken from the video itself, compared with the approved stills; send the video, those frames and its length.
