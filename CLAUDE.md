@@ -164,3 +164,5 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Captions sit at y = 0.67 since the Violet short (instead of 0.6) and never on a hand** (QC `HAND_VS_CAPTION`), nor on a ship's name; keep faces out of the 60–74% band.
 - **People in the foreground are big:** no small figures behind a lot of empty deck, and nothing in front of the hero.
 - **Broken ship parts look like riveted sheet steel.** Smoke of a far ship is drawn before the people (never over a hat).
+- **A blow or crash is realistic:** no cartoon burst, no stars over the head. Water or debris at the hit, one hard camera knock that calms into a slow sway, then a dazed face (half-closed eyes, head swaying).
+  - The person stays in the frame, the caption stays still, hands stay beside the head, no blood. A dull thud and a splash only, quieter than the voice.
