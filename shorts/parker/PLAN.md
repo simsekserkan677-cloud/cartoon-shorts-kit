@@ -1,0 +1,67 @@
+# PLAN · "The Man Who Sold the Bridge" (George C. Parker, Brooklyn Bridge)
+
+Read this first at every step. The rules are in `/CLAUDE.md` (sections 11, 12 and 14 win).
+
+## Brief (user, 23 Dec 2026)
+- One vertical short, exactly as long as the user's voice file (67.55 s = 2027 frames at 30 fps). One narrator; the voice is never cut, sped up or committed. Nobody on screen talks or moves the mouth as if reading.
+- Same style as the Violet short: 3D world, flat card characters, captions word by word (`script.txt`, exactly as spoken).
+- Better pictures than Violet; render time does not matter. **All characters are new; only the drawing style stays.**
+- Place: the Brooklyn Bridge must be recognised (stone towers, pointed arches, steel cables, river and ships below). New York in the 1900s, no modern building.
+- Sound: stamp "thud", laughter, horse, police whistle, creaking door, coins; an original light, quick score, tense in the prison; nothing covers the narrator.
+
+## Gates (wait for approval at each)
+1. Characters: all side by side, then each from the front, from the side, expressions and hands close up. **← now**
+2. Bridge, harbour, office, prison.
+3. Tests of the hard moves (2-3 s, low resolution): laughing fit, handing over the money, the horse rearing, the policemen sliding, putting on the coat, the escape.
+4. Start, middle and end frame of every scene.
+5. Preview with sound.
+6. Final (2160×3840 → 1080×1920, CRF 14), then commit, push, merge into main.
+
+## Cast (all new)
+| # | Name in code | Look |
+|---|---|---|
+| 1 | `PARKER` | thin and tall, pointed chin, one brow always up, thin curled black moustache; bowler, burgundy bow tie, navy pinstripe suit, gold watch chain, cane. Sly but likeable |
+| 2 | `BUYER` (the main buyer) | short and tubby, red cheeks, bushy red beard, big blue eyes; tweed cap, patched brown jacket, green scarf, suitcase tied with rope. Naive and hopeful |
+| 3 | `LANKY` (young buyer) | thin as a pole, huge round glasses, messy blond hair, short trousers, braces |
+| 4 | `DAME` (rich woman) | large, chestnut bun, giant purple hat with feathers, fur collar, pearls, small dog |
+| 5 | `WORKER` | broad shoulders, bald, white bushy moustache, dark complexion, checked shirt, leather apron |
+| 6 | `COP_TALL` | very thin, long face, drooping grey moustache, sleepy eyes, tall helmet |
+| 7 | `COP_SHORT` | like a barrel, double chin, black brows, bright red face, whistle |
+| 8 | `SHERIFF` | a giant, grey side whiskers, square jaw, thick beige overcoat, wide-brimmed hat, star badge (`SHERIFF_BARE` = without hat and coat) |
+| 9 | `GUARD` | young, freckles, jug ears, hat too big, wrongly buttoned tunic, bunch of keys |
+| + | crowd | at least 8 different people, no copies |
+| + | `PARKER_COAT` | Parker in the sheriff's hat and coat, much too big (scene 11) |
+
+## Scenes
+1. "This man sold the Brooklyn Bridge again and again. And it was never his." First frame: Parker before the bridge with a big SOLD! sign. Fast cuts: the young man, the rich woman, the worker, each with a SOLD! stamp ("thud"). Parker winks.
+2. "New York, the early 1900s. …" A steamer docks, a crowd with suitcases walks off. Parker steps out from behind a pole and straightens his bow tie.
+3. "See that bridge? …" He points at the bridge, the camera rises to it; coins glitter in the buyer's eyes.
+4. "The man laughs. Nobody sells a bridge!" The buyer holds his belly, then the whole harbour laughs at Parker: the worker slaps his knee, the rich woman laughs behind her fan, the dog barks, even the gull laughs. Parker stays calm, with a sly smile.
+5. "So Parker takes him to his office. …" A stamp on every word. On "fake" the seal's ink runs, the diploma falls, Parker hides it with his foot.
+6. "The man stops laughing... and hands over his life savings." Short silence, push in to the face; the buyer holds out the purse, Parker snatches it.
+7. "The next morning, he builds a toll booth …" The last nail, the TOLL sign opens. The horse rears, carts stop, chickens scatter, policemen slide in. The funniest and fullest scene.
+8. "What are you doing?! …" The whistle blows the buyer's hat off; he proudly shows the deed; the policemen look at each other.
+9. "But Parker is long gone. …" The camera flies back to the other end of the bridge: Parker shakes hands with the next buyer.
+10. "Finally, they lock him up. …" The iron door slams. The sheriff comes in through the snowy door and hangs up hat and coat; Parker's eyes slide to the coat.
+11. "Parker puts them on... …" He walks out in the huge coat. The guard suddenly raises his hand; Parker freezes and sweats; the guard smiles and salutes. Parker runs off through the snow.
+12. "In the end, he gets life in prison. …" In his cell he waves his arms like a storyteller; the guards roll on the floor laughing.
+13. "If you believe that... I have a bridge to sell you." Parker pushes the SOLD! sign out between the bars and winks.
+
+## Light
+Harbour: morning sun. Office: warm lamp. Bridge: golden hour. Prison: cold blue. Soft shadows, contact shadows, a thin light on the edge of the characters.
+
+## Rig of this short (`lib/`)
+- `rig.ts`: every member has its own leg, torso and arm length. **Arms and legs have a constant length (two-bone IK)** from the cloth shoulder and the hip: they can never tear, stretch or shrink; a target out of reach is clamped.
+- `face.ts`: the face, hair, ears, beard and hat details really turn with the head (`mx`: a point on the round head), up to a three-quarter profile.
+- Soft shadow of the arms and hands on the clothes: `paint.ts` (`uCap`).
+
+## State
+**Step 1 (characters): designs APPROVED by the user, 23 December 2026.** Change only what is named here, nothing else:
+1. Short policeman: normal light skin; cheeks, nose and ears red. The whole face gets redder only while he whistles or shouts (this replaces the "bright red" of CLAUDE.md section 14).
+2. Buyer from the side: the dark square piece with a thin yellow line under his hand goes; the coat's edge runs clean.
+3. Rich lady: the bun sits behind the head and joins the hair at every angle (three-quarter and side too).
+4. Sheriff from the side: no broken short yellow line on the back of the coat (or a proper back belt).
+5. Parker in the sheriff's coat: his own burgundy bow tie shows. The coat is far too big: low shoulders, hem to the ankles, long wide sleeve ends, the hat down to his brows. Hands still seen, eyes never covered.
+6. Butcher: no black hooks beside the collar; the white waist line stays on the apron, not on the sleeves.
+Then scan everybody (crowd too) from the front, three-quarter and side: no square piece sticking out, no broken line, no missing outline. Show "before / after" close up.
+**Step 2 (places):** bridge, harbour, office, prison; each in a vertical 1080x1920 frame with a character, wide and close. Wait for approval.

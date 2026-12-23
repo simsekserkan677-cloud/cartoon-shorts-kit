@@ -188,3 +188,22 @@ Import it from `shorts/violet/lib/`; a new short needs its own `index.ts`, `Root
 - **Tools** (`shorts/violet/tools/`): put `SHORT=<folder>` before the command, and `NIGHT=a-b,c-d` for scenes that need several GB.
   - `stills.mjs`, `clip.mjs` (preview; `DRAFT=1` only there), `final.sh <outdir> <frames> <approved preview.mp4>` (goes on where it stopped, compares every frame with the preview, draws a chunk again after a lost WebGL context), `check_frames.py`, `encode.sh`, `check_mp4.py`.
 - **Assets:** `python3 shorts/violet/tools/fetch_assets.py` once in a new container (`public/ph/` is not in git).
+
+## 14. Rules of the Parker short (user, 23 December 2026): they win where they differ
+- **Error check:** hands, faces and edges are zoomed in on in the first, middle and last frame of every shot, and **every shot with movement is looked at with 6 frames per second.** Every fault is reported with its second, fixed, and shown "before / after" close up; what cannot be fixed is said openly.
+- **Movement:**
+  - Arms turn from the shoulder, legs from the hip; in no frame do they tear, get shorter, or come out of the body or the hair.
+  - Feet stand on the ground and do not slide while walking. Movement starts and ends softly: no teleporting, no trembling, no sudden jump.
+  - A thing that changes hands is always in somebody's hand; it never hangs in the air and never passes through anybody.
+  - At most 2-3 big movements at the same time, the others move a little. A crowd never does the same thing at the same moment.
+  - **Hard moves are shown first as a 2-3 s low-resolution test** (laughing fit, handing over money, a rearing horse, sliding policemen, putting on a coat, running away).
+- **Picture:**
+  - Every place has its own light. Soft shadows, contact shadows, a thin light on the edge of the characters.
+  - Stone, wood, steel, brass, paper and cloth look real close up; no surface of one flat colour.
+  - Something in front, in the middle and behind; the distance slightly hazy. Water, steam, smoke and snow natural.
+  - No jagged edges, no flicker, no blurred text, no smoke like popcorn.
+- **Characters:** told apart by their silhouette alone. Clothes with stitches, buttons, patterns and folds. At least 5 expressions each. Hair, hat and moustache fit the head; no loose parts. At least 8 different people in a crowd, no copies.
+- **Pace:** a new angle or a surprise every 2-3 s, the first 25 s fastest. Lively, exaggerated movement, nobody frozen. A quick push in to a surprised face, a short knock on an impact; it must not make anyone dizzy.
+- **Sound effects when the user asks for them** (this short does), an original score; nothing covers the narrator. Characters never talk and never move the mouth as if reading.
+- **Order, waiting for approval at every step:** characters → places → tests of the hard moves → start, middle and end frame of every scene → preview with sound → final → commit, push, merge into main.
+- A skin colour the user asks for wins over "white heads" of section 4 (the worker is dark, the short policeman bright red).
