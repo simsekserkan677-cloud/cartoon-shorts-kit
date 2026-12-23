@@ -212,3 +212,5 @@ Show a close-up before / after of each; the baby scene with at least 8 frames an
 - ALL scenes are approved and frozen. Nothing may be changed any more, not even small flaws: note them and tell the user.
 - Make the whole video as a preview with sound (narration, captions, sound effects) and send it. Check it from start to end first: no empty or black frame, no audio drift, no broken cut.
 - Final render only after the user approves the preview.
+- Preview made and checked (December 23): 540x960, 1991 frames, 66.37 s, no black, frozen or odd frame, voice drift 0 ms, captions = script (172 words), mix -14 LUFS, peak -1.3 dBTP. Parts: `tools/clip.mjs` with `DRAFT=1` (coarser sea mesh only for the preview; the final must NOT set it).
+- Small flaws seen in the preview, not touched because everything is frozen (only on the user's word): 21.0-21.4 s the hand of the boy behind is cut at the left edge; 35.8-35.9 s Violet's waving hand touches the left edge; 55.5-56.4 s the suitcase is cut a little at the left edge; 56.8 s an elbow touches the left edge.
