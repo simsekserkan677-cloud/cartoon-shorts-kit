@@ -26,7 +26,7 @@ Read this first at every step. The rules are in `/CLAUDE.md` (sections 11, 12 an
 | 4 | `DAME` (rich woman) | large, chestnut bun, giant purple hat with feathers, fur collar, pearls, small dog |
 | 5 | `WORKER` | broad shoulders, bald, white bushy moustache, dark complexion, checked shirt, leather apron |
 | 6 | `COP_TALL` | very thin, long face, drooping grey moustache, sleepy eyes, tall helmet |
-| 7 | `COP_SHORT` | like a barrel, double chin, black brows, bright red face, whistle |
+| 7 | `COP_SHORT` | like a barrel, double chin, black brows, plain skin (no red), whistle |
 | 8 | `SHERIFF` | a giant, grey side whiskers, square jaw, thick beige overcoat, wide-brimmed hat, star badge (`SHERIFF_BARE` = without hat and coat) |
 | 9 | `GUARD` | young, freckles, jug ears, hat too big, wrongly buttoned tunic, bunch of keys |
 | + | crowd | at least 8 different people, no copies |
@@ -57,7 +57,7 @@ Harbour: morning sun. Office: warm lamp. Bridge: golden hour. Prison: cold blue.
 
 ## State
 **Step 1 (characters): designs APPROVED by the user, 23 December 2026.** Change only what is named here, nothing else:
-1. Short policeman: normal light skin; cheeks, nose and ears red. The whole face gets redder only while he whistles or shouts (this replaces the "bright red" of CLAUDE.md section 14).
+1. Short policeman (**newest note of the user, 23 December, wins**): no red cheeks at all; the whole face, nose and ears plain skin colour, from every angle, in every expression. Whistling or shouting he turns only faintly pink: it comes and goes softly (`flushAt` in `face.ts` → `over.flush`). Everything else of him stays.
 2. Buyer from the side: the dark square piece with a thin yellow line under his hand goes; the coat's edge runs clean.
 3. Rich lady: the bun sits behind the head and joins the hair at every angle (three-quarter and side too).
 4. Sheriff from the side: no broken short yellow line on the back of the coat (or a proper back belt).

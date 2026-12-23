@@ -206,4 +206,4 @@ Import it from `shorts/violet/lib/`; a new short needs its own `index.ts`, `Root
 - **Pace:** a new angle or a surprise every 2-3 s, the first 25 s fastest. Lively, exaggerated movement, nobody frozen. A quick push in to a surprised face, a short knock on an impact; it must not make anyone dizzy.
 - **Sound effects when the user asks for them** (this short does), an original score; nothing covers the narrator. Characters never talk and never move the mouth as if reading.
 - **Order, waiting for approval at every step:** characters → places → tests of the hard moves → start, middle and end frame of every scene → preview with sound → final → commit, push, merge into main.
-- A skin colour the user asks for wins over "white heads" of section 4 (the worker is dark, the short policeman bright red).
+- A skin colour the user asks for wins over "white heads" of section 4 (the worker is dark, the short policeman plain skin: no red cheeks, nose or ears; whistling or shouting he turns only faintly pink, softly, and back).

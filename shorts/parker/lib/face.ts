@@ -16,6 +16,8 @@ export type Look = {
   /** glasses: radius (D) */ glasses?: number; glassCol?: string; freckles?: boolean; mole?: [number, number]; old?: number; cheeks?: string; blushR?: number; ears?: number; cleft?: boolean; chin2?: boolean; strap?: boolean; pearls?: boolean; /** red ears 0..1 */ earRed?: number; /** the whole face gets this red while he whistles or shouts */ flush?: string };
 /** how red the face is by itself (0..1) in this expression */
 export const flushOf = (ex: Expr) => (ex.mouth === "whistle" || ex.mouth === "shout" ? 0.8 : 0);
+/** … in a scene: comes softly from frame a on, goes softly after frame b (give it to `over.flush`) */
+export const flushAt = (f: number, a: number, b: number, k = 0.8) => { const S = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); }; return k * S((f - a) / 14) * (1 - S((f - b) / 24)); };
 export const mixCol = (a: string, b: string, k: number) => { const h = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), p = h(a), q = h(b); return "#" + p.map((v, i) => Math.round(v + (q[i] - v) * k).toString(16).padStart(2, "0")).join(""); };
 export type Mouth = "line" | "smile" | "smirk" | "frown" | "wavy" | "gape" | "shout" | "grin" | "grit" | "laugh" | "sob" | "puff" | "whistle";
 export type Expr = { eye?: "open" | "wide" | "happy" | "shut" | "squint" | "sad" | "money"; /** this eye is closed (-1 = left in the picture, 1 = right) */ wink?: -1 | 1; gaze?: [number, number]; brow?: { ang: number; h: number }; quirk?: number; mouth?: Mouth; /** heavy lids 0..1 */ droop?: number };
