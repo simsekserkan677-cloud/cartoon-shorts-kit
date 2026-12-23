@@ -1,0 +1,14 @@
+// Parker short · OPEN AIR: sky, sun, water and haze that belong together. The sun of the painted sky stands where the light comes from.
+import * as THREE from "three";
+import type { V3 } from "../../../kit/character/skeleton";
+import { makeFx, type Fx } from "../../violet/lib/fx";
+import { sea as makeSea, type SeaOpts } from "../../violet/lib/sea";
+import { sky, skyJpg, type Sky } from "../../violet/lib/sky";
+import type { SmokeLight } from "../../violet/lib/smoke";
+import { bigSun, D_SCALE, setEnv } from "./stage";
+export type World = { fx: Fx; sky: Sky; sea: ReturnType<typeof makeSea> | null; sun: V3; key: THREE.DirectionalLight; chars: THREE.Group; smoke: SmokeLight; aim: (size: number, at: V3) => void };
+export type Air = { sky: string; /** where the sun stands in that panorama (0..1) */ sunU?: number; /** the painted sky turned away from its sun by this much (rad) */ skyOff?: number; sun: V3; sunCol: string; sunK: number; env?: number; hemi?: [string, string, number]; haze?: [string, number]; glow?: number; gain?: number; tint?: string; sea?: SeaOpts | null; smoke?: Partial<SmokeLight>; size?: number; at?: V3; map?: number };
+export const openAir = async (scene: THREE.Scene, gl: THREE.WebGLRenderer, o: Air): Promise<World> => { const day = await skyJpg(o.sky), eq = day.clone(); eq.mapping = THREE.EquirectangularReflectionMapping; eq.needsUpdate = true; const s = new THREE.Vector3(...o.sun).normalize(), turn = ((o.sunU ?? 0.6) - 0.5) * 2 * Math.PI - Math.atan2(s.z, s.x) + (o.skyOff ?? 0); setEnv(scene, gl, eq, { intensity: o.env ?? 0.9, rotY: turn }); const key = bigSun(scene, o.sun, o.sunCol, o.sunK, o.size ?? 20, o.at, o.map ?? 4096); key.shadow.radius = 2.4; const h = o.hemi ?? ["#DCEBFF", "#6A6458", 0.5]; scene.add(new THREE.HemisphereLight(h[0], h[1], h[2])); if (o.haze) scene.fog = new THREE.FogExp2(o.haze[0], o.haze[1]);
+  const fx = makeFx(), dome = sky(day, { glow: o.glow ?? 0.6, gain: o.gain, tint: o.tint }); dome.turn(turn); scene.add(dome.mesh); fx.skip.add(dome.mesh); let water: World["sea"] = null; if (o.sea !== null) { water = makeSea({ k: 0.16, foam: 0.5, clear: 4, wind: { v: 5.5, fetch: 9000 }, ...o.sea, sky: dome, fx }); water.mat.fog = false; water.sun(o.sun); scene.add(water.mesh); } const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); scene.add(chars);
+  const aim = (size: number, at: V3) => { const d = s.clone().multiplyScalar(size * 3); key.position.set(at[0] + d.x, at[1] + d.y, at[2] + d.z); key.target.position.set(...at); key.target.updateMatrixWorld(); Object.assign(key.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: size * 0.4, far: size * 6 }); key.shadow.normalBias = size * 0.0014; key.shadow.bias = -0.0005; key.shadow.camera.updateProjectionMatrix(); }; aim(o.size ?? 20, o.at ?? [0, 0, 0]);
+  return { fx, sky: dome, sea: water, sun: o.sun, key, chars, aim, smoke: { sun: o.sun, sunCol: o.sunCol, sky: h[0], ground: h[1], ...o.smoke } }; };

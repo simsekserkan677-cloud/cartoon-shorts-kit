@@ -65,3 +65,14 @@ Harbour: morning sun. Office: warm lamp. Bridge: golden hour. Prison: cold blue.
 6. Butcher: no black hooks beside the collar; the white waist line stays on the apron, not on the sleeves.
 Then scan everybody (crowd too) from the front, three-quarter and side: no square piece sticking out, no broken line, no missing outline. Show "before / after" close up.
 **Step 2 (places):** bridge, harbour, office, prison; each in a vertical 1080x1920 frame with a character, wide and close. Wait for approval.
+
+## Step 2: places (23 December 2026)
+Built in `places/bridge.ts, harbour.ts, office.ts, prison.ts`; comps Bridge (3 frames), Harbour, Office, Prison (2 each), 1080x1920; stills in `out/parker/places/`.
+- **Office and prison: APPROVED by the user.** Frozen, except what the user names.
+- User: walls and floor inside the cell look like stone, never like snow. **In every cell scene Parker stands BEHIND the bars.** His face stays clear in a framed opening of the bars (`HATCH`), his round hands hold two bars.
+- User: nothing floats in the harbour (upper crate and lantern sit on the crate below; bollards on the granite edge). Puddles, cut hands, hand truck and price board corrected.
+- User: always write to them in Turkish.
+- Waiting for approval: bridge and harbour.
+- Known, not touched because the user said "change nothing else": in the wide prison frame the door frame covers the first letter of PRISON on the notice; bright specks under the lintel of the yard door and at the ceiling beams.
+- QC `FACE_OVERLAP Newsboy` in Harbour 0: looked at close up, the face is whole and free (false alarm).
+- Render at most two places at a time: four ran out of memory and gave blank pictures.
