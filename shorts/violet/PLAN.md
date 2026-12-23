@@ -219,3 +219,6 @@ Show a close-up before / after of each; the baby scene with at least 8 frames an
 - No scene, sound or caption changes any more (the four small flaws above stay as they are).
 - Commit + push the present state, then the final: every frame drawn at 2160x3840 as PNG, Lanczos to 1080x1920, 30 fps, H.264 High, CRF 14, preset slow, yuv420p, bt709; AAC 320 kbps, 48 kHz. Never save time at the cost of quality. If it is interrupted, go on from the frame reached, never from the start.
 - Then check: no black, empty, broken or frozen frame, no audio drift; compare with the approved preview. Send the MP4 as a download and state resolution, length and file size.
+- **Final made and sent (December 23):** 1080x1920, 30 fps, 1991 frames, 66.37 s, 154.6 MB; H.264 High 18.3 Mbit/s, yuv420p, bt709; AAC 322 kbit/s, 48 kHz, stereo. No black, empty, frozen or missing frame; every frame compared with the approved preview (mean difference 2.3 of 255, largest 4.2); voice drift 0 ms at 8 points; -14.0 LUFS, peak -1.2 dB.
+- Differences from the preview: finer sea (the final uses the full sea mesh), seen most at 13.5-13.9 s in the warship's bow foam.
+- Small flaws left as approved (besides the four of section 27): 17.1-18.2 s the suitcase is cut a little at the left edge and the hands of the two people behind touch the frame edges.

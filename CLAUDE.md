@@ -20,6 +20,7 @@ They apply to every new short unless the user says otherwise. When a later user 
 - 1080×1920, 30 fps, exact length of the voiceover (Goddard: 61.000 s = 1830 frames). 
 - **Final render, highest quality** (user's rule since the Mitchell short; time does not matter): every frame drawn at 2160×3840 as PNG, Lanczos down to 1080×1920, never an upscale, never a JPEG step, never draft settings. H.264 High, CRF 14, preset slow, yuv420p, bt709; AAC 320k 48 kHz, `+faststart`.
   - `shorts/mitchell/tools/render4k.mjs` (resumable, ~7 s per frame), `check_frames.py`, `encode.sh`.
+  - Newer and faster: `shorts/violet/tools/final.mjs` (resumable frame by frame, compares every frame with the approved preview, draws a chunk again after a lost WebGL context). At most 3 lanes and one night scene at a time; 4 lanes run out of memory.
   - Never render the whole video before the user has approved the frames.
   - Afterwards take one full-size frame per scene out of the MP4 itself, compare it with the approved frames, and report resolution, frame rate, bit rate and length.
 - **Narration:**
