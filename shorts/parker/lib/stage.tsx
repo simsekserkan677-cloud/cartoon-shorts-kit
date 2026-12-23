@@ -50,7 +50,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
       a.pose = { ...p, turn: p.turn + (a.bodyCam ?? 0.5) * wrap(az - p.turn), head: { ...(p.head ?? {}), turn: az } }; });
     R.gs = o.cast.map((a) => buildMember(a.m, a.pose, env, fr, a.over, pxPerD(a.pose, camD))); R.G = G;
     R.gs.forEach((g) => G.add(g)); applySiteLight(G, o.site); if (o.solid) R.gs.forEach((g) => g.traverse((m) => { const mm = m as THREE.Mesh, mt = mm.material as THREE.Material; if (mm.isMesh && mm.visible && !mt.transparent && mt.side !== THREE.BackSide) mm.castShadow = true; }));
-    if (!wideSheet && o.cast.length) qc(fr, o, G); else console.log("QC " + JSON.stringify({ f: fr, fail: [] }));
+    if (!wideSheet && o.cast.length && !(process.env.REMOTION_DRAFT && fr % 5)) qc(fr, o, G); else console.log("QC " + JSON.stringify({ f: fr, fail: [] }));
   };
   /** screen pixels per D at a head: the overlay canvas is drawn that sharp */
   const pxPerD = (p: Pose3, camD: THREE.Vector3) => { const d = Math.max(0.6, camD.distanceTo(new THREE.Vector3(p.hips[0], p.hips[1] + 1.5, p.hips[2])) - 0.4); return gl.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * d); };

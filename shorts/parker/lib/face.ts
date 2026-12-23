@@ -246,3 +246,5 @@ export function drawFront(L: Look, s: FaceState, px: number): HTMLCanvasElement 
   if (s.sweat) for (const [g, y0, o] of [[1, -0.1, 0], [-1, -0.02, 21]] as const) drop(x, X(g * 0.36 * W), y0 + 0.13 * (((s.f + o) % 40) / 40), 0.034, 0.1 * g, s.sweat);
   if (s.breath) for (let i = 0; i < 5; i++) { const v = (((s.f / 46 + i / 5 + s.seed * 0.17) % 1) + 1) % 1, px2 = X(0) + 0.1 + 0.42 * v, py = my + 0.02 - 0.12 * v, r = 0.035 + 0.12 * v, g = x.createRadialGradient(px2, py, 0, px2, py, r); g.addColorStop(0, "rgba(240,248,255,0.75)"); g.addColorStop(1, "rgba(240,248,255,0)"); x.globalAlpha = s.breath * Math.min(1, v * 5) * (1 - v); x.fillStyle = g; x.fillRect(px2 - r, py - r, 2 * r, 2 * r); x.globalAlpha = 1; }
   x.restore(); return c; }
+/** a hat alone (in a hand, on a hook), drawn exactly as it sits on the head of `L`; top = height of the brows it rests on */
+export function drawHat(L: Look, t: number, px: number, top = -0.215): HTMLCanvasElement { const [c, x] = sheet(px), T = turner(0.5 * (L.head.w ?? 1), t); hatBack(x, L, T); hatFront(x, L, T, top); return c; }

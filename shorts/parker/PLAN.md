@@ -72,7 +72,19 @@ Built in `places/bridge.ts, harbour.ts, office.ts, prison.ts`; comps Bridge (3 f
 - User: walls and floor inside the cell look like stone, never like snow. **In every cell scene Parker stands BEHIND the bars.** His face stays clear in a framed opening of the bars (`HATCH`), his round hands hold two bars.
 - User: nothing floats in the harbour (upper crate and lantern sit on the crate below; bollards on the granite edge). Puddles, cut hands, hand truck and price board corrected.
 - User: always write to them in Turkish.
-- Waiting for approval: bridge and harbour.
+- **Bridge and harbour: APPROVED too (23 December).** All four places are frozen. One correction named by the user: the black iron bollard on the right of the harbour close-up stands on the quay stones (moved from the granite edge to the cobbles; the wide frame is unchanged).
 - Known, not touched because the user said "change nothing else": in the wide prison frame the door frame covers the first letter of PRISON on the notice; bright specks under the lintel of the yard door and at the ceiling beams.
 - QC `FACE_OVERLAP Newsboy` in Harbour 0: looked at close up, the face is whole and free (false alarm).
 - Render at most two places at a time: four ran out of memory and gave blank pictures.
+
+## NIGHT ORDER of the user (23 December 2026, newest): do not wait for approval tonight
+1. Finish the tests of the hard moves; look at them yourself with 6 frames per second; correct the faults.
+2. Step 4: start, middle and end frame of every scene; find and correct the faults.
+3. Step 5: low-resolution preview with sound.
+- Do NOT change the approved characters and places. **Do NOT make the final render: wait for the user's approval in the morning.**
+- Commit + push after every step. At the end leave a short summary in Turkish, the scene frames and the preview video.
+
+## Step 3: tests of the hard moves (2-3 s each, low resolution, in their own place; all in one video)
+Takes in `takes/*.ts` play inside the frozen places (`harbourPlace(take)` …). Nothing torn, no teleporting, trembling, sliding foot or floating thing.
+laugh (harbour) · purse (office; always in a hand) · horse (bridge road) · cops (bridge road) · coat (prison) · flee (prison yard).
+`lib/move.ts` = curves, planted feet, hands fixed to a body or thing; `tools/motion_qc.mjs <take>` measures slips, reach, jumps, trembling without drawing.
