@@ -21,7 +21,7 @@ export type Actor = { m: Member; pose: Pose3; over?: Partial<Extras>; faceCam?: 
 /** a point that must stay out of the YouTube safe area; `must`: it must also be inside the frame */
 export type Keep = { p: V3; name: string; must?: boolean };
 /** hero: the cast member who must fill at least minH of the frame height (head top to feet, clipped to the frame) */
-export type FrameOut = { /** the characters throw real shadows on the set (the scenes; not the cast sheets) */ solid?: boolean; /** smallest allowed radius of the biggest head (screen height) */ minFace?: number; hero?: { i: number; minH: number }; keep?: Keep[]; /** aeroplanes that must be whole on the screen and clear of each other */ planes?: { g: THREE.Object3D; name: string; close?: boolean }[]; cam: Cam; cast: Actor[]; /** key light direction (towards the light), world */ light: V3; site?: SiteLight; shadow?: string; shadowStrength?: number; /** characters' group (scaled to D) */ chars: THREE.Object3D };
+export type FrameOut = { /** the characters throw real shadows on the set (the scenes; not the cast sheets) */ solid?: boolean; /** height of the flat shadow under the characters (D) */ ground?: number; /** smallest allowed radius of the biggest head (screen height) */ minFace?: number; hero?: { i: number; minH: number }; keep?: Keep[]; /** aeroplanes that must be whole on the screen and clear of each other */ planes?: { g: THREE.Object3D; name: string; close?: boolean }[]; cam: Cam; cast: Actor[]; /** key light direction (towards the light), world */ light: V3; site?: SiteLight; shadow?: string; shadowStrength?: number; /** characters' group (scaled to D) */ chars: THREE.Object3D };
 export type Place = { /** pure camera function (QC CAM_STATIC); cuts = first frames of the shots */ camAt?: (f: number) => Cam; cuts?: number[]; last?: number; frame: (f: number) => FrameOut; dispose?: () => void };
 export type PlaceBuilder = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => Promise<Place>;
 
@@ -44,7 +44,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
     scene.userData.camera = cam;
     const G = o.chars; G.updateMatrixWorld(true);
     const camD = G.worldToLocal(cam.position.clone()), q = G.getWorldQuaternion(new THREE.Quaternion()).invert(), key = new THREE.Vector3(...o.light).normalize().applyQuaternion(q);
-    const env: Env = { cam: [camD.x, camD.y, camD.z], light: [key.x, key.y, key.z], shadow: o.shadow ?? "#3A2430", shadowStrength: o.shadowStrength ?? 0.4 };
+    const env: Env = { cam: [camD.x, camD.y, camD.z], light: [key.x, key.y, key.z], shadow: o.shadow ?? "#3A2430", shadowStrength: o.shadowStrength ?? 0.4, ground: o.ground ?? 0 };
     const wrap = (x: number) => Math.atan2(Math.sin(x), Math.cos(x));
     o.cast.forEach((a) => { if (a.faceCam === false) return; const p = a.pose, az = Math.atan2(camD.x - p.hips[0], camD.z - p.hips[2]);
       a.pose = { ...p, turn: p.turn + (a.bodyCam ?? 0.5) * wrap(az - p.turn), head: { ...(p.head ?? {}), turn: az } }; });
