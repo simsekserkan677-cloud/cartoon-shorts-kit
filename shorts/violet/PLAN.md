@@ -97,3 +97,10 @@ State of S1-S8 (22 Dec 2026): done, waiting for the user's approval.
 - `tools/clip.mjs` renders a short test clip in resumable parts. At most 3 render processes at once: four filled the memory (white frame, QC still said PASS).
 - Found while checking: the sea showed through the lifeboat's bottom. The sea is now cut by the boat's own hull curves (`sea.boat(group)` after placing her; `inBoat` in `lib/sea.ts` must keep the same curves as `boatSkin`).
 - The wide night lifeboat shot fails `CHAR_SIZE` and `HAND_COVERED` (far hands partly behind the body): in the scenes the people must be framed much closer.
+
+## User's approval and notes (23 Dec 2026)
+- **APPROVED AND FROZEN: ships, sea, smoke, sky** (the CC0 photo-based day skies stay). Do not change them.
+- X1 The Britannic explosion must look like a real one: a sudden bright flash, a fireball, flying debris, a splash out of the water, a slight camera shake, then black smoke. No pale orange patch at the start.
+- X2 The spike at the hem of the coat of Violet with the baby, and old Violet's skirt running over her cardigan. Nothing else on the characters changes.
+- Then the start, middle and end frame of all 18 scenes. Zoom into every frame: no fingers, nobody looks glued on, no empty scene. STOP there and wait for approval.
+- X1, second note (the explosion is much better, do not spoil it; only these): (a) the fire is NOT a round mushroom / atom-bomb ball: irregular, waving tongues of flame bursting up and sideways out of the ship; yellow-white in the middle, orange-red outside, never pink; black smoke rises mixed through the flames. (b) no pointed star rays in the flash: soft, a short burst of light. (c) the flying pieces clearer, and they splash when they fall into the sea; a splash of water at the place of the explosion. Then go on to the 18 scenes.

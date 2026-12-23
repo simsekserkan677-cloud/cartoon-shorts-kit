@@ -11,7 +11,7 @@ await Promise.all(Array.from({ length: Math.min(J, frames.length) }, async () =>
   const browser = await openBrowser("chrome", { browserExecutable: "/opt/pw-browsers/chromium_headless_shell", chromiumOptions, logLevel: "error" });
   const composition = await selectComposition({ serveUrl, id: comp, puppeteerInstance: browser, chromiumOptions, logLevel: "error" });
   while (queue.length) { const f = queue.shift(); let q = null; const errs = [];
-    await renderStill({ serveUrl, composition, frame: f, output: `${out}/f${String(f).padStart(4, "0")}.png`, scale: Number(scale), puppeteerInstance: browser, timeoutInMilliseconds: 600000, chromiumOptions, logLevel: "error", onBrowserLog: (l) => { if (l.text.startsWith("QC ")) q = JSON.parse(l.text.slice(3)); else if (/PLACE FAILED|Error/.test(l.text)) errs.push(l.text.slice(0, 300)); } });
+    await renderStill({ serveUrl, composition, frame: f, output: `${out}/f${String(f).padStart(4, "0")}.png`, scale: Number(scale), puppeteerInstance: browser, timeoutInMilliseconds: 600000, chromiumOptions, logLevel: "error", onBrowserLog: (l) => { if (l.text.startsWith("QC ")) q = JSON.parse(l.text.slice(3)); else if (/PLACE FAILED|Error/.test(l.text)) errs.push(l.text.slice(0, 300)); if (/Shader Error/.test(l.text)) console.log("SHADER f" + f + ": " + l.text.slice(0, 1500)); } });
     res.set(f, q ? (q.fail.length ? "FAIL " + q.fail.join("; ") : "PASS") + ` (mv ${q.mv})` : "NO QC " + errs.join(" | ")); }
   await browser.close({ silent: true });
 }));
