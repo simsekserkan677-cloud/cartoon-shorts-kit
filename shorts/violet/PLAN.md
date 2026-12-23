@@ -177,3 +177,14 @@ Show a close-up before / after of each; the baby scene with at least 8 frames an
 10. "Seven / later / the": Violet's hand covers the face of the man behind her: move him to the right.
 11. "in / dark": Violet does not smile; no empty sea at the bottom.
 - The camera is never inside a wall or a thing in any scene. Close-up before / after for every note; then go on with the other scenes.
+
+## 24. The user's eight notes on the last scene (hens): the scene is very good, old Violet is approved, do not touch her; change only this
+1. The hens are more real: now like plastic toys, wings and tails apart from the body. One natural body, layers of feathers, real wing, tail, comb, wattles, beak, eye, scaly legs. Different colours (brown, white, black).
+2. They move naturally: peck, move the head, scratch, walk; never all the same at the same time. Feet on the ground, shadows, never through each other or through Violet.
+3. Chicks: round, plump, soft yellow down, no combs.
+4. "raised": the hen in front is too close to the lens: farther back, not in front of Violet.
+5. "They / Miss": the people are small, too much empty grass and stone below: closer.
+6. The stepping stones are thick and seem to float: sunk in the grass, thin, natural.
+7. "Unsinkable": the whole "FRESH EGGS" sign can be read; the hen on the roof is not cut at the top.
+8. The lifebuoy goes into the roof, its rope comes out above: lower, on the wall of the hen house under the roof, hanging by its rope from a nail; it touches neither roof nor sign.
+- No real photographs. Close-up before / after for each, and a short moving preview of the hens.
