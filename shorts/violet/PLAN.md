@@ -214,3 +214,8 @@ Show a close-up before / after of each; the baby scene with at least 8 frames an
 - Final render only after the user approves the preview.
 - Preview made and checked (December 23): 540x960, 1991 frames, 66.37 s, no black, frozen or odd frame, voice drift 0 ms, captions = script (172 words), mix -14 LUFS, peak -1.3 dBTP. Parts: `tools/clip.mjs` with `DRAFT=1` (coarser sea mesh only for the preview; the final must NOT set it).
 - Small flaws seen in the preview, not touched because everything is frozen (only on the user's word): 21.0-21.4 s the hand of the boy behind is cut at the left edge; 35.8-35.9 s Violet's waving hand touches the left edge; 55.5-56.4 s the suitcase is cut a little at the left edge; 56.8 s an elbow touches the left edge.
+
+## 28. Message 23: preview approved, FINAL RENDER
+- No scene, sound or caption changes any more (the four small flaws above stay as they are).
+- Commit + push the present state, then the final: every frame drawn at 2160x3840 as PNG, Lanczos to 1080x1920, 30 fps, H.264 High, CRF 14, preset slow, yuv420p, bt709; AAC 320 kbps, 48 kHz. Never save time at the cost of quality. If it is interrupted, go on from the frame reached, never from the start.
+- Then check: no black, empty, broken or frozen frame, no audio drift; compare with the approved preview. Send the MP4 as a download and state resolution, length and file size.
