@@ -199,7 +199,9 @@ def main():
     for c in range(0, N, hop):
         a, b = max(0, c - win // 2), min(N, c + win // 2); lm, lvv = integrated(m[:, a:b]), integrated(v[:, a:b]); cs.append(c); gs.append(float(np.clip((lvv - 6.0) - lm, -8, 3)) if np.isfinite(lm) and np.isfinite(lvv) else 0.0)
     gs = np.convolve(np.pad(gs, 3, mode="edge"), np.ones(7) / 7, mode="same")[3:-3]; m = m * db_to_gain(np.interp(np.arange(N), cs, gs))[None, :]; m = m * db_to_gain((lv - 6.0) - integrated(m)); write_wav(music_p, m); fx = effects(lv); write_wav(sfx_p, fx)
-    mix = v + m + fx; mix = mix * db_to_gain(-14.0 - integrated(mix)); thr = db_to_gain(-1.2); k = thr * 0.8; a = np.abs(mix); mix = np.where(a > k, np.sign(mix) * (k + (thr - k) * np.tanh((a - k) / (thr - k))), mix); write_wav(mix_p, mix)
+    raw = v + m + fx; thr = db_to_gain(-2.7); k = thr * 0.8; gain = db_to_gain(-14.0 - integrated(raw))   # -2.7: AAC adds up to 1.4 dB to the peaks
+    for _ in range(3): mix = raw * gain; a = np.abs(mix); mix = np.where(a > k, np.sign(mix) * (k + (thr - k) * np.tanh((a - k) / (thr - k))), mix); gain *= db_to_gain(-14.0 - integrated(mix))
+    write_wav(mix_p, mix)
     print(f"voice {lv:.1f} LUFS · music {integrated(m) - lv:+.1f} dB, effects {integrated(fx) - lv:+.1f} dB vs voice · mix {integrated(mix):.1f} LUFS, true peak {true_peak(mix):.1f} dBTP, {mix.shape[1] / SR:.3f} s")
     q = np.arange(0, DUR - 3, 3.0); print("music against voice per 3 s:", " ".join(f"{integrated(m[:, int(x * SR):int((x + 3) * SR)]) - integrated(v[:, int(x * SR):int((x + 3) * SR)]):+.0f}" for x in q))
 
