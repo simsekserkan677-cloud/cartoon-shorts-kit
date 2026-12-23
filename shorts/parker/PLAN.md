@@ -99,3 +99,9 @@ Own corrections: the skirts of the long coat fly up while he runs (`over.gather`
 - `tools/film_qc.mjs` measures every shot without drawing it (reach, edges, caption over face or hand, one face over another).
 - `tools/music.py` = original ragtime score, effects, mix (music -6 dB against the voice, -14 LUFS). Nothing audio or video goes into git.
 - Changed against the scene list, tell the user: the diploma does not fall to the floor, it slips and hangs crooked; the camera does not fly along the bridge in scene 9, it cuts to Parker; no chickens; the cell gate does not swing, the guard locks it and it shakes.
+
+### Preview (night of 23 December 2026)
+- Parts by place with `SHORT=parker DRAFT=1 node shorts/violet/tools/clip.mjs <dir> Parker 0.5 <from> <to> 60 1`, joined by `tools/preview.sh <mix.wav> <out.mp4> <dirs…>`. Every part was looked at with 6 frames per second.
+- **Three lanes are the limit.** A fourth process used up the memory: one harbour part got white frames, then black clothes and houses to its end (lost WebGL context). Check every part for white frames and for a sudden jump of the dark area; draw such a part again.
+- Faults found in motion and corrected: buyer's suitcase and Parker's hand cut (15.7-17 s), lamp post over Parker's eye (10.8 s), hands on the bow tie touching (13 s), girl walking through a coil of rope (11-13 s), cap and hand at the edge (21.8-23 s), horse's nose at the edge (39 s), sheriff's hat cut while hung up (53 s), hard polygon in the shadow on the uneven snow (the soft shadow is now draped over it).
+- **No final render before the user's approval.** For the final keep two lanes for the harbour and the bridge.
