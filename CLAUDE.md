@@ -161,3 +161,6 @@ They apply to every new short unless the user says otherwise. When a later user 
   - Smoke is one soft volume, never separate round balls: dense at the funnel, wider and thinner higher up, blown against the ship's heading, lit and shaded, always moving, never through a funnel or mast.
   - An iceberg is bigger than the ship: sharp peaks, cracks, blue shadows, visible under water, ice pieces around it.
   - Ships fill the frame; no empty sea.
+- **Captions sit at y = 0.67 since the Violet short (instead of 0.6) and never on a hand** (QC `HAND_VS_CAPTION`), nor on a ship's name; keep faces out of the 60–74% band.
+- **People in the foreground are big:** no small figures behind a lot of empty deck, and nothing in front of the hero.
+- **Broken ship parts look like riveted sheet steel.** Smoke of a far ship is drawn before the people (never over a hat).

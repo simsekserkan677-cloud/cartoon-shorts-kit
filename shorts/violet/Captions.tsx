@@ -18,7 +18,7 @@ export const wordAt = (f: number) => {
   }
   return null;
 };
-export const CAPTION_Y = 0.6;   // centre of the caption, fraction of the height
+export const CAPTION_Y = 0.67;   // centre of the caption, fraction of the height (user, 23 Dec 2026: below the hands)
 /** one fixed size for every word (PLAN §11c.3, §11c.9); the longest word of the script still fits in 70 % of the width */
 export const CAPTION_PX = 96;
 export const Captions: React.FC = () => {

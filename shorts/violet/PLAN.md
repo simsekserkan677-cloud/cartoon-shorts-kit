@@ -104,3 +104,21 @@ State of S1-S8 (22 Dec 2026): done, waiting for the user's approval.
 - X2 The spike at the hem of the coat of Violet with the baby, and old Violet's skirt running over her cardigan. Nothing else on the characters changes.
 - Then the start, middle and end frame of all 18 scenes. Zoom into every frame: no fingers, nobody looks glued on, no empty scene. STOP there and wait for approval.
 - X1, second note (the explosion is much better, do not spoil it; only these): (a) the fire is NOT a round mushroom / atom-bomb ball: irregular, waving tongues of flame bursting up and sideways out of the ship; yellow-white in the middle, orange-red outside, never pink; black smoke rises mixed through the flames. (b) no pointed star rays in the flash: soft, a short burst of light. (c) the flying pieces clearer, and they splash when they fall into the sea; a splash of water at the place of the explosion. Then go on to the 18 scenes.
+
+## User's notes, 23 Dec 2026, evening (they replace the flame tongues of X1's second note)
+- **X3 Explosion: bring back the FIRST one** (the picture the user sent: flash of light, ball of fire, black smoke) and improve it. Shape, volume and flow stay the same. The version with tongues of flame is NOT used. Only more realistic:
+  (1) fire yellow-orange-red, never pink; a more detailed, boiling texture; (2) the edge of the ball a little more irregular, and it must be clear that it comes from inside the ship; (3) the pointed star rays of the flash soft; (4) a few small dark pieces and a natural splash of water. Nothing else changes.
+  Show close-up frames and a short moving preview. **Do not go on to the scenes before the user approves.**
+- **X4 Scene frames, fix only these** (before / after for each):
+  1. "into" (scene 4): HMS Hawke melts into the Olympic's hull. Her approved grey must stand out; the camera looks from where the point of impact is clear; the broken pieces look like sheet steel.
+  2. "warship" (scene 4): the people are small and there is too much empty deck below. Camera closer, the approaching warship visible behind.
+  3. "on" (scene 3): Violet is tiny in the back: bring her to the front, big.
+  4. "disasters" (scene 1): the two black cylinders in front of Violet hide her: remove.
+  5. "And" (scene 2, night Titanic): too dark, the orange striped reflection in the water looks artificial. Lighter scene, natural reflection, the caption must not cover TITANIC.
+  6. Captions never on top of hands: move them down a little.
+
+State of X3 and X4 (23 Dec 2026): done, waiting for the user's approval; scenes 5–18 not started.
+- X3: `lib/blast.ts` = the first ball of fire (same radius, height and timing) with a boiling texture, sooty creases, fire bursts at its root, a soft flash, 26 small dark pieces that splash, jets of water at her side.
+- X4: scenes 1–4 are in `places/s01.ts` on `lib/film.ts` (a scene = a list of cuts on one world); `lib/dress.ts` = deck furniture, luggage, hens. Options with unchanged defaults: `lifeboat({ pins: false })`, sea `glints`.
+- Also found and fixed: 0:00–0:01.5 the smoke of the far Titanic was drawn over Violet's cap; 0:12.7 the lad's brows were hidden by his cap.
+- Known false alarm: `FACE_OVERLAP … order 4` when somebody stands close behind Violet (the empty border of her painted cap).

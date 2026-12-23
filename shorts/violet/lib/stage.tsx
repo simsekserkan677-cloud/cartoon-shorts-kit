@@ -1,6 +1,7 @@
 // Violet short (from the Mitchell stage) · THE STAGE (the Goddard stage with stricter checks: CHAR_VISIBLE, CHAR_SIZE, FACE_CUT, HAT_IN_FRAME, FACE_OVERLAP, CAM_STATIC): one ThreeCanvas per place (mounted only while that place is on screen, inside a <Sequence>).
 // A place is built once (async: models, textures, skies) and then answers, for every frame, where the camera is and who stands where.
 // Order inside a frame: place.frame(f) → camera → characters (kit build + this short's overlay) → render.
+import { FPS, words } from "../timing";
 import { planeQC } from "./frameplanes";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
@@ -20,7 +21,7 @@ export type Actor = { m: Member; pose: Pose3; over?: Partial<Extras>; faceCam?: 
 /** a point that must stay out of the YouTube safe area; `must`: it must also be inside the frame */
 export type Keep = { p: V3; name: string; must?: boolean };
 /** hero: the cast member who must fill at least minH of the frame height (head top to feet, clipped to the frame) */
-export type FrameOut = { /** smallest allowed radius of the biggest head (screen height) */ minFace?: number; hero?: { i: number; minH: number }; keep?: Keep[]; /** aeroplanes that must be whole on the screen and clear of each other */ planes?: { g: THREE.Object3D; name: string; close?: boolean }[]; cam: Cam; cast: Actor[]; /** key light direction (towards the light), world */ light: V3; site?: SiteLight; shadow?: string; shadowStrength?: number; /** characters' group (scaled to D) */ chars: THREE.Object3D };
+export type FrameOut = { /** the characters throw real shadows on the set (the scenes; not the cast sheets) */ solid?: boolean; /** smallest allowed radius of the biggest head (screen height) */ minFace?: number; hero?: { i: number; minH: number }; keep?: Keep[]; /** aeroplanes that must be whole on the screen and clear of each other */ planes?: { g: THREE.Object3D; name: string; close?: boolean }[]; cam: Cam; cast: Actor[]; /** key light direction (towards the light), world */ light: V3; site?: SiteLight; shadow?: string; shadowStrength?: number; /** characters' group (scaled to D) */ chars: THREE.Object3D };
 export type Place = { /** pure camera function (QC CAM_STATIC); cuts = first frames of the shots */ camAt?: (f: number) => Cam; cuts?: number[]; last?: number; frame: (f: number) => FrameOut; dispose?: () => void };
 export type PlaceBuilder = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => Promise<Place>;
 
@@ -48,7 +49,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
     o.cast.forEach((a) => { if (a.faceCam === false) return; const p = a.pose, az = Math.atan2(camD.x - p.hips[0], camD.z - p.hips[2]);
       a.pose = { ...p, turn: p.turn + (a.bodyCam ?? 0.5) * wrap(az - p.turn), head: { ...(p.head ?? {}), turn: az } }; });
     R.gs = o.cast.map((a) => buildMember(a.m, a.pose, env, fr, a.over, pxPerD(a.pose, camD))); R.G = G;
-    R.gs.forEach((g) => G.add(g)); applySiteLight(G, o.site);
+    R.gs.forEach((g) => G.add(g)); applySiteLight(G, o.site); if (o.solid) R.gs.forEach((g) => g.traverse((m) => { const mm = m as THREE.Mesh, mt = mm.material as THREE.Material; if (mm.isMesh && mm.visible && !mt.transparent && mt.side !== THREE.BackSide) mm.castShadow = true; }));
     if (!wideSheet && o.cast.length) qc(fr, o, G); else console.log("QC " + JSON.stringify({ f: fr, fail: [] }));
   };
   /** screen pixels per D at a head: the overlay canvas is drawn that sharp */
@@ -85,7 +86,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
       if (featIn && (s.x - rx * tear < -0.005 || s.x + rx * tear > 1.005 || s.y - ry < -0.005 || s.y + ry > 1.005)) fail.push(`FACE_IN_FRAME ${i} (${s.x.toFixed(2)},${s.y.toFixed(2)} r${rx.toFixed(2)})`);
       if (rx > 0.02 && featIn && (s.x + rx * 0.5 > 0.85 || mouth > 0.8)) fail.push(`SAFE_AREA face ${i} (${s.x.toFixed(2)},${s.y.toFixed(2)})`);
       // FACE_VS_CAPTION: no part of the face disc (tears included) in the caption band
-      if (rx > 0.012 && featIn && s.y - ry < 0.665 && s.y + ry * 1.05 > 0.535 && s.x + rx * tear > 0.12 && s.x - rx * tear < 0.88) fail.push(`FACE_VS_CAPTION ${i} (${s.y.toFixed(2)} r${ry.toFixed(2)})`);
+      if (rx > 0.012 && featIn && s.y - ry < 0.735 && s.y + ry * 1.05 > 0.605 && s.x + rx * tear > 0.12 && s.x - rx * tear < 0.88) fail.push(`FACE_VS_CAPTION ${i} (${s.y.toFixed(2)} r${ry.toFixed(2)})`);
       // FACE_TOWARD_CAM: the face looks at the camera (head turn vs the direction to the camera)
       const hp = a.pose.head?.turn ?? a.pose.turn, toC = Math.atan2(p.x - c.x, p.z - c.z), rel = Math.abs(Math.atan2(Math.sin(hp - toC), Math.cos(hp - toC)));
       if (featIn && rel > 0.6) fail.push(`FACE_TOWARD_CAM ${i} (${(rel * 57.3).toFixed(0)} deg)`);
@@ -106,17 +107,19 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from })
     // CHAR_VISIBLE / CHAR_SIZE: no empty frame, and the biggest face reads clearly (head at least 7 % of the frame height)
     { const seen = faces.filter((q) => q.x > 0 && q.x < 1 && q.y > 0 && q.y < 1); if (!seen.length) fail.push("CHAR_VISIBLE nobody in frame"); else { const big = Math.max(...seen.map((q) => q.ry)); if (big < (o.minFace ?? 0.035)) fail.push(`CHAR_SIZE biggest head r${big.toFixed(3)}`); } }
     // FACE_OVERLAP: another character's body or hand in front of someone's brows, eyes, mouth or cheeks
-    faces.filter((q) => !q.hide).forEach((q) => { const others: THREE.Object3D[] = []; R_gs().forEach((g, k) => { if (k !== q.i) g.traverse((m) => { const mm = m as THREE.Mesh; if (mm.isMesh && mm.renderOrder < 5) others.push(mm); }); });
+    faces.filter((q) => !q.hide).forEach((q) => { const others: THREE.Object3D[] = []; R_gs().forEach((g, k) => { if (k !== q.i) g.traverse((m) => { const mm = m as THREE.Mesh; if (mm.isMesh && mm.renderOrder < 5 && seenObj(mm)) others.push(mm); }); });
       const own: THREE.Object3D[] = R_gs()[q.i].children.filter((m) => m.userData.hand);   // his own hands
       for (const [u, v] of [[-0.3, -0.35], [0.3, -0.35], [-0.28, 0], [0.28, 0], [0, 0.32], [-0.55, 0.15], [0.55, 0.15], [0, 0.62]]) { rc.setFromCamera(new THREE.Vector2((q.x + u * q.rx) * 2 - 1, 1 - (q.y + v * q.ry) * 2), cam); rc.near = 0.01; rc.far = q.d - 0.24;
-        const h = rc.intersectObjects([...others, ...own], false)[0]; if (h) { fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} (${u},${v})`); break; } }
+        const h = rc.intersectObjects([...others, ...own], false)[0]; if (h) { fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} (${u},${v}) by ${h.object.name || h.object.parent?.name || `${h.object.userData.hand ?? h.object.type} order ${h.object.renderOrder} seen ${seenObj(h.object)} at ${h.distance.toFixed(2)}/${q.d.toFixed(2)}`}`); break; } }
       // the cap of a nearer character is painted (no geometry): compare the discs
       faces.forEach((n) => { if (n.i === q.i || n.d >= q.d || !o.cast[n.i].m.look.hat) return; const cx = n.x, cy = n.y - n.ry * 1.05; if (Math.abs(q.x - cx) < n.rx * 1.15 + q.rx * 0.6 && Math.abs(q.y - cy) < n.ry * 0.5 + q.ry * 0.6) fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} by the cap of ${o.cast[n.i].m.name}`); }); });
     // HANDS: every hand is a whole round ball: not cut by the frame, not half covered by anything, not lying over another hand
     { const hs: { i: number; s: string; x: number; y: number; r: number; o: THREE.Object3D }[] = [], solids = blockers(G); R_gs().forEach((g) => g.children.forEach((m) => { const mm = m as THREE.Mesh; if (mm.isMesh && !mm.userData.hand && !mm.userData.front && mm.visible && !(mm.material as THREE.Material).transparent) solids.push(mm); })); const upV = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
       R_gs().forEach((g, i) => g.children.forEach((m) => { if (!m.userData.hand || m.scale.z > 0.01) return; const c = m.getWorldPosition(new THREE.Vector3()), R = m.scale.x * G.scale.x * g.scale.x; if (c.clone().sub(p).dot(fwdV) < 0.05) return; const q = toScr(c), rx = Math.abs(toScr(c.clone().addScaledVector(right, R)).x - q.x), ry = (rx * 9) / 16; if (q.x + rx < 0 || q.x - rx > 1 || q.y + ry < 0 || q.y - ry > 1) return;
         let vis = 0; const N = 13; for (let k = 0; k < N; k++) { const a = (k / 12) * Math.PI * 2, w = k === 12 ? c.clone() : c.clone().addScaledVector(right, Math.cos(a) * R * 0.94).addScaledVector(upV, Math.sin(a) * R * 0.94), d = w.sub(p), L = d.length(); rc.set(p, d.normalize()); rc.near = 0.01; rc.far = L - 0.004; if (!rc.intersectObjects(solids, false).length) vis++; }
-        if (!vis) return; const nm = `${i} ${o.cast[i].m.name} ${m.userData.hand}`; if (vis < N) fail.push(`HAND_COVERED ${nm} (${N - vis}/${N})`); if (q.x - rx < 0 || q.x + rx > 1 || q.y - ry < 0 || q.y + ry > 1) fail.push(`HAND_CUT ${nm} (${q.x.toFixed(2)},${q.y.toFixed(2)})`); hs.push({ i, s: nm, x: q.x, y: q.y, r: rx, o: m }); }));
+        if (!vis) return; const nm = `${i} ${o.cast[i].m.name} ${m.userData.hand}`; if (vis < N) fail.push(`HAND_COVERED ${nm} (${N - vis}/${N})`); if (q.x - rx < 0 || q.x + rx > 1 || q.y - ry < 0 || q.y + ry > 1) fail.push(`HAND_CUT ${nm} (${q.x.toFixed(2)},${q.y.toFixed(2)})`); hs.push({ i, s: nm, x: q.x, y: q.y, r: rx, o: m });
+        // HAND_VS_CAPTION: the word on screen never lies over a hand
+        if (o.solid) { const wd = [...words].reverse().find((v) => fr >= Math.round(v.a * FPS)); if (wd && Math.abs(q.x - 0.5) < rx + wd.w.length * 0.0275 + 0.012 && Math.abs(q.y - 0.67) < ry + 0.032) fail.push(`HAND_VS_CAPTION ${nm} (${q.x.toFixed(2)},${q.y.toFixed(2)})`); } }));
       for (let a = 0; a < hs.length; a++) for (let b = a + 1; b < hs.length; b++) if (Math.hypot(hs[a].x - hs[b].x, ((hs[a].y - hs[b].y) * 16) / 9) < 0.98 * (hs[a].r + hs[b].r)) fail.push(`HANDS_OVERLAP ${hs[a].s} / ${hs[b].s}`); }
     // CAM_STATIC: between neighbouring frames of one shot the picture must move (screen motion of the subject ≥ 0.4 px of 1920)
     if (ref.current.place?.camAt) { const P = ref.current.place, cuts = P.cuts ?? [], other = cuts.includes(fr + 1) || P.last === fr ? fr - 1 : fr + 1, a = P.camAt(fr), b = P.camAt(other), foc = faces.length ? faces.reduce((m, q) => (q.ry > m.ry ? q : m)).d : 3;
