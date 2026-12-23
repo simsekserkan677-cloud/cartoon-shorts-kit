@@ -207,3 +207,8 @@ Show a close-up before / after of each; the baby scene with at least 8 frames an
 5. Her hand never covers her face: the arm comes out of the shoulder, the hand is beside her head. No fingers.
 6. Sound: a dull thud at the blow, then a splash; never over the narration.
 - Then, without waiting: the WHOLE video as a preview with sound (narration, captions, sound effects). Check it from start to end first: no empty or black frame, no audio drift, no broken cut. Final render only after the user approves.
+
+## 27. Message 22: everything approved, preview only
+- ALL scenes are approved and frozen. Nothing may be changed any more, not even small flaws: note them and tell the user.
+- Make the whole video as a preview with sound (narration, captions, sound effects) and send it. Check it from start to end first: no empty or black frame, no audio drift, no broken cut.
+- Final render only after the user approves the preview.
