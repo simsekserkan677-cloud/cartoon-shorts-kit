@@ -88,7 +88,7 @@ vec3 wat = mix(body, rf, F) + reflectedLight.directSpecular*uSpec*mix(1.0, occ, 
     /** ship i: position, heading (rad), half length, half breadth, speed 0..1; keep = how deep the water is pressed away inside the hull */
     /** the ship's boat on the water: the sea is cut out of her exactly, call after placing her */ boat: (g: THREE.Object3D | null) => { u.uBoatOn.value = 0; if (!g) return; g.updateWorldMatrix(true, false); u.uBoat.value.copy(g.matrixWorld).invert(); u.uBoatOn.value = 1; },
     ship: (i: number, x: number, z: number, ry: number, hl: number, hb: number, v: number, keep = hl > 20 ? 3 : 0) => { u.uSh.value[i].set(x, z, ry, v); u.uHu.value[i].set(hl, hb, keep, 0); }, /** churned water: middle, radius (m), strength 0..1.2 */
-    churn: (i: number, x: number, z: number, r: number, s: number) => u.uPa.value[i].set(x, z, r, s), sun: (d: [number, number, number]) => u.uSun.value.set(...d).normalize(),
+    churn: (i: number, x: number, z: number, r: number, s: number) => u.uPa.value[i].set(x, z, r, s), /** how far one sees into the water (m); null = as the place was made */ clear: (m: number | null) => { u.uClear.value = m ?? o.clear ?? 9; }, sun: (d: [number, number, number]) => u.uSun.value.set(...d).normalize(),
     /** frame f; ox, oz = distance sailed (the water slides past); cam = the camera of this frame */
     update: (f: number, ox = 0, oz = 0, cam?: { pos: number[]; target: number[] }) => { fx.begin(); up(f / 30); u.uT.value = f / 30; u.uOff.value.set(ox, oz); if (cam) { me.position.x = cam.pos[0]; me.position.z = cam.pos[2]; me.rotation.y = Math.atan2(-(cam.target[0] - cam.pos[0]), -(cam.target[2] - cam.pos[2])); } } };
 }

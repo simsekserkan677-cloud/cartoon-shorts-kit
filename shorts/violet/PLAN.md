@@ -149,3 +149,31 @@ State of X3 and X4 (23 Dec 2026): done, waiting for the user's approval; scenes 
 7. "in / dark" wide shot: people are dots: camera closer, caption not over them.
 
 Detailed places, natural light and shadow, nothing floating, nothing inside anything else, nothing glued on. Zoom into every frame before showing. Show before / after, then go on with the remaining scenes.
+
+## User's eight notes on the night pictures (23 Dec 2026, latest). The suitcase and the TITANIC name are good: do not touch them. Change nothing that is not listed. (state before: tag `violet-before-8-notes`)
+Violet's face, hair style, colours of the clothes and round hands without fingers stay as they are.
+1. **The baby is handed over ("an / handed / her / a / stranger's")**: baby and arms go through the rail. The officer stands behind the rail and reaches the baby out OVER the top of it. Violet takes it with both hands and holds it in front of her chest. In no frame does the baby, a hand or an arm go through the iron, the rail never covers the baby's face, the baby never floats.
+2. Same scene: one arm of Violet ends at the shoulder, the hand floats beside her ear. Both arms fully visible from shoulder to hand. Her hair never goes into the baby's face.
+3. "the" (quay): two people behind Violet stand on top of each other: apart, or one of them goes.
+4. "in" (close-up): the skirt is cut off from the waist, a green tube in between. One piece from the waist to the knees.
+5. "As / lowered": the gap between life jacket and skirt closes; everybody sits on a bench.
+6. Pictures with the baby: the lock of hair at the right of her face is half see-through: solid. The white spot on her cheek goes away, or becomes breath that comes out of her mouth.
+7. "in / dark" (wide): Violet smiles: sad and cold. Camera closer to the boat, no empty black sea at the bottom.
+8. "It / iceberg": the heap of ice looks as if it were inside the bow. The berg scrapes along the side of the hull, only a few pieces fall on the deck. The flat blue sheet under water looks like real ice.
+
+Show a close-up before / after of each; the baby scene with at least 8 frames and a short moving preview. Compare the frames that are not listed with their old state; whatever changed goes back. Then go on with the remaining scenes.
+
+## 23. The user's eleven notes (after the eight): do these first
+**Approved, do not touch:** the hand-over of the baby (except the arm in note 1), the iceberg scene, the skirt, the lock of hair, the suitcase, the TITANIC name, the "Seven" picture, the doctor's room. The drawing of the characters does not change: pose and expression only.
+1. "officer / handed / her": Violet's near arm comes out of the middle of her chest. It starts at the shoulder; the hands and the baby stay where they are.
+2. "In / the / ship. / in / 55": a grey wall covers the lens and only legs are seen. Remove it; nurse Violet and the man behind her are seen whole, a detailed hospital-ship deck behind them. The plain brown box becomes a detailed chest.
+3. "55" (lifeboat): bodies are seen, not only heads; everybody sits.
+4. "Its / propellers / pulled / in.": Violet in front and clear, no faces on top of each other. The blond man's trouser ends must not look torn.
+5. "She": her skirt does not go into the side of the boat.
+6. "jumped,": not upright in the air: body tilted, skirt flying, she falls into the water and it splashes.
+7. "doctor / had": the X-ray does not touch his face or chin: lower (chest), a little forward; the same crack on it as on the one on the wall.
+8. "Years / doctor": half of the picture is an empty table. Closer; on the table a folder, a pen, a stethoscope, a lamp.
+9. The doctor does not smile: serious and amazed. In the last picture his left arm shows the X-ray and does not vanish behind his head.
+10. "Seven / later / the": Violet's hand covers the face of the man behind her: move him to the right.
+11. "in / dark": Violet does not smile; no empty sea at the bottom.
+- The camera is never inside a wall or a thing in any scene. Close-up before / after for every note; then go on with the other scenes.
