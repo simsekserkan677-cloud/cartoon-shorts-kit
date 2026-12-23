@@ -1,7 +1,7 @@
 // Violet short (from the Mitchell stage) · THE STAGE (the Goddard stage with stricter checks: CHAR_VISIBLE, CHAR_SIZE, FACE_CUT, HAT_IN_FRAME, FACE_OVERLAP, CAM_STATIC): one ThreeCanvas per place (mounted only while that place is on screen, inside a <Sequence>).
 // A place is built once (async: models, textures, skies) and then answers, for every frame, where the camera is and who stands where.
 // Order inside a frame: place.frame(f) → camera → characters (kit build + this short's overlay) → render.
-import { FPS, words } from "../timing";
+import { FPS, words as WORDS, type W } from "../timing";
 import { planeQC } from "./frameplanes";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
@@ -25,7 +25,7 @@ export type FrameOut = { /** the characters throw real shadows on the set (the s
 export type Place = { /** pure camera function (QC CAM_STATIC); cuts = first frames of the shots */ camAt?: (f: number) => Cam; cuts?: number[]; last?: number; frame: (f: number) => FrameOut; dispose?: () => void };
 export type PlaceBuilder = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => Promise<Place>;
 
-const Inner: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from }) => {
+const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ build, from, words }) => {
   const f = useCurrentFrame() + from;
   const { camera, scene, gl, advance, invalidate } = useThree(), cam = camera as THREE.PerspectiveCamera;
   const ref = useRef<{ place: Place | null; gs: THREE.Group[]; G: THREE.Object3D | null }>({ place: null, gs: [], G: null });
@@ -179,11 +179,12 @@ const finest = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => { const A = gl.c
 
 const isUnder = (o: THREE.Object3D, p: THREE.Object3D) => { let q: THREE.Object3D | null = o.parent; while (q) { if (q === p) return true; q = q.parent; } return false; };
 
-export const Stage: React.FC<{ build: PlaceBuilder; from: number }> = ({ build, from }) => {
+/** words: the captions of the short (only the check HAND_VS_CAPTION reads them); another short passes its own */
+export const Stage: React.FC<{ build: PlaceBuilder; from: number; words?: W[] }> = ({ build, from, words = WORDS }) => {
   const { width, height } = useVideoConfig();
   return (
     <ThreeCanvas width={width} height={height} shadows gl={{ antialias: true, stencil: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }} camera={{ fov: 70, near: 0.03, far: 4000 }}>
-      <Inner build={build} from={from} />
+      <Inner build={build} from={from} words={words} />
     </ThreeCanvas>
   );
 };

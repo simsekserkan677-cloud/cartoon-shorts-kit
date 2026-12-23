@@ -1,12 +1,13 @@
 // renders a list of frames as PNGs (3 browsers in parallel, one bundle) and prints QC per frame, in order
-//   node shorts/violet/tools/stills.mjs <outdir> <scale> <comp> f1 f2 ... (a-b/step also works: 0-134/6)
+//   node shorts/violet/tools/stills.mjs <outdir> <scale> <comp> f1 f2 ... (a-b/step also works: 0-134/6; another short: SHORT=<folder>)
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition, openBrowser } from "@remotion/renderer";
 import path from "node:path";
 import fs from "node:fs";
+import { entryPoint } from "./short.mjs";
 const [out, scale, comp, ...list] = process.argv.slice(2), J = Number(process.env.JOBS ?? 3), chromiumOptions = { gl: "swangle" };
 const frames = [...new Set(list.flatMap((s) => { const m = s.match(/^(\d+)-(\d+)(?:\/(\d+))?$/); if (!m) return [Number(s)]; const r = []; for (let f = +m[1]; f <= +m[2]; f += +(m[3] ?? 1)) r.push(f); return r; }))].sort((a, b) => a - b);
-const serveUrl = await bundle({ entryPoint: path.resolve("shorts/violet/index.ts"), publicDir: path.resolve("public") });
+const serveUrl = await bundle({ entryPoint, publicDir: path.resolve("public") });
 // every run makes its own 280 MB copy of the bundle: take it away again, or the disk fills up
 const clean = () => { if (serveUrl.startsWith("/tmp/remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true }); };
 process.on("exit", clean); for (const s of ["SIGTERM", "SIGINT"]) process.on(s, () => process.exit(1));

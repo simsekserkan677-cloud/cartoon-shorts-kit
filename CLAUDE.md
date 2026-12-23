@@ -20,7 +20,7 @@ They apply to every new short unless the user says otherwise. When a later user 
 - 1080×1920, 30 fps, exact length of the voiceover (Goddard: 61.000 s = 1830 frames). 
 - **Final render, highest quality** (user's rule since the Mitchell short; time does not matter): every frame drawn at 2160×3840 as PNG, Lanczos down to 1080×1920, never an upscale, never a JPEG step, never draft settings. H.264 High, CRF 14, preset slow, yuv420p, bt709; AAC 320k 48 kHz, `+faststart`.
   - `shorts/mitchell/tools/render4k.mjs` (resumable, ~7 s per frame), `check_frames.py`, `encode.sh`.
-  - Newer and faster: `shorts/violet/tools/final.mjs` (resumable frame by frame, compares every frame with the approved preview, draws a chunk again after a lost WebGL context). At most 3 lanes and one night scene at a time; 4 lanes run out of memory.
+  - Newer and faster: `shorts/violet/tools/final.sh` (see section 13). At most 3 lanes and one night scene at a time; 4 lanes run out of memory.
   - Never render the whole video before the user has approved the frames.
   - Afterwards take one full-size frame per scene out of the MP4 itself, compare it with the approved frames, and report resolution, frame rate, bit rate and length.
 - **Narration:**
@@ -167,3 +167,24 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Broken ship parts look like riveted sheet steel.** Smoke of a far ship is drawn before the people (never over a hat).
 - **A blow or crash is realistic:** no cartoon burst, no stars over the head. Water or debris at the hit, one hard camera knock that calms into a slow sway, then a dazed face (half-closed eyes, head swaying).
   - The person stays in the frame, the caption stays still, hands stay beside the head, no blood. A dull thud and a splash only, quieter than the voice.
+
+## 12. Faults corrected in the Violet short: never again
+- **Arms:** both arms of everybody are seen whole, from the shoulder over the elbow to the hand. An arm never starts at the chest, ends at the shoulder, hangs loose at the elbow or vanishes behind the head.
+- **Held things and faces:** a picture, a paper, a bag is held at chest height and a little in front of the body. It never touches or covers a face or a chin.
+- **A baby (or anything handed over) is never in the air:** the giver's hands stay on it until both hands of the taker hold it; then it lies in front of the chest, in two hands.
+  - It goes over a rail, never through it, and no bar crosses its face.
+- **Hair never covers a face,** also not the face of a baby in the arms: the baby is in front of long hair. Loose hair ends in natural strands, not in a straight cut, and is never half transparent.
+- **Nothing of the set stands between the lens and the people** (a wall once hid all but their legs). Look at the first, middle and last frame of every camera path.
+- **Empty bottom of the frame:** the rule of section 7 also holds for decks, quays, table tops and dark water. The camera comes closer; the character is never enlarged or drawn again.
+- **Side edges:** held things (a suitcase), waving hands and elbows stay whole in the frame during the whole move, of the people behind too.
+  - `HAND_CUT` sees hands only: check things by eye at the start and end of the shot.
+  - Fix these before the stills are shown. After approval the scene is frozen and the flaw stays (Violet: 17.1-18.2, 21.0-21.4, 35.8-36.5, 55.5-56.8 s).
+
+## 13. Code to reuse (tried from another short, December 2026)
+Import it from `shorts/violet/lib/`; a new short needs its own `index.ts`, `Root.tsx`, `timing.ts`, `Captions.tsx`, places and music.
+- **Characters and hands:** `chars.ts` (`Member`, `buildMember`; the round hand is built in), `face.ts` (`Look`), `cloth.ts` (`Outfit`), `acting.ts` (`person`, `Who`). Write new `Member`s for every video; do not reuse the Violet cast.
+- **Sea, sky, smoke:** `world.ts` (`dayWorld`, `nightWorld`), `sea.ts`, `sky.ts`, `smoke.ts` (`plume`), `blast.ts`, `ice.ts`; ships in `liner.ts`; smoke out of funnels: `funnels` in `places/ships.ts`.
+- **Stage and cuts:** `stage.tsx` (pass the short's own `words` to `<Stage>`, or `HAND_VS_CAPTION` checks against the Violet captions), `film.ts`, `shot.ts`.
+- **Tools** (`shorts/violet/tools/`): put `SHORT=<folder>` before the command, and `NIGHT=a-b,c-d` for scenes that need several GB.
+  - `stills.mjs`, `clip.mjs` (preview; `DRAFT=1` only there), `final.sh <outdir> <frames> <approved preview.mp4>` (goes on where it stopped, compares every frame with the preview, draws a chunk again after a lost WebGL context), `check_frames.py`, `encode.sh`, `check_mp4.py`.
+- **Assets:** `python3 shorts/violet/tools/fetch_assets.py` once in a new container (`public/ph/` is not in git).

@@ -3,7 +3,7 @@
 import sys, os
 import numpy as np
 from PIL import Image
-d = sys.argv[1]; a = int(sys.argv[2]) if len(sys.argv) > 2 else 0; b = int(sys.argv[3]) if len(sys.argv) > 3 else 1829
+d = sys.argv[1]; a = int(sys.argv[2]) if len(sys.argv) > 2 else 0; b = int(sys.argv[3]) if len(sys.argv) > 3 else max(int(n[1:5]) for n in os.listdir(d) if n.endswith(".png"))
 def load(f):
     im = Image.open(f"{d}/f{f:04d}.png"); assert im.size == (1080, 1920)
     return np.asarray(im.convert("RGB").reduce(4)).astype(np.float32)      # 270 x 480

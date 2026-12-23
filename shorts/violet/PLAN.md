@@ -222,3 +222,9 @@ Show a close-up before / after of each; the baby scene with at least 8 frames an
 - **Final made and sent (December 23):** 1080x1920, 30 fps, 1991 frames, 66.37 s, 154.6 MB; H.264 High 18.3 Mbit/s, yuv420p, bt709; AAC 322 kbit/s, 48 kHz, stereo. No black, empty, frozen or missing frame; every frame compared with the approved preview (mean difference 2.3 of 255, largest 4.2); voice drift 0 ms at 8 points; -14.0 LUFS, peak -1.2 dB.
 - Differences from the preview: finer sea (the final uses the full sea mesh), seen most at 13.5-13.9 s in the warship's bow foam.
 - Small flaws left as approved (besides the four of section 27): 17.1-18.2 s the suitcase is cut a little at the left edge and the hands of the two people behind touch the frame edges.
+
+## 29. Message 24: lessons and reusable code (the video is finished, do not touch or render it again)
+- The faults corrected in this short are short rules in CLAUDE.md (section 12); nothing that was already written there is repeated.
+- Checked that the improved hand, character, sea, smoke and render code works from another short. Two things were tied to this video and are open now: the render tools (entry file, composition, night frames: `tools/short.mjs`) and the check `HAND_VS_CAPTION` (`words` of `<Stage>`). Only the check changed in `lib/stage.tsx`, nothing that is drawn.
+- The restart loop and the check of the MP4 were only in the scratch folder: now `tools/final.sh` and `tools/check_mp4.py`.
+- Commit, push, merge into main.

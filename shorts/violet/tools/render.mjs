@@ -4,13 +4,14 @@ import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition, openBrowser } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
+import { COMP, entryPoint } from "./short.mjs";
 const [out, chunkS = "150", concS = "3"] = process.argv.slice(2);
 const chunk = Number(chunkS), concurrency = Number(concS);
 fs.mkdirSync(out, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve("shorts/violet/index.ts"), publicDir: path.resolve("public") });
+const serveUrl = await bundle({ entryPoint, publicDir: path.resolve("public") });
 const chromiumOptions = { gl: "swangle" };
 const browser = await openBrowser("chrome", { browserExecutable: "/opt/pw-browsers/chromium_headless_shell", chromiumOptions });
-const composition = await selectComposition({ serveUrl, id: "Violet", puppeteerInstance: browser, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: COMP, puppeteerInstance: browser, chromiumOptions });
 const N = composition.durationInFrames;
 const qcLog = fs.createWriteStream(`${out}/qc.log`, { flags: "a" });
 for (let a = 0; a < N; a += chunk) {

@@ -6,13 +6,14 @@ import { spawn } from "node:child_process";
 import readline from "node:readline";
 import fs from "node:fs";
 import path from "node:path";
+import { COMP, entryPoint } from "./short.mjs";
 const [out, W = "4", A = "0", B] = process.argv.slice(2), chromiumOptions = { gl: "swangle" }, big = `${out}/4k`, small = `${out}/png`;
 fs.mkdirSync(big, { recursive: true }); fs.mkdirSync(small, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve("shorts/violet/index.ts"), publicDir: path.resolve("public") });
+const serveUrl = await bundle({ entryPoint, publicDir: path.resolve("public") });
 const open = () => openBrowser("chrome", { browserExecutable: "/opt/pw-browsers/chromium_headless_shell", chromiumOptions, logLevel: "error" });
 const name = (f) => `f${String(f).padStart(4, "0")}.png`, log = fs.createWriteStream(`${out}/qc.log`, { flags: "a" }), t0 = Date.now(); let done = 0, queue = null;
 await Promise.all(Array.from({ length: Number(W) }, async () => {
-  let browser = await open(), composition = await selectComposition({ serveUrl, id: "Violet", puppeteerInstance: browser, chromiumOptions, logLevel: "error" });
+  let browser = await open(), composition = await selectComposition({ serveUrl, id: COMP, puppeteerInstance: browser, chromiumOptions, logLevel: "error" });
   if (!queue) { const last = B === undefined ? composition.durationInFrames - 1 : Number(B); queue = []; for (let f = Number(A); f <= last; f++) if (!fs.existsSync(`${small}/${name(f)}`)) queue.push(f); console.log(`${queue.length} frames to do`); }
   const py = spawn("python3", ["shorts/violet/tools/shrink.py"], { stdio: ["pipe", "pipe", "inherit"] }), answers = readline.createInterface({ input: py.stdout })[Symbol.asyncIterator](); let n = 0;
   while (queue.length) { const f = queue.shift(); let q = null; const errs = [];
