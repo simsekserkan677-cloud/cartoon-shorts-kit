@@ -20,3 +20,6 @@ export const film = (w: World, all: THREE.Object3D[], cuts: Cut[], end: number, 
 
 /** where somebody sits or stands in a lifeboat: (u along, z across) in the boat's own metres */
 export const inBoat = (at: V3, ry: number) => (u: number, z: number): { x: number; z: number } => ({ x: at[0] + u * Math.cos(ry) + z * Math.sin(ry), z: at[2] - u * Math.sin(ry) + z * Math.cos(ry) });
+
+/** a place on the floor as the lens sees it: base point, camera azimuth, metres to the right of the picture, metres farther away */
+export const rel = (b: { x: number; z: number }, az: number, right: number, back: number): { x: number; z: number } => ({ x: b.x + Math.cos(az) * right - Math.sin(az) * back, z: b.z - Math.sin(az) * right - Math.cos(az) * back });

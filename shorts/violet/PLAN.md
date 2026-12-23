@@ -122,3 +122,30 @@ State of X3 and X4 (23 Dec 2026): done, waiting for the user's approval; scenes 
 - X4: scenes 1–4 are in `places/s01.ts` on `lib/film.ts` (a scene = a list of cuts on one world); `lib/dress.ts` = deck furniture, luggage, hens. Options with unchanged defaults: `lifeboat({ pins: false })`, sea `glints`.
 - Also found and fixed: 0:00–0:01.5 the smoke of the far Titanic was drawn over Violet's cap; 0:12.7 the lad's brows were hidden by his cap.
 - Known false alarm: `FACE_OVERLAP … order 4` when somebody stands close behind Violet (the empty border of her painted cap).
+
+## User's notes, 23 Dec 2026, night
+- **X3 the explosion is APPROVED AND FROZEN** (`lib/blast.ts` `mine`): do not touch.
+- Make the six frame fixes (X4), then **without waiting** go on to the start, middle and end frame of all remaining scenes and show everything together.
+- Very high quality, as few faults as possible: before showing, zoom into every part of every frame (hands, faces, feet, captions, background, edges); fix what is wrong and show before / after.
+- No fingers, no empty scene, no character or effect that looks glued on, captions never over faces or hands. Never break what is approved.
+- The preview video only after the user has approved the frames.
+
+## User's notes on the first pictures of scenes 5-8, 10, 17 (23 Dec 2026, later): change only this; the drawing of the characters (face, hair, clothes, hands, proportions) stays
+**Quay (5, 10, 17)**
+1. "unsinkable": TITANIC must be readable in full.
+2. The ship seems to stand on land: show the quay's edge and water under the ship.
+3. "Seven / later / the": the suitcase looks like a thin stick; its broad side faces the lens, it sits in the hand.
+4. "unsinkable" and "Olympic": Violet small, too much bare floor: move the camera closer (never enlarge or redraw her).
+5. Captions never over hands or the suitcase.
+6. "She / the": the gangway shot must stay.
+
+**Night (6-8)**
+1. "She / in": the red sticks across Violet's face go away. Her seated legs look like a green pipe: a natural skirt.
+2. "iceberg" (frightened Violet): the man in full or not at all; ship's deck details and pieces of ice instead of a flat blue wall.
+3. "It / an / iceberg": the bow looks like flat cardboard, the foot of the berg like a wavy sheet. The ship has volume, scrapes along the berg, ice falls.
+4. "an / handed / a": the baby never hangs in the air; it clearly goes from the officer's hands into both hands of Violet; Violet whole in the frame.
+5. Violet does not smile with the baby: worried and cold.
+6. "As / lowered": bodies visible in the lifeboat, not only heads; it clearly goes down on its ropes.
+7. "in / dark" wide shot: people are dots: camera closer, caption not over them.
+
+Detailed places, natural light and shadow, nothing floating, nothing inside anything else, nothing glued on. Zoom into every frame before showing. Show before / after, then go on with the remaining scenes.
