@@ -21,6 +21,8 @@ export const play = (f: number, camP: V3) => { const w = where(f), shrug = 0.05 
 const card = (j: ReturnType<typeof joints>, cp: THREE.Vector3) => { const v = cp.clone().sub(j.head).normalize(), up = j.headAxis.clone().addScaledVector(v, -j.headAxis.dot(v)).normalize(), r = new THREE.Vector3().crossVectors(up, v); return { v, up, r, tilt: Math.atan2(-up.x * r.x - up.z * r.z, 1) * 0 + Math.asin(Math.max(-1, Math.min(1, -up.dot(new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), v).normalize())))) }; };
 /** the two hat cards when there is no set (motion check) */
 const card0 = () => { big ??= { m: new THREE.Mesh(), set: () => axes } as never; small ??= big; }, axes = { r: new THREE.Vector3(1, 0, 0), u: new THREE.Vector3(0, 1, 0), v: new THREE.Vector3(0, 0, 1) };
+/** outside this take nothing of it is on the hooks */
+export const coatOff = () => { [big?.m, small?.m, C?.g].forEach((o) => { if (o) o.visible = false; }); };
 export const coat: Take = { frames: N, set: (_s, light, chars) => { grp = chars; L3 = new THREE.Vector3(...light).normalize().toArray() as V3; big = hatCard(PARKER_COAT.look, PARKER.body.head); small = hatCard(PARKER.look, PARKER.body.head); chars.add(big.m, small.m); },
   play: (f) => { card0(); const t = ramp(f, 0, N - 1), c = cam([-0.72 - 0.2 * ramp(f, 8, 30), 1.42 + 0.05 * t, 0.72 - 0.15 * ramp(f, 74, 110)], [-0.6 - 0.24 * ramp(f, 8, 30) - 0.06 * ramp(f, 84, 104), 1.24 + 0.12 * ramp(f, 34, 62), -2.1], 57), cp = new THREE.Vector3(c.pos[0] * 2, c.pos[1] * 2, c.pos[2] * 2), P = play(f, c.pos), on = f >= TW; if (C && grp) { grp.remove(C.g); C.dispose(); C = null; }
     const K = makeCoat(PARKER_COAT, P.jc, P.st, L3, cp); if (!on && grp) { C = K; grp.add(K.g); } else K.dispose();
