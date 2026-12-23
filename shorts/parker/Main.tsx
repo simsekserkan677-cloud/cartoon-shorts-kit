@@ -1,4 +1,4 @@
-// Parker short · THE CUT: one <Sequence> per place (mounted only while it is on screen), the captions on top.
+// Parker short · THE CUT (the shots count the frames of the whole film; <Stage from> adds the start of the place): one <Sequence> per place (mounted only while it is on screen), the captions on top.
 import React from "react";
 import { AbsoluteFill, Freeze, Sequence, useCurrentFrame } from "remotion";
 import { Stage, type PlaceBuilder } from "./lib/stage";
@@ -12,12 +12,9 @@ import { pierFilm, roadFilm } from "./film/bridge";
 import { harbourFilm } from "./film/harbour";
 import { officeFilm } from "./film/office";
 import { prisonFilm } from "./film/prison";
-import type { Take } from "./lib/take";
-/** a take that counts the frames of the whole film */
-const abs = (t: Take, from: number): Take => ({ ...t, play: (f, h) => t.play(f + from, h) });
 export const PLACES: { id: string; from: number; to: number; build: PlaceBuilder }[] = [
-  { id: "pier", from: PL.bridge, to: PL.harbour, build: bridgePlace(abs(pierFilm, PL.bridge)) }, { id: "harbour", from: PL.harbour, to: PL.office, build: harbourPlace(abs(harbourFilm, PL.harbour)) },
-  { id: "office", from: PL.office, to: PL.road, build: officePlace(abs(officeFilm, PL.office)) }, { id: "road", from: PL.road, to: PL.prison, build: bridgePlace(abs(roadFilm, PL.road)) }, { id: "prison", from: PL.prison, to: PL.end, build: prisonPlace(abs(prisonFilm, PL.prison)) },
+  { id: "pier", from: PL.bridge, to: PL.harbour, build: bridgePlace(pierFilm) }, { id: "harbour", from: PL.harbour, to: PL.office, build: harbourPlace(harbourFilm) },
+  { id: "office", from: PL.office, to: PL.road, build: officePlace(officeFilm) }, { id: "road", from: PL.road, to: PL.prison, build: bridgePlace(roadFilm) }, { id: "prison", from: PL.prison, to: PL.end, build: prisonPlace(prisonFilm) },
 ];
 export const CUTS = [pierFilm, harbourFilm, officeFilm, roadFilm, prisonFilm].flatMap((f) => f.cuts.map((c) => [c.from, c.to] as const));
 export const Main: React.FC<{ captions?: boolean }> = ({ captions = true }) => (

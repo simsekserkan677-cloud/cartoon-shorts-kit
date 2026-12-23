@@ -88,3 +88,14 @@ Built in `places/bridge.ts, harbour.ts, office.ts, prison.ts`; comps Bridge (3 f
 Takes in `takes/*.ts` play inside the frozen places (`harbourPlace(take)` …). Nothing torn, no teleporting, trembling, sliding foot or floating thing.
 laugh (harbour) · purse (office; always in a hand) · horse (bridge road) · cops (bridge road) · coat (prison) · flee (prison yard).
 `lib/move.ts` = curves, planted feet, hands fixed to a body or thing; `tools/motion_qc.mjs <take>` measures slips, reach, jumps, trembling without drawing.
+
+Corrections the user named (newest, they win):
+- **The horse is brown from every side** (its face and chest were black from the front: triangles were inside out in `lib/horse.ts`), seen from the side.
+- **Only one hat on Parker's head, ever:** he takes off his own bowler and hangs it on the hook first, then he puts on the sheriff's hat. A hat on a hook never falls behind his head.
+Own corrections: the skirts of the long coat fly up while he runs (`over.gather`), so knees and shoes are seen; the laugh is bigger; nobody is cut by the frame edge any more (buyer in the office, both policemen).
+
+## Steps 4 and 5: the film
+- `film/*.ts` = all shots (frames of the whole film), one file per place; `lib/play.ts` = short acts (act, walk, laughing, hold, glide, knock); `Main.tsx` = the cut; comps `Parker` and `B-<place>` (first, middle, last frame of every shot, one after the other).
+- `tools/film_qc.mjs` measures every shot without drawing it (reach, edges, caption over face or hand, one face over another).
+- `tools/music.py` = original ragtime score, effects, mix (music -6 dB against the voice, -14 LUFS). Nothing audio or video goes into git.
+- Changed against the scene list, tell the user: the diploma does not fall to the floor, it slips and hangs crooked; the camera does not fly along the bridge in scene 9, it cuts to Parker; no chickens; the cell gate does not swing, the guard locks it and it shakes.
