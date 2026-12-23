@@ -3,7 +3,7 @@
 import { INK } from "../../../kit/character/paint";
 import { curve, tone } from "./face";
 type P = [number, number];
-export type Baby = { /** middle of the bundle (D, world of the characters) */ at: [number, number, number]; tilt?: number; mood?: "sleep" | "awake" | "cry"; /** size (1 = 0.98 D long) */ s?: number; flip?: boolean; wiggle?: number };
+export type Baby = { /** middle of the bundle (D, world of the characters) */ at: [number, number, number]; tilt?: number; mood?: "sleep" | "awake" | "cry"; /** size (1 = 0.98 D long) */ s?: number; flip?: boolean; wiggle?: number; /** drawn over the holder's hair (long hair hangs behind the bundle) */ front?: boolean };
 export const BW = 1.5, BH = 1.1;
 /** where the two hands lie on the bundle (D from its middle, before the tilt): under the feet end, round the back of the head */
 export const HOLD = { feet: [-0.24, -0.17] as P, head: [0.13, -0.265] as P };

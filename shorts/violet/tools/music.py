@@ -1,19 +1,24 @@
-"""Billy Mitchell short: an original, synthesized, light music bed that follows the story, and the final mix (PLAN §3).
+"""Violet short: an original, synthesized music bed that follows the story, two sound effects, and the final mix.
 
-  music.py <voice.wav> <out_music.wav> <out_mix.wav>
+  music.py <voice.mp3> <out_music.wav> <out_sfx.wav> <out_mix.wav>
 
-Score (G minor, 108 BPM; times from the scene cuts in timing.ts):
-  0.0-18.9  the Navy laughs: pizzicato march, a cheeky bassoon chuckle, a small celesta motif, brushed hats
-  18.9-24.5 "Give me a ship": the same march, confident, strings under it
-  24.5-30.4 take-off and the bombing: strings climb, soft timpani, then one low chord for "gone"
-  30.4-35.7 the angry admirals: grumbling bassoon and pizzicato
-  35.7-38.5 the trial: two slow timpani strokes, a low chord on "Guilty"
-  38.5-43.5 1936: a lonely piano
-  43.5-46.9 Sunday morning: light celesta and pizzicato
-  46.9-55.4 Pearl Harbor: a low, held, sober pad; no drums, no comedy
-  55.4-61.0 the B-25: the motif in G major, warm strings, a chord that rings out
+Score (G minor, G major at the end; times from the words):
+  0.0-7.3   three disasters: low strings, slow timpani, a lonely piano motif
+  7.3-12.6  1911, the Olympic: a light pizzicato step with celesta
+  12.6-16.3 the warship: a climb, one low stroke on "into", then two shy celesta notes
+  16.3-20.1 joining the Titanic: warm strings over the step
+  20.1-28.1 iceberg and lifeboat: a low stroke, then a dark, slow pulse
+  28.1-32.8 the stranger's baby, the crying woman: piano and thin strings
+  32.8-39.6 "Not Violet", the Britannic: a determined step
+  39.6-45.6 the explosion and the propellers: a low chord, then a climb over a timpani roll
+  45.6-48.6 the jump: the bed stops just before the blow and comes back as a dull, held chord
+  48.6-52.1 the doctor: a curious bassoon
+  52.1-57.0 three ships: three strokes, strings that rise
+  57.0-61.5 back to the Olympic: the motif in the major
+  61.5-66.4 the hens: celesta and pizzicato, a last warm chord
+Sound effects (the only ones the user asked for): a dull thud when her head meets the ship (frame 1405) and the splash after it.
 Mix: the voice is untouched; the music is HALF the voice level (-6 dB, integrated and ridden per 3 s), no ducking, no compression;
-one linear master gain to -14 LUFS and a soft peak limit at -1 dBTP.
+the effects stay under the voice; one linear master gain to -14 LUFS and a soft peak limit at -1 dBTP.
 """
 import os
 import sys
@@ -22,9 +27,9 @@ import numpy as np
 from scipy import signal
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../audio"))
-from loudness import SR, db_to_gain, integrated, read_audio, true_peak, write_wav  # noqa: E402
+from loudness import SR, db_to_gain, integrated, momentary_max, read_audio, true_peak, write_wav  # noqa: E402
 
-DUR = 61.0
+DUR = 1991 / 30
 N = int(DUR * SR)
 BEAT = 60.0 / 108
 rng = np.random.default_rng(11)
@@ -154,73 +159,97 @@ def roll(t0, t1, m, v0, v1, T):
 
 # ---- the score ----
 bass, cel, bsn, strings, pno, br, tim, hh = (Track(-0.15), Track(0.3), Track(-0.3), Track(0.0), Track(0.2), Track(0.0), Track(-0.05), Track(0.25))
-# G minor march: two bars each of Gm, Eb, Cm, D (root and fifth)
-ROOTS = [(43, 38), (43, 38), (39, 46), (39, 46), (36, 43), (36, 43), (38, 45), (38, 42)]
-MOTIF = [(0, 67), (0.5, 70), (1.0, 74), (1.5, 72), (2.0, 70), (2.75, 69), (3.0, 67)]      # G Bb D C Bb A G
-CHUCKLE = [(0, 55), (0.33, 54), (0.67, 55), (1.0, 50), (2.0, 55), (2.33, 54), (2.67, 55), (3.0, 48)]
+MINOR = [(43, 38), (39, 46), (36, 43), (38, 45)]          # Gm, Eb, Cm, D (root, fifth)
+MAJOR = [(43, 38), (40, 47), (36, 43), (38, 45)]          # G, Em, C, D
+CH_MIN = [[55, 58, 62], [51, 58, 63], [48, 55, 63], [50, 54, 62]]
+CH_MAJ = [[55, 59, 62], [52, 59, 64], [48, 55, 64], [50, 57, 66]]
+MOTIF_MIN = [(0, 67), (1, 70), (1.5, 74), (2.5, 72), (3, 70)]
+MOTIF_MAJ = [(0, 67), (1, 71), (1.5, 74), (2.5, 76), (3, 74)]
 
 
-def march(t0, t1, vel=1.0, chuckle=True, motif=True, up=0):
+def step(t0, t1, roots, vel=1.0, hats=0.5):
+    """a light walking bass, two beats on every chord"""
     i, t = 0, t0
     while t < t1 - 0.05:
-        r, q = ROOTS[(i // 2) % 8]
-        bass.add(t, pizz((r if i % 2 == 0 else q) + up, 0.9 * vel)); hh.add(t + BEAT / 2, hat(0.6 * vel)); hh.add(t, hat(0.22 * vel))
-        if i % 4 == 3:
-            hh.add(t + BEAT * 0.75, hat(0.4 * vel))
+        r, q = roots[(i // 4) % 4]
+        bass.add(t, pizz(r if i % 2 == 0 else q, 0.8 * vel))
+        if hats:
+            hh.add(t + BEAT / 2, hat(hats * vel))
         i += 1; t += BEAT
-    bar, t = 0, t0
-    while t < t1 - 2.2:
-        if bar % 2 == 0 and motif:
-            for dt, m in MOTIF:
-                cel.add(t + dt * BEAT, celesta(m + 12 + (5 if bar % 8 == 4 else 0), 0.5 * vel))
-        elif bar % 2 and chuckle:
-            for dt, m in CHUCKLE:
-                bsn.add(t + dt * BEAT, bassoon(m - (4 if bar % 4 == 3 else 0), BEAT * 0.24, 0.65 * vel))
-        bar += 1; t += 4 * BEAT
 
 
-march(0.0, 18.9)
-march(18.93, 24.4, 0.95, chuckle=False)
-for k, ch in enumerate([[55, 62, 67], [51, 58, 67]]):
-    strings.add(18.93 + k * 2.7, pad(ch, 2.5, 0.45, 1500, a=0.5, r=0.6))
-# take-off and the bombing: a climb in four chords, then the giant is gone
-for k, (ch, d) in enumerate([([48, 55, 63], 1.2), ([50, 57, 65], 1.2), ([51, 58, 67], 0.9)]):
-    strings.add(24.47 + sum([1.2, 1.2, 0.9][:k]), pad(ch, d, 0.6 + 0.12 * k, 1600 + 600 * k, a=0.12, r=0.3))
-i, t = 0, 24.47
-while t < 27.2:
-    bass.add(t, pizz([48, 50, 51][min(2, int((t - 24.47) / 1.2))] - 12, 0.85)); tim.add(t, timp(43, 0.25 + 0.12 * i)); i += 1; t += BEAT
-strings.add(27.4, pad([43, 50, 58], 2.2, 0.6, 1000, a=0.05, r=0.9)); tim.add(27.87, timp(38, 0.7))
-for dt, m in [(0, 74), (0.35, 73), (0.7, 74)]:
-    cel.add(29.6 + dt, celesta(m, 0.35))
-# angry admirals
-march(30.5, 35.5, 0.95, motif=False)
-# the trial
-strings.add(35.73, pad([38, 45, 50], 1.8, 0.55, 900, a=0.4, r=0.4)); tim.add(35.75, timp(38, 0.5)); tim.add(36.7, timp(38, 0.5))
-strings.add(37.6, pad([36, 43, 51, 55], 0.9, 0.8, 1300, a=0.03, r=0.8)); tim.add(37.62, timp(36, 0.9))
-# 1936
-for k, ch in enumerate([[39, 46, 55], [38, 45, 54]]):
-    strings.add(38.6 + 2.5 * k, pad(ch, 2.4, 0.4, 850, a=0.6, r=0.9))
-for dt, m in [(0.1, 67), (0.8, 70), (1.5, 74), (2.4, 72), (3.1, 70), (3.9, 69), (4.5, 67)]:
-    pno.add(38.55 + dt, piano(m, 0.5))
-# a quiet Sunday
-for k in range(6):
-    bass.add(43.55 + k * BEAT, pizz([43, 47, 50, 43, 47, 50][k], 0.6))
-for dt, m in [(0, 79), (1, 83), (2, 81), (3, 79), (4, 86)]:
-    cel.add(43.55 + dt * BEAT, celesta(m, 0.4))
-# Pearl Harbor: sober and still
-for k, (ch, d) in enumerate([([38, 45, 53], 2.3), ([36, 43, 51], 2.3), ([34, 46, 53], 2.2), ([38, 45, 54], 1.7)]):
-    strings.add(46.9 + sum([2.2, 2.2, 2.1, 1.7][:k]), pad(ch, d, 0.6, 950, a=0.5, r=0.7))
-for dt, m in [(0.2, 62), (2.4, 60), (4.6, 58), (6.9, 57), (7.7, 62)]:
-    pno.add(46.95 + dt, piano(m, 0.45))
-# the B-25: the motif in the major, warm strings
-for k, (ch, d) in enumerate([([43, 55, 59, 62], 1.7), ([48, 55, 60, 64], 1.6), ([50, 54, 57, 62], 1.7)]):
-    strings.add(55.4 + sum([1.65, 1.6, 1.65][:k]), pad(ch, d, 0.6 + 0.05 * k, 1900, a=0.2, r=0.5))
-i, t = 0, 55.45
-while t < 60.2:
-    bass.add(t, pizz([43, 50, 43, 48, 43, 48, 50, 45, 50][i % 9], 0.8)); hh.add(t + BEAT / 2, hat(0.45)); i += 1; t += BEAT
-for dt, m in [(0, 67), (0.5, 71), (1.0, 74), (1.5, 72), (2.0, 71), (3.0, 72), (3.5, 76), (4.0, 79), (5.0, 78), (6.0, 74), (7.0, 78)]:
-    cel.add(55.45 + dt * BEAT, celesta(m + 12, 0.45))
-strings.add(60.25, pad([43, 50, 55, 59, 62, 67], 0.7, 0.8, 2400, a=0.04, r=0.9)); tim.add(60.27, timp(43, 0.6)); pno.add(60.27, piano(67, 0.45)); pno.add(60.27, piano(71, 0.4)); cel.add(60.27, celesta(91, 0.35))
+def tune(t0, t1, motif, vel=0.45, up=12, T=None, ins=None):
+    T, ins = T or cel, ins or celesta
+    t, b = t0, 0
+    while t < t1 - 1.2:
+        for d, m in motif:
+            if t + d * BEAT < t1 - 0.2:
+                T.add(t + d * BEAT, ins(m + up - (2 if b % 2 else 0), vel))
+        t += 4 * BEAT * 1.5; b += 1
+
+
+def chords(t0, seq, vel=0.5, bright=1100, a=0.5, r=0.8):
+    t = t0
+    for ch, d in seq:
+        strings.add(t, pad(ch, d, vel, bright, a=a, r=r)); t += d
+
+
+# three disasters
+chords(0.0, [([43, 50, 58], 2.9), ([39, 46, 55], 2.3), ([38, 45, 54], 2.0)], 0.55, 850, a=0.25)
+for t in (0.05, 1.06, 2.0, 4.32, 6.3):
+    tim.add(t, timp(38 if t > 4 else 43, 0.5))
+for d, m in [(0.1, 67), (0.75, 70), (1.4, 74), (2.95, 72), (3.6, 70), (4.3, 69), (5.4, 67), (6.3, 66)]:
+    pno.add(d, piano(m, 0.45))
+# 1911, the biggest ship
+step(7.3, 12.5, MINOR, 0.95); tune(7.45, 12.4, MOTIF_MIN, 0.42)
+# the warship
+chords(12.6, [([48, 55, 63], 0.75), ([50, 57, 65], 0.8)], 0.6, 1700, a=0.1, r=0.2)
+for k in range(4):
+    tim.add(12.7 + k * 0.36, timp(43, 0.25 + 0.12 * k))
+tim.add(14.2, timp(36, 0.8)); chords(14.2, [([36, 43, 51], 1.9)], 0.6, 800, a=0.04, r=0.6)
+for d, m in [(15.3, 74), (15.75, 79)]:
+    cel.add(d, celesta(m, 0.32))
+# she joins the Titanic
+step(16.45, 20.0, MAJOR, 0.85); chords(16.45, [([55, 59, 62], 1.8), ([52, 59, 64], 1.7)], 0.42, 1500)
+tune(16.5, 20.0, MOTIF_MAJ, 0.38)
+# iceberg, lifeboat
+tim.add(20.2, timp(38, 0.6)); tim.add(20.7, timp(36, 0.75)); chords(20.15, [([38, 45, 53], 1.7), ([36, 43, 51], 2.1), ([39, 46, 55], 2.1), ([38, 45, 54], 2.0)], 0.52, 850, a=0.3)
+t = 21.8
+while t < 27.9:
+    bass.add(t, pizz(38, 0.45)); t += BEAT * 2
+# the stranger's baby in the cold, the crying woman
+chords(26.0, [([43, 58, 62], 2.4), ([39, 55, 58], 2.2), ([38, 54, 57], 2.1)], 0.36, 1000, a=0.7)
+for d, m in [(26.1, 74), (26.8, 70), (27.5, 67), (28.3, 72), (29.0, 70), (29.7, 69), (30.4, 70), (31.2, 74), (32.0, 72)]:
+    pno.add(d, piano(m, 0.42))
+# not Violet; the Britannic
+step(32.9, 39.5, MINOR, 1.0, 0.6); chords(34.35, [([43, 55, 58], 1.25), ([39, 55, 58], 1.3), ([36, 55, 60], 1.3), ([38, 54, 57], 1.2)], 0.42, 1500, a=0.15, r=0.4)
+tune(35.7, 39.4, MOTIF_MIN, 0.4)
+# boom, the propellers
+tim.add(39.65, timp(31, 1.0)); chords(39.65, [([31, 43, 50], 2.0), ([36, 43, 51], 1.25)], 0.65, 800, a=0.03, r=0.5)
+chords(42.95, [([38, 50, 53], 0.9), ([39, 51, 55], 0.9), ([41, 53, 57], 0.8)], 0.55, 1700, a=0.1, r=0.15); roll(43.6, 45.5, 38, 0.06, 0.34, tim)
+i, t = 0, 42.95
+while t < 45.5:
+    bass.add(t, pizz([50, 51, 53][min(2, i // 3)], 0.7)); i += 1; t += BEAT / 2
+# the jump, silence, the dull chord after the blow
+for d, m in [(45.6, 79), (45.85, 78), (46.1, 75), (46.35, 72)]:
+    cel.add(d, celesta(m, 0.36))
+strings.add(47.1, pad([38, 45, 53], 1.2, 0.5, 520, a=0.5, r=0.6))
+# the doctor
+for d, m in [(48.7, 55), (49.05, 54), (49.4, 55), (49.75, 50), (50.5, 55), (50.85, 57), (51.2, 58), (51.55, 54)]:
+    bsn.add(d, bassoon(m, 0.26, 0.6))
+step(48.65, 51.9, MINOR, 0.6, 0)
+# three ships
+for d in (52.15, 53.27, 53.9):
+    tim.add(d, timp(38, 0.55))
+chords(52.13, [([43, 50, 58], 1.15), ([39, 46, 55], 1.3), ([36, 43, 51, 55], 1.3), ([38, 45, 54, 57], 1.15)], 0.5, 1000, a=0.15, r=0.4)
+# back to the Olympic
+step(57.05, 61.4, MAJOR, 1.0, 0.6); chords(57.05, [([43, 55, 59, 62], 1.3), ([40, 55, 59, 64], 1.1), ([36, 55, 60, 64], 1.1), ([38, 54, 57, 62], 0.95)], 0.55, 1900, a=0.12, r=0.35)
+tune(57.1, 61.3, MOTIF_MAJ, 0.45)
+# the hens
+step(61.5, 65.0, MAJOR, 0.8, 0.45); chords(61.5, [([55, 59, 62], 1.8), ([52, 55, 60], 1.7)], 0.32, 1500)
+for d, m in [(0, 79), (0.5, 83), (1, 86), (1.75, 83), (2.5, 84), (3, 83), (3.5, 81), (4.5, 79), (5, 81), (5.5, 83)]:
+    cel.add(61.55 + d * BEAT, celesta(m, 0.4))
+strings.add(65.2, pad([43, 50, 55, 59, 62, 67], 0.5, 0.6, 2200, a=0.05, r=0.6)); tim.add(65.22, timp(43, 0.4)); pno.add(65.22, piano(67, 0.42)); cel.add(65.22, celesta(91, 0.32))
 
 LEVEL = {"bass": 1.0, "cel": 0.55, "bsn": 0.5, "strings": 0.7, "pno": 0.55, "br": 0.55, "tim": 0.75, "hh": 0.6}
 music = sum(LEVEL[k] * T.stereo() for k, T in zip(LEVEL, (bass, cel, bsn, strings, pno, br, tim, hh)))
@@ -229,12 +258,45 @@ ir_n = int(1.6 * SR); ir_t = tt(ir_n)
 for ch in range(2):
     ir = rng.standard_normal(ir_n) * np.exp(-ir_t * 3.2) * 0.12; ir[0] = 1.0
     music[ch] = signal.fftconvolve(music[ch], ir)[:N]
-fade = int(1.0 * SR); music[:, -fade:] *= np.linspace(1, 0, fade) ** 1.5
+fade = int(0.7 * SR); music[:, -fade:] *= np.linspace(1, 0, fade) ** 1.5
 music[:, :int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
 
 
+HIT = 1405 / 30          # her head meets the plating (places/s13.ts, HIT)
+# the bed holds its breath for the blow
+q = np.arange(N) / SR; music *= 1 - 0.85 * np.clip((q - (HIT - 0.16)) / 0.12, 0, 1) * np.clip(1 - (q - (HIT + 0.18)) / 0.35, 0, 1)
+
+
+def thud():
+    """a head against thick steel plate: a short, round low knock, the hull humming very softly after it"""
+    n = int(0.9 * SR); t = tt(n); f = 52 + 70 * np.exp(-t * 34); body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11)
+    knock = signal.sosfilt(signal.butter(2, [120, 520], "bandpass", fs=SR, output="sos"), rng.standard_normal(n)) * np.exp(-t * 42) * 2.2
+    hum = sum(a * np.sin(2 * np.pi * g * t + p) * np.exp(-t * d) for g, a, d, p in [(96, 0.16, 5, 0), (163, 0.10, 6.5, 1), (247, 0.05, 8, 2)])
+    return (body + knock + hum) * (1 - np.exp(-t * 900)) * np.clip((0.9 - t) / 0.2, 0, 1)
+
+
+def splash():
+    """water shooting up along the plate, then drops falling back"""
+    n = int(1.9 * SR); t = tt(n); s = np.zeros((2, n))
+    for ch in range(2):
+        z = rng.standard_normal(n); low = signal.sosfilt(signal.butter(2, [350, 2600], "bandpass", fs=SR, output="sos"), z); high = signal.sosfilt(signal.butter(2, [2600, 8000], "bandpass", fs=SR, output="sos"), z)
+        gr = 1 + 0.5 * np.interp(t, np.arange(0, 2, 0.018), rng.standard_normal(112)); e = (1 - np.exp(-t * 38)) * (np.exp(-t * 4.6) + 0.25 * np.exp(-((t - 0.62) / 0.26) ** 2))
+        s[ch] = (low * 1.0 + high * 0.42 * np.exp(-t * 1.5)) * e * gr
+        for _ in range(46):          # single drops: tiny rising blips
+            a, g, m = 0.28 + 1.35 * rng.random() ** 1.2, 700 + 1500 * rng.random(), int(0.045 * SR); u = tt(m); i = int(a * SR); d = np.sin(2 * np.pi * (g * u + g * 5 * u * u)) * np.exp(-u * 95) * 0.22 * rng.random(); j = min(n, i + m); s[ch, i:j] += d[: j - i]
+    return s * np.clip((1.9 - t) / 0.5, 0, 1)
+
+
+def effects(lv):
+    """levels measured against the voice: the blow is felt, the words stay in front"""
+    fx = np.zeros((2, N)); k = thud(); k = np.stack([k, k]) * db_to_gain(lv - 3.0 - momentary_max(k)); s = splash(); s = s * db_to_gain(lv - 6.5 - momentary_max(s))
+    for x, at in ((k, HIT), (s, HIT + 0.07)):
+        i = int(at * SR); j = min(N, i + x.shape[1]); fx[:, i:j] += x[:, : j - i]
+    return fx
+
+
 def main():
-    voice_p, music_p, mix_p = sys.argv[1:4]
+    voice_p, music_p, sfx_p, mix_p = sys.argv[1:5]
     v, _ = read_audio(voice_p, SR)
     v = np.atleast_2d(v)
     if v.shape[0] == 1:
@@ -258,7 +320,8 @@ def main():
     m = m * db_to_gain(np.interp(np.arange(N), cs, gs))[None, :]
     m = m * db_to_gain((lv - 6.0) - integrated(m))
     write_wav(music_p, m)
-    mix = v + m
+    fx = effects(lv); write_wav(sfx_p, fx)
+    mix = v + m + fx
     g = db_to_gain(-14.0 - integrated(mix))
     mix *= g
     thr = db_to_gain(-1.2); k = thr * 0.8; a = np.abs(mix)

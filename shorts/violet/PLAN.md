@@ -188,3 +188,22 @@ Show a close-up before / after of each; the baby scene with at least 8 frames an
 7. "Unsinkable": the whole "FRESH EGGS" sign can be read; the hen on the roof is not cut at the top.
 8. The lifebuoy goes into the roof, its rope comes out above: lower, on the wall of the hen house under the roof, hanging by its rope from a nail; it touches neither roof nor sign.
 - No real photographs. Close-up before / after for each, and a short moving preview of the hens.
+
+## 25. The user's six notes (December 23), then the whole preview with sound
+**Approved, do not touch:** the Britannic deck, the lifeboats, the lifeboat at night, the hand-over of the baby, the doctor, the quay, the last scene with the hens (except note 6). The drawing of the characters does not change.
+1. "off" (crying woman): her black hair ends in a straight line and covers half of the baby's face. The baby is in front of the hair, its face is seen whole. Check every frame of the shot from "ran" on.
+2. "woman": the crying woman's mustard arm is not joined to her shoulder, its elbow hangs free. The arm goes naturally from the shoulder to the hand.
+3. "Then / woman / the / and": too much empty deck at the bottom, the camera comes a little closer.
+4. "head / slammed / the / ship." (in the water): the white foam covers Violet's body and hand like a flat white patch. Foam half transparent and natural, only at the water line, never over the hands.
+5. In the same scene the stars over her head lie on top of each other and some are cut. All whole, apart from each other, turning round her head.
+6. "Unsinkable": the black hen on the roof seems to float: her feet stand on the roof.
+- Close-up before / after for each. **After that send the whole video as a preview with sound.** The final render only after the user approves.
+
+## 26. ALL SCENES APPROVED (December 23); only the blow ("head / slammed / the / ship.", 1395-1458) changes
+1. The spiky orange-yellow burst behind Violet and the stars over her head are removed altogether (this replaces note 5 of section 25).
+2. The blow feels real and strong: a wave throws her against the ship; her head hits the plating, springs back a little and leans over. At that very moment the camera shakes hard, then calms down slowly and goes on swaying softly as if afloat. Not dizzying; Violet never leaves the frame; the caption stays still and readable.
+3. At the blow real water splashes from the plating, drops fall; waves and half transparent foam round her. No blood.
+4. Afterwards she looks dazed: eyes half closed, head swaying slightly.
+5. Her hand never covers her face: the arm comes out of the shoulder, the hand is beside her head. No fingers.
+6. Sound: a dull thud at the blow, then a splash; never over the narration.
+- Then, without waiting: the WHOLE video as a preview with sound (narration, captions, sound effects). Check it from start to end first: no empty or black frame, no audio drift, no broken cut. Final render only after the user approves.
