@@ -1,0 +1,30 @@
+// Colditz short · the whole film as one list of shots, only for the measuring without drawing (shorts/colditz/tools/film_qc.mjs). The things of the places are stand-ins there; people, hands and cameras are real.
+import * as THREE from "three";
+import type { V3 } from "../../../kit/character/skeleton";
+import type { Who } from "../lib/play";
+import type { Cam } from "../lib/stage";
+import { PLANE } from "../places/field";
+import { outsideCast } from "../places/outside";
+import { PL } from "../places/shop2000";
+import { s1 } from "../scenes/s1";
+import { s2a, yardWinter } from "../scenes/s2";
+import { s3a, s4room } from "../scenes/s3";
+import { s56, s6b } from "../scenes/s56";
+import { s7a, s7c } from "../scenes/s7";
+import { s89attic, s9b, s9c, yardSpring } from "../scenes/s8";
+import { s10ab, s10c } from "../scenes/s10";
+import { tdoor } from "../takes/tdoor";
+import { tfly } from "../takes/tfly";
+import { tplan } from "../takes/tplan";
+import { tsnow } from "../takes/tsnow";
+import { T } from "../timing";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const any = (globalThis as any).stand as () => any;
+const at = (x: number, z: number, r: number) => (p: V3): V3 => { const v = new THREE.Vector3(...p).applyAxisAngle(new THREE.Vector3(0, 1, 0), r); return [v.x + x, v.y, v.z + z]; }, tip = at(PLANE.x, PLANE.z, PLANE.r)([-4.6, 1.5, 0]);
+type V = { c: Cam; who: Who[] } | { test: number };
+const kitA: any = new Proxy({}, { get: (_t, k) => (k === "scene" ? any() : any()) });
+export const ready = async () => { for (const [s, k] of [[s1, kitA], [s56, kitA], [s89attic, kitA]] as any[]) await s.set?.(k); for (const [s, k] of [[s2a, null], [yardWinter, kitA], [s3a, kitA], [s4room, null], [s6b, kitA], [s7a, null], [yardSpring, kitA], [s9b, null], [s9c, null], [s10ab, { chk: any(), at: at(PL.x, PL.z, PL.r), easel: any(), front: any() }], [s10c, { tip }]] as any[]) await s.set?.(any(), k); };
+const shot = (v: V, take = tdoor) => ("test" in v ? take.play(v.test) : { cam: v.c, cast: v.who.map((w) => w.a) });
+const L: [number, (f: number) => any][] = [[T.s1a, (f) => shot((s1 as any).view(f, kitA))], [T.s2a, (f) => shot(s2a.view(f, any()))], [T.s2b, (f) => shot((yardWinter as any).view(f, any()))], [T.s3a, (f) => shot(s3a.view(f, any()))], [T.s3b, (f) => tsnow.play(f - T.s3b)], [T.s4a, (f) => shot(s4room.view(f, any()))], [T.s4b, (f) => shot(outsideCast(f - T.s4b, T.s4c - T.s4b, f))], [T.s4c, (f) => shot(s4room.view(f, any()))], [T.s5a, (f) => shot((s56 as any).view(f, kitA))], [T.s6b, (f) => shot(s6b.view(f, any()))], [T.s6c, (f) => shot((s56 as any).view(f, kitA))], [T.s7a, (f) => shot(s7a.view(f, any()))], [T.s7b, (f) => tplan.play(f - T.s7b)], [T.s7c, (f) => shot(s7c.view(f, any()))], [T.s8a, (f) => shot((s89attic as any).view(f, kitA))], [T.s8b, (f) => shot((yardSpring as any).view(f, any()))], [T.s9a, (f) => shot((s89attic as any).view(f, kitA))], [T.s9b, (f) => shot(s9b.view(f, any()))], [T.s9c, (f) => shot(s9c.view(f, any()))], [T.s10a, (f) => shot(s10ab.view(f, any()))], [T.s10c, (f) => shot(s10c.view(f, any()))], [T.s11, (f) => { const t = f - T.s11; return tfly.play(t < 128 ? t : t + 77); }]];
+const E = Object.entries(T) as [string, number][];
+export const all = { play: (f: number) => { let p = L[0][1]; for (const [a, q] of L) if (f >= a) p = q; return p(f); }, cuts: E.slice(0, -1).map(([n, a], i) => ({ name: n, from: a, to: E[i + 1][1] })) };

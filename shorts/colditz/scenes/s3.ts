@@ -19,11 +19,11 @@ export const s3a: Film = { view: (f) => { const t = f - T.s3a, c = glide(ramp(t,
 let pp: THREE.Group;
 const F0 = cam([0.02, 1.4, 1.3], [0.02, 1.24, -2.2], 48), F1 = cam([0.02, 1.42, 1.05], [0.02, 1.27, -2.2], 48), G0 = cam([0.0, 1.42, 1.5], [0.02, 1.26, -2.2], 46), G1 = cam([0.0, 1.42, 1.25], [0.02, 1.28, -2.2], 46);
 export const s4room: Film<unknown> = { set: (scene) => { pp = paperPlane(0.34); scene.add(pp); },
-  view: (f) => { if (f < T.s4b) { const t = f - T.s4a, c = glide(ramp(t, -6, 56), F0, F1), up = ramp(t, 10, 34), R: V3 = tv(t, [0, [-0.18, 1.2, -1.5]], [10, [-0.2, 1.18, -1.5]], [24, [-0.27, 1.42, -1.52]], [36, [-0.31, 1.62, -1.56]], [50, [-0.29, 1.66, -1.56]]);
+  view: (f) => { if (f < T.s4b) { const t = f - T.s4a, c = glide(ramp(t, -6, 56), F0, F1), up = ramp(t, 10, 34), R: V3 = tv(t, [0, [-0.18, 1.2, -1.5]], [10, [-0.2, 1.18, -1.5]], [24, [-0.22, 1.32, -1.5]], [36, [-0.24, 1.46, -1.5]], [50, [-0.23, 1.49, -1.5]]);
       const b = act(c, f, { m: BILL_YOUNG, x: 0.24, z: -1.72, g: -0.36, seed: 1, ex: t < 12 ? { ...E.curious, gaze: [-0.6, 0.4] } : { ...E.joy, gaze: [-0.65, mix(0.3, -0.5, up)] }, look: -0.16, tilt: -0.04 * up, R: { m: R }, L: { b: [0.42, mix(0.86, 0.6, up), 0.5] } });
       pp.visible = true; pp.position.set(b.R[0] - 0.005, b.R[1] + 0.055, b.R[2] + 0.06); pp.rotation.set(-0.35 - 0.35 * up + 0.05 * Math.sin(t / 4), -0.95, 0.32 + 0.06 * Math.sin(t / 5)); pp.scale.setScalar(1.15); return { c, who: [b] }; }
     const t = f - T.s4c, c = glide(ramp(t, -6, 42), G0, G1), nod = Math.sin(t / 3.4);
-    const b = act(c, f, { m: BILL_YOUNG, x: 0.27, z: -1.5, g: -0.5, seed: 1, ex: { ...E.joy, gaze: [-0.75, -0.25] }, look: -0.12, tilt: 0.05, R: { b: [0.46, 0.92, 0.7] }, L: { b: [0.46, 0.55, 0.4] } });
+    const b = act(c, f, { m: BILL_YOUNG, x: 0.27, z: -1.5, g: -0.5, seed: 1, ex: { ...E.joy, gaze: [-0.75, -0.25] }, look: -0.12, tilt: 0.05, R: { b: [0.46, 0.92, 0.7] }, L: { b: [0.44, 0.8, 0.46] } });
     const j = act(c, f, { m: JACK, x: -0.4, z: -1.66, g: 0.5, seed: 2, ex: t < 9 ? { ...E.awe, gaze: [0.75, 0.3] } : { ...E.happy }, up: -0.1 + 0.01 * nod, look: 0.12, tilt: -0.05 + 0.02 * nod, R: { b: [0.46, 0.6, 0.42] }, L: { b: [0.24, 0.98, 0.56] } });
     pp.visible = true; const m = mixV(b.R, j.L, 0.5); pp.scale.setScalar(1.0); pp.position.set(mix(b.R[0], j.L[0], 0.0), b.R[1] + 0.06, b.R[2] + 0.07); void m; pp.rotation.set(-0.42, -1.1 + 0.05 * Math.sin(t / 6), 0.35); return { c, who: [j, b] }; } };
 void tr;

@@ -46,7 +46,7 @@ export const PLACES: { id: string; from: number; to: number; build: PlaceBuilder
   { id: "s9a", from: T.s9a, to: T.s9b, build: atticPlaceOf(undefined, s89attic) },
   { id: "s9b", from: T.s9b, to: T.s9c, build: castlePlace("today", s9b) },
   { id: "s9c", from: T.s9c, to: T.s10a, build: museumPlaceOf(s9c) },
-  { id: "s10a", from: T.s10a, to: T.s10c, build: shop2000(s10ab, { wL: [0, 0.35], wR: [0, 2.6], body: [2.02, 0.46], tail: true }) },
+  { id: "s10a", from: T.s10a, to: T.s10c, build: shop2000(s10ab, { wL: [0, 0.9], wR: [0, 2.6], body: [2.02, 0.46], tail: true }) },
   { id: "s10c", from: T.s10c, to: T.s11, build: fieldPlaceOf(s10c) },
   { id: "s11", from: T.s11, to: T.end, build: played(flyPlace, (f) => { const t = f - T.s11; return t < 128 ? t : t + 77; }) },
 ];
