@@ -2,6 +2,7 @@
 // `fieldSet` builds the place (also used by the test of the take-off); `fieldPlace` shows its views.
 // Views: 0 the field with old Bill and the pilot · 1 the plane alone · 2, 3 checks. The people stand near z = 0, the plane at z = -8.
 import * as THREE from "three";
+import type { Film } from "../lib/scene";
 import type { Cam, Place, PlaceBuilder } from "../lib/stage";
 import { act, type Who } from "../lib/play";
 import { cam, contact } from "../lib/act";
@@ -48,8 +49,10 @@ export const fieldSet = async (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   scene.add(ropeFence([-8.6, -6.4, -4.2, -2, 0.2, 2.4, 4.6, 6.8].map((x) => [x, fieldY(x, -12.6), -12.6] as V3)));
   const ct = contact(14, fieldY); scene.add(ct.g);
   return { w, pl, PG, at, tip, sock, ct }; };
-export const fieldPlace: PlaceBuilder = async (scene, gl): Promise<Place> => { const { w, at, tip, sock, ct } = await fieldSet(scene, gl);
+export const fieldPlaceOf = (film?: Film<{ tip: V3 }>): PlaceBuilder => async (scene, gl): Promise<Place> => { const { w, at, tip, sock, ct } = await fieldSet(scene, gl);
   const V: (() => { c: Cam; who: Who[] })[] = [
     () => { const c = cam([0.0, 2.5, 4.35], [0.0, 0.16, -3.2], 50); return { c, who: [act(c, 0, { m: BILL_OLD, x: -0.42, z: 0.72, g: 0.25, ex: E.moved, seed: 1, R: { b: [0.62, 0.08, 0.34] }, L: { on: [0.74, 0.02, 0.09] }, props: [{ t: "crook", hand: "R", tip: [-1.52, 0.02, 1.98], dir: -1 }] }), act(c, 0, { m: PILOT, x: 0.41, z: 0.42, g: -0.25, ex: E.warm, seed: 2, L: { b: [0.72, 1.06, 0.52] } }), act(c, 0, { m: BUILDER, x: tip[0] - 0.42, z: tip[2] + 0.16, g: 0.25, ex: E.smile, seed: 3, L: { m: [tip[0] - 0.06, tip[1] - 0.05, tip[2] + 0.08] } }), ...crowdAt(c, 0, TR)] }; },
     () => ({ c: cam([0.2, 2.2, 3.4], [0.2, 1.1, -8], 50), who: [] }), () => { const c = cam([-2, 3, -12], [-6.5, 2.6, -44], 34); return { c, who: [] }; }, () => ({ c: cam([3, 3, 2], [8, 3.5, -50], 34), who: [] }), () => { const c = cam([0.2, 1.9, -9.6], [0.2, 1.55, -17], 60); return { c, who: crowdAt(c, 0, TR) }; }];
-  return { frame: (f) => { const { c, who } = V[f % V.length](); sock.blow(20); ct.set(who.map((q) => q.ft) as never); ct.put(PLANE.x, 0, PLANE.z, 0.5, 1.0, PLANE.r); const sk = at([0, 0.34, -3.96]); ct.put(sk[0], 0, sk[2], 0.5, 0.6, PLANE.r); return { cam: c, cast: who.map((q) => q.a), light: [-0.6, 0.7, 0.6], chars: w.chars, solid: true, shadow: "#3E4A24", shadowStrength: 0.45, site: { color: "#FFF9EC", ambient: "#F4F8F2" }, minFace: 0 }; } }; };
+  if (film?.set) await film.set(scene, { tip });
+  return { frame: (f) => { const { c, who } = film?.view(f, scene) ?? V[f % V.length](); sock.blow(film ? f : 20); ct.set(who.map((q) => q.ft) as never); ct.put(PLANE.x, 0, PLANE.z, 0.5, 1.0, PLANE.r); const sk = at([0, 0.34, -3.96]); ct.put(sk[0], 0, sk[2], 0.5, 0.6, PLANE.r); return { cam: c, cast: who.map((q) => q.a), light: [-0.6, 0.7, 0.6], chars: w.chars, solid: true, shadow: "#3E4A24", shadowStrength: 0.45, site: { color: "#FFF9EC", ambient: "#F4F8F2" }, minFace: 0 }; } }; };
+export const fieldPlace = fieldPlaceOf();

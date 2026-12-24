@@ -1,6 +1,7 @@
 // Colditz short · THE BLUE PLAN with the bathtub: a big blueprint on the boards of the attic, drawn by hand in white chalk. Every word of it is English.
 // Views: 0 Bill and Jack beside the plan · 1 the plan alone, full frame · 2 the tub close.
 import * as THREE from "three";
+import type { Film } from "../lib/scene";
 import type { Cam, Place, PlaceBuilder } from "../lib/stage";
 import { D_SCALE, setEnv } from "../lib/stage";
 import { act, type Who } from "../lib/play";
@@ -39,7 +40,7 @@ export const planSheet = (/** only what never moves; lib/planlive.ts draws the r
   rough([[64, E1], [WX - 26, E1]], 7); rough([[WX, E1 - 2], [WX + 60, E1 + 34], [WX + 110, E1 + 120], [WX + 180, E1 + 170], [CW - 64, E1 + 182]], 8); for (let i = 0; i < 4; i++) rough(Array.from({ length: 12 }, (_, j) => [WX + 300 + j * 24, E1 + 212 + i * 26 + 7 * Math.sin(j * 1.4 + i)] as [number, number]), 4); text("river", CW - 214, E1 + 158, 52); for (let i = 0; i < 9; i++) rough([[100 + i * 92, E1 + 46], [128 + i * 92, E1 + 16], [160 + i * 92, E1 + 50]], 5); text("wall", WX - 210, E1 - 26, 1);
   if (!bare) text("1. push    2. drop the tub    3. rope pulls    4. fly", 100, CH - 200, 56); text("Bill + Jack", 104, CH - 104, 66, { col: YEL }); return c; };
 /** `take`: the test of the living drawing (takes/tplan.ts) */
-export const planPlaceOf = (take?: typeof tplan): PlaceBuilder => async (scene, gl): Promise<Place> => { await fontsReady(); setEnv(scene, gl, await hdr("brown_photostudio_01_1k"), { intensity: 0.22 }); scene.background = new THREE.Color("#120E0C");
+export const planPlaceOf = (take?: typeof tplan, /** a scene of the film: null = the test runs, else this view of the people */ film?: Film): PlaceBuilder => async (scene, gl): Promise<Place> => { await fontsReady(); setEnv(scene, gl, await hdr("brown_photostudio_01_1k"), { intensity: 0.22 }); scene.background = new THREE.Color("#120E0C");
   const [plank, wood, floor, lan, crate, stool, ham] = await Promise.all([scan("wood_planks_grey", { tint: "#C2A585", nor: 1.4, coat: { k: 0.35, size: 1.8, col: "#241A12", streak: 0.2 } }), scan("rough_wood", { tint: "#A5876A", nor: 1.5, coat: { k: 0.3, size: 1.0 } }), scan("old_planks_02", { tint: "#C9B49C", nor: 1.5, coat: { k: 0.35, size: 1.9, col: "#2E251C" } }), model("Lantern_01"), model("wooden_crate_01"), model("wooden_stool_01"), model("wooden_hammer_01")]);
   const b = new Bag(), put3 = (sx: number, sy: number, sz: number, x: number, y: number, z: number, m: THREE.Material, uv = 1.5) => b.add(worldUV(new THREE.BoxGeometry(sx, sy, sz).translate(x, y, z), uv), m); put3(8, 5.6, 0.1, 0, 2.8, -0.05, plank, 2); for (const x of [-1.6, 1.6]) put3(0.17, 5.6, 0.14, x, 2.8, 0.07, wood, 1.2); put3(8, 0.17, 0.12, 0, 3.66, 0.06, wood, 1.2); put3(8, 0.16, 0.05, 0, 0.08, 0.025, wood, 1.2); { const q = b.build("wall"); q.traverse((o) => { o.userData.noClear = true; }); scene.add(q); } const fl = new THREE.Mesh(worldUV(new THREE.PlaneGeometry(8, 6).rotateX(-PI / 2).translate(0, 0, 3), 1.8), floor); fl.receiveShadow = true; fl.name = "floor"; scene.add(fl);
   // the sheet, a little wavy, pinned with four round pins

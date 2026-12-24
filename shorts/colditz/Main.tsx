@@ -3,13 +3,34 @@ import React from "react";
 import { AbsoluteFill, Freeze, Sequence, useCurrentFrame } from "remotion";
 import { Stage, type PlaceBuilder } from "./lib/stage";
 import { Captions } from "./Captions";
-import { FRAMES, words } from "./timing";
+import { T, words } from "./timing";
 import { atticPlaceOf } from "./places/attic";
-import { s1, S1 } from "./scenes/s1";
+import { castlePlace } from "./places/castle";
+import { yardPlace } from "./places/yard";
+import { s1 } from "./scenes/s1";
+import { roomPlaceOf } from "./places/room";
+import { outsidePlace } from "./places/outside";
+import { s2a, yardWinter } from "./scenes/s2";
+import { s3a, s4room } from "./scenes/s3";
+import { s56, s6b } from "./scenes/s56";
+import { tsnow } from "./takes/tsnow";
+/** an approved test, frame by frame as it was shown: its frame 0 is film frame `from` */
+const played = (build: PlaceBuilder, at: (f: number) => number): PlaceBuilder => async (scene, gl) => { const p = await build(scene, gl); return { ...p, frame: (f) => p.frame(at(f)) }; };
 export const PLACES: { id: string; from: number; to: number; build: PlaceBuilder }[] = [
-  { id: "s1", from: 0, to: S1.end, build: atticPlaceOf(undefined, s1) },
-]; void FRAMES;
-export const CUTS: (readonly [number, number])[] = [];
+  { id: "s1", from: 0, to: T.s2a, build: atticPlaceOf(undefined, s1) },
+  { id: "s2a", from: T.s2a, to: T.s2b, build: castlePlace("winter", s2a) },
+  { id: "s2b", from: T.s2b, to: T.s3a, build: yardPlace("winter", yardWinter) },
+  { id: "s3a", from: T.s3a, to: T.s3b, build: roomPlaceOf({ film: s3a }) },
+  { id: "s3b", from: T.s3b, to: T.s4a, build: played(roomPlaceOf({ take: tsnow }), (f) => f - T.s3b) },
+  { id: "s4a", from: T.s4a, to: T.s4b, build: roomPlaceOf({ up: true, film: s4room }) },
+  { id: "s4b", from: T.s4b, to: T.s4c, build: outsidePlace(T.s4b, T.s4c) },
+  { id: "s4c", from: T.s4c, to: T.s5a, build: roomPlaceOf({ up: true, film: s4room }) },
+  { id: "s5", from: T.s5a, to: T.s6b, build: atticPlaceOf(undefined, s56) },
+  { id: "s6b", from: T.s6b, to: T.s6c, build: roomPlaceOf({ idea: true, film: s6b }) },
+  { id: "s6c", from: T.s6c, to: T.s7a, build: atticPlaceOf(undefined, s56) },
+];
+/** every shot: first frame, frame after the last */
+export const CUTS: (readonly [number, number])[] = (() => { const l = Object.values(T); return l.slice(0, -1).map((a, i) => [a, l[i + 1]] as const); })();
 export const Main: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#0B0E16" }}>
     {PLACES.map((p) => <Sequence key={p.id} from={p.from} durationInFrames={p.to - p.from} name={p.id}><Stage build={p.build} from={p.from} words={words} /></Sequence>)}
