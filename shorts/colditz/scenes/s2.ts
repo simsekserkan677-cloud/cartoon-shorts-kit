@@ -17,10 +17,10 @@ import { HOLE, type YardFilm } from "../places/yard";
 import { T } from "../timing";
 import type { V3 } from "../../../kit/character/skeleton";
 const C0 = cam([0.0, 1.24, 5.0], [0.0, 1.34, -1], 51), C1 = cam([0.04, 1.27, 4.72], [0.02, 1.4, -1], 51);
-export const s2a: Film = { view: (f) => { const c = glide(ramp(f, T.s2a - 8, T.s2b + 8), C0, C1), t = f - T.s2a, rub = Math.sin(t / 2.4), shiver = 0.006 * Math.sin(t * 1.9);
+export const s2a: Film = { view: (f) => { const c = glide(ramp(f, T.s2a - 8, T.s2b + 8), C0, C1), t = f - T.s2a, rub = Math.sin(t / 2.4), up = ramp(t, 14, 30) * (1 - ramp(t, 60, 76)), bob = Math.sin(t / 3.2); // two freezing sentries: the tall one lifts his lantern on "Colditz", the round one hops from knee to knee and rubs his hands
   return { c, who: [
-    act(c, f, { m: GUARD_TALL, x: -0.72 + shiver, z: 0.1, y: bankY(-0.72, 0.1), g: 0.3, seed: 1, ex: t < 40 ? E.sleepy : { ...E.stern, gaze: [0.6, 0.1] }, look: 0.05 + 0.1 * ramp(t, 34, 46), R: { b: [0.55, 1.0, 0.34] }, L: { b: [0.3, 0.9, 0.42] }, props: [{ t: "lantern", hand: "R", swing: 0.12 * Math.sin(t / 8) }] }),
-    act(c, f, { m: GUARD_TUBBY, x: 0.38, z: 0.3, y: bankY(0.38, 0.3), g: -0.2, seed: 2, ex: { ...E.worry, gaze: [-0.3, 0] }, up: 0.012 * Math.abs(Math.sin(t / 3)), sd: 0.03 * Math.sin(t / 6), R: { b: [0.2, 0.92 + 0.03 * rub, 0.94] }, L: { b: [0.2, 0.86 - 0.03 * rub, 0.94] } })] }; } };
+    act(c, f, { m: GUARD_TALL, x: -0.72, z: 0.1, y: bankY(-0.72, 0.1), g: 0.3, seed: 1, ex: t < 40 ? E.sleepy : { ...E.stern, gaze: [0.6, 0.1] }, up: -0.03 + 0.025 * Math.sin(t / 5), sd: 0.05 * up, look: 0.05 + 0.14 * ramp(t, 34, 46), tilt: -0.05 * up, R: { b: [0.55 + 0.06 * up, 0.86 + 0.36 * up, 0.36] }, L: { b: [0.3, 0.8 + 0.04 * Math.sin(t / 5), 0.44] }, props: [{ t: "lantern", hand: "R", swing: 0.2 * Math.sin(t / 6) }], over: { breath: 0.9 } }),
+    act(c, f, { m: GUARD_TUBBY, x: 0.38, z: 0.3, y: bankY(0.38, 0.3), g: -0.2, seed: 2, ex: { ...E.worry, gaze: [-0.3, 0] }, up: -0.05 + 0.045 * Math.abs(bob), sd: 0.075 * bob, tilt: 0.05 * bob, R: { b: [0.21, 1.0 + 0.04 * rub, 0.92] }, L: { b: [0.21, 0.97 - 0.04 * rub, 0.92] }, over: { breath: 0.9 } })] }; } };
 // ---- the yard ----
 /** a prisoner in the coat and cap of a guard; before and after the moustache fell */
 const FAKE_BARE: Member = { ...TUBBY, name: "FakeGuard", look: { ...TUBBY.look, hat: { ...GUARD_TUBBY.look.hat!, k: 0.62, y: -0.2, tilt: -0.1 } }, top: { ...GUARD_TUBBY.top }, sleeve: GUARD_TUBBY.sleeve, lower: GUARD_TUBBY.lower, shoes: GUARD_TUBBY.shoes, body: { ...TUBBY.body, torso: 1.06, arm: 0.95, leg: 0.7 }, crumple: 1.4 };
