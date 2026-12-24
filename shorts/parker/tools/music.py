@@ -186,9 +186,15 @@ FX += [(f, e_nail, -6, 0.1) for f in (1054, 1064, 1074, 1084)] + [(1092, e_ting,
 FX += [(1202 + 3.4 * i, lambda: e_step(1300), -12, (-0.2, 0.2)[i % 2]) for i in range(5)] + [(1792 + 5.6 * i, lambda: e_step(3500), -11, 0) for i in range(3)] + [(1677 + 9 * i, lambda: e_step(3500), -16, 0) for i in range(6)]
 
 
-def effects(lv):
+# No human laughter in the sound (user, 24 December 2026): people laugh with face and body only. The four laughs are still counted for the master gain, so nothing else got louder.
+LAUGHS = (560, 597, 921, 1882)
+
+
+def effects(lv, laughs=False):
+    """the effects; with laughs=True only the laughs that were taken out"""
     fx = np.zeros((2, N))
     for f, mk, db, pan in FX:
+        if (f in LAUGHS) != laughs: continue
         s = np.asarray(mk(), float); s = np.concatenate([np.zeros(SR // 5), s, np.zeros(SR // 5)]); st = np.stack([s, s]); st = st * db_to_gain(lv + db - momentary_max(st)); th = (pan + 1) * np.pi / 4; i = int(f / 30 * SR) - SR // 5; a = max(0, -i); i = max(0, i); j = min(N, i + st.shape[1] - a); fx[:, i:j] += st[:, a:a + j - i] * np.array([[np.cos(th)], [np.sin(th)]]) * np.sqrt(2)
     return fx
 
@@ -199,8 +205,10 @@ def main():
     for c in range(0, N, hop):
         a, b = max(0, c - win // 2), min(N, c + win // 2); lm, lvv = integrated(m[:, a:b]), integrated(v[:, a:b]); cs.append(c); gs.append(float(np.clip((lvv - 6.0) - lm, -8, 3)) if np.isfinite(lm) and np.isfinite(lvv) else 0.0)
     gs = np.convolve(np.pad(gs, 3, mode="edge"), np.ones(7) / 7, mode="same")[3:-3]; m = m * db_to_gain(np.interp(np.arange(N), cs, gs))[None, :]; m = m * db_to_gain((lv - 6.0) - integrated(m)); write_wav(music_p, m); fx = effects(lv); write_wav(sfx_p, fx)
-    raw = v + m + fx; thr = db_to_gain(-2.7); k = thr * 0.8; gain = db_to_gain(-14.0 - integrated(raw))   # -2.7: AAC adds up to 1.4 dB to the peaks
-    for _ in range(3): mix = raw * gain; a = np.abs(mix); mix = np.where(a > k, np.sign(mix) * (k + (thr - k) * np.tanh((a - k) / (thr - k))), mix); gain *= db_to_gain(-14.0 - integrated(mix))
+    raw = v + m + fx + effects(lv, True); thr = db_to_gain(-2.7); k = thr * 0.8; gain = db_to_gain(-14.0 - integrated(raw))   # -2.7: AAC adds up to 1.4 dB to the peaks
+    limit = lambda x: np.where(np.abs(x) > k, np.sign(x) * (k + (thr - k) * np.tanh((np.abs(x) - k) / (thr - k))), x)
+    for _ in range(3): used = gain; gain = used * db_to_gain(-14.0 - integrated(limit(raw * used)))
+    mix = limit((v + m + fx) * used)
     write_wav(mix_p, mix)
     print(f"voice {lv:.1f} LUFS · music {integrated(m) - lv:+.1f} dB, effects {integrated(fx) - lv:+.1f} dB vs voice · mix {integrated(mix):.1f} LUFS, true peak {true_peak(mix):.1f} dBTP, {mix.shape[1] / SR:.3f} s")
     q = np.arange(0, DUR - 3, 3.0); print("music against voice per 3 s:", " ".join(f"{integrated(m[:, int(x * SR):int((x + 3) * SR)]) - integrated(v[:, int(x * SR):int((x + 3) * SR)]):+.0f}" for x in q))
