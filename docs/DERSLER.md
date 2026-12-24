@@ -147,6 +147,8 @@
 - **Canlanan çizim titremesin (kaynamasın):** elle çizilmiş gibi titrek çizgi her parça için aynı tohumla çizilir (`lib/pen.ts`), parça sonra bütün olarak taşınır. Boyu değişen ip düz çizilir.
 - **Bütün film çizmeden ölçülür** (Colditz): `film/main.ts` bütün çekimleri tek listede toplar, `film_qc` 2000 kareyi 1 saniyede tarar. İlk ölçümde 25 kusur çıktı (yetişmeyen el, altyazıya giren yüz, kenardaki dirsek). **Bir daha:** sahneler yazılır yazılmaz bu liste kurulur; önce liste temizlenir, sonra kare çizilir.
 - **Sallanan (titreyen) kişinin ayağı kayıyordu** (Muscle, 17 s): sarsma `x` ile yapılmıştı → sarsma yalnız gövdeye (`sd`) verilir, ayak yerinde kalır.
+- **İlk 2 saniye durağandı** (Colditz; kullanıcı: "Burası izleyicinin kaydırıp kaydırmayacağına karar verdiği an") → kamera ilk kareden yaklaşıyor, Bill kolunu uçağa uzatıyor, Jack feneri kaldırıyor, ışık iskeletin üstünde geziyor. **Bir daha:** ilk çekimde ilk 10 karede en az üç şey hareket eder (kamera, bir kol, ışık); bu çekim önce saniyede 6 kareyle bakılır.
+- **Gösteren kol tam uzanır.** Dirsek bükük kalınca "yumruk kaldırıyor" gibi durdu → el hedefi 25 cm öteye, dirsek aşağıya.
 - **Kapı açan el** kapının noktasından hesaplanır (`doorAt`); kapının arkasında kalıp yarısı görünen kişi çıkarılır, yoksa havada el ve testere görünür.
 
 ## 7. Kamera
@@ -279,6 +281,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 
 ---
 - **Deneme klibi dört ayrı tarayıcıyla çizilir** (`shorts/colditz/tools/lanes.mjs`, `test.sh`): bir tarayıcının sekmeleri aynı grafik işlemini paylaşıp birbirini bekliyordu, 4 sekme 1 sekme kadar yavaştı.
+- **Dört tarayıcı çizerken beşincisi açılmaz** (Colditz): bellek doldu, bir hattın çizimi bozuldu (Shader Error). Çizim sürerken yalnız biten parçalara bakılır; kontrol karesi gerekiyorsa çizim durdurulur (`film.mjs` biten parçaları saklar).
 - **Bir çekim, dik kadraja sığacak genişlikte kurulur.** İki işçi, tezgâh ve testere 52° kamerayla iki yandan kesildi; insanları birbirine yaklaştırmak, dirsekleri gövdeye almak ve kamerayı geri çekmek çözdü. Kenarı çekimin SON karesinde de kontrol et, çünkü kamera ileri gidince dirsek yeniden kesiliyor.
 
 ## 14. Açık kalan kusurlar
