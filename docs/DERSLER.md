@@ -149,6 +149,8 @@
 - **Sallanan (titreyen) kişinin ayağı kayıyordu** (Muscle, 17 s): sarsma `x` ile yapılmıştı → sarsma yalnız gövdeye (`sd`) verilir, ayak yerinde kalır.
 - **İlk 2 saniye durağandı** (Colditz; kullanıcı: "Burası izleyicinin kaydırıp kaydırmayacağına karar verdiği an") → kamera ilk kareden yaklaşıyor, Bill kolunu uçağa uzatıyor, Jack feneri kaldırıyor, ışık iskeletin üstünde geziyor. **Bir daha:** ilk çekimde ilk 10 karede en az üç şey hareket eder (kamera, bir kol, ışık); bu çekim önce saniyede 6 kareyle bakılır.
 - **Gösteren kol tam uzanır.** Dirsek bükük kalınca "yumruk kaldırıyor" gibi durdu → el hedefi 25 cm öteye, dirsek aşağıya.
+- **Durağan çekim gözle değil ölçüyle bulunur** (Colditz: 7 çekim) → `film_qc.mjs` artık `STILL` yazıyor: en canlı el veya baş bir saniyede ekran yüksekliğinin %2'sinden az geziyorsa çekim donuk görünür. `LIVE=1` ile bütün sayılar gelir. **Bir daha:** çizimden önce `STILL` satırı kalmaz (cansız nesnenin hareket ettiği çekimler hariç).
+- **Çekim başında alttan yükselen yüz yazıya giriyordu** (Colditz 14,1 sn, "camps."): önceki cümlenin son kelimesi kesmeden sonra da ekranda kalır → kişi ilk karede yazının üstünde başlar.
 - **Kapı açan el** kapının noktasından hesaplanır (`doorAt`); kapının arkasında kalıp yarısı görünen kişi çıkarılır, yoksa havada el ve testere görünür.
 
 ## 7. Kamera
