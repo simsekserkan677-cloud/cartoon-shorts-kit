@@ -64,8 +64,9 @@ Kurallar: Mekânlar çok güzel, detaylı ve dolu olsun, boş duvar veya boş ze
 |---|---|
 | 1 characters | **approved and frozen** (24 December 2026). Only change after it: the sleeper's pyjamas plain mustard yellow |
 | 2 places and the plane | **approved** (24 December 2026), frozen except the 3 corrections of section 5 |
-| 3 tests of the hard moves | in work (section 5) |
-| 4-6 | wait for the approval of the step before |
+| 3 tests of the hard moves | **approved and frozen** (24 December 2026): "4 test videosunu çok beğendim, 3. adımı ONAYLIYORUM. Testlerde hiçbir şeyi değiştirme." The takes `takes/*.ts` are never edited; the film copies what it needs |
+| 4 first, middle, last frame of every scene | in work (sections 7 and 8) |
+| 5-6 | wait for the approval of step 4 |
 
 Frozen files: `cast.ts`, `lib/face.ts`, `lib/hair.ts`, `lib/hats.ts`, `lib/wardrobe.ts`, `lib/chars.ts`, `lib/cloth.ts`. Check after every step: the pages of step 1 must come out the same (`SHORT=colditz … sheets.mjs`, then compare).
 
@@ -141,6 +142,92 @@ Compositions in `Root.tsx`, clips with `DRAFT=1 shorts/colditz/tools/test.sh <na
 - Onaylanan karakterler, mekânlar ve uçak bozulmasın.
 - Bana Türkçe yaz. Hataları önce kendin yakın planda kontrol et ve düzelt.
 4. adım bitince dur ve onayımı bekle, 5. adıma geçme."
+
+**Repeated with the approval of step 3 (same day):** "İlk sahnede uçak iskelet hâlinde, loş ışıkta görünsün", "Karakterler ses çıkarmasın", "4. adım bitince dur ve onayımı bekle, 5. adıma geçme." Nothing else changed.
+
+## 8. Step 4: the frames (film seconds, looked up in `words_en.json`)
+Every frame is a real frame of the film timeline (`Main.tsx`, composition `Colditz`), so step 5 only has to add the movement between them. Word times were corrected with the silences of the voice (20 words had been marked inside a silence, up to 0.9 s too early).
+
+| frame | second | word | what is seen |
+|---|---|---|---|
+| 1 start | 0.3 | World | dark attic, one lantern: Bill pulls a grey canvas off the wooden SKELETON of a plane; no checked cloth anywhere |
+| 1 middle | 5.5 | attic! | the house cut open: above the prisoners build, right below them two guards drink tea |
+| 1 end | 7.6 | noticed. | the guards close: wood shavings fall from the ceiling into the tea, they notice nothing |
+| 2 start | 9.4 | Colditz, | the snowy castle over the river, the two guards on patrol |
+| 2 middle | 15.1 | tunnels. | Jack's head comes out of the snow, right in front of the boots of the tall guard |
+| 2 extra | 16.4 | guards. | Tubby in a grey guard's coat, his false moustache falls off |
+| 2 end | 17.9 | caught. | Muscle behind a door, caught in the light of the lantern |
+| 3 start | 19.9 | Bill | Bill bored at the window |
+| 3 middle | 22.5 | falling. | the first flakes go the wrong way, he looks |
+| 3 end | 23.9 | up! | close: huge eyes, the snow flies up |
+| 4 start | 25.5 | wind | Bill with a folded paper plane at the window |
+| 4 middle | 26.7 | glider, | outside: the wind lifts the paper plane over the river |
+| 4 end | 29.0 | freedom. | Bill and Jack look at each other and smile |
+| 5 start | 30.6 | attic, | the dusty attic, the wall is closed: Bill knocks, the lookout watches |
+| 5 middle | 31.5 | workshop | the wall opens, warm light, Jack waves, the skeleton behind him |
+| 5 end | 32.6 | wall. | the wall seen edge-on: here the guard with his lantern, there everybody frozen |
+| 6 start | 34.0 | Floorboards | Muscle tears a board out of the floor, behind him the ribs of the wing |
+| 6 middle | 35.4 | sheets | Jack pulls the checked sheet from under the sleeper |
+| 6 end | 37.6 | porridge. | Tubby: one spoon for himself, one for the wing |
+| 7 start | 39.0 | it, | Bill in front of the blue plan |
+| 7 middle | 41.0 | concrete | the drawing lives: the tub hangs over the edge |
+| 7 end | 45.3 | air! | the drawn plane flies |
+| 7 extra | 45.8 | - | back to reality: open mouths |
+| 8 start | 46.6 | 1945, | the plane is finished and covered, the crew is ready |
+| 8 middle | 49.7 | soldiers | the great gate opens, sunlight, the American waves |
+| 8 end | 50.8 | first. | caps in the air |
+| 9 start | 52.2 | disappears, | the empty attic: only a scrap of checked cloth, the American wonders |
+| 9 middle | 53.5 | is | the castle today, visitors |
+| 9 end | 54.1 | museum. | the boy at the glass case |
+| 10 start | 55.6 | years | the clean workshop of 2000: the old yellowed drawing |
+| 10 middle | 57.9 | Bill's | the team builds the copy, the drawing on the wall |
+| 10 end | 60.1 | eighty-three, | old Bill on the sunny airfield, hand on his cane |
+| 11 start | 62.5 | tight... | the rope is tight as a string in front of the nose |
+| 11 middle | 64.3 | forward... | the glider races over the grass, the crowd behind |
+| 11 end | 65.9 | flies! | the glider in front of the sun, old Bill waves, a tear and a smile |
+
+Moved: the joke with the lookout and the guard in front of the fake wall stands in scene 5 ("behind a fake wall"), not in scene 6: there the sentence names it and scene 6 has only 4.6 s for three pictures.
+
+## 9. The user's fifth order (24 December 2026, night, word for word): step 5 without waiting
+"Ben uyuyorum, bu gece onayımı bekleme. 4. adım bitince kareleri kendin yakın planda kontrol et, hataları düzelt, bana gönder ve BEKLEMEDEN 5. ADIMA geç: SESLİ ÖNİZLEME.
+- Bütün videoyu Liam'ın sana verdiğim MP3 sesiyle baştan sona yap. Sesi değiştirme, kesme, hızlandırma. - Altyazılar kelime kelime, sese tam uyumlu olsun ve yüzleri kapatmasın. - Görüntü her an anlatılanla aynı olsun. Hiç boş an kalmasın, kamera hareketli ama hızlı olmasın. - İlk saniyeler çok dikkat çekici olsun. - Onayladığım 4 test sahnesini aynen kullan. - Karakterler ses çıkarmasın, kalabalık sesi de olmasın. Müzik ve efektler önceki videolardaki gibi kısık olsun, Liam'ın sesini bastırmasın. Telifli şarkı yok. - Eller yuvarlak, parmak yok. Hiçbir şey iç içe geçmesin, titremesin, havada durmasın. - Nazi sembolü, kan, ölüm ve ateş eden silah kesinlikle yok. - Bitince videoyu her sahnenin başından, ortasından ve sonundan kontrol et. Donma, siyah kare, ses kayması ve altyazı hatası var mı bak, varsa düzelt. - Yaptıklarını düzenli olarak commit edip push et, hiçbir şey kaybolmasın.
+Önizleme bitince videoyu bana gönder, bulduğun hataları Türkçe kısaca yaz ve DUR. 6. adıma (final) geçme, sabah onay vereceğim."
+
+### Shot list of the film (frames at 30 fps; `timing.ts` holds the numbers)
+| shot | frames | words | picture |
+|---|---|---|---|
+| 1a | 0-62 | In World War Two, British prisoners | canvas off the bare skeleton |
+| 1b | 62-134 | secretly built a real plane... | **test b**, frames 112-184, plane bare |
+| 1c | 134-184 | in their prison's attic! | the house cut open |
+| 1d | 184-252 | And the guards never noticed. | tea with shavings |
+| 2a | 252-338 | The prison is Colditz, a German castle. | winter castle |
+| 2b | 338-424 | It holds officers who keep escaping from other camps. | officers with suitcases in the yard |
+| 2c | 424-466 | They dig tunnels. | Jack out of the snow, boots |
+| 2d | 466-509 | They dress up as guards. | Tubby's moustache |
+| 2e | 509-557 | They keep getting caught. | Muscle in the light |
+| 3a | 557-606 | Then a pilot named Bill looks | Bill bored in the room |
+| 3b | 606-741 | out the window ... flying up! | **test a**, all 135 frames |
+| 4a | 741-789 | The rising wind could carry | Bill folds the paper plane |
+| 4b | 789-850 | a glider, a plane with no engine, | outside, over the river |
+| 4c | 850-884 | to freedom. | Bill and Jack |
+| 5a | 884-976 | In the attic, they hide a workshop | **test b**, frames 0-92, plane bare |
+| 5b | 976-1005 | behind a fake wall. | wall edge-on, guard and frozen men |
+| 6a | 1005-1054 | Floorboards become wings. | Muscle |
+| 6b | 1054-1090 | Bed sheets become skin, | Jack and the sleeper |
+| 6c | 1090-1153 | sealed with boiled porridge. | Tubby |
+| 7a | 1153-1195 | To launch it, they'll | Bill and Jack on the roof |
+| 7b | 1195-1362 | drop a bathtub ... into the air! | **test c**, frames 0-167 |
+| 7c | 1362-1384 | (pause) | open mouths |
+| 8a | 1384-1460 | By spring 1945, it's ready. | finished plane |
+| 8b | 1460-1500 | But American soldiers | gate |
+| 8c | 1500-1548 | free the castle first. | caps |
+| 9a | 1548-1585 | The plane disappears, | empty attic, scrap |
+| 9b | 1585-1612 | and the prison is now | castle today |
+| 9c | 1612-1650 | a museum. | glass case |
+| 10a | 1650-1692 | Fifty-five years later, | old drawing |
+| 10b | 1692-1768 | a team builds a copy from Bill's drawings. | clean workshop |
+| 10c | 1768-1837 | Bill, now eighty-three, watches. | old Bill |
+| 11 | 1837-2000 | The rope pulls tight ... flies! | **test d**, frames 0-128 and 205-240 |
 
 ## 16. Backlog (flaws in frozen pictures, not touched)
 - Field:0 (airfield, frozen by the user): the lower edge of old Bill's scarf draws a thin line over the hand on his chest and the sleeve lies a little in the jacket. Cure when allowed: `L: { on: [0.74, 0.02, 0.09] }` in `places/field.ts` → distance about 0.2. (In test d, shot 3, the hand is clean.)

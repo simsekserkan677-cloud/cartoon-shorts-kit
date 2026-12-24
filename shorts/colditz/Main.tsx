@@ -3,8 +3,12 @@ import React from "react";
 import { AbsoluteFill, Freeze, Sequence, useCurrentFrame } from "remotion";
 import { Stage, type PlaceBuilder } from "./lib/stage";
 import { Captions } from "./Captions";
-import { words } from "./timing";
-export const PLACES: { id: string; from: number; to: number; build: PlaceBuilder }[] = [];   // step 2 fills this list
+import { FRAMES, words } from "./timing";
+import { atticPlaceOf } from "./places/attic";
+import { s1, S1 } from "./scenes/s1";
+export const PLACES: { id: string; from: number; to: number; build: PlaceBuilder }[] = [
+  { id: "s1", from: 0, to: S1.end, build: atticPlaceOf(undefined, s1) },
+]; void FRAMES;
 export const CUTS: (readonly [number, number])[] = [];
 export const Main: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#0B0E16" }}>
