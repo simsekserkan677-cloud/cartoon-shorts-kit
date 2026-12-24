@@ -19,7 +19,7 @@ import { worldUV } from "../../parker/lib/surface";
 import type { V3 } from "../../../kit/character/skeleton";
 const PI = Math.PI, WX = -1, TH = 0.5, Z0 = -1.65, Z1 = -0.45, H = 1.5, /** the corner of the building (−z) */ ZE = 2.35;
 /** way of the paper plane, u = 0..1 (m) */
-const P = [[-0.42, 1.0, -0.62], [-0.02, 1.1, -0.2], [0.42, 0.86, 0.2], [0.8, 0.82, 0.05], [0.86, 1.02, -0.5], [0.6, 1.4, -1.0], [0.24, 1.72, -1.3]].map((p) => new THREE.Vector3(...(p as V3)));
+const P = [[-0.5, 1.02, -0.66], [-0.2, 1.1, -0.45], [0.02, 0.96, -0.35], [0.18, 0.98, -0.6], [0.2, 1.16, -1.0], [0.08, 1.45, -1.5], [-0.12, 1.75, -1.9]].map((p) => new THREE.Vector3(...(p as V3)));
 const curve = new THREE.CatmullRomCurve3(P, false, "centripetal");
 export const outsidePlace = (from: number, to: number): PlaceBuilder => async (scene, gl): Promise<Place> => { const L: V3 = [0.72, 0.5, 0.5];
   const w = await openAir(scene, gl, { sky: "industrial_sunset_puresky", sunU: 0.6, skyOff: skyAt(0.74, 0.6, L), sun: L, sunCol: "#FFE0B8", sunK: 3.3, env: 0.8, hemi: ["#C4D4F2", "#A6A2AA", 0.9], haze: ["#C9D0DE", 0.0024], glow: 0.35, gain: 1.12, tint: "#F4F4FA", sea: null, size: 5, at: [-0.5, 0.6, -1], map: 4096 });
@@ -34,7 +34,7 @@ export const outsidePlace = (from: number, to: number): PlaceBuilder => async (s
   scene.add(b.build("facade")); { const g = ground((x, z) => 0.012 + 0.05 * fbm(x * 9, z * 5) * Math.min(1, (WX + 0.24 - x) / 0.05), WX - 0.0, WX + 0.25, Z0 - 0.28, Z1 + 0.28, 24, 90, snow, 0.7); g.name = "sill snow"; scene.add(g); } void noise;
   { const l = new THREE.PointLight("#FFB765", 2.2, 5, 1.6); l.position.set(WX - 1.0, 1.35, -1.3); scene.add(l); }
   const U = [updraft(90, [0.2, 0.9, 0.6], [2.4, 3.4, 1.2], { v: 1.5, r: 0.016, tail: 0.95, seed: 2 }), updraft(300, [0.6, 1.0, -3], [6, 7, 4], { v: 1.8, r: 0.026, tail: 0.95, seed: 5 }), updraft(520, [2, 1, -11], [16, 15, 9], { v: 2.2, r: 0.04, tail: 0.9, seed: 9, op: 0.85 })]; for (const u of U) scene.add(u.g);
-  const pl = paperPlane(0.44); scene.add(pl); const C0 = cam([1.62, 1.2, 3.25], [-0.72, 0.42, -2.3], 52), C1 = cam([1.5, 1.22, 3.0], [-0.72, 0.5, -2.3], 52), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), M = new THREE.Matrix4();
+  const pl = paperPlane(0.44); scene.add(pl); const C0 = cam([1.3, 1.16, 2.62], [-0.72, 0.46, -2.0], 52), C1 = cam([1.2, 1.18, 2.42], [-0.7, 0.54, -2.0], 52), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), M = new THREE.Matrix4();
   return { frame: (f) => { const t = f - from, n = to - from, u = 0.06 + 0.9 * (t / n) ** 0.92, c = glide(ramp(t, -8, n + 10), C0, C1), p = curve.getPointAt(Math.min(1, u)), a = curve.getPointAt(Math.min(1, u + 0.02)), q = curve.getPointAt(Math.max(0, u - 0.02)), a2 = curve.getTangentAt(Math.min(1, u + 0.05)), a1 = curve.getTangentAt(Math.max(0, u - 0.05)), turn = Math.atan2(a1.x * a2.z - a1.z * a2.x, a1.x * a2.x + a1.z * a2.z);
     Z.copy(a).sub(q).normalize(); Y.set(0, 1, 0); X.crossVectors(Y, Z).normalize(); Y.crossVectors(Z, X); pl.quaternion.setFromRotationMatrix(M.makeBasis(X, Y, Z)); pl.rotateZ(0.9 * turn + 0.05 * Math.sin(t / 4)); pl.position.copy(p); pl.position.y += 0.012 * Math.sin(t / 5);
     // Bill leans out over the sill; elbows on it, eyes on the plane
