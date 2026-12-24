@@ -3,6 +3,7 @@
 **Her yeni videoya başlamadan önce bu dosya baştan sona okunur.** Sonra `CLAUDE.md` (kısa kurallar) ve `docs/ARACLAR.md` (hazır kodlar, nasıl kullanılır).
 
 - Bu dosya Parker videosunda ("Köprüyü Satan Adam", Aralık 2026) çıkan hataları, nedenlerini, çözümlerini ve bir daha olmaması için ne yapılacağını anlatır.
+- **"Colditz" yazan maddeler** "Hapisteki Uçak" videosundan (24 Aralık 2026).
 - Goddard, Mitchell ve Violet videolarının dersleri `CLAUDE.md`'nin 1-13. bölümlerinde durur; hepsi hâlâ geçerlidir.
 - Yeni bir videoda yeni bir ders çıkınca buraya, kendi konusunun altına yazılır. Eski ders silinmez.
 - Her maddenin düzeni: **ne oldu** → neden → çözüm → **bir daha:** kural.
@@ -152,6 +153,8 @@
 - **Çok kişi, dar kare:** dikey karede iki kişi yan yana zor sığar. Kişiler derinliğe dizilir ya da kesme yapılır. İki polis için önce kamera kaydı, sonra açı 52'den 57'ye çıktı.
 - **İki kişiyi düzeltirken öteki kenardan taştı.** **Bir daha:** kamera değişince karedeki herkes yeniden ölçülür.
 - **Yakın kırpma sınırı** `near` 0,12 m (varsayılan 0,03 titreşim yapar).
+- **Başın arkasından çıkan çubuklar** (Colditz, atölye): kanadın çapraz payandaları, çatı desteği, soba borusu ve vitrin direği başa değiyordu; ölçüm bunu yakalamaz. **Bir daha:** her karede başın çevresine bakılır; eşya ya da kamera kayar, kişi değil.
+- **Kişinin yüzünün önüne maket kanadı girdi** (Colditz, müze) → vitrin kişiyle kamera arasındaydı → kişi salondan çıkarıldı.
 
 ---
 
@@ -187,6 +190,12 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Gerçeğe uygunluk:** Brooklyn Köprüsü gerçek ölçüleriyle kuruldu (kule 84 m, orta açıklık 486 m), 1900'lerin gemileri, evleri, gaz lambaları. Modern bina yok.
 - **Uzun parçaların ek yeri** kameranın tam hizasına gelmesin (bkz. 13, 1356. kare).
 - **Yüzey asla tek renk değildir:** `ashlar` (taş), `boards` (tahta), `steelPlate` (perçinli çelik) her taşın, tahtanın tonunu ayırır; `weather` metrelerce süren ton farkı ve is ekler; `worldUV` dokunun uzamasını önler.
+- **Tarayıcıdan alınan hazır model** kapak ya da kemik (rig) taşıyorsa boş çizilir ya da yanlış yerde durur → `still()` onu düz parçalara çevirir (`shorts/colditz/places/attic.ts`).
+- **Modelin sıfır noktası her zaman tabanı değildir** (çekiç, testere, bavul: ortası). Çekiç sandığın üstünde sapının üstünde dik ve yarısı içinde duruyordu. **Bir daha:** gltf dosyasındaki en küçük y okunur; uzun el aletleri yatırılır.
+- **İnce örgülü sepet havada gibiydi** → örgünün gölgesi sepetten ayrı başlıyordu → içine görünmeyen, yalnız gölge veren kutu kondu.
+- **Kapı açılınca bavulun içinden geçti, hangarın yan duvarı yoktu, iki kumaş topu iç içeydi.** **Bir daha:** açılan her şeyin yolu boş olur; her yapıya yandan da bakılır.
+- **Kardan çıkan sazlar kesik çubuk gibiydi** → dibine küçük kar yığını.
+- **Camın içindeki etiket** cam kenarının arkasında yarım kaldı → vitrinin içine kondu. Yazı ya tam okunur ya da hiç görünmez.
 
 ---
 
@@ -199,6 +208,9 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Işık demeti:** hücre penceresinden 0,42 güçte, içinde 60 toz zerresi.
 - **Altın para yağmuru:** gözlerde para parıltısı ve öne düşen paralar; yüzün önünden geçmez.
 - **Halat ve kablolar** titremesin diye `wires`: ince tel uzakta en az bir piksel kalınlığında çizilir. Köprünün yüzlerce kablosu bununla titremeden durdu.
+- **Karlı çatı:** eşiği geniş (yumuşak) kar maskesi bulanık siyah-beyaz leke gibi durur. Yakında dar eşik ve yırtık kenar (`from` 0,385, `to` 0,43, `size` 1,9, `rag` 0,7); arada kiremit görünür.
+- **Baca dumanı ışık huzmesi gibiydi** → düz ve parlaktı → kıvrılan, incelen, düşük parlaklıklı duman (`chimneySmoke`).
+- **Duvarda beyaz dikdörtgenler:** payanda üstündeki kar düz kart gibi göründü → payanda tepeleri dikleştirildi, kar tutmuyor.
 
 ---
 
@@ -222,6 +234,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Müzik duyguyu izler:** hafif ragtime, ofiste parmak ucunda pizzicato, sus anında tek tutulan yaylı, gişede marştan dörtnala, hapiste ağır. Özgündür, hazır parça yoktur.
 - **Ben sesi dinleyemem, yalnız ölçerim.** Bu her gösterimde açıkça söylenir.
 - **Whisper:** kendi okuyucusu mp3'te hata verdi (PyAV) → ffmpeg ile 16 kHz tek kanal ham sese çevrilip dizi olarak verilir.
+- **Otomatik yazıya dökme (words.py) söylenmeyen kelime uydurabilir** (Colditz) → metin elde olduğu için kelimeler metinden alındı, yalnız zamanlar sesten eşleştirildi. **Bir daha:** `words_en.json` kelime kelime `script.txt` ile karşılaştırılır.
 
 ---
 

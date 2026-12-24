@@ -63,7 +63,31 @@ Kurallar: Mekânlar çok güzel, detaylı ve dolu olsun, boş duvar veya boş ze
 | step | state |
 |---|---|
 | 1 characters | **approved and frozen** (24 December 2026). Only change after it: the sleeper's pyjamas plain mustard yellow |
-| 2 places and the plane | in work |
+| 2 places and the plane | built, checked close up, **shown 24 December 2026; waits for approval** |
 | 3-6 | wait for the approval of the step before |
 
 Frozen files: `cast.ts`, `lib/face.ts`, `lib/hair.ts`, `lib/hats.ts`, `lib/wardrobe.ts`, `lib/chars.ts`, `lib/cloth.ts`. Check after every step: the pages of step 1 must come out the same (`SHORT=colditz … sheets.mjs`, then compare).
+
+### Cast (names in `cast.ts`)
+BILL_YOUNG, BILL_OLD, JACK, TUBBY, LOOKOUT, MUSCLE, GUARD_TALL, GUARD_TUBBY, AMERICAN, PILOT · prisoners MAJOR, MAPPER, JERKIN, KID, SAILOR, SLEEPER, TAILOR · people of today and of 2000: BOY, VISITOR, BUILDER, FATHER.
+
+## 4. Step 2: places and the plane
+Pictures: `shorts/colditz/tools/look.sh <name> 1 Comp:frames` (frame = view) → `out/p2/`.
+
+| composition | file | views |
+|---|---|---|
+| Winter, Spring, Today | `places/castle.ts` | 0: castle over the river with two or three people; Today = clean walls, sign CASTLE MUSEUM |
+| Room | `places/room.ts` | 0 table and bunks, 1 Bill at the window |
+| Attic | `places/attic.ts` | 0 false wall closed, 1 open, 2 workshop with the skeleton, 3 plane covered |
+| Roof | `places/roof.ts` | 0 plank runway on the ridge (3 = roof close, for checks) |
+| Plan | `places/plan.ts` | 0 with Jack and Bill, 1 whole sheet, 2 close |
+| Museum | `places/museum.ts` | 0 hall, 1 glass case |
+| Field | `places/field.ts` | 0 airfield of 2000 |
+| Plane | `places/plane.ts` | 0 front, 1 side, 2 three-quarter, 3 half skeleton, 4 from behind, 5 clean copy of 2000 |
+
+Facts used: two seats, high wing, no engine, wing 32 ft, tub of concrete, 60 ft drop, built 1944-45 in the attic behind a false wall, copy flown in 2000 (Wikipedia "Colditz Cock", IWM object 30080881). **From the user's order, not confirmed by a source:** the blue-white check of the sheets; the check stays because the user wants it.
+No flag, no windsock, no symbol, no weapon anywhere. The visitor with the camera is not in the museum hall now (the model's wing lay over her face); she can come back in step 4.
+
+Faults found and corrected before showing: roof (blurred snow, half a dormer at the edge, ugly rope), museum (model wing and post over a face, label half hidden), attic (door through a suitcase, struts and braces behind heads, an elbow cut, two bolts of cloth in each other, basket shadow loose), room (Bill's hand behind Tubby's hair, spoon hand hidden, feet cut at the window), plan (dark head shadow, elbow at the edge, words over lines, hammer standing on its handle), winter (smoke like light beams, white cards on the walls, stalks without a foot), airfield (sign cut, hangar without side walls, roof flap).
+
+Open for later steps: the struts of the plane are left off in the attic views (`struts: false`) so that nothing stands behind a head; in scene 8 (plane finished) they are fitted, the people stand clear of them. All pictures of step 2 are stills: movement (door, snow, rope) comes with step 3.
