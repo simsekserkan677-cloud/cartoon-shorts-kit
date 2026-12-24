@@ -128,6 +128,7 @@ cartoon-shorts-kit/
 └── LICENSE, LICENSE-mr-omi, NOTICE.md
 ```
 Your own shorts go in `shorts/<name>/` inside the working copy.
+The quickest start is `node scripts/new_short.mjs <name>`: a small running short from `shorts/_template/`, built on `kit/cards` (guide in Turkish: `docs/ARACLAR.md`; lessons of the finished shorts: `docs/DERSLER.md`).
 
 ## Free assets (CC0, downloaded, not included)
 `npm run fetch-assets` downloads them from Poly Haven (https://polyhaven.com, CC0). To get them by hand, open each page,

@@ -1,0 +1,7 @@
+// Template short · THE CAST. Characters are never used again: this wooden dummy only shows how a Member is written. Delete it and draw new people for this video,
+// each with a silhouette of its own (face, hair, brows, eyes, height, body, clothes). Rules: CLAUDE.md §4, §11, §14 and docs/DERSLER.md.
+import { type Member, type Paint } from "../../kit/cards";
+/** clothes are painted on an unrolled cylinder: q.line([[angle, height], …]); angle 0 = front, ±π = back; height 1.28 = neck, 0 = hips */
+const smock: Paint = (q) => { q.fill("#8FA7B5"); q.weave("linen"); q.form(); q.shirt("#FFFFFF", 0.8, 0.3); q.collar("#FFFFFF"); q.line([[0, 0.8], [0, q.s0]], 6); for (const s of [0.66, 0.5, 0.34]) q.button(0.06, s, 8, "#E8DCC0", true); q.pocket(-0.8, 0.24, 0.22, 0.12, "#8FA7B5", { weave: "linen" }); q.pocket(0.8, 0.24, 0.22, 0.12, "#8FA7B5", { weave: "linen" }); q.creases(1); q.hem(q.s0, "#C9D6DE"); q.chin(); };
+export const DUMMY: Member = { name: "Dummy", look: { head: { w: 1.0, h: 1.0, jaw: 0.04 }, eye: { kind: "dot", s: 1.0, sep: 0.28 }, brow: { col: "#7A5A3A", kind: "flat", w: 0.9, th: 1.1 }, nose: { kind: "button", s: 0.9 }, hair: { kind: "short", col: "#9A7248", hi: "#D0A878" } }, body: { leg: 1.0, torso: 1.0, arm: 1.0, w: 1.0, head: 1.0 }, top: { paint: smock, hem: -0.05 }, lower: { t: "trousers", tube: { col: "#5E6B72", weave: "canvas", leg: true } }, sleeve: { tube: { col: "#8FA7B5", weave: "linen" }, cuff: { col: "#FFFFFF", h: 0.07 } }, shoes: { kind: "boot", col: "#4A3A2E" } };
+export const CAST: Member[] = [DUMMY];

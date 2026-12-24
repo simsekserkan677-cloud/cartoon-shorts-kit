@@ -1,0 +1,129 @@
+# ARAÇLAR
+
+Parker videosunda (ve öncekilerde) geliştirilen kodların yeni videoda nasıl kullanılacağı. Neden böyle yapıldığı `docs/DERSLER.md`'de, kurallar `CLAUDE.md`'de.
+
+**Üç temel kural**
+- **Karakterler hazır değildir.** Kod yeniden kullanılır, kişiler kullanılmaz. `kit/cards` eski kadroları bilerek dışarı vermez.
+- **Bitmiş videonun kodu değişmez** (`shorts/goddard, mitchell, violet, parker`). Motorun bir parçası değişecekse o dosya yeni videonun `lib/` klasörüne kopyalanır ve orada değiştirilir.
+- Her şey `../../kit/cards` üzerinden alınır.
+
+## 1. Yeni videoya başlamak
+
+```bash
+node scripts/new_short.mjs tesla                 # shorts/tesla/ kurulur (örnek: bir avlu, bir çizim mankeni, iki çekim)
+python3 shorts/violet/tools/fetch_assets.py      # yeni kapsayıcıda bir kez: dokular, modeller, gökler (ücretsiz, CC0)
+python3 shorts/parker/tools/fetch_assets.py
+pip install numpy scipy pillow faster-whisper    # ses ve kontroller için
+python3 kit/cards/tools/words.py <ses.mp3> <metin.txt> shorts/tesla/words_en.json   # sözcük zamanları + metinle farklar
+```
+
+`words.py` kare sayısını yazar: bunu `timing.ts` ve `music.py` içindeki `FRAMES`'e koy. Farkları elle düzelt; altyazı bu dosyada ne yazıyorsa onu gösterir. Kullanıcının isteği `PLAN.md`'ye kelimesi kelimesine yazılır.
+
+| Dosya | İçinde ne var |
+|---|---|
+| `cast.ts` | kişiler; **mankeni sil, yenilerini çiz** |
+| `places/*.ts` | mekân: set, ışık, hava; bir kez kurulur |
+| `film/*.ts` | çekimler (`from`, `to`, `play`) |
+| `takes/*.ts` | zor hareketlerin denemeleri |
+| `Main.tsx` | mekânların sırası, altyazı |
+| `Root.tsx` | kompozisyonlar: film, `B-<mekân>` (her çekimin ilk, orta, son karesi), `T…` denemeler |
+| `music.py` | müzik, efekt, karışım |
+
+## 2. Karakter
+
+Kişi bir veridir (`Member`): `look` (baş, göz, kaş, burun, saç, şapka, bıyık, sakal), `body` (bacak, gövde, kol, genişlik, baş; `shape` ile göbek, göğüs, omuz), kıyafet. Örnek: `shorts/_template/cast.ts`.
+
+- **Kıyafet** açılmış bir silindire boyanır: `Brush` ile `fill, weave, poly, both, line, stitch, button, pocket, lapels, tie, bowtie, collar, fold, creases, hem`. Açı 0 = ön, ±π = sırt; yükseklik 1,28 = boyun, 0 = kalça.
+  - Kumaşlar: `twill, herring, canvas, leather, knit, cord, velvet, felt, linen`.
+- **El** motorun içindedir: yuvarlak top, `handFront` 0,2. Ayrıca çizilmez.
+- **İfadeler:** `E.calm, warm, sly, wink, proud, happy, laugh, shock, scared, scream, hope, money, sad, sob, worry, angry, rage, stern, doubt, sleepy, yawn, whistle, dreamy, sniff`.
+- **Hafif pembe:** `over: { flush: flushAt(kare, başla, bitir) }`; `look.flush` rengi verir.
+- **Elde eşya:** `props: [{ t: "cane" | "suitcase" | "keys" | "whistle" | "stick" | "dog" | "hammer" | "purse" | "papers", hand: "R" }]`.
+
+## 3. Hareket
+
+Hepsi karenin saf fonksiyonu; `D` = 0,5 m, konumlar (`x`, `z`) metre.
+
+| İşlev | Ne yapar |
+|---|---|
+| `act(c, t, { m, x, z, g, ex, R, L, fwd, tilt, look })` | yerinde duran, nefes alan kişi. `g` = gövdenin yönü |
+| `walk(c, t, { m, from, g, v, start, stop })` | basılı ayakla yürür, kaymadan durur |
+| `laughing(c, t, { …, how })` | gülme krizi: `belly`, `knee`, `point`, `free` (sessiz) |
+| `tr(t, [kare, değer], …)`, `tv` | yumuşak eğri, taşma yok |
+| `ramp`, `bump` | 0→1, 0→1→0 |
+| `hold(kâğıt, sağEl, solEl, yükseklik)` | düz eşya iki elde |
+| `coat(…)`, `hatCard(…)` | askıdan alınıp giyilen palto, tek şapka |
+| `horse(…)`, `wagon()` | at ve araba |
+
+El yeri dört yoldan verilir: `{ b: [dışa, kalçadan yukarı, öne] }` gövdenin yanı · `{ m: [x, y, z] }` dünyada metre · `{ w: … }` dünyada D · `{ on: [yükseklik, açı, uzaklık] }` kumaşın üstü.
+Dirsek ters dönerse `eR` / `eL` ver. El yetişmiyorsa kişiyi yaklaştır.
+
+## 4. Kamera
+
+- `shot(baş, { az, el, d, fx, fy, fov })`: başı karenin (`fx`, `fy`) noktasına koyar. `d` uzaklık (m).
+- `cam(konum, hedef, açı)`, `glide(k, a, b)` iki kamera arası, `knock(c, t, 0.02)` kısa sarsıntı.
+- **Başlangıç sayıları:** `fov` 50, `d` 2,2-3,2, `fx` 0,46-0,50, `fy` 0,27-0,42, `near` 0,12.
+
+## 5. Mekân ve ışık
+
+```ts
+const w = await openAir(scene, gl, { ...AIR.morning, sea: null });   // AIR.golden, AIR.morning; denizli: sea alanını bırak
+lampRoom(scene, [0.76, 1.1, 0.36], [-1.2, 2.1, -2]);                 // sıcak lamba (yeri, mavi pencere)
+coldRoom(scene, [0.9, 2.2, -2], [-1.4, 1.1, 0]);                     // soğuk taş oda (küçük pencere, sıcak fener)
+```
+
+Bunlar başlangıç noktasıdır; her videonun ışığı kendine göre değişir. `lampRoom` ve `coldRoom` boş bir deneme odasında çizildi: soğuk taş oda iyi, sıcak lamba açık renkli tahtada fazla turuncu. Sıcak odada duvarı koyu ve az doygun seç.
+
+- **Yüzey:** `ashlar` taş, `boards` tahta, `steelPlate` perçinli çelik; `weather(…)` ile ton farkı ve is; `worldUV(geo, boy)` ile uzamayan doku.
+- **Parçalar:** `Bag` çok parçayı tek ağa toplar (`b.box, b.cyl, b.bar, b.add`, sonunda `scene.add(b.build())`: **eklemeyi unutma**).
+- **Hazırlar:** `gasLamp, sacks, fishBox, bollard, ropeCoil, seaChest, suitcase, bench, framed, sheet, cityMap, tollBooth, carpentry, lampPost, gull, hen`; gemiler `steamer, tug, ferry, tallShip`; şehir `town(rows(…))`; köprü `bridge`.
+- **Temas gölgesi:** `const ct = contact(); ct.set(ayaklar); ct.put(x, y, z, en, boy)`. Engebeli yerde `contact(16, (x, z) => yükseklik)`.
+- **Efektler:** `puffs` toz ve kar, `prints` ayak izi, `snowfall` kar, `beam` ışık demeti, `motes` toz zerresi, `plume` duman, `coinRain` para, `berg` buzdağı.
+
+## 6. Kontroller
+
+Depo klasöründen, `SHORT=<klasör>` ile çalışır.
+
+| Komut | Ne bulur |
+|---|---|
+| `npx tsc --noEmit -p .` | yazım hatası |
+| `SHORT=x node kit/cards/tools/film_qc.mjs [film adı]` | **çizmeden:** yetişmeyen el, kenarda kesilen baş ve el, altyazı altında kalan yüz ve el, sıçrayan eklem, kapanan yüz, kayan ayak |
+| `SHORT=x node kit/cards/tools/motion_qc.mjs <deneme>` | denemede kayan ayak, sıçrama, titreme, yere batma |
+| `SHORT=x node kit/cards/tools/sheets.mjs <klasör> 0.5 B-yard:0-5 THello:20` | birkaç kompozisyondan tek paketle kare. `JOBS=2`: mekânlarda en çok 2 |
+| `SHORT=x node kit/cards/tools/look.mjs <klasör> <Komp> 0.4 0 95 5` | saniyede 6 kare |
+| `SHORT=x DRAFT=1 node shorts/violet/tools/clip.mjs <klasör> <Komp> 0.5 <ilk> <son> 60 1` | deneme ya da önizleme parçası |
+| `kit/cards/tools/six.sh klip.mp4 sayfa.jpg` | klipten saniyede 6 karelik sayfa |
+| `python3 kit/cards/tools/bad.py klip.mp4 …` | beyaz, siyah, birden kararan kareler |
+
+`film_qc` sessizse iş bitmiş değildir: eşya, dirsek, şapka tüyü ve arkadakiler gözle bakılır.
+
+## 7. Ses
+
+`shorts/_template/music.py` küçük ama tam bir örnektir. `kit/cards/tools/sound.py` verir:
+- **Çalgılar:** `tuba, banjo, pizz, clar, horn, xylo, strings, piano, drum, snare, block, cym`; `stride` eşlik, `tune` ezgi.
+- **Efektler:** `e_stamp, e_knock, e_nail, e_coin, e_coins, e_neigh, e_whistle, e_creak, e_slam, e_horn, e_gull, e_whoosh, e_step, e_pop, e_ting`. **İnsan sesi yok ve eklenmez.**
+- **`mix(ses, müzik, FX, çıktı)`:** müzik −6 dB, karışım −14 LUFS, tepe sınırı −2,7 dB. Ses dosyasına dokunmaz, düzeyleri yazdırır.
+
+```bash
+python3 shorts/x/music.py <ses.mp3> out/x/mix.wav
+```
+
+## 8. Önizleme ve final
+
+```bash
+# önizleme: parçalar, sonra birleştirme (siyah, donma, sessizlik kontrolü içinde)
+SHORT=x DRAFT=1 node shorts/violet/tools/clip.mjs out/x/pv X 0.5 0 2026 60 1
+kit/cards/tools/preview.sh out/x/mix.wav out/x/preview.mp4 out/x/pv
+
+# final: YALNIZ kullanıcı önizlemeyi onayladıktan sonra; arka planda, yarıda kalırsa aynı komut sürdürür
+SHORT=x kit/cards/tools/final.sh out/x/final 2027 out/x/preview.mp4 2:167-652 3:0-2026    # şerit:ilk-son; ağır mekân önce
+kit/cards/tools/watch.sh out/x/final 600                                                  # 600 kare olunca haber verir
+
+# kontrol ve kodlama
+python3 shorts/violet/tools/check_frames.py out/x/final/png
+python3 kit/cards/tools/compare.py out/x/final/png out/x/preview.mp4                      # 8'in üstüne gözle bak
+shorts/violet/tools/encode.sh out/x/final/png out/x/mix.wav out/x/final.mp4
+python3 shorts/violet/tools/check_mp4.py out/x/final.mp4 out/x/preview.mp4 <ses.mp3>
+```
+
+Bellek, süre ve bütün ayar sayıları: `docs/DERSLER.md` 7, 8, 12 ve 13. bölümler.

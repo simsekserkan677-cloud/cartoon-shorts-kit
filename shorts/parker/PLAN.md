@@ -111,3 +111,8 @@ Own corrections: the skirts of the long coat fly up while he runs (`over.gather`
 - `tools/final.sh` (harbour with 2 lanes, the rest with 3), then `tools/compare.py`, `violet/tools/check_frames.py`, `encode.sh`, `check_mp4.py`. 2027 frames, 1080x1920, 30 fps, 67.57 s, 25.1 Mbit/s, 215 MB; no black, frozen or silent part, voice drift 0 ms, -14.1 LUFS, peak -2.1 dB.
 - **Found and corrected:** in frame 1356 (45.2 s) the bridge floor jumped 24 px for one frame, only at 2160x3840. A joint of the long floor strips lay exactly level with the lens (w = 0) and the software renderer lost its precision. The joint moved 2 m back (`lib/bridge.ts`), frames 1344-1365 drawn again.
 - **Backlog (is in the approved preview, not touched):** the patch on the buyer's right knee vanishes from 8.67 to 9.0 s while he walks.
+
+### Closed (24 December 2026)
+- User: the video is finished, the knee patch stays as it is. **Nothing in this folder is changed any more.**
+- **No character makes a sound**, in every later video too. The cast of this short is never used again.
+- What was learned: `docs/DERSLER.md`. The code to use again: `kit/cards`, `docs/ARACLAR.md`.

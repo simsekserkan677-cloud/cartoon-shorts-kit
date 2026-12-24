@@ -1,9 +1,23 @@
 # CLAUDE.md — cartoon-shorts-kit
 
 Vertical cartoon shorts: flat 2D "card" characters in a detailed 3D world, rendered with three.js inside Remotion.
-The user writes in Turkish; code, docs and every on-screen word are in English.
+The user writes in Turkish; code, docs and every on-screen word are in English (only `docs/DERSLER.md` and `docs/ARACLAR.md` are Turkish: the user reads them).
 These rules come from the user's notes on the Goddard short (`shorts/goddard/`) and from what was learned while making it.
 They apply to every new short unless the user says otherwise. When a later user note conflicts with this file, the note wins: write it here (and in the short's PLAN.md).
+
+**Before every new video read `docs/DERSLER.md` from start to end** (Turkish: every fault so far, its cause, the fix and how to avoid it, the approved settings in numbers). Then this file, then `docs/ARACLAR.md` (the ready code and how to use it). A new lesson goes into `docs/DERSLER.md` under its topic; only the most important rules go here. Old lessons are never deleted.
+
+## The rules that matter most
+1. **No character ever makes a sound.** Laughing, shouting, crying, surprise: only face and movement. The only human voice is the narrator. Sounds of things and animals may stay (section 1).
+2. **New characters in every video.** Only the drawing engine is used again, never a person of an older video.
+3. **What is approved is frozen.** Change only what the user names, then read `git diff`. No final render before the preview is approved.
+4. **Find the faults before the user does:** hands, faces, edges in the first, middle and last frame, moving shots at 6 frames per second. Report each with its second, before / after; say openly what stays.
+5. **Faces are always whole and free;** hands are plain round balls; nothing (post, sign, bar, hat, caption) lies over a face.
+6. **Nothing floats, nothing goes through anything, no thing is in two places.** Measure the height of what a thing stands on; give it a contact shadow. One hat on a head, ever.
+7. **Limbs keep their length.** A hand that cannot reach means: move the person or the thing. Feet on the ground do not slide.
+8. **Nobody is cut by the frame edge** in any frame of the shot, not only in the middle one.
+9. **Measure without drawing first** (`film_qc.mjs`, `motion_qc.mjs`), then look, then draw big.
+10. **Write to the user in Turkish.** Send a video alone, as a downloadable file.
 
 ## 0. Working rules
 - **Read the short's `PLAN.md` first at every step.** Every new user instruction goes into it straight away.
@@ -20,7 +34,8 @@ They apply to every new short unless the user says otherwise. When a later user 
 - 1080×1920, 30 fps, exact length of the voiceover (Goddard: 61.000 s = 1830 frames). 
 - **Final render, highest quality** (user's rule since the Mitchell short; time does not matter): every frame drawn at 2160×3840 as PNG, Lanczos down to 1080×1920, never an upscale, never a JPEG step, never draft settings. H.264 High, CRF 14, preset slow, yuv420p, bt709; AAC 320k 48 kHz, `+faststart`.
   - `shorts/mitchell/tools/render4k.mjs` (resumable, ~7 s per frame), `check_frames.py`, `encode.sh`.
-  - Newer and faster: `shorts/violet/tools/final.sh` (see section 13). At most 3 lanes and one night scene at a time; 4 lanes run out of memory.
+  - Newer and faster: `kit/cards/tools/final.sh` (section 13), in stages: heavy places (sea + town + ships, about 6 GB a lane) first with 2 lanes, the rest (about 4 GB) with 3. Night scenes of the Violet kind: one at a time (`NIGHT=a-b,c-d` for `shorts/violet/tools/final.sh`). Never 4 lanes: over 14 GB the WebGL context is lost and frames turn white or black.
+  - After the drawing: `check_frames.py`, then `compare.py` (every frame against the approved preview, field by field: it finds a floor that jumps for one frame, which the mean of the frame hides), `encode.sh`, `check_mp4.py`.
   - Never render the whole video before the user has approved the frames.
   - Afterwards take one full-size frame per scene out of the MP4 itself, compare it with the approved frames, and report resolution, frame rate, bit rate and length.
 - **Narration:**
@@ -29,7 +44,9 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Music bed: HALF the narration level** (−6 dB integrated loudness vs the voice). No ducking, no compression.
   - **Ride the level** so every 3 s stretch stays about half the voice: climaxes (launches) otherwise reach −1 dB and cover the narration. See `shorts/goddard/tools/music.py`: original synthesized score, gain limited to −8..+3 dB and smoothed.
   - Master: one linear gain to −14 LUFS, soft limit at −1 dBTP. Check per-section levels; you cannot listen, so measure.
-- **No sound effects and no character voices** (unless the user asks). Characters never talk; laughter is visual only.
+- **No sound out of a character, ever** (user, 24 December 2026): no laugh, shout, cry, gasp or word, and no mouth that moves as if reading; it is all shown by face and movement. The narrator is the only human voice.
+- **Sound effects only when the user asks for them,** and then only of things and animals (stamp, door, coins, whistle, horse, gull). One event, one sound; always quieter than the voice.
+- The limiter stands at −2.7 dB: AAC adds up to 1.4 dB to the peaks (at −1 dB the finished file went over 0). Ready code without any human voice: `kit/cards/tools/sound.py`.
 
 ## 2. Captions
 - **Placement:** word by word, centred at y = 0.6 of the height, one word at a time with a small pop.
@@ -148,7 +165,7 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Hands:** no fingers, no thumbs, no finger lines, on anybody (background figures and hands on tables too). One plain round ball with a whole outline.
   - Hands never overlap each other, are not too big and are never cut by the frame edge.
   - A held thing sits exactly in the hand and is held the same way in every shot; nothing floats.
-- **Characters:** new ones in every video, each clearly different (face, hair, brows, eyes, height, body, clothes); only the drawing style stays the same.
+- **Characters:** new ones in every video (never a cast of an older short), each clearly different (face, hair, brows, eyes, height, body, clothes); only the drawing style stays the same.
   - Hair, hats and beards look natural (no wig, no mask); no detached feet or parts; poses and expressions fit the event.
 - **Scenes:** never an empty moment, cuts included; characters on screen most of the time; the first 25 s very striking.
   - The camera moves, but not fast. Places, objects and light are detailed.
@@ -180,14 +197,14 @@ They apply to every new short unless the user says otherwise. When a later user 
   - `HAND_CUT` sees hands only: check things by eye at the start and end of the shot.
   - Fix these before the stills are shown. After approval the scene is frozen and the flaw stays (Violet: 17.1-18.2, 21.0-21.4, 35.8-36.5, 55.5-56.8 s).
 
-## 13. Code to reuse (tried from another short, December 2026)
-Import it from `shorts/violet/lib/`; a new short needs its own `index.ts`, `Root.tsx`, `timing.ts`, `Captions.tsx`, places and music.
-- **Characters and hands:** `chars.ts` (`Member`, `buildMember`; the round hand is built in), `face.ts` (`Look`), `cloth.ts` (`Outfit`), `acting.ts` (`person`, `Who`). Write new `Member`s for every video; do not reuse the Violet cast.
-- **Sea, sky, smoke:** `world.ts` (`dayWorld`, `nightWorld`), `sea.ts`, `sky.ts`, `smoke.ts` (`plume`), `blast.ts`, `ice.ts`; ships in `liner.ts`; smoke out of funnels: `funnels` in `places/ships.ts`.
-- **Stage and cuts:** `stage.tsx` (pass the short's own `words` to `<Stage>`, or `HAND_VS_CAPTION` checks against the Violet captions), `film.ts`, `shot.ts`.
-- **Tools** (`shorts/violet/tools/`): put `SHORT=<folder>` before the command, and `NIGHT=a-b,c-d` for scenes that need several GB.
-  - `stills.mjs`, `clip.mjs` (preview; `DRAFT=1` only there), `final.sh <outdir> <frames> <approved preview.mp4>` (goes on where it stopped, compares every frame with the preview, draws a chunk again after a lost WebGL context), `check_frames.py`, `encode.sh`, `check_mp4.py`.
-- **Assets:** `python3 shorts/violet/tools/fetch_assets.py` once in a new container (`public/ph/` is not in git).
+## 13. Code to reuse
+**Start a short with `node scripts/new_short.mjs <name>`; take everything from `kit/cards`.** How to use it: `docs/ARACLAR.md`.
+- `kit/cards/index.ts`: the newest engine (Parker short): characters, round hands, clothes brush, expressions, movement, camera, light, surfaces, sea, sky, smoke, snow, ships, horse, town. It does not export the old casts, on purpose. `kit/cards/light.ts`: the four approved lights in numbers.
+- `kit/cards/walk.ts`: the walk whose feet do not slide at the stop. Do not use the older one in `shorts/parker/lib/play.ts`.
+- **Never edit the code of a finished short** (`shorts/goddard, mitchell, violet, parker`): its video could not be drawn again. Copy the file into the new short's `lib/` and change it there.
+- **Tools, all with `SHORT=<folder>`:** `kit/cards/tools/` (`words.py`, `film_qc.mjs`, `motion_qc.mjs`, `sheets.mjs`, `look.mjs`, `six.sh`, `bad.py`, `sound.py`, `preview.sh`, `final.sh`, `watch.sh`, `compare.py`) and `shorts/violet/tools/` (`stills.mjs`, `clip.mjs`, `final.mjs`, `check_frames.py`, `encode.sh`, `check_mp4.py`). `DRAFT=1` only for previews.
+- **Older parts still useful:** `shorts/violet/lib/`: `liner.ts` (liners, lifeboats), `ice.ts`, `blast.ts`, `world.ts` (`dayWorld`, `nightWorld`); smoke out of funnels: `funnels` in `places/ships.ts`. Pass the short's own `words` to `<Stage>`, or `HAND_VS_CAPTION` checks against old captions.
+- **Assets:** `python3 shorts/violet/tools/fetch_assets.py` and `python3 shorts/parker/tools/fetch_assets.py` once in a new container (`public/ph/` is not in git).
 
 ## 14. Rules of the Parker short (user, 23 December 2026): they win where they differ
 - **Error check:** hands, faces and edges are zoomed in on in the first, middle and last frame of every shot, and **every shot with movement is looked at with 6 frames per second.** Every fault is reported with its second, fixed, and shown "before / after" close up; what cannot be fixed is said openly.
@@ -204,6 +221,16 @@ Import it from `shorts/violet/lib/`; a new short needs its own `index.ts`, `Root
   - No jagged edges, no flicker, no blurred text, no smoke like popcorn.
 - **Characters:** told apart by their silhouette alone. Clothes with stitches, buttons, patterns and folds. At least 5 expressions each. Hair, hat and moustache fit the head; no loose parts. At least 8 different people in a crowd, no copies.
 - **Pace:** a new angle or a surprise every 2-3 s, the first 25 s fastest. Lively, exaggerated movement, nobody frozen. A quick push in to a surprised face, a short knock on an impact; it must not make anyone dizzy.
-- **Sound effects when the user asks for them** (this short does), an original score; nothing covers the narrator. Characters never talk and never move the mouth as if reading.
+- **Sound:** an original score, effects of things and animals; nothing covers the narrator (section 1).
 - **Order, waiting for approval at every step:** characters → places → tests of the hard moves → start, middle and end frame of every scene → preview with sound → final → commit, push, merge into main.
 - A skin colour the user asks for wins over "white heads" of section 4 (the worker is dark, the short policeman plain skin: no red cheeks, nose or ears; whistling or shouting he turns only faintly pink, softly, and back).
+
+## 15. Added after the Parker short (24 December 2026)
+- **Some faults only exist at 2160×3840.** After the approval draw one frame of every shot at full size. A long part whose joint lies level with the lens jumps for one frame: keep joints away from the camera's path (45.2 s). A fault that comes back exactly the same has a cause: look for it, do not just draw again.
+- **Black surfaces seen from one side** are triangles inside out, not missing light (the horse). Look at every hand-made surface from four sides.
+- **A material is chosen under the light of its place:** pale stone in blue light looked like snow. Behind bars means behind the bars, with a framed opening for the face.
+- **Things in the background live too:** no frozen horse, dust or people after a cut. The result never shows before the cause (the SOLD mark before the stamp).
+- **Patches, stripes and patterns on arms and legs** can vanish when the limb turns: watch them at 6 frames per second.
+- **Red cheeks, circles and paint-like red faces are out.** At most a soft faint pink that comes and goes (`flushAt`).
+- **`B-…` compositions are as long as the whole film,** otherwise every picture shows the same frame. If the first two pictures are the same, the tool is wrong.
+- **Join preview parts with the concat filter** (`preview.sh`), never with the demuxer: it froze 2 seconds.
