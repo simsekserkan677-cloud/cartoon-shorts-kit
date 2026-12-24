@@ -49,3 +49,21 @@ METİN VE SAHNELER (metin: `script.txt`)
 SIRA (her adımda onay beklenir): 1) karakterler: hepsi yan yana, sonra her biri önden, 3/4, yandan, ifadeleri ve elleri yakın plan; genç ve yaşlı Bill yan yana 2) mekânlar ve uçak: şato, koğuş, çatı katı atölyesi, müze, 2000 yılındaki çimenlik 3) zor hareket denemeleri: yukarı uçan kar, duvarın açılması, küvet ve ip, uçağın kalkışı 4) her sahneden baş-orta-son kare 5) sesli önizleme 6) final.
 FİNAL: 2160x3840 çiz, lanczos ile 1080x1920; 30 fps, H.264 High, CRF 14, preset slow, yuv420p, bt709, AAC 320 kbps. Siyah veya bozuk kare ve ses kayması yok. Sonunda commit + push + main'e birleştir.
 "Şimdi sadece 1. adımı yap ve bana göster."
+
+
+## 2. The user's second order (24 December 2026, word for word)
+"Karakterlerin hepsini çok beğendim, ONAYLIYORUM. Tek değişiklik: Uyku başlıklı arka plan mahkûmunun mavi-beyaz çizgili pijamasını düz hardal sarısı yap, çizgi kalmasın. Yüzü, saçı, başlığı ve ifadeleri aynen kalsın. Önce/sonra göster. Başka hiçbir karaktere ve hiçbir ayrıntıya dokunma, gereksiz değişiklik yapma. Sonra beklemeden 2. ADIMA geç: MEKÂNLAR VE UÇAK.
+Mekânlar: Colditz kalesi dıştan: karlı, kayalık tepede, yüksek duvarlı; bir de ilkbahar hâli · Kale içindeki mahkûm odası ve Bill'in kara baktığı pencere · Çatı katındaki gizli atölye ve sahte duvar (kapalı ve açık hâli) · Kalenin çatısı · Küvet planının çizili olduğu mavi plan kâğıdı · Kalenin bugünkü müze hâli · 2000 yılındaki uçuş alanı.
+Uçak: motorsuz, iki kişilik, üstten kanatlı planör; ince ahşap gövde, mavi-beyaz KARELİ çarşaf kaplama. Önden, yandan, 3/4 açıdan ve yarım, iskelet hâlinde göster.
+Kurallar: Mekânlar çok güzel, detaylı ve dolu olsun, boş duvar veya boş zemin kalmasın. Işık ve atmosfer sinematik olsun. En yüksek kalitede çalış. · Her mekânı dikey 9:16 karede, içinde doğru boyutta karakterlerle göster. · Hiçbir şey havada durmasın, iç içe geçmesin. Direk, kiriş veya duman kafanın arkasından çıkıyor gibi durmasın. · Eller yuvarlak, parmak yok. · Gamalı haç, Nazi sembolü, bayrak, selam, kan, ölüm ve ateş eden silah kesinlikle yok. · Bana Türkçe yaz. · Hataları önce kendin yakın planda kontrol et ve düzelt, sonra bana göster.
+2. adım bitince dur ve onayımı bekle, 3. adıma geçme."
+**New over the first order: no flag of any kind (bayrak yok), also not on the castle, the museum, the airfield or the plane.**
+
+## 3. State
+| step | state |
+|---|---|
+| 1 characters | **approved and frozen** (24 December 2026). Only change after it: the sleeper's pyjamas plain mustard yellow |
+| 2 places and the plane | in work |
+| 3-6 | wait for the approval of the step before |
+
+Frozen files: `cast.ts`, `lib/face.ts`, `lib/hair.ts`, `lib/hats.ts`, `lib/wardrobe.ts`, `lib/chars.ts`, `lib/cloth.ts`. Check after every step: the pages of step 1 must come out the same (`SHORT=colditz … sheets.mjs`, then compare).
