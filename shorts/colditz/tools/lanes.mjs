@@ -1,0 +1,14 @@
+// a clip of one composition drawn by several browsers at once (every lane has its own graphics process: tabs of one browser share it and wait for each other)
+//   SHORT=colditz [DRAFT=1] node shorts/colditz/tools/lanes.mjs <outdir> <Comp> <scale> <first> <last> [lanes=4]      -> <outdir>/p0000.mp4 …, QC of every frame in <outdir>/qc.log. Finished parts are kept.
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderMedia, selectComposition } from "@remotion/renderer";
+import fs from "node:fs";
+import path from "node:path";
+import { entryPoint } from "../../violet/tools/short.mjs";
+const [out, id, sc, a0, b0, J = "4"] = process.argv.slice(2), chromiumOptions = { gl: "swangle" }, envVariables = process.env.DRAFT ? { REMOTION_DRAFT: process.env.DRAFT } : {}, t0 = Date.now(), logLevel = "error", timeoutInMilliseconds = 600000; fs.mkdirSync(out, { recursive: true });
+const serveUrl = await bundle({ entryPoint, publicDir: path.resolve("public") }); process.on("exit", () => { if (serveUrl.startsWith("/tmp/remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true }); }); for (const s of ["SIGTERM", "SIGINT"]) process.on(s, () => process.exit(1));
+const n = Number(b0) - Number(a0) + 1, L = Math.min(Number(J), n), cut = Array.from({ length: L + 1 }, (_, i) => Number(a0) + Math.round((n * i) / L));
+await Promise.all(Array.from({ length: L }, async (_, i) => { const a = cut[i], b = cut[i + 1] - 1, file = `${out}/p${String(a).padStart(4, "0")}.mp4`; if (fs.existsSync(file)) return; const puppeteerInstance = await openBrowser("chrome", { browserExecutable: "/opt/pw-browsers/chromium_headless_shell", chromiumOptions, logLevel }), composition = await selectComposition({ serveUrl, id, puppeteerInstance, chromiumOptions, timeoutInMilliseconds, envVariables, logLevel });
+  await renderMedia({ serveUrl, composition, codec: "h264", crf: 12, scale: Number(sc), pixelFormat: "yuv420p", imageFormat: "png", frameRange: [a, b], outputLocation: `${file}.tmp.mp4`, puppeteerInstance, concurrency: 1, chromiumOptions, envVariables, timeoutInMilliseconds, muted: true, logLevel, onBrowserLog: (l) => { if (l.text.startsWith("QC ")) { const q = JSON.parse(l.text.slice(3)); if (q.fail?.length) fs.appendFileSync(`${out}/qc.log`, `f${String(q.f ?? "?").padStart(4, "0")}: ${q.fail.join("; ")}\n`); } else if (/PLACE FAILED|Shader Error/.test(l.text)) fs.appendFileSync(`${out}/qc.log`, `ERROR ${a}: ${l.text.slice(0, 300)}\n`); }, onProgress: ({ renderedFrames }) => fs.writeFileSync(`${out}/progress${i}.txt`, `${renderedFrames}/${b - a + 1} ${((Date.now() - t0) / 1000).toFixed(0)}s\n`) });
+  fs.renameSync(`${file}.tmp.mp4`, file); await puppeteerInstance.close({ silent: true }); }));
+console.log(`DONE ${n} frames, ${((Date.now() - t0) / 1000).toFixed(0)} s`);

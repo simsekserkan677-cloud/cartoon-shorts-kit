@@ -39,7 +39,7 @@ const tipS = (a0: number, a1: number, t: number) => { const m = 4.0; if (a0 > m)
 const loopW = (s: number, xa: number, xb: number, sag = 0): V3[] => { const xs = XS(xa, xb); return [...xs.slice().reverse().map((x) => wingAt(s, x, 0, sag)), ...(xa === 0 ? xs.slice(1) : xs).map((x) => wingAt(s, x, 1, sag))]; };
 /** body: half width, bottom, top at z (nose 2.02 … tail post −4.0) */
 const NOSE = 2.02, CK0 = 1.22, CK1 = 0.46, POST = -4.0;
-const bodyF = (z: number) => ({ w: tr(-z, [-2.02, 0.1], [-1.94, 0.24], [-1.75, 0.37], [-1.45, 0.47], [-1.1, 0.525], [-0.4, 0.53]), b: tr(-z, [-2.02, 0.56], [-1.94, 0.47], [-1.75, 0.38], [-1.45, 0.31], [-1.1, 0.28], [-0.4, 0.27]), t: tr(-z, [-2.02, 0.72], [-1.94, 0.8], [-1.75, 0.9], [-1.45, 0.99], [-1.1, 1.05], [-0.4, 1.06]) });
+export const bodyF = (z: number) => ({ w: tr(-z, [-2.02, 0.1], [-1.94, 0.24], [-1.75, 0.37], [-1.45, 0.47], [-1.1, 0.525], [-0.4, 0.53]), b: tr(-z, [-2.02, 0.56], [-1.94, 0.47], [-1.75, 0.38], [-1.45, 0.31], [-1.1, 0.28], [-0.4, 0.27]), t: tr(-z, [-2.02, 0.72], [-1.94, 0.8], [-1.75, 0.9], [-1.45, 0.99], [-1.1, 1.05], [-0.4, 1.06]) });
 const bodyR = (z: number) => ({ w: tr(-z, [-0.46, 0.53], [0.6, 0.47], [2, 0.29], [3.2, 0.12], [4.0, 0.04]), b: tr(-z, [-0.46, 0.27], [0.8, 0.3], [2.2, 0.46], [4.0, 0.72]), t: tr(-z, [-0.46, 1.535], [0.95, 1.5], [1.4, 1.4], [2.6, 1.14], [4.0, 0.98]) });
 /** the outline of the body at z: from the top middle down the +x side, along the bottom, up the −x side. `inn` = inside the skin, `sag` = cloth drawn in between two frames */
 const RN = 7, SN = 8, TN = 5;

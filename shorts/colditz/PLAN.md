@@ -63,8 +63,9 @@ Kurallar: Mekânlar çok güzel, detaylı ve dolu olsun, boş duvar veya boş ze
 | step | state |
 |---|---|
 | 1 characters | **approved and frozen** (24 December 2026). Only change after it: the sleeper's pyjamas plain mustard yellow |
-| 2 places and the plane | built, checked close up, **shown 24 December 2026; waits for approval** |
-| 3-6 | wait for the approval of the step before |
+| 2 places and the plane | **approved** (24 December 2026), frozen except the 3 corrections of section 5 |
+| 3 tests of the hard moves | in work (section 5) |
+| 4-6 | wait for the approval of the step before |
 
 Frozen files: `cast.ts`, `lib/face.ts`, `lib/hair.ts`, `lib/hats.ts`, `lib/wardrobe.ts`, `lib/chars.ts`, `lib/cloth.ts`. Check after every step: the pages of step 1 must come out the same (`SHORT=colditz … sheets.mjs`, then compare).
 
@@ -91,3 +92,33 @@ No flag, no windsock, no symbol, no weapon anywhere. The visitor with the camera
 Faults found and corrected before showing: roof (blurred snow, half a dormer at the edge, ugly rope), museum (model wing and post over a face, label half hidden), attic (door through a suitcase, struts and braces behind heads, an elbow cut, two bolts of cloth in each other, basket shadow loose), room (Bill's hand behind Tubby's hair, spoon hand hidden, feet cut at the window), plan (dark head shadow, elbow at the edge, words over lines, hammer standing on its handle), winter (smoke like light beams, white cards on the walls, stalks without a foot), airfield (sign cut, hangar without side walls, roof flap).
 
 Open for later steps: the struts of the plane are left off in the attic views (`struts: false`) so that nothing stands behind a head; in scene 8 (plane finished) they are fitted, the people stand clear of them. All pictures of step 2 are stills: movement (door, snow, rope) comes with step 3.
+
+## 5. The user's third order (24 December 2026, word for word)
+"Mekânları ve uçağı çok beğendim, ONAYLIYORUM. Sadece şu 3 şeyi düzelt, başka hiçbir şeye dokunma:
+1) Mahkûm odası: Bill pencereden kara bakarken uçak fikri henüz yok. Bu sahnede ve öncesinde duvardaki uçak ve kanat çizimlerini kaldır, yerine kuş çizimleri, eski bir takvim ve bir manzara resmi as. Uçak çizimleri ancak Bill fikri bulduktan sonra görünsün.
+2) Çatıdaki kar dökülmüş süt gibi duruyor. Kalınlığı, yumuşak kenarı ve hafif mavi gölgesi olan gerçek kar yap, kiremitlerin üstünde doğal biriksin. Yuvarlak lekeler kalmasın. Tahta yolun direkleri çatıya sağlam otursun, havada biten tahta olmasın.
+3) 2000 yılındaki uçuş alanı final sahnesi, en güzel yer olmalı. Hangarlar düz ve boş duruyor: kapı, pencere, metal doku ve içeride planörler ekle, tabelanın altından arkadaki ağaçlar görünmesin. Örtülü arabayı kaldır. Arkaya heyecanla izleyen farklı insanlar ve rüzgâr tulumu koy, ışık sıcak ve sinematik olsun.
+Bu 3 düzeltmeyi önce/sonra göster. Sonra beklemeden 3. ADIMA geç: ZOR HAREKET TESTLERİ. Her birini kısa, sessiz video olarak göster:
+a) Pencerenin dışında kar aşağı değil YUKARI uçuyor, Bill şaşkınlıkla izliyor. Karın yukarı gittiği ilk bakışta belli olsun.
+b) Sahte duvar kapı gibi açılıyor, arkasından ışıklı gizli atölye çıkıyor.
+c) Mavi plan kâğıdındaki çizim canlanıyor: küvet düşüyor, ip makaradan geçip uçağı çekiyor, uçak havalanıyor.
+d) 2000 yılı: ip geriliyor, uçak çimde hızlanıyor ve havalanıyor, yaşlı Bill duygulanarak izliyor.
+Kurallar: Hareketler akıcı ve doğal olsun, titreme, zıplama ve ayak kayması olmasın. · İp hep gergin ve bağlı görünsün. Küvet, ip ve uçak aynı anda hareket etsin. · Hiçbir şey iç içe geçmesin, havada durmasın. · Karakterler hep elleri belinde durmasın, pozları farklı ve canlı olsun. · Eller yuvarlak, parmak yok. Karakterler ses çıkarmasın, sadece ifade yapsın. · 2000 yılının karakterleri savaş sahnelerinde görünmesin. · Onaylanan karakterler, mekânlar ve uçak bozulmasın. · Bana Türkçe yaz. · Videoları kare kare kendin kontrol et, hataları düzelt, sonra bana göster.
+3. adım bitince dur ve onayımı bekle, 4. adıma geçme."
+**New over the older orders:** a wind sock IS wanted at the airfield of 2000 (plain orange and white cloth cone, no flag). Room: `idea: false` (birds, calendar, landscape) up to and with scene 3; plane drawings only after it.
+
+### Notes of the user while step 3 was being made (24 December 2026, word for word)
+- "Uçuş alanı harika olmuş. Tek küçük düzeltme: soldaki kızıl sakallı seyircinin eli, yanındaki gri saçlı büyükannenin gözünü kapatıyor. İkisinin arasını biraz aç, kimsenin eli veya kolu başkasının yüzüne gelmesin. Hareket ederken de gelmesin. Başka hiçbir şeye dokunma, sonra kaldığın yerden 3. adıma devam et." → the airfield is FROZEN as it is now. `tools/faces_qc.mjs` measures it.
+- "Uçuş sahnesi çok güzel gidiyor, gökyüzü ve gerilen ip harika. Tek hata: pilotun kolu ve dirseği uçağın gövdesinden dışarı çıkıyor. Önden bakınca solda mavi çıkıntı, yandan bakınca kareli kumaşın üstünde kol izi görünüyor. Pilotun kolları ve gövdesi kokpitin tamamen içinde kalsın, dışarıdan sadece başı ve omuzları görünsün. Bunu uçuşun bütün karelerinde kontrol et. Başka hiçbir şeye dokunma, sonra kaldığın yerden 3. adıma devam et."
+- "Ek olarak pilot koltuğa tam otursun: ne gömülmüş ne havada dursun, yüzünün tamamı ve omuzları görünsün, kokpitin kenarı ağzını kapatmasın. Uçakla birlikte hareket etsin, yerinden kaymasın." → `takes/tfly.ts` `pilot`: every point in the glider's own metres; `tools/cockpit_qc.mjs` measures hull, rim, seat, drift and the sight line of every frame.
+
+## 6. Step 3: the tests of the hard moves
+Compositions in `Root.tsx`, clips with `DRAFT=1 shorts/colditz/tools/test.sh <name> <Comp> <scale> <frames>` → `out/t/<name>.mp4` (silent) and sheets of 6 pictures a second.
+| test | take | place | shots |
+|---|---|---|---|
+| a snow flies up | `takes/tsnow.ts` | `roomPlaceOf({ take })`, `lib/updraft.ts` | the whole window with Bill (0–57) · close, he points after a flake (58–134) |
+| b the wall opens | `takes/tdoor.ts` | `atticPlaceOf(tdoor)` | knock, the wall swings open, light over the floor (0–111) · the workshop at work (112–183) |
+| c the plan lives | `takes/tplan.ts`, `lib/planlive.ts`, `lib/pen.ts` | `planPlaceOf(tplan)` | Bill shows it with his hands (0–57) · tub, rope and trolley, take-off (58–205) |
+| d take-off 2000 | `takes/tfly.ts` | `places/fly.ts` on `fieldSet` | the rope gets tight (0–53) · run and lift-off past the crowd (54–133) · old Bill watches (134–239) |
+- c: ONE number (`wayAt`) moves trolley, rope and tub; the length of the rope is the same in every frame. d: the flight is worked out once (`FL`); the rope runs from the hook to the drum of the winch (`ropeAt`).
+- The three approved places take the test as an option; without it they draw what was approved.

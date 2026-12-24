@@ -89,6 +89,9 @@ Depo klasöründen, `SHORT=<klasör>` ile çalışır.
 | `npx tsc --noEmit -p .` | yazım hatası |
 | `SHORT=x node kit/cards/tools/film_qc.mjs [film adı]` | **çizmeden:** yetişmeyen el, kenarda kesilen baş ve el, altyazı altında kalan yüz ve el, sıçrayan eklem, kapanan yüz, kayan ayak |
 | `SHORT=x node kit/cards/tools/motion_qc.mjs <deneme>` | denemede kayan ayak, sıçrama, titreme, yere batma |
+| `node shorts/colditz/tools/faces_qc.mjs <modül> <deneme>` | bir elin veya kolun başkasının yüzüne geldiği kareler |
+| `node shorts/colditz/tools/cockpit_qc.mjs` | oturan pilot: gövdeden taşma, minder, kayma, yüz görünüyor mu (örnek araç) |
+| `DRAFT=1 shorts/colditz/tools/test.sh <ad> <Komp> 0.5 <kare>` | sessiz deneme klibi, dört tarayıcıyla, saniyede 6 karelik sayfalarla |
 | `SHORT=x node kit/cards/tools/sheets.mjs <klasör> 0.5 B-yard:0-5 THello:20` | birkaç kompozisyondan tek paketle kare. `JOBS=2`: mekânlarda en çok 2 |
 | `SHORT=x node kit/cards/tools/look.mjs <klasör> <Komp> 0.4 0 95 5` | saniyede 6 kare |
 | `SHORT=x DRAFT=1 node shorts/violet/tools/clip.mjs <klasör> <Komp> 0.5 <ilk> <son> 60 1` | deneme ya da önizleme parçası |

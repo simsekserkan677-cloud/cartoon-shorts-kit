@@ -101,6 +101,8 @@
 - **Tek şapka:** önce kendi şapkasını çıkarıp asar, sonra ötekini takar. Askıdaki şapka hiçbir karede başın arkasına gelmez. 60-64. saniyede askıda ikinci bir melon şapka belirmişti; **bir daha:** her eşya için "şu an nerede" listesi tutulur, bir eşya iki yerde olamaz.
 
 ---
+- **Kalabalıkta el başkasının yüzüne gelir** (Colditz, uçuş alanı: kızıl sakallının eli büyükannenin gözünü kapattı). Gözle tek kareye bakmak yetmez, çünkü insanlar kıpırdıyor. Çözüm: araları aç, dıştaki kolu kaldır ve **her kareyi ölç**: `node shorts/colditz/tools/faces_qc.mjs <modül> <deneme>`. Kamera açısı değişince aynı kalabalık yeniden ölçülür: önden temiz duran dizilişte yandan bakınca 212 karede temas çıktı.
+- **Araca, kokpite veya koltuğa oturan kişi** ayakta duran pozdan çömeltilmez; önce koltuk ölçülür. Kalça minderin üstüne (kaç cm, yazılı), sırt arkalığa, el kola, ayak pedala; bütün noktalar **aracın kendi ölçüsünde** verilir ve araçla birlikte taşınır, böylece kayamaz. Dirsek aşağı ve içe döner. Colditz'de pilotun dirseği gövdenin 12 cm dışındaydı. Ölçüm: `node shorts/colditz/tools/cockpit_qc.mjs` (gövde, kenar, minder, kayma, ağız ve omuz görünüyor mu).
 
 ## 5. Kıyafet ve saç
 
@@ -141,6 +143,9 @@
 - **At:** gövde hesapla çizilir, arka ayaklar yerde kalır, inince toz kalkar, dizginler elde ve ağızda bağlıdır.
 
 ---
+- **Birbirine bağlı şeyler tek sayıdan yürür.** Küvet, ip ve araba için ayrı ayrı hareket yazılmaz: arabanın yolu = ipin yolu = küvetin düşüşü. İpin boyu her karede ölçülür, aynı çıkmalı (Colditz planı: 678,864 px).
+- **Canlanan çizim titremesin (kaynamasın):** elle çizilmiş gibi titrek çizgi her parça için aynı tohumla çizilir (`lib/pen.ts`), parça sonra bütün olarak taşınır. Boyu değişen ip düz çizilir.
+- **Kapı açan el** kapının noktasından hesaplanır (`doorAt`); kapının arkasında kalıp yarısı görünen kişi çıkarılır, yoksa havada el ve testere görünür.
 
 ## 7. Kamera
 
@@ -157,6 +162,7 @@
 - **Kişinin yüzünün önüne maket kanadı girdi** (Colditz, müze) → vitrin kişiyle kamera arasındaydı → kişi salondan çıkarıldı.
 
 ---
+- **Uzağa giden şeyin yanındaki kişi:** kamera alçalırsa (1,0 m) kişi tam boy ve yüzü yukarıda kalır, uçak da göğe doğru görünür. Göz hizasından yukarı bakınca yüz alta düşüp kesildi.
 
 ## 8. Işık
 
@@ -198,6 +204,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Camın içindeki etiket** cam kenarının arkasında yarım kaldı → vitrinin içine kondu. Yazı ya tam okunur ya da hiç görünmez.
 
 ---
+- **Çatıdaki kar düz leke değil, kalın bir örtüdür:** kendi ağı olan, kenarı yuvarlanan, gölgesi mavi bir tabaka; kiremidin içinden geçmesin diye mahyada yükselir (`shorts/colditz/lib/roofsnow.ts`).
 
 ## 10. Su, duman, efekt
 
@@ -213,6 +220,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Duvarda beyaz dikdörtgenler:** payanda üstündeki kar düz kart gibi göründü → payanda tepeleri dikleştirildi, kar tutmuyor.
 
 ---
+- **Yukarı uçan kar** tek karede bile okunsun: parlak baş üstte, soluk kuyruk altta; pervazdan kopan toz da yukarı gider; pencerenin tamamı kadrajda olur (`shorts/colditz/lib/updraft.ts`).
 
 ## 11. Altyazı
 
@@ -260,6 +268,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Teslim:** video tek başına ek dosya olarak gönderilir. Video ve ses dosyası depoya konmaz.
 
 ---
+- **Deneme klibi dört ayrı tarayıcıyla çizilir** (`shorts/colditz/tools/lanes.mjs`, `test.sh`): bir tarayıcının sekmeleri aynı grafik işlemini paylaşıp birbirini bekliyordu, 4 sekme 1 sekme kadar yavaştı.
 
 ## 14. Açık kalan kusurlar
 
