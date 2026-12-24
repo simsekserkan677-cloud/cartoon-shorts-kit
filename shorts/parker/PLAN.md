@@ -105,3 +105,9 @@ Own corrections: the skirts of the long coat fly up while he runs (`over.gather`
 - **Three lanes are the limit.** A fourth process used up the memory: one harbour part got white frames, then black clothes and houses to its end (lost WebGL context). Check every part for white frames and for a sudden jump of the dark area; draw such a part again.
 - Faults found in motion and corrected: buyer's suitcase and Parker's hand cut (15.7-17 s), lamp post over Parker's eye (10.8 s), hands on the bow tie touching (13 s), girl walking through a coil of rope (11-13 s), cap and hand at the edge (21.8-23 s), horse's nose at the edge (39 s), sheriff's hat cut while hung up (53 s), hard polygon in the shadow on the uneven snow (the soft shadow is now draped over it).
 - **No final render before the user's approval.** For the final keep two lanes for the harbour and the bridge.
+
+### Final (24 December 2026): drawn, checked, delivered
+- User: preview approved, nothing in the picture may change; **no human laughter in the sound**, laughing is only expression and movement (`LAUGHS` in `tools/music.py`). All other effects, music and voice unchanged.
+- `tools/final.sh` (harbour with 2 lanes, the rest with 3), then `tools/compare.py`, `violet/tools/check_frames.py`, `encode.sh`, `check_mp4.py`. 2027 frames, 1080x1920, 30 fps, 67.57 s, 25.1 Mbit/s, 215 MB; no black, frozen or silent part, voice drift 0 ms, -14.1 LUFS, peak -2.1 dB.
+- **Found and corrected:** in frame 1356 (45.2 s) the bridge floor jumped 24 px for one frame, only at 2160x3840. A joint of the long floor strips lay exactly level with the lens (w = 0) and the software renderer lost its precision. The joint moved 2 m back (`lib/bridge.ts`), frames 1344-1365 drawn again.
+- **Backlog (is in the approved preview, not touched):** the patch on the buyer's right knee vanishes from 8.67 to 9.0 s while he walks.
