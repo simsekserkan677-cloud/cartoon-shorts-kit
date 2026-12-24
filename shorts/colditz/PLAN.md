@@ -1,0 +1,51 @@
+# PLAN · "Hapisteki Uçak" / "The Plane in the Prison" (Colditz glider)
+
+Read this first at every step. **Before anything else: `docs/DERSLER.md` from start to end, then `CLAUDE.md`, then `docs/ARACLAR.md`.** Every new instruction of the user goes into this file straight away.
+
+## 1. The user's order (24 December 2026, word for word)
+Yeni video: "Hapisteki Uçak" (Colditz Şatosu, gerçek hikâye). Dikey Short, süre ekteki MP3 kadar (yaklaşık 66,7 sn). Köprü videosundaki aynı stil: 3D dünya + düz kart karakterler, kelime kelime altyazı. Bana hep Türkçe yaz.
+
+KURALLAR
+- HATA KONTROLÜ: her planın baş/orta/son karesinde eller, yüzler ve kenarlar yakınlaştırılır; hareketli planlar saniyede 6 kareyle incelenir. Hata saniyesiyle bildirilir, düzeltilir, yakın plan "önce / sonra" gösterilir; düzeltilemeyen gizlenmez.
+- ELLER: parmak ve çizgi yok, düz yuvarlak, dış çizgi tam. Üst üste binmez, kesilmez, yüzü kapatmaz. Eşya ele oturur.
+- SAHNELER: boş an yok, karakterler çoğunlukla ekranda ve büyük. Kamera hareketli ama baş döndürmez, duvarın veya eşyanın içine girmez. Hiçbir eşya havada durmaz. Direk, halat, duman başın arkasına denk gelmez. Kimsenin kolu başkasının yüzünü kapatmaz. Altyazı yüzü ve elleri kapatmaz. Gerçek foto, film, şarkı, logo yok.
+- HAREKET: kollar omuzdan, bacaklar kalçadan döner; kopmaz, uzamaz. Ayak kaymaz. Işınlanma, titreme yok. Aynı anda en fazla 2-3 büyük hareket.
+- SES: ekteki MP3 tek insan sesi. Karakterlerden HİÇ ses çıkmaz: gülme, bağırma, korkma, sevinme sadece ifade ve hareketle gösterilir. Kalabalık uğultusu ve tezahürat da yok. Karakterlerin ağzı cümle okur gibi oynamaz. Altyazı sesle birebir.
+- YASAK: gamalı haç, Nazi sembolü, Hitler, selam, kan, ölüm, ateş eden silah YOK. Gardiyanlar sembolsüz, sade gri üniformalı.
+- Onaylanan sahne ve karakter bozulmaz.
+- GÖRÜNTÜ KALİTESİ: köprü videosundan daha iyi olsun, render süresi önemli değil. Her mekânın kendi ışığı: avluda soğuk kış, çatı katında sıcak fener, 2000 yılında parlak güneş. Taş, ahşap, kumaş ve metal yakından gerçekçi. Yumuşak gölge, temas gölgesi, önde-ortada-arkada nesne, uzakta hafif sis. Kar doğal.
+
+KARAKTERLER: hepsi yeni, köprüdekileri kullanma. Yüz, göz, burun, saç, boy, vücut ve renkler farklı; siluetten bile ayırt edilsinler. Kıyafette dikiş, düğme, yama, kıvrım. Her birinin en az 5 ifadesi olsun. Gerçek kişilere benzetme.
+1. BILL (genç, ana karakter): orta boy, dağınık kumral saç, büyük meraklı kahverengi gözler, hafif gülümseme. Mavi-gri pilot ceketi, bordo atkı, kulağında kalem.
+2. BILL (83 yaşında): AYNI kişi olduğu belli olsun: aynı gözler, aynı gülümseme, yine bordo atkı. Beyaz seyrek saç, kırışıklar, kahverengi hırka, baston.
+3. JACK (en iyi arkadaşı): çok uzun ve ince, uzun çene, ince sarı bıyık, bol gelen kazak. Sakar.
+4. TOMBUL ESİR: kısa, yuvarlak yüz, kıvırcık siyah saç, elinde hep lapa kâsesi.
+5. GÖZCÜ ESİR: kızıl saç, çilli, kocaman kulaklar, yün bere, hep tetikte.
+6. KAS YIĞINI ESİR: geniş omuz, kısa boyun, kalın kaş, kırık burun, sıvalı kollar.
+7. UZUN GARDİYAN: sivri burun, dar yüz, gri kaban, elinde fener. Kendinden çok emin.
+8. TOMBUL GARDİYAN: kabarık beyaz bıyık, uykulu gözler, küçük gelen şapka.
+9. AMERİKAN ASKERİ: neşeli, geniş gülüş, haki üniforma, miğfer.
+10. 2000 YILI PİLOTU: gözlüklü, lacivert uçuş tulumu, kask.
+- Arkada en az 6 farklı esir, kopya yok.
+
+UÇAK: motorsuz planör, iki kişilik, üstten uzun kanatlı, ince ahşap gövde, kaplaması MAVİ-BEYAZ KARELİ çarşaf. Atölyede iskeleti görünür, sonra kaplanır. 2000'deki kopya aynı uçak, daha temiz.
+
+TEMPO: 2-3 saniyede bir yeni açı veya sürpriz, ilk 20 saniye en hızlı ve en dikkat çekici kısım. Hareketler canlı ve komik.
+SES EFEKTİ: rüzgâr, çekiç, testere, kapı gıcırtısı, ip gerilmesi, planörün rüzgâr sesi. Özgün, hafif, merak uyandıran fon müziği; sonda umutlu ve büyük. Hiçbiri Liam'ı bastırmasın.
+
+METİN VE SAHNELER (metin: `script.txt`)
+1. "In World War Two … never noticed." İlk kare: Bill karanlıkta bir örtüyü çekiyor, altından koca uçak çıkıyor! Esirler gururla bakıyor. Kamera hemen aşağı iniyor: tam altlarındaki katta iki gardiyan hiçbir şeyden habersiz çay içiyor, çaylarına tavandan talaş düşüyor.
+2. "The prison is Colditz … getting caught." Karlı tepede dev şato. Hızlı komik kesmeler: Jack tünelden kafasını çıkarıyor, tam önünde gardiyanın botları; Tombul Esir takma bıyıkla gardiyan kılığında yürüyor, bıyığı düşüyor; Kas Yığını kapının ardında fenerle yakalanıyor.
+3. "Then a pilot named Bill … flying up!" Bill pencerede sıkılmış. Kar taneleri AŞAĞIDAN YUKARI uçuyor. Gözleri kocaman açılıyor, yüze hızlı yaklaşma.
+4. "The rising wind … to freedom." Bill kâğıttan uçak yapıp pencereden bırakıyor; rüzgâr onu yukarı kaldırıp nehrin üstünden götürüyor. Bill ve Jack birbirine bakıp gülümsüyor.
+5. "In the attic … fake wall." Sahte taş duvar sürgü gibi açılıyor, arkasında fenerli gizli atölye ve uçak iskeleti.
+6. "Floorboards become wings … porridge." Her kelimede hızlı kesme: Kas Yığını döşemeyi söküyor, yerinde delik kalıyor; Jack uyuyan arkadaşının altından çarşafı çekiyor; Tombul Esir lapanın bir kaşığını yiyor, bir kaşığını kanada sürüyor. Bu sırada Gözcü elini kaldırıyor: herkes donuyor, uzun gardiyan sahte duvarın önünde durup fenerle bakıyor, omuz silkip gidiyor.
+7. "To launch it … into the air!" Bu sadece PLAN, gerçekte olmadı: Bill'in kâğıttaki çizimi canlanıyor (mavi plan kâğıdı görünümü). Küvet çatıdan düşüyor, ip geriliyor, uçak fırlıyor. Sonra gerçeğe dönüş: esirler ağızları açık Bill'e bakıyor.
+8. "By spring 1945 … castle first." Uçak bitmiş, esirler hazır. Birden dev kapı açılıyor, gün ışığı giriyor, Amerikan askeri gülerek el sallıyor. Esirler sevinçle şapkalarını havaya atıyor.
+9. "The plane disappears … museum." Boş çatı katı, sadece yerde kareli bir kumaş parçası ve toz. Yumuşak geçişle bugünkü müze: turistler, küçük bir uçak maketine bakan çocuk.
+10. "Fifty-five years later … watches." Eski sararmış çizim, temiz atölyede yeni uçak. Sonra güneşli çimenlik: yaşlı Bill bordo atkısıyla bekliyor, bastonunu sıkı tutuyor.
+11. "The rope pulls tight … flies!" İp geriliyor, uçak çimlerde hızlanıyor, tekerlek yerden kesiliyor ve havalanıyor! Yaşlı Bill'in gözleri doluyor, gülümsüyor; bir an genç Bill'in yüzüne benziyor. Son kare: uçak güneşin önünden süzülüyor, Bill el sallıyor. Son kelimeyi baştan belli etme.
+
+SIRA (her adımda onay beklenir): 1) karakterler: hepsi yan yana, sonra her biri önden, 3/4, yandan, ifadeleri ve elleri yakın plan; genç ve yaşlı Bill yan yana 2) mekânlar ve uçak: şato, koğuş, çatı katı atölyesi, müze, 2000 yılındaki çimenlik 3) zor hareket denemeleri: yukarı uçan kar, duvarın açılması, küvet ve ip, uçağın kalkışı 4) her sahneden baş-orta-son kare 5) sesli önizleme 6) final.
+FİNAL: 2160x3840 çiz, lanczos ile 1080x1920; 30 fps, H.264 High, CRF 14, preset slow, yuv420p, bt709, AAC 320 kbps. Siyah veya bozuk kare ve ses kayması yok. Sonunda commit + push + main'e birleştir.
+"Şimdi sadece 1. adımı yap ve bana göster."
