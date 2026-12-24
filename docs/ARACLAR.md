@@ -117,6 +117,19 @@ python3 shorts/x/music.py <ses.mp3> out/x/mix.wav
 
 **En hızlı önizleme:** `SHORT=x DRAFT=1 node shorts/colditz/tools/film.mjs out/x/pv 0.5 4 [çekim,çekim]` çekim başına bir parça çizer, dört ayrı tarayıcıyla; düzeltilen çekimin parçası silinir ve yalnız o yeniden çizilir. Sonra `kit/cards/tools/preview.sh <mix.wav> <çıktı.mp4> out/x/pv`.
 
+Çizilen parçalara tarayıcı açmadan bakmak ve ölçmek (`shorts/colditz/tools/`, yeni videoda kopyala):
+
+| Komut | Ne gösterir |
+|---|---|
+| `W=215 sixfilm.sh out/x/pv sayfa.jpg 12 p0424 p0509 …` | parçalardan saniyede 6 kare, altında kare no ve saniye |
+| `zoom.sh out/x/pv sayfa.jpg 0.25 0.8 425 552 …` | verilen karelerin yakın planı (yüksekliğin %25'i ile %80'i arası): el, çene, altyazı |
+| `python3 qclog.py out/x/pv/qc.log` | çizim sırasında ölçülen kusurlar, çekim çekim, kare aralığıyla |
+| `film_qc.mjs all [ilk] [son]` → `STILL` | donuk görünen çekimler; `LIVE=1` her saniyenin hareketini yazar |
+| `python3 music.py <ses.mp3> mix.wav music.wav` | özgün müzik, efektler ve ses düzeyi raporu |
+| `python3 sound_check.py <ses.mp3> <film.mp4>` | anlatıcının kayması (milisaniye) ve sessizlikte duran altyazılar |
+
+Aynı anda en çok 4 tarayıcı (15 GB bellek). `film.mjs` 4 sırayla çalışırken ayrıca kare çizme.
+
 ```bash
 # önizleme: parçalar, sonra birleştirme (siyah, donma, sessizlik kontrolü içinde)
 SHORT=x DRAFT=1 node shorts/violet/tools/clip.mjs out/x/pv X 0.5 0 2026 60 1

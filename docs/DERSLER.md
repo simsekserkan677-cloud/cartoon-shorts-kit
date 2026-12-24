@@ -219,6 +219,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 
 ---
 - **Çatıdaki kar düz leke değil, kalın bir örtüdür:** kendi ağı olan, kenarı yuvarlanan, gölgesi mavi bir tabaka; kiremidin içinden geçmesin diye mahyada yükselir (`shorts/colditz/lib/roofsnow.ts`).
+- **Kesitten bakılan duvarda parlak bir kıymık** (Colditz 33,0 s): önce direği genişlettim, işe yaramadı. O noktadan bir ışın gönderince parçanın adı çıktı: duvardaki alet askısı, yalnız ucu görünüyordu. Kural: neyin göründüğünü tahmin etme, ışınla adını sor (`Raycaster`), sonra yalnız onu gizle.
 
 ## 10. Su, duman, efekt
 
