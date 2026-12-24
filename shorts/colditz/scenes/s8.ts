@@ -53,7 +53,7 @@ export const yardSpring: YardFilm = { set: (scene) => { caps = THROW.map((q) => 
 const E0 = cam([0.0, 1.42, 4.75], [0.0, 1.56, -1], 51), E1 = cam([0.0, 1.4, 4.45], [0.0, 1.57, -1], 51);
 export const s9b: Film = { view: (f) => { const t = f - T.s9b, c = glide(ramp(t, -4, 32), E0, E1), w = Math.sin(t / 3.6);
   const a = act(c, f, { m: FATHER, x: -0.8, z: -0.4, y: bankY(-0.8, -0.4), g: 0.35, seed: 1, ex: { ...E.awe, gaze: [0.4, -0.5] }, sd: 0.03 * w, tilt: 0.04 * w, L: { b: [0.24, 0.92, 0.55] }, R: { b: [0.5, 0.56 + 0.07 * w, 0.42] } });
-  const b = act(c, f, { m: BOY, x: -0.14, z: -0.58, y: bankY(0.2, -0.6) + 0.5, g: -0.05, seed: 2, ex: E.happy, up: -0.02 + 0.05 * Math.max(0, w), tilt: 0.06 * w, R: { b: [0.62 + 0.05 * w, 1.12 + 0.1 * w, 0.25] }, L: { b: [0.4, 0.46, 0.42] } });
+  const b = act(c, f, { m: BOY, x: -0.14, z: -0.58, y: bankY(0.2, -0.6) + 0.5, g: -0.05, seed: 2, ex: E.happy, up: -0.02 + 0.05 * Math.max(0, w), tilt: 0.06 * w, R: { b: [0.5 + 0.04 * w, 1.16 + 0.1 * w, 0.3] }, L: { b: [0.4, 0.46, 0.42] } });
   return { c, who: [a, b] }; } };
 // ---- 9c: the glass case ----
 const M0 = cam([0.1, 1.66, 4.1], [0.05, 0.86, -1.2], 50), M1 = cam([0.05, 1.62, 3.75], [0.04, 0.9, -1.2], 50);
