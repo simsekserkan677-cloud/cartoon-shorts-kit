@@ -16,7 +16,7 @@ export const doorOpen = (f: number) => D2 * tr(f, [25, 0], [30, 3.2], [36, 11], 
 export const doorAt = (a: number, r: number, y: number, n: number): V3 => [HX + r * Math.cos(a) - n * Math.sin(a), y, r * Math.sin(a) + n * Math.cos(a)];
 // the bench with the rib (right) and the trestles with the board (left) of the workshop; places/attic.ts builds them here
 export const RIB = { x: 0.52, y: 0.74, z: -2.12 }, BOARD = { x: -0.29, y: 0.7, z: -2.3 }, SAW: V3 = [0.8, -0.6, 0];
-const A = cam([-0.6, 1.34, 4.85], [-0.6, 1.24, 0], 55), B = cam([-0.63, 1.32, 4.55], [-0.62, 1.24, 0], 55), I0 = cam([0.13, 1.86, 1.95], [0.08, 0.98, -4.2], 60), I1 = cam([0.08, 1.72, 1.5], [0.08, 1.0, -4.2], 60);
+const A = cam([-0.6, 1.34, 4.85], [-0.6, 1.24, 0], 55), B = cam([-0.63, 1.32, 4.55], [-0.62, 1.24, 0], 55), I0 = cam([0.1, 1.86, 2.2], [0.08, 0.98, -4.2], 60), I1 = cam([0.06, 1.74, 1.85], [0.08, 1.0, -4.2], 60);
 /** hammer: slow up, fast down, a small rebound; 0 = on the wood, 1 = up */
 const blow = (f: number, T: number) => { const u = (((f % T) + T) % T) / T; return u < 0.55 ? 0.5 - 0.5 * Math.cos(Math.PI * (u / 0.55)) : u < 0.76 ? 1 - ((u - 0.55) / 0.21) ** 2 : 0.12 * Math.sin(Math.PI * clamp((u - 0.76) / 0.24)); };
 export const tdoor: Take = { frames: DOOR_N, play: (f) => {
@@ -36,6 +36,6 @@ export const tdoor: Take = { frames: DOOR_N, play: (f) => {
   const t = f - DOOR_CUT, c = glide(ramp(t, -14, DOOR_N - DOOR_CUT + 16), I0, I1); return crowd(c, workers(c, f)); } };
 /** the men at work: Muscle saws a board, Jack nails a rib */
 const workers = (c: Parameters<typeof act>[0], f: number) => { const T = 18, st = Math.sin((2 * Math.PI * f) / T), saw: V3 = [BOARD.x - SAW[0] * (0.25 - 0.085 * st), BOARD.y + 0.02 - SAW[1] * (0.25 - 0.085 * st), BOARD.z + 0.16];
-  const mus = act(c, f, { m: MUSCLE, x: -0.87, z: -2.42, g: 0.62, seed: 5, ex: E.effort, fwd: 0.2 + 0.05 * st, sd: -0.03 * st, look: 0.12, L: { m: saw }, R: { b: [0.62, 0.34 - 0.06 * st, 0.42] }, eL: [0.9, 0.1, -0.4], props: [{ t: "saw", hand: "L", dir: SAW }] });
+  const mus = act(c, f, { m: MUSCLE, x: -0.85, z: -2.42, g: 0.62, seed: 5, ex: E.effort, fwd: 0.2 + 0.05 * st, sd: -0.03 * st, look: 0.12, L: { m: saw }, R: { b: [0.5, 0.36 - 0.05 * st, 0.62] }, eL: [0.9, 0.1, -0.4], props: [{ t: "saw", hand: "L", dir: SAW }] });
   const u = blow(f - 3, 20), low: V3 = [RIB.x - 0.215, RIB.y + 0.2, RIB.z + 0.02], jk = act(c, f, { m: JACK, x: 0.66, z: -2.62, g: -0.1, seed: 2, ex: u > 0.4 ? E.focus : { ...E.focus, mouth: "grit" }, fwd: 0.2 - 0.07 * u, up: -0.3, look: -0.06, tilt: 0.03 * u, R: { m: mixV(low, [low[0] - 0.06, low[1] + 0.33, low[2] + 0.02], u) }, L: { m: [RIB.x + 0.3, RIB.y + 0.1, RIB.z + 0.02] }, props: [{ t: "hammer", hand: "R", dir: mixV([0.82, -0.2, 0.05], [0.35, 1, 0.1], u) }] });
   return [mus, jk]; };

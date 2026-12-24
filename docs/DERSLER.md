@@ -270,6 +270,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 
 ---
 - **Deneme klibi dört ayrı tarayıcıyla çizilir** (`shorts/colditz/tools/lanes.mjs`, `test.sh`): bir tarayıcının sekmeleri aynı grafik işlemini paylaşıp birbirini bekliyordu, 4 sekme 1 sekme kadar yavaştı.
+- **Bir çekim, dik kadraja sığacak genişlikte kurulur.** İki işçi, tezgâh ve testere 52° kamerayla iki yandan kesildi; insanları birbirine yaklaştırmak, dirsekleri gövdeye almak ve kamerayı geri çekmek çözdü. Kenarı çekimin SON karesinde de kontrol et, çünkü kamera ileri gidince dirsek yeniden kesiliyor.
 
 ## 14. Açık kalan kusurlar
 

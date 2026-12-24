@@ -122,6 +122,27 @@ Compositions in `Root.tsx`, clips with `DRAFT=1 shorts/colditz/tools/test.sh <na
 | d take-off 2000 | `takes/tfly.ts` | `places/fly.ts` on `fieldSet` | the rope gets tight (0–53) · run and lift-off past the crowd (54–133) · old Bill watches (134–239) |
 - c: ONE number (`wayAt`) moves trolley, rope and tub; the length of the rope is the same in every frame. d: the flight is worked out once (`FL`); the rope runs from the hook to the drum of the winch (`ropeAt`).
 - The three approved places take the test as an option; without it they draw what was approved.
+- **State (24 December 2026, evening): the three corrections and the four tests are drawn and checked; sent to the user; by his newest order (section 7) step 4 follows WITHOUT waiting.** The user: "4 videonun hepsini bana gönder. Sonra dur ve onayımı bekle."
+- Faults found and cured while checking (second in the clip): b: purple disc under the basket that grew darker from frame to frame (contact shadows piled up, `lib/act.ts`), Bill's hand behind his head 3.1–3.7, both workers cut by the edges 3.8–6.1 · c: Bill's hand in his hair 0.3–0.7, left edge of the sheet cut at the end · d: pilot's arm through the hull, rim over his mouth, old Bill cut at the left edge 4.5–8.0.
+- d: to keep the rim off the pilot's mouth the camera of shot 1 stands 0.3 m higher, that of shot 2 rises with the climb; sky, rope, grass and crowd are untouched.
+
+## 7. The user's fourth order (24 December 2026, word for word): step 4, the frames of the scenes
+"3. adımın 4 test videosunu bitirince bana gönder, ama onayımı BEKLEMEDEN 4. ADIMA geç: SAHNE KARELERİ.
+- 11 sahnenin her biri için başlangıç, orta ve son kareyi dikey 9:16 olarak hazırla. Her karenin altına sahne numarasını, saniyesini ve Liam'ın o andaki cümlesini yaz.
+- Kareler anlatımla birebir uysun. Metinde ne söyleniyorsa ekranda o görünsün.
+- İlk sahne çok dikkat çekici olsun: çatı katında gizlice yapılan uçak ve hiçbir şeyden haberi olmayan gardiyanlar.
+- Uçağın çarşaftan yapıldığı, metinde söylenmeden önce belli olmasın. İlk sahnede uçak loş ışıkta veya iskelet hâlinde görünsün.
+- Hiç boş sahne olmasın, çoğu karede karakter olsun. Pozlar farklı ve canlı olsun, herkes elleri belinde durmasın.
+- Eller yuvarlak, parmak yok. Kimsenin eli veya kolu başkasının yüzüne gelmesin. Hiçbir şey iç içe geçmesin, havada durmasın.
+- Altyazı yüzleri kapatmasın.
+- 2000 yılının karakterleri savaş sahnelerinde görünmesin.
+- Gamalı haç, Nazi sembolü, bayrak, selam, kan, ölüm ve ateş eden silah kesinlikle yok.
+- Karakterler ses çıkarmasın, sadece ifade yapsın.
+- Onaylanan karakterler, mekânlar ve uçak bozulmasın.
+- Bana Türkçe yaz. Hataları önce kendin yakın planda kontrol et ve düzelt.
+4. adım bitince dur ve onayımı bekle, 5. adıma geçme."
 
 ## 16. Backlog (flaws in frozen pictures, not touched)
 - Field:0 (airfield, frozen by the user): the lower edge of old Bill's scarf draws a thin line over the hand on his chest and the sleeve lies a little in the jacket. Cure when allowed: `L: { on: [0.74, 0.02, 0.09] }` in `places/field.ts` → distance about 0.2. (In test d, shot 3, the hand is clean.)
+- Test d, about 3.2–4.4 s: the edge between tall grass and mown runway is a hard line; the user said not to touch anything else in the flight.
+- Test b, about 1.7–2.0 s: Jack's face comes out from behind the edge of the opening door (half a face for some frames, by nature of the move).
