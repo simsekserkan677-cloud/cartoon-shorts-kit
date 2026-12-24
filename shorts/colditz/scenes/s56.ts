@@ -32,7 +32,7 @@ export const s56: AtticFilm = { set: async (k) => { // the cut end of the wall
   view: (f, k) => { cap.visible = f >= T.s5b && f < T.s6a; board.visible = gap.visible = f >= T.s6a && f < T.s6b; pot.visible = goo.visible = f >= T.s6c;
     if (f < T.s5b) return { test: f - T.s5a };
     if (f < T.s6a) { const t = f - T.s5b, c = glide(ramp(t, -6, 34), W0, W1), ear = 0.012 * Math.sin(t / 5);
-      const g = act(c, f, { m: GUARD_TALL, x: 0.25, z: 0.62, g: -1.25, seed: 1, ex: { ...E.doubt, gaze: [-0.75, 0] }, fwd: 0.02, sd: 0.1 + ear, look: -0.06, tilt: 0.07, L: { b: [0.52, 0.72, 0.42] }, R: { b: [0.3, 0.86, 0.45] }, props: [{ t: "lantern", hand: "L", swing: 0.06 * Math.sin(t / 7) }] });
+      const g = act(c, f, { m: GUARD_TALL, x: 0.25, z: 0.62, g: -1.25, seed: 1, ex: { ...E.doubt, gaze: [-0.75, 0] }, fwd: 0.02, sd: mix(-0.02, 0.13, ramp(t, 1, 15)) + ear, look: -0.06, tilt: mix(-0.02, 0.09, ramp(t, 3, 17)), L: { b: [0.52, mix(0.56, 0.86, ramp(t, 4, 20)), 0.42] }, R: { b: [0.3, 0.86, 0.45] }, props: [{ t: "lantern", hand: "L", swing: 0.06 * Math.sin(t / 7) }] });
       const b = act(c, f, { m: BILL_YOUNG, x: 0.1, z: -0.5, g: -1.55, seed: 2, alive: 0.15, ex: { ...E.scared, gaze: [0.75, 0] }, look: 0.05, up: -0.06, R: { b: [0.24, 0.92, 0.6] }, L: { b: [0.52, 0.8, 0.35] } });
       const m = act(c, f, { m: MUSCLE, x: 1.5, z: -1.2, g: -1.4, seed: 3, alive: 0.12, ex: { ...E.shock, gaze: [0.7, 0], mouth: "grit" }, look: 0.08, R: { b: [0.5, 0.9, 0.5] }, L: { b: [0.5, 0.62, 0.55] }, props: [{ t: "hammer", hand: "R", dir: [0.1, 1, 0] }] });
       return { c, who: [g, m, b], side: "both", plane: "bare", lamp: [g.L[0], g.L[1] - 0.12, g.L[2]], lampK: 9, lamps: 0.9, light: [-0.8, 0.5, 0.1], hemi: 0.5 }; }

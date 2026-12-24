@@ -44,7 +44,7 @@ export const yardSpring: YardFilm = { set: (scene) => { caps = THROW.map((q) => 
     if (!c8) { const t = f - T.s8b, c = glide(ramp(t, -4, 48), Y0, Y1), th = tr(t, [0, 0.5], [6, 0.72], [22, 1.42], [40, 1.5]), wv = Math.sin(t / 3.1);
       const a = walk(c, t, { m: AMERICAN, g: 0.06, from: [-0.1, -7.5], v: 1.15, seed: 1, ex: t < 12 ? E.smile : E.happy, look: 0.02, tilt: 0.04 * wv, L: { b: [mix(0.5, 0.86, ramp(t, 8, 18)) + 0.13 * wv * ramp(t, 14, 20), mix(0.3, 1.04, ramp(t, 6, 18)), 0.32] }, R: { b: [0.26, 0.86, 0.52] } });
       return { c, who: [a], gate: th }; }
-    const t = f - T.s8c, c = glide(ramp(t, -6, 54), C0, C1), who: Who[] = THROW.map((q, i) => { const dip = bump(t, q.at - 7, q.at + 1), fl = t >= q.at && t < q.at + 26, up = ramp(t, q.at - 3, q.at + 2), hop = 0.05 * Math.max(0, Math.sin((t - q.at) / 4.1 + i)) * up, wv = 0.04 * Math.sin(t / 3.4 + i * 2);
+    const t = f - T.s8c, c = glide(ramp(t, -6, 54), C0, C1), who: Who[] = THROW.map((q, i) => { const dip = bump(t, q.at - 7, q.at + 1), fl = t >= q.at && t < q.at + 26, up = ramp(t, q.at - 3, q.at + 2), hop = 0.075 * Math.max(0, Math.sin((t - q.at) / 4.1 + i)) * up, wv = 0.08 * Math.sin(t / 3.4 + i * 2);
       const h: V3 = [0.62 * q.m.body.w + 0.16 + wv * 0.4, mix(q.h - (i === 2 ? 0.25 : 0.42), q.h, up) - 0.2 * dip, 0.3], o: V3 = [0.6 * q.m.body.w + 0.16, mix(0.5, 0.72, up) + wv, 0.42], left0 = i === 1, w = act(c, f, { m: q.m, x: q.x, z: q.z, g: q.g, seed: q.seed, ex: fl ? E.joy : i === 2 ? E.laugh : E.happy, up: -0.03 - 0.06 * dip + hop, tilt: 0.05 * Math.sin(t / 6 + i * 2), look: 0, R: { b: left0 ? o : h }, L: { b: left0 ? h : o } }), H = left0 ? w.L : w.R, cp = caps[i], u = t - q.at, G = 0.0109, V = (G * 26) / 2; void rand;
       const y = u > 0 && u < 26 ? V * u - (G * u * u) / 2 : 0; cp.position.set(H[0], H[1] + 0.03 + y, H[2] + 0.02); cp.rotation.set(y ? 0.35 * Math.sin((u / 26) * PI) : 0, [0.3, 0.2, 0][i] + (y ? 0.5 * Math.sin((u / 26) * 2 * PI) : 0), (left0 ? -1 : 1) * (y ? 0.2 + 0.7 * Math.sin((u / 26) * PI) : 0.2)); return w; });
     const am = act(c, f, { m: AMERICAN, x: 0.08, z: -2.6, g: 0.0, seed: 6, ex: E.happy, tilt: 0.05 * Math.sin(t / 7), R: { b: [0.52, 0.66, 0.42] }, L: { b: [0.5, 0.6 + 0.03 * Math.sin(t / 5), 0.42] } }); void JERKIN;
@@ -52,12 +52,12 @@ export const yardSpring: YardFilm = { set: (scene) => { caps = THROW.map((q) => 
 // ---- 9b: the castle today ----
 const E0 = cam([0.0, 1.42, 4.75], [0.0, 1.56, -1], 51), E1 = cam([0.0, 1.4, 4.45], [0.0, 1.57, -1], 51);
 export const s9b: Film = { view: (f) => { const t = f - T.s9b, c = glide(ramp(t, -4, 32), E0, E1), w = Math.sin(t / 3.6);
-  const a = act(c, f, { m: FATHER, x: -0.8, z: -0.4, y: bankY(-0.8, -0.4), g: 0.35, seed: 1, ex: { ...E.awe, gaze: [0.4, -0.5] }, L: { b: [0.24, 0.92, 0.55] }, R: { b: [0.5, 0.5 + 0.03 * w, 0.4] } });
-  const b = act(c, f, { m: BOY, x: -0.14, z: -0.58, y: bankY(0.2, -0.6) + 0.5, g: -0.05, seed: 2, ex: E.happy, up: 0.02 * Math.max(0, w), tilt: 0.05 * w, R: { b: [0.62, 1.1 + 0.06 * w, 0.25] }, L: { b: [0.4, 0.46, 0.42] } });
+  const a = act(c, f, { m: FATHER, x: -0.8, z: -0.4, y: bankY(-0.8, -0.4), g: 0.35, seed: 1, ex: { ...E.awe, gaze: [0.4, -0.5] }, sd: 0.03 * w, tilt: 0.04 * w, L: { b: [0.24, 0.92, 0.55] }, R: { b: [0.5, 0.56 + 0.07 * w, 0.42] } });
+  const b = act(c, f, { m: BOY, x: -0.14, z: -0.58, y: bankY(0.2, -0.6) + 0.5, g: -0.05, seed: 2, ex: E.happy, up: -0.02 + 0.05 * Math.max(0, w), tilt: 0.06 * w, R: { b: [0.62 + 0.05 * w, 1.12 + 0.1 * w, 0.25] }, L: { b: [0.4, 0.46, 0.42] } });
   return { c, who: [a, b] }; } };
 // ---- 9c: the glass case ----
 const M0 = cam([0.1, 1.66, 4.1], [0.05, 0.86, -1.2], 50), M1 = cam([0.05, 1.62, 3.75], [0.04, 0.9, -1.2], 50);
 export const s9c: Film = { view: (f) => { const t = f - T.s9c, c = glide(ramp(t, -4, 44), M0, M1), lean = ramp(t, 4, 18), w = Math.sin(t / 4);
-  const b = act(c, f, { m: BOY, x: -0.58, z: 0.2, g: 0.5, seed: 1, ex: t < 14 ? { ...E.awe, gaze: [0.6, -0.4] } : { ...E.joy, gaze: [0.5, -0.4] }, up: 0.06 * lean, fwd: 0.02, tilt: -0.05 * lean, look: 0.1, L: { b: [0.24, 0.92, 0.62] }, R: { b: [0.44, 0.66 + 0.03 * w, 0.42] } });
-  const d = act(c, f, { m: FATHER, x: 0.62, z: -0.02, g: -0.4, seed: 2, ex: t < 20 ? { ...E.curious, gaze: [-0.7, 0.2] } : { ...E.smile, gaze: [-0.6, 0.2] }, look: -0.08, tilt: 0.05, R: { b: [0.22, 1.0, 0.62] }, L: { b: [0.5, 0.36, 0.38] } });
+  const b = act(c, f, { m: BOY, x: -0.58, z: 0.2, g: 0.5, seed: 1, ex: t < 14 ? { ...E.awe, gaze: [0.6, -0.4] } : { ...E.joy, gaze: [0.5, -0.4] }, up: 0.06 * lean, fwd: 0.02, tilt: -0.05 * lean, look: 0.1, L: { b: tv(t, [0, [0.24, 0.92, 0.62]], [5, [0.26, 0.92, 0.62]], [15, [0.6, 1.08, 0.6]], [22, [0.62, 1.16, 0.58]], [38, [0.58, 1.06, 0.6]]) }, R: { b: [0.44, 0.66 + 0.06 * w, 0.42] } });
+  const d = act(c, f, { m: FATHER, x: 0.62, z: -0.02, g: -0.4, seed: 2, ex: t < 20 ? { ...E.curious, gaze: [-0.7, 0.2] } : { ...E.smile, gaze: [-0.6, 0.2] }, look: -0.08, up: 0.02 * w, tilt: 0.05 + 0.04 * w, R: { b: [0.22, 1.0 + 0.02 * w, 0.62] }, L: { b: [0.5, 0.4 + 0.06 * w, 0.4] } });
   return { c, who: [d, b] }; } };
