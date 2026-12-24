@@ -122,3 +122,6 @@ Compositions in `Root.tsx`, clips with `DRAFT=1 shorts/colditz/tools/test.sh <na
 | d take-off 2000 | `takes/tfly.ts` | `places/fly.ts` on `fieldSet` | the rope gets tight (0–53) · run and lift-off past the crowd (54–133) · old Bill watches (134–239) |
 - c: ONE number (`wayAt`) moves trolley, rope and tub; the length of the rope is the same in every frame. d: the flight is worked out once (`FL`); the rope runs from the hook to the drum of the winch (`ropeAt`).
 - The three approved places take the test as an option; without it they draw what was approved.
+
+## 16. Backlog (flaws in frozen pictures, not touched)
+- Field:0 (airfield, frozen by the user): the lower edge of old Bill's scarf draws a thin line over the hand on his chest and the sleeve lies a little in the jacket. Cure when allowed: `L: { on: [0.74, 0.02, 0.09] }` in `places/field.ts` → distance about 0.2. (In test d, shot 3, the hand is clean.)

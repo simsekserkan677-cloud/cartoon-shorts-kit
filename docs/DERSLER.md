@@ -182,6 +182,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Karakter üstünde ışık:** mekânın rengini `site` ile alır (sabah: #FFF6E8, gölge #3A3040, güç 0,42).
 
 ---
+- **Bir kareden diğerine koyulaşan mor/lacivert leke** ışık hatası değildir: yer gölgesi (`contact`) her karede yeniden ekleniyor ve üst üste biniyordu. Tek resimde görünmez, ancak videoda görünür. Düzeltildi (`shorts/colditz/lib/act.ts`, `contact`: bir sonraki `set` eskileri geri alır); eski kısa filmlerdeki kopya hâlâ hatalıdır, yeni filme `colditz` sürümü alınır.
 
 ## 9. Mekân
 
