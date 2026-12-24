@@ -78,7 +78,7 @@ def e_rope(l=0.7): n = int(l * SR); t = tt(n); return 0.7 * np.pad(S.e_creak(min
 def e_thud(): n = int(0.7 * SR); t = tt(n); return np.sin(2 * np.pi * np.cumsum(42 + 70 * np.exp(-t * 26)) / SR) * np.exp(-t * 9) + 0.5 * bp(160, 900, rng.standard_normal(n)) * np.exp(-t * 26)
 def e_wheels(l): n = int(l * SR); t = tt(n); return bp(90, 700, rng.standard_normal(n)) * (0.6 + 0.4 * np.sin(2 * np.pi * (7 * t + 3 * t * t))) * np.clip(t / 0.5, 0, 1) * np.clip((l - t) / 0.35, 0, 1)
 def e_clunk(): return S.e_knock(180) + 0.5 * S.e_knock(520)
-FX = [(5, lambda: e_flap(0.75), -10, 0.15), (6, lambda: S.e_whoosh(0.6, 250, 1800), -13, 0.2)] + [(62.5 + 9 * i, e_saw, -13 - (i > 5), 0.25) for i in range(8)]                                    # the saw
+FX = [(4, lambda: S.e_creak(0.45), -16, -0.2), (6, lambda: S.e_whoosh(0.4, 300, 1500), -18, 0.1)] + [(62.5 + 9 * i, e_saw, -13 - (i > 5), 0.25) for i in range(8)]                                    # the saw
 FX += [(258, lambda: e_wind(2.7), -14, 0)] + [(338 + 9 * i, e_snow, -17, (-0.15, 0.15)[i % 2]) for i in range(4)] + [(386, e_chalk, -14, 0.2), (425, e_snow, -9, 0.05), (428, S.e_pop, -14, 0.05), (491, S.e_pop, -14, 0.2), (510, e_clunk, -10, -0.3)]
 FX += [(607, lambda: e_wind(4.3), -12, 0.1), (745, lambda: e_wind(4.2), -14, 0), (790, lambda: S.e_whoosh(0.7, 500, 3000), -13, 0.2), (822, lambda: S.e_whoosh(0.6, 500, 2600), -16, 0.4)]
 FX += [(910, lambda: S.e_creak(1.1), -11, 0.1), (977, lambda: S.e_step(700), -13, 0.4), (1009, lambda: S.e_creak(0.35), -9, 0), (1017, e_crack, -6, 0), (1060, lambda: e_flap(0.35), -10, 0.1), (1074, lambda: e_flap(0.5), -9, 0.1), (1096, lambda: S.e_whoosh(0.18, 300, 1200), -15, 0), (1108, lambda: S.e_whoosh(0.18, 300, 1200), -15, 0), (1131, S.e_ting, -20, 0.1)]

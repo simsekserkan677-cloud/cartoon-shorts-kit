@@ -236,3 +236,14 @@ Moved: the joke with the lookout and the guard in front of the fake wall stands 
 - Test b, about 1.7–2.0 s: Jack's face comes out from behind the edge of the opening door (half a face for some frames, by nature of the move).
 - Corrected while checking the frames of step 4 (own scenes, nothing approved touched): red tiles between patches of snow looked like blood (27 s) → slate roofs; the sleeper's legs (35.7 s) → a grey wool blanket, the checked sheet hangs over the foot of the bed; the painted meadow outside the gate (49 s) → a real road with trees (`places/meadow.ts`); empty floor of the workshop of 2000 → a low bench in front.
 - The joke with the guard in front of the wall stands at the end of scene 5 ("behind a fake wall"), not in scene 6.
+
+## 10. The user's sixth note (24 December 2026, night, word for word, sent while the preview was drawn)
+> 1. sahne çok güzel, bölünmüş ekran ve gardiyanlar harika, onlara dokunma. Tek ekleme: videonun ilk 2 saniyesinde Bill ve Jack neredeyse hiç kıpırdamıyor. Burası izleyicinin kaydırıp kaydırmayacağına karar verdiği an, daha canlı olsun:
+> - Kamera ilk kareden itibaren uçağa doğru yumuşakça yaklaşsın.
+> - Bill heyecanla koluyla uçağı göstersin, Jack elindeki feneri kaldırıp şaşkınlıkla uçağa baksın, fenerin ışığı uçağın üstünde gezinsin.
+> - Hareketler akıcı olsun, titreme ve zıplama olmasın.
+> - Örtü kenarda kalsın, hiçbir şeyin içinden geçmesin. Kimsenin kolu başkasının yüzüne gelmesin.
+>
+> Uçak yine iskelet hâlinde kalsın. Başka hiçbir şeyi değiştirme, sonra kaldığın yerden devam et.
+
+So: shots 1b, 1c, 1d are **approved and frozen**. Only 1a (frames 0-62) changes: slow dolly in, Bill points, Jack lifts the lantern, its light wanders over the skeleton; the canvas hangs at the side and does not fly.
