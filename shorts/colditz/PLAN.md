@@ -65,8 +65,9 @@ Kurallar: Mekânlar çok güzel, detaylı ve dolu olsun, boş duvar veya boş ze
 | 1 characters | **approved and frozen** (24 December 2026). Only change after it: the sleeper's pyjamas plain mustard yellow |
 | 2 places and the plane | **approved** (24 December 2026), frozen except the 3 corrections of section 5 |
 | 3 tests of the hard moves | **approved and frozen** (24 December 2026): "4 test videosunu çok beğendim, 3. adımı ONAYLIYORUM. Testlerde hiçbir şeyi değiştirme." The takes `takes/*.ts` are never edited; the film copies what it needs |
-| 4 first, middle, last frame of every scene | in work (sections 7 and 8) |
-| 5-6 | wait for the approval of step 4 |
+| 4 first, middle, last frame of every scene | **sent** (24 December 2026, night): 37 frames, `out/kareler`; not approved yet |
+| 5 preview with sound | in work (section 9); tools: `tools/film.mjs`, `tools/music.py`; after it STOP |
+| 6 final | only after the user's approval in the morning |
 
 Frozen files: `cast.ts`, `lib/face.ts`, `lib/hair.ts`, `lib/hats.ts`, `lib/wardrobe.ts`, `lib/chars.ts`, `lib/cloth.ts`. Check after every step: the pages of step 1 must come out the same (`SHORT=colditz … sheets.mjs`, then compare).
 
@@ -233,3 +234,5 @@ Moved: the joke with the lookout and the guard in front of the fake wall stands 
 - Field:0 (airfield, frozen by the user): the lower edge of old Bill's scarf draws a thin line over the hand on his chest and the sleeve lies a little in the jacket. Cure when allowed: `L: { on: [0.74, 0.02, 0.09] }` in `places/field.ts` → distance about 0.2. (In test d, shot 3, the hand is clean.)
 - Test d, about 3.2–4.4 s: the edge between tall grass and mown runway is a hard line; the user said not to touch anything else in the flight.
 - Test b, about 1.7–2.0 s: Jack's face comes out from behind the edge of the opening door (half a face for some frames, by nature of the move).
+- Corrected while checking the frames of step 4 (own scenes, nothing approved touched): red tiles between patches of snow looked like blood (27 s) → slate roofs; the sleeper's legs (35.7 s) → a grey wool blanket, the checked sheet hangs over the foot of the bed; the painted meadow outside the gate (49 s) → a real road with trees (`places/meadow.ts`); empty floor of the workshop of 2000 → a low bench in front.
+- The joke with the guard in front of the wall stands at the end of scene 5 ("behind a fake wall"), not in scene 6.

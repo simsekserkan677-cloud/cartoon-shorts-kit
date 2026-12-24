@@ -202,6 +202,9 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Yüzey asla tek renk değildir:** `ashlar` (taş), `boards` (tahta), `steelPlate` (perçinli çelik) her taşın, tahtanın tonunu ayırır; `weather` metrelerce süren ton farkı ve is ekler; `worldUV` dokunun uzamasını önler.
 - **Tarayıcıdan alınan hazır model** kapak ya da kemik (rig) taşıyorsa boş çizilir ya da yanlış yerde durur → `still()` onu düz parçalara çevirir (`shorts/colditz/places/attic.ts`).
 - **Boş zemin** (Colditz, 2000 yılı atölyesi, karenin alt %25'i): öne alçak bir tezgâh kondu (kumaş topları, boya kutuları, çıta). Öndeki eşya her çekim için ayrı yere konur, kişiye ve altyazıya değmez.
+- **Kar üstünde koyu kırmızı leke kan gibi durur** (Colditz, 27. saniye: karın arasından görünen kiremit) → çatılar gri arduvaz oldu. **Bir daha:** kar ve kumaş üstünde kırmızı leke bırakan her doku değiştirilir.
+- **Kapının dışına konan boyalı resim afiş gibi durdu** (49. saniye) → gerçek yol, çit, çiçekli ağaç ve tepe kuruldu; yalnız kemerden görünen dar kama yapıldığı için ucuzdur (`shorts/colditz/places/meadow.ts`).
+- **Yatakta oturan kişinin öne uzanan bacakları bozuk görünür** → bacaklar battaniyenin altına alındı; ayak ucu battaniyeyi delmesin diye hedef 15 cm geri çekildi.
 - **Kemerli kapı boşluğunun tabanı yerle aynı yükseklikteydi, titriyordu** → boşluk ve gövde yerin 6-12 cm altına indirildi.
 - **Yeni kurulan yer önce ışık altında denenir:** atölyenin zemini neredeyse siyah, eski çizim gri çıktı; renk değil, ışığın altındaki hâli ayarlanır.
 - **Modelin sıfır noktası her zaman tabanı değildir** (çekiç, testere, bavul: ortası). Çekiç sandığın üstünde sapının üstünde dik ve yarısı içinde duruyordu. **Bir daha:** gltf dosyasındaki en küçük y okunur; uzun el aletleri yatırılır.
