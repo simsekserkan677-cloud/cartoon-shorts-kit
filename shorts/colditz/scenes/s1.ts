@@ -29,7 +29,7 @@ export const s1: AtticFilm = {
     if (f < S1.b) { const c = glide(ramp(f, -10, S1.b + 10), A0, A1), pullK = ramp(f, -14, 26), tug = Math.sin(f / 6) * 0.02;
       const R: V3 = [0.72 + 0.08 * pullK, 1.2 + tug, -2.92 + 0.05 * pullK], L: V3 = [0.9 + 0.06 * pullK, 1.0 + tug, -2.9 + 0.05 * pullK];
       const bill = act(c, f, { m: BILL_YOUNG, x: 0.5, z: -3.0, g: 0.45, seed: 1, ex: E.joy, fwd: -0.05, sd: 0.1 + 0.06 * pullK, look: 0.02, tilt: 0.06, open: 0.06, R: { m: R }, L: { m: L }, eR: [0.4, -1, 0.3], eL: [0.9, -0.3, -0.4] });
-      const jack = act(c, f, { m: JACK, x: -0.79, z: -3.62, g: 0.35, seed: 2, ex: E.awe, up: -0.42, look: 0.05, R: { b: [0.46, 1.1, 0.62] }, L: { b: [0.3, 0.72, 0.55] }, props: [{ t: "lantern", hand: "R", swing: 0.1 * Math.sin(f / 9) }] });
+      const jack = act(c, f, { m: JACK, x: -0.79, z: -3.62, g: 0.35, seed: 2, ex: E.awe, up: -0.42, look: 0.05, R: { b: [0.38, 1.1, 0.66] }, L: { b: [0.3, 0.72, 0.55] }, props: [{ t: "lantern", hand: "R", swing: 0.1 * Math.sin(f / 9) }] });
       pull(tarp, R, L, pullK, f); tail.set((u, v) => { const p = mixV(R, L, v); return [p[0] + 0.05 * Math.sin(v * 11 + u * 3) * u + 0.12 * u, p[1] - 0.78 * u, p[2] + 0.09 * u + 0.045 * Math.cos(v * 13 + u * 2) * Math.min(1, u * 4)]; });
       return { c, who: [bill, jack], side: "in", plane: "bare", lamps: 0.3, key: 0.5, rim: 0.9, hemi: 0.3, lamp: [jack.R[0], jack.R[1] - 0.12, jack.R[2] + 0.12], lampK: 13 }; }
     if (f < S1.c) return { test: DOOR_CUT + f - S1.b };

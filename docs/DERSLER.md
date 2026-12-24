@@ -145,6 +145,8 @@
 ---
 - **Birbirine bağlı şeyler tek sayıdan yürür.** Küvet, ip ve araba için ayrı ayrı hareket yazılmaz: arabanın yolu = ipin yolu = küvetin düşüşü. İpin boyu her karede ölçülür, aynı çıkmalı (Colditz planı: 678,864 px).
 - **Canlanan çizim titremesin (kaynamasın):** elle çizilmiş gibi titrek çizgi her parça için aynı tohumla çizilir (`lib/pen.ts`), parça sonra bütün olarak taşınır. Boyu değişen ip düz çizilir.
+- **Bütün film çizmeden ölçülür** (Colditz): `film/main.ts` bütün çekimleri tek listede toplar, `film_qc` 2000 kareyi 1 saniyede tarar. İlk ölçümde 25 kusur çıktı (yetişmeyen el, altyazıya giren yüz, kenardaki dirsek). **Bir daha:** sahneler yazılır yazılmaz bu liste kurulur; önce liste temizlenir, sonra kare çizilir.
+- **Sallanan (titreyen) kişinin ayağı kayıyordu** (Muscle, 17 s): sarsma `x` ile yapılmıştı → sarsma yalnız gövdeye (`sd`) verilir, ayak yerinde kalır.
 - **Kapı açan el** kapının noktasından hesaplanır (`doorAt`); kapının arkasında kalıp yarısı görünen kişi çıkarılır, yoksa havada el ve testere görünür.
 
 ## 7. Kamera
@@ -160,6 +162,7 @@
 - **Yakın kırpma sınırı** `near` 0,12 m (varsayılan 0,03 titreşim yapar).
 - **Başın arkasından çıkan çubuklar** (Colditz, atölye): kanadın çapraz payandaları, çatı desteği, soba borusu ve vitrin direği başa değiyordu; ölçüm bunu yakalamaz. **Bir daha:** her karede başın çevresine bakılır; eşya ya da kamera kayar, kişi değil.
 - **Kişinin yüzünün önüne maket kanadı girdi** (Colditz, müze) → vitrin kişiyle kamera arasındaydı → kişi salondan çıkarıldı.
+- **Bir çekimin ortası iyi, başı kötüydü** (Colditz 1, 6, 8, 10. sahneler): kamera yaklaşırken baştaki karede dirsek ya da baş kenara değdi. Kamera hedefi 5-15 cm indirilince yüzler altyazıdan da kurtuldu: **yüz altyazıya giriyorsa önce kameranın baktığı nokta alçaltılır**, kişi değil.
 
 ---
 - **Uzağa giden şeyin yanındaki kişi:** kamera alçalırsa (1,0 m) kişi tam boy ve yüzü yukarıda kalır, uçak da göğe doğru görünür. Göz hizasından yukarı bakınca yüz alta düşüp kesildi.
@@ -198,6 +201,9 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Uzun parçaların ek yeri** kameranın tam hizasına gelmesin (bkz. 13, 1356. kare).
 - **Yüzey asla tek renk değildir:** `ashlar` (taş), `boards` (tahta), `steelPlate` (perçinli çelik) her taşın, tahtanın tonunu ayırır; `weather` metrelerce süren ton farkı ve is ekler; `worldUV` dokunun uzamasını önler.
 - **Tarayıcıdan alınan hazır model** kapak ya da kemik (rig) taşıyorsa boş çizilir ya da yanlış yerde durur → `still()` onu düz parçalara çevirir (`shorts/colditz/places/attic.ts`).
+- **Boş zemin** (Colditz, 2000 yılı atölyesi, karenin alt %25'i): öne alçak bir tezgâh kondu (kumaş topları, boya kutuları, çıta). Öndeki eşya her çekim için ayrı yere konur, kişiye ve altyazıya değmez.
+- **Kemerli kapı boşluğunun tabanı yerle aynı yükseklikteydi, titriyordu** → boşluk ve gövde yerin 6-12 cm altına indirildi.
+- **Yeni kurulan yer önce ışık altında denenir:** atölyenin zemini neredeyse siyah, eski çizim gri çıktı; renk değil, ışığın altındaki hâli ayarlanır.
 - **Modelin sıfır noktası her zaman tabanı değildir** (çekiç, testere, bavul: ortası). Çekiç sandığın üstünde sapının üstünde dik ve yarısı içinde duruyordu. **Bir daha:** gltf dosyasındaki en küçük y okunur; uzun el aletleri yatırılır.
 - **İnce örgülü sepet havada gibiydi** → örgünün gölgesi sepetten ayrı başlıyordu → içine görünmeyen, yalnız gölge veren kutu kondu.
 - **Kapı açılınca bavulun içinden geçti, hangarın yan duvarı yoktu, iki kumaş topu iç içeydi.** **Bir daha:** açılan her şeyin yolu boş olur; her yapıya yandan da bakılır.

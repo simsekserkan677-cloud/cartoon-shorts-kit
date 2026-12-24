@@ -29,7 +29,8 @@ export const outsideCast = (t: number, n: number, f: number): { c: Cam; who: Who
   return { c, who: [b1] }; };
 export const outsidePlace = (from: number, to: number): PlaceBuilder => async (scene, gl): Promise<Place> => { const L: V3 = [0.72, 0.5, 0.5];
   const w = await openAir(scene, gl, { sky: "industrial_sunset_puresky", sunU: 0.6, skyOff: skyAt(0.74, 0.6, L), sun: L, sunCol: "#FFE0B8", sunK: 3.3, env: 0.8, hemi: ["#C4D4F2", "#A6A2AA", 0.9], haze: ["#C9D0DE", 0.0024], glow: 0.35, gain: 1.12, tint: "#F4F4FA", sea: null, size: 5, at: [-0.5, 0.6, -1], map: 4096 });
-  const k = await castleKit("winter", { close: true }), val = await valley("winter", k, { houses: 60, near: 10 }); val.g.position.set(0, 4, 0); scene.add(val.g); const snow = await scan("snow_02", { tint: "#FFFFFF", nor: 1.0, coat: { even: ["#EEF3FB", 0.6], k: 0.1, size: 1.2, col: "#8FA0BE" } });
+  const k = await castleKit("winter", { close: true }); (k.roof as THREE.MeshStandardMaterial).color.multiplyScalar(1.9); k.clay = k.roof;   // slate only: red tiles between patches of snow looked like blood
+  const val = await valley("winter", k, { houses: 60, near: 10 }); val.g.position.set(0, 4, 0); scene.add(val.g); const snow = await scan("snow_02", { tint: "#FFFFFF", nor: 1.0, coat: { even: ["#EEF3FB", 0.6], k: 0.1, size: 1.2, col: "#8FA0BE" } });
   // ---- the wall with its opening ----
   const s = new THREE.Shape(), b = new Bag(), zc = -(Z0 + Z1) / 2, hw = (Z1 - Z0) / 2; s.moveTo(-3, -9); s.lineTo(ZE, -9); s.lineTo(ZE, 6); s.lineTo(-3, 6); s.closePath(); const h = new THREE.Path(); h.moveTo(zc - hw, 0); h.lineTo(zc + hw, 0); h.lineTo(zc + hw, H); h.lineTo(zc - hw, H); h.closePath(); s.holes.push(h);
   const put = (g: THREE.BufferGeometry, m: THREE.Material, uv = 1.8) => b.add(worldUV(g, uv), m); put(new THREE.ExtrudeGeometry(s, { depth: TH, bevelEnabled: false }).rotateY(PI / 2).translate(WX - TH, 0, 0), k.wall, 5);

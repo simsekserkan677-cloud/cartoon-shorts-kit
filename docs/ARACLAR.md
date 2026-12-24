@@ -91,6 +91,8 @@ Depo klasöründen, `SHORT=<klasör>` ile çalışır.
 | `SHORT=x node kit/cards/tools/motion_qc.mjs <deneme>` | denemede kayan ayak, sıçrama, titreme, yere batma |
 | `node shorts/colditz/tools/faces_qc.mjs <modül> <deneme>` | bir elin veya kolun başkasının yüzüne geldiği kareler |
 | `node shorts/colditz/tools/cockpit_qc.mjs` | oturan pilot: gövdeden taşma, minder, kayma, yüz görünüyor mu (örnek araç) |
+| `SHORT=x node shorts/colditz/tools/film_qc.mjs all [ilk] [son]` | bütün film çizmeden, çekim çekim (1 saniye): `film/main.ts` gerekir, örnek `shorts/colditz/film/main.ts` |
+| `shorts/colditz/tools/frames.sh <klasör> 0.6 <kare> …`, sonra `python3 shorts/colditz/tools/labels.py <klasör> <çıktı>` | sahne kareleri; altında sahne, saniye ve cümle yazan sayfalar |
 | `DRAFT=1 shorts/colditz/tools/test.sh <ad> <Komp> 0.5 <kare>` | sessiz deneme klibi, dört tarayıcıyla, saniyede 6 karelik sayfalarla |
 | `SHORT=x node kit/cards/tools/sheets.mjs <klasör> 0.5 B-yard:0-5 THello:20` | birkaç kompozisyondan tek paketle kare. `JOBS=2`: mekânlarda en çok 2 |
 | `SHORT=x node kit/cards/tools/look.mjs <klasör> <Komp> 0.4 0 95 5` | saniyede 6 kare |
@@ -112,6 +114,8 @@ python3 shorts/x/music.py <ses.mp3> out/x/mix.wav
 ```
 
 ## 8. Önizleme ve final
+
+**En hızlı önizleme:** `SHORT=x DRAFT=1 node shorts/colditz/tools/film.mjs out/x/pv 0.5 4 [çekim,çekim]` çekim başına bir parça çizer, dört ayrı tarayıcıyla; düzeltilen çekimin parçası silinir ve yalnız o yeniden çizilir. Sonra `kit/cards/tools/preview.sh <mix.wav> <çıktı.mp4> out/x/pv`.
 
 ```bash
 # önizleme: parçalar, sonra birleştirme (siyah, donma, sessizlik kontrolü içinde)
