@@ -66,7 +66,7 @@ Kurallar: Mekânlar çok güzel, detaylı ve dolu olsun, boş duvar veya boş ze
 | 2 places and the plane | **approved** (24 December 2026), frozen except the 3 corrections of section 5 |
 | 3 tests of the hard moves | **approved and frozen** (24 December 2026): "4 test videosunu çok beğendim, 3. adımı ONAYLIYORUM. Testlerde hiçbir şeyi değiştirme." The takes `takes/*.ts` are never edited; the film copies what it needs |
 | 4 first, middle, last frame of every scene | **sent** (24 December 2026, night): 37 frames, `out/kareler`; not approved yet |
-| 5 preview with sound | in work (section 9); tools: `tools/film.mjs`, `tools/music.py`; after it STOP |
+| 5 preview with sound | **sent** (24 December 2026, night): `out/colditz/hapisteki_ucak_onizleme.mp4`, 540×960, 2000 frames, 66.67 s; not approved yet. Tools: `tools/film.mjs`, `tools/music.py`, `tools/sound_check.py`. STOP here |
 | 6 final | only after the user's approval in the morning |
 
 Frozen files: `cast.ts`, `lib/face.ts`, `lib/hair.ts`, `lib/hats.ts`, `lib/wardrobe.ts`, `lib/chars.ts`, `lib/cloth.ts`. Check after every step: the pages of step 1 must come out the same (`SHORT=colditz … sheets.mjs`, then compare).
@@ -236,6 +236,9 @@ Moved: the joke with the lookout and the guard in front of the fake wall stands 
 - Test b, about 1.7–2.0 s: Jack's face comes out from behind the edge of the opening door (half a face for some frames, by nature of the move).
 - Corrected while checking the frames of step 4 (own scenes, nothing approved touched): red tiles between patches of snow looked like blood (27 s) → slate roofs; the sleeper's legs (35.7 s) → a grey wool blanket, the checked sheet hangs over the foot of the bed; the painted meadow outside the gate (49 s) → a real road with trees (`places/meadow.ts`); empty floor of the workshop of 2000 → a low bench in front.
 - The joke with the guard in front of the wall stands at the end of scene 5 ("behind a fake wall"), not in scene 6.
+
+- Preview, told to the user: 46-48 s the caption touches the cook's bowl hand (higher it would cover his chin); about 59.5-60.9 s "eighty-three" is close to old Bill's hand; test d shots 1 and 2 stand a little higher than in the test so that the caption stays free.
+- Corrected in the preview (own shots only): still pictures at 8.4, 17.0, 26.3, 28.3, 32.5, 50.0, 52.8, 53.7 s; caption at Jack's chin 14.1 s; lantern at the elbow 17-18 s; splinter beside the cut wall 33.0 s (the tool rail); board behind the shoulder 34.3 s; arm behind the hair 36.3 s; hand cut at the edge 46.1 s; face behind the gate leaf 48.7 s; caps over the hands 50 s; boy's hand at the father's face 52.9 s.
 
 ## 10. The user's sixth note (24 December 2026, night, word for word, sent while the preview was drawn)
 > 1. sahne çok güzel, bölünmüş ekran ve gardiyanlar harika, onlara dokunma. Tek ekleme: videonun ilk 2 saniyesinde Bill ve Jack neredeyse hiç kıpırdamıyor. Burası izleyicinin kaydırıp kaydırmayacağına karar verdiği an, daha canlı olsun:
