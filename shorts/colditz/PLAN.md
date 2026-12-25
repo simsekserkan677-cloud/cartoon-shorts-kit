@@ -228,7 +228,7 @@ Moved: the joke with the lookout and the guard in front of the fake wall stands 
 | 10a | 1650-1692 | Fifty-five years later, | old drawing |
 | 10b | 1692-1768 | a team builds a copy from Bill's drawings. | clean workshop |
 | 10c | 1768-1837 | Bill, now eighty-three, watches. | old Bill |
-| 11 | 1837-2000 | The rope pulls tight ... flies! | **test d**, frames 0-128 and 205-240 |
+| 11 | 1837-2124 | The rope pulls tight ... flies! | **test d**, frames 0-122, then the longer flight s11a-c (section 11) |
 
 ## 16. Backlog (flaws in frozen pictures, not touched)
 - Field:0 (airfield, frozen by the user): the lower edge of old Bill's scarf draws a thin line over the hand on his chest and the sleeve lies a little in the jacket. Cure when allowed: `L: { on: [0.74, 0.02, 0.09] }` in `places/field.ts` → distance about 0.2. (In test d, shot 3, the hand is clean.)
@@ -270,6 +270,16 @@ So: shots 1b, 1c, 1d are **approved and frozen**. Only 1a (frames 0-62) changes:
 > - Final videoyu bana gönder ve dur.
 
 How it is built:
-- The voice file stays as it is; 2.000 s of silence are put into the pause after "forward..." (64.62 s) when the film is mixed (`VOICE_GAP` in `timing.ts`, `tools/music.py`). Word times after it move by 60 frames. Film: 2124 frames = 70.8 s.
-- s11 (1837-1970) = test d as approved; new shots s11a, s11b, s11c in `scenes/s11.ts` and `places/flight.ts`. The approved take, places and people are not edited.
+- The voice file stays as it is; 2.000 s of silence are put into the pause after "forward..." (at 64.90 s, where the voice is silent) when the film is mixed (`VOICE_GAP` in `timing.ts`, `tools/music.py`). Word times after it move by 60 frames. Film: 2124 frames = 70.8 s.
+- The sound of the approved preview is kept sample for sample up to 64.62 s (`KEEP` in `music.py`); only the end after it is new.
+
+| Shot | Frames | Seconds | What |
+|---|---|---|---|
+| s11 | 1837-1960 | 61.2-65.3 | test d as approved (its frames 0-122): the rope, the run, the wheel leaves the ground at 64.9 s |
+| s11a | 1960-2006 | 65.3-66.9 | the glider climbs on the rope; old Bill lifts his arm, the teenager holds her hands to her chest, the girl hops, the tall man cheers; the music climbs |
+| s11b | 2006-2062 | 66.9-68.7 | the lens flies beside the glider and comes closer; checks and laughing pilot; "and the plane flies!" (67.1-68.3 s) |
+| s11c | 2062-2124 | 68.7-70.8 | evening light: Bill, eyes full, hand to his heart; the glider flies to the golden sun; music and picture melt away (the picture into golden light, never black) |
+
+- New files: `scenes/s11.ts` (people, cameras, one smooth path of the glider per shot), `places/flight.ts` (the airfield seen towards the end of the runway and from the air, and the same field in the evening). The approved take, places and people are not edited. The sun of s11c stands where the light came from all the time, only lower.
+- Sky of s11c: `kloppenheim_06_puresky` (Poly Haven, CC0, `tools/fetch_assets.py`), graded in the shader.
 - Final: scenes 1-10 are drawn from the approved state first (`out/colditz/final`), the last scene after its check.

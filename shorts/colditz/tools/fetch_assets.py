@@ -49,9 +49,16 @@ TEX = """cliff_side rock_face_03 rock_face_04 grey_roof_tiles_02 roof_slates_02 
 plastered_stone_wall white_plaster_rough_02 worn_mossy_plasterwall medieval_wall_01 castle_wall_varriation old_stone_wall_02 monastery_stone_floor cobblestone_floor_09 leafy_grass grass_ground bark_brown_02 rough_wood old_planks_02 old_wooden_floor_02 wood_planks_grey medieval_wood
 raw_plank_wall rocky_terrain_02 yellow_plaster""".split()
 
+SKY = ["kloppenheim_06_puresky"]   # evening sky of the last shot
+
+
+def skyjpg(i):
+    get(f"https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/{i}.jpg", f"{OUT}/skyjpg/{i}.jpg")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    jobs = [(model, i) for i in MODELS] + [(tex, i) for i in TEX]
+    jobs = [(model, i) for i in MODELS] + [(tex, i) for i in TEX] + [(skyjpg, i) for i in SKY]
     with cf.ThreadPoolExecutor(10) as ex:
         res = {ex.submit(f, i): i for f, i in jobs}
         for r in cf.as_completed(res):

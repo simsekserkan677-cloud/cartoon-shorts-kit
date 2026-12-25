@@ -22,6 +22,7 @@ import { museumPlaceOf } from "./places/museum";
 import { shop2000 } from "./places/shop2000";
 import { fieldPlaceOf } from "./places/field";
 import { flyPlace } from "./places/fly";
+import { flightPlace } from "./places/flight";
 import { tplan } from "./takes/tplan";
 import { tsnow } from "./takes/tsnow";
 /** an approved test, frame by frame as it was shown: its frame 0 is film frame `from` */
@@ -48,13 +49,18 @@ export const PLACES: { id: string; from: number; to: number; build: PlaceBuilder
   { id: "s9c", from: T.s9c, to: T.s10a, build: museumPlaceOf(s9c) },
   { id: "s10a", from: T.s10a, to: T.s10c, build: shop2000(s10ab, { wL: [0, 0.9], wR: [0, 2.6], body: [2.02, 0.46], tail: true }) },
   { id: "s10c", from: T.s10c, to: T.s11, build: fieldPlaceOf(s10c) },
-  { id: "s11", from: T.s11, to: T.end, build: played(flyPlace, (f) => { const t = f - T.s11; return t < 128 ? t : t + 77; }) },
+  { id: "s11", from: T.s11, to: T.s11a, build: played(flyPlace, (f) => f - T.s11) },
+  { id: "s11a", from: T.s11a, to: T.s11c, build: flightPlace(false) },
+  { id: "s11c", from: T.s11c, to: T.end, build: flightPlace(true) },
 ];
 /** every shot: first frame, frame after the last */
 export const CUTS: (readonly [number, number])[] = (() => { const l = Object.values(T); return l.slice(0, -1).map((a, i) => [a, l[i + 1]] as const); })();
+/** the end does not stop hard: the picture melts into the golden light of the sun */
+export const SoftEnd: React.FC = () => { const f = useCurrentFrame(), k = Math.min(1, Math.max(0, (f - (T.end - 17)) / 16)), a = k * k * (3 - 2 * k); return a > 0 ? <AbsoluteFill style={{ backgroundColor: "#FFDFA0", opacity: 0.96 * a }} /> : null; };
 export const Main: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#0B0E16" }}>
     {PLACES.map((p) => <Sequence key={p.id} from={p.from} durationInFrames={p.to - p.from} name={p.id}><Stage build={p.build} from={p.from} words={words} /></Sequence>)}
+    <SoftEnd />
     <Captions />
   </AbsoluteFill>
 );
