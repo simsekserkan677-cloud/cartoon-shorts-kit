@@ -140,3 +140,19 @@ Sonra 2. adımın kalanını DURMADAN bitir: tren istasyonu ve trenin içi, Naga
 
 - FROZEN from here on: `lib/plane.ts`, `lib/clouds.ts`, `places/air.ts` (plane, parachutes, clouds). The bomb gets its own files: `lib/bomb.ts`, `places/fall.ts`.
 - The bomb is a short, silent, earnest picture of 1-2 s right before "Then the whole sky turns white!"; no cool angle, no speed lines, no effect on people.
+
+## 8c. Kullanıcının notu (25 Aralık 2026, 2. adım sürerken): önceki her şeyin önüne geçer
+> Bombayı, uçağı, treni, istasyonu, sağlam evi ve tüneli beğendim. Aşağıdakiler dışında onlara dokunma.
+>
+> DÜZELT:
+> 1) Yıkılmış ev, gökyüzü: Duman bulutları havada uçan kayalara benziyor. Kaldır, yerine patlama sonrası tarladaki onayladığım yumuşak, doğal duman ve gri gökyüzünü kullan.
+> 2) Yıkılmış ev, yıkıntı: Büyük, köşeli, düz taşlar oyuncak gibi duruyor. Daha küçük ve farklı boyda; kırık kiremit, tahta, sıva ve toz karışımı gerçekçi yıkıntı yap.
+> 3) Tünel, 3. kare: Annenin ayakları havada. Ya yere bassın ya da bankta düzgün otursun, gölgesi ayağının altında olsun.
+> 4) Ofis: Örgülü kızın karesinde sol altta yeşil boşluk var ve bir ayağı kayboluyor. Ahşap zemini duvara kadar tamamla, iki ayağı da yere bassın.
+> 5) Nagazaki: Anneyle bebeğin karesinde sol alt köşedeki yeşil boşluğu taş zeminle kapat.
+>
+> Bütün mekânlarda kontrol et: kamera hareket edince boşluk görünmesin, kimse havada durmasın, kollar gövdeye girmesin.
+>
+> Kalan mekânlar bitmediyse (trenin içi, final) onları da tamamla. Sonra son hâlleri ve önce/sonra görselini göster, dur, onayımı bekle.
+
+FROZEN from here on, as the user saw them (pictures `bo2`, `st4`, `ho1`, `tu1`): bomb, plane, train, station, whole house, tunnel. Only the named faults, holes, floating feet and cut hands may be corrected there.
