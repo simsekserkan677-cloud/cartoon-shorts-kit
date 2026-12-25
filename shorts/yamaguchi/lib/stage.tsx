@@ -19,7 +19,7 @@ import { fontsReady } from "../../goddard/lib/assets";
 export const D_SCALE = 0.5;   // 1 D (head width) = 0.5 m; a standing character ≈ 1.65 m
 export type Cam = { pos: V3; target: V3; fov: number; roll?: number; /** near plane (m); raise it for shots over kilometres of sea */ near?: number };
 /** faceCam (default true): the head turns to the camera and the body turns about halfway (PLAN: faces always visible) */
-export type Actor = { m: Member; pose: Pose3; over?: Partial<Extras>; faceCam?: boolean; /** how far the body turns to the camera (0..1, default 0.5) */ bodyCam?: number };
+export type Actor = { m: Member; pose: Pose3; over?: Partial<Extras>; faceCam?: boolean; /** how far the body turns to the camera (0..1, default 0.5) */ bodyCam?: number; /** the whole person moved and turned as one (tumbling in the air): from the space of the pose to the space of the group (D). Without it nothing changes */ tf?: THREE.Matrix4; /** no flat blot at y = 0 (somebody in a ditch, in the air) */ noBlot?: boolean };
 /** a point that must stay out of the YouTube safe area; `must`: it must also be inside the frame */
 export type Keep = { p: V3; name: string; must?: boolean };
 /** hero: the cast member who must fill at least minH of the frame height (head top to feet, clipped to the frame) */
@@ -50,7 +50,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
     const wrap = (x: number) => Math.atan2(Math.sin(x), Math.cos(x));
     o.cast.forEach((a) => { if (a.faceCam === false) return; const p = a.pose, az = Math.atan2(camD.x - p.hips[0], camD.z - p.hips[2]);
       a.pose = { ...p, turn: p.turn + (a.bodyCam ?? 0.5) * wrap(az - p.turn), head: { ...(p.head ?? {}), turn: az } }; });
-    R.gs = o.cast.map((a) => buildMember(a.m, a.pose, env, fr, a.over, pxPerD(a.pose, camD))); R.G = G;
+    R.gs = o.cast.map((a) => { const e = a.tf || a.noBlot ? { ...env, shadowStrength: 0 } : env; if (!a.tf) return buildMember(a.m, a.pose, e, fr, a.over, pxPerD(a.pose, camD)); const c = camD.clone().applyMatrix4(a.tf.clone().invert()), g = buildMember(a.m, a.pose, { ...e, cam: [c.x, c.y, c.z] }, fr, a.over, pxPerD(a.pose, c)); g.applyMatrix4(a.tf); return g; }); R.G = G;
     R.gs.forEach((g) => G.add(g)); applySiteLight(G, o.site); if (o.solid) R.gs.forEach((g) => g.traverse((m) => { const mm = m as THREE.Mesh, mt = mm.material as THREE.Material; if (mm.isMesh && mm.visible && !mt.transparent && mt.side !== THREE.BackSide) mm.castShadow = true; }));
     if (!wideSheet && o.cast.length && !(process.env.REMOTION_DRAFT && fr % 5)) qc(fr, o, G); else console.log("QC " + JSON.stringify({ f: fr, fail: [] }));
   };

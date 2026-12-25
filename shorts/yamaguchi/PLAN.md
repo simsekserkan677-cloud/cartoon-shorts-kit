@@ -214,3 +214,37 @@ KURALLAR:
 Sonra dur, onayımı bekle."
 
 **FROZEN from now on:** all places, the plane, the bomb, the things, the people and the baby.
+
+## 8i. Message during step 3 (user, 25 December 2026, word for word) — it wins
+> Uçak, bomba, tren, hendeğe atlama ve tünel testlerini onaylıyorum, çok güzel. Onlara dokunma.
+>
+> Ofis testinde Tsutomu'nun eli patronun defterinin arkasında kayboluyor. İkisini biraz ayır, eller ve defter birbirine değmesin, iki el de görünsün. Başka bir şeyi değiştirme.
+>
+> 4. test (patlamanın Tsutomu'yu havaya savurması) bitmediyse onu da tamamla. Bana kareleri değil, bütün testlerin VİDEOLARINI gönder. Sonra dur, onayımı bekle.
+
+**FROZEN: `tests/t1.ts, t2.ts, t3.ts, t5.ts, t7.ts`** (as the user saw them; later tries of the camera were taken back).
+
+**Next message (user, 25 December 2026), it wins over the end of the one above:**
+> Önceki mesajımdaki "dur, onayımı bekle" kısmı geçersiz, bu mesaj geçerli.
+
+So: finish test 4 and the office, send ALL test videos, and do NOT stop there: go straight on with step 4 (start, middle and end frame of every scene). The general order of section 1 (stop after each step) holds again at the end of step 4.
+
+## 8j. NEWEST ORDER (user, night of 25 December 2026, word for word) — it wins over everything above
+> Ben uyuyorum, sabaha kadar onay beklemeden çalış. Sorun çıkarsa kendin en iyi kararı ver.
+>
+> - Yıkılmış evde duman uçan kayalara, yıkıntı da köşeli oyuncak taşlara benzemesin. Hâlâ öyleyse düzelt. Trenin içi veya final mekânı eksikse tamamla.
+>
+> 4. ADIM: SAHNELER
+> - Liam'ın sesine göre bütün sahneleri kur. Her görüntü o anda söylenen cümleyle eşleşsin.
+> - İlk 25 saniye çok dikkat çekici olsun. Boş an, donmuş kare olmasın. Kamera hareketli ama hızlı değil.
+> - Beyaz ışık tek ve yumuşak, yanıp sönme yok. Saygılı ve duygulu anlatım.
+> - Altyazı kelime kelime, sesle aynı anda; yüzü kapatmasın.
+> - Her planın baş, orta ve son karesini kontrol et: kol gövdeye girmesin, ayak havada durmasın, parmak olmasın, boşluk görünmesin. Hataları düzelt.
+>
+> 5. ADIM: SESLİ ÖNİZLEME (4. adımdan sonra durmadan geç)
+> - Bütün videoyu 540x960, sesli ve altyazılı yap. Baştan sona kontrol edip hataları düzelt.
+> - Karakterlerden ses çıkmasın, tek ses Liam. Hafif ortam sesleri olabilir, Liam'ı bastırmasın.
+>
+> FİNALİ YAPMA. Düzenli olarak commit + push et. Önizleme bitince videoyu ve düzelttiğin hataların kısa listesini gönder, sonra dur, onayımı bekle.
+
+So: no final render, no merge into main yet. Commit and push often. At the end send the preview and a short list of the faults corrected, then stop.
