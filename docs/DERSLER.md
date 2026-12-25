@@ -170,6 +170,9 @@
 
 ---
 - **Uzağa giden şeyin yanındaki kişi:** kamera alçalırsa (1,0 m) kişi tam boy ve yüzü yukarıda kalır, uçak da göğe doğru görünür. Göz hizasından yukarı bakınca yüz alta düşüp kesildi.
+- **Yükselen bir şeyi kamera takip ederse yükseldiği görülmez** (Colditz, uçağın tırmanışı): kamera 4,5° kalkınca uçak karede yerinde durdu, yalnız küçüldü. Kamera en çok 1-2° kalkar; uçak karede aşağıdan yukarı gider.
+- **Uçan bir şeyin yanında uçan kamera:** kamera uçağın kendi yönüne bağlı hesaplanır (açı + uzaklık), uçağın yolu çekim başına bir kez küçük adımlarla (saniyede 480) hesaplanır. Böylece ne uçak ne kamera titrer (`shorts/colditz/scenes/s11.ts`, `path`).
+- Havadan bakan çekimde arkadaki küçük insanlar ilk karelerde kenarda kesilebilir: başlangıç yerini, hiç görünmeyecekleri ya da bütün görünecekleri kadar kaydır.
 
 ## 8. Işık
 
@@ -190,6 +193,9 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 
 ---
 - **Bir kareden diğerine koyulaşan mor/lacivert leke** ışık hatası değildir: yer gölgesi (`contact`) her karede yeniden ekleniyor ve üst üste biniyordu. Tek resimde görünmez, ancak videoda görünür. Düzeltildi (`shorts/colditz/lib/act.ts`, `contact`: bir sonraki `set` eskileri geri alır); eski kısa filmlerdeki kopya hâlâ hatalıdır, yeni filme `colditz` sürümü alınır.
+- **Alçak güneşe karşı bakınca çim su gibi parlar** (Colditz, son çekim): zeminde `roughness = 1`, pürüz haritası kapalı, `envMapIntensity` 0,35; önüne biraz çim eklenir.
+- Güneşe karşı duran kumaş kapkara kalmaz: kareli kumaşın kendi resmi `emissiveMap` olarak 0,62 güçle verilir, ışık kumaştan geçiyormuş gibi olur.
+- Bir sahne akşama dönerken güneş aynı yönde kalır, yalnız alçalır (yükseklik 12°).
 
 ## 9. Mekân
 
@@ -258,6 +264,8 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Ben sesi dinleyemem, yalnız ölçerim.** Bu her gösterimde açıkça söylenir.
 - **Whisper:** kendi okuyucusu mp3'te hata verdi (PyAV) → ffmpeg ile 16 kHz tek kanal ham sese çevrilip dizi olarak verilir.
 - **Otomatik yazıya dökme (words.py) söylenmeyen kelime uydurabilir** (Colditz) → metin elde olduğu için kelimeler metinden alındı, yalnız zamanlar sesten eşleştirildi. **Bir daha:** `words_en.json` kelime kelime `script.txt` ile karşılaştırılır.
+- **Onaylı sesin sonunu değiştirmek** (Colditz): bütün karışım yeniden yapılırsa ses düzeyi her yerde azıcık değişir. Onaylı karışım örneği örneğine tutulur, yeni son aynı düzeye getirilip trampet sesinin içinde 60 ms ile bağlanır (`shorts/colditz/tools/music.py`, `KEEP`).
+- **Seste boşluk uzatmak:** ses dosyasına dokunulmaz; gerçekten sessiz yerde (dalga ölçülür, burada 64,90 s) sessizlik eklenir, altyazı süreleri tek sabitten kayar (`VOICE_GAP`, `timing.ts`). Ölçen araçlar da aynı sabiti okur.
 
 ---
 
@@ -286,6 +294,8 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Deneme klibi dört ayrı tarayıcıyla çizilir** (`shorts/colditz/tools/lanes.mjs`, `test.sh`): bir tarayıcının sekmeleri aynı grafik işlemini paylaşıp birbirini bekliyordu, 4 sekme 1 sekme kadar yavaştı.
 - **Dört tarayıcı çizerken beşincisi açılmaz** (Colditz): bellek doldu, bir hattın çizimi bozuldu (Shader Error). Çizim sürerken yalnız biten parçalara bakılır; kontrol karesi gerekiyorsa çizim durdurulur (`film.mjs` biten parçaları saklar).
 - **Bir çekim, dik kadraja sığacak genişlikte kurulur.** İki işçi, tezgâh ve testere 52° kamerayla iki yandan kesildi; insanları birbirine yaklaştırmak, dirsekleri gövdeye almak ve kamerayı geri çekmek çözdü. Kenarı çekimin SON karesinde de kontrol et, çünkü kamera ileri gidince dirsek yeniden kesiliyor.
+- **Son çizim sürerken deneme** (16 GB, 2 çizim tarayıcısı): aynı anda yalnız BİR küçük deneme tarayıcısı. İki deneme açılınca bellek bitti, sistem denemeyi kapattı ve beyaz kare geldi (final etkilenmedi).
+- **Video siyahla değil ışıkla biter** (Colditz): son 17 karede görüntü altın rengi ışıkta erir; siyah kare olmaz, ses de aynı anda söner.
 
 ## 14. Açık kalan kusurlar
 

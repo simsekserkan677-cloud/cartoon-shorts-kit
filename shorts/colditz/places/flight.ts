@@ -5,7 +5,7 @@ import * as THREE from "three";
 import type { Place, PlaceBuilder } from "../lib/stage";
 import { setEnv } from "../lib/stage";
 import { fieldSet } from "./field";
-import { crowdAt, fieldY, TR } from "../lib/onlookers";
+import { fieldY } from "../lib/onlookers";
 import { Bag } from "../../mitchell/lib/bag";
 import { rand, std } from "../../goddard/lib/set";
 import { skyJpg } from "../../violet/lib/sky";
@@ -22,7 +22,7 @@ void main(){ vec3 d = normalize(vD); float e = max(0.0, asin(clamp(d.y, -1.0, 1.
 float a = acos(clamp(dot(d, uSun), -1.0, 1.0)), l = dot(c, vec3(0.3, 0.59, 0.11)), h = clamp(d.y/0.62, 0.0, 1.0);
 vec3 g = mix(mix(vec3(1.0, 0.44, 0.13), vec3(0.98, 0.60, 0.30), smoothstep(0.0, 0.22, h)), mix(vec3(0.72, 0.56, 0.50), vec3(0.24, 0.32, 0.50), smoothstep(0.5, 1.0, h)), smoothstep(0.2, 0.66, h));
 c = mix(c*vec3(1.0, 0.86, 0.76)*0.9, g*(0.22 + 1.35*l*l + 0.25*l), 0.72 + 0.2*exp(-a/0.5));
-c += vec3(1.0, 0.50, 0.12)*(0.26*exp(-a/0.26) + 1.15*exp(-a/0.07)); c = mix(c, vec3(4.6, 3.3, 1.25), smoothstep(0.0445, 0.0385, a));
+c += vec3(1.0, 0.50, 0.12)*(0.26*exp(-a/0.26) + 1.5*exp(-a/0.075)); c = mix(c, vec3(3.1, 1.95, 0.42), smoothstep(0.0445, 0.0385, a));
 gl_FragColor = vec4(c, 1.0);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
@@ -58,5 +58,5 @@ export const flightPlace = (gold: boolean): PlaceBuilder => async (scene, gl): P
   return { frame: (f) => { const s = s11new.play(f), q = airAt(f), n = f < T.s11b ? 0 : f < T.s11c ? 1 : 2; PG.position.set(...q.p); PG.rotation.y = q.yaw; pl.g.rotation.set(q.pitch, 0, q.roll); pl.wheel.rotation.x = q.s / 1.4; pl.elevator.rotation.x = n ? -0.03 : -0.09; PG.updateMatrixWorld(true);
     if (n === 0) aim(26, [2, 0, -5]); else if (n === 1) aim(7, onAir(q, [0, 1, 0])); else aim(9, [2.4, 0, -8]);
     if (rope) { rope.mesh.visible = n === 0; if (n === 0) rope.set(onAir(q, HOOK), s.cam.pos); } sock.blow(f + 20);
-    const far = n === 1 ? crowdAt(s.cam, f, TR) : [], cast = [...far.map((o) => o.a), ...s.cast], feet = [...far.map((o) => o.ft), ...s.feet]; ct.set(feet.filter((o) => (o as { m?: { name: string } }).m?.name !== "Pilot2000") as never);
-    return { cam: s.cam, cast, light: gold ? [0.75, 0.6, 0.35] : [-0.6, 0.7, 0.6], chars: w.chars, solid: true, shadow: gold ? "#3A3A18" : "#3E4A24", shadowStrength: 0.45, site: gold ? { color: "#FFE9C6", ambient: "#FFEFD8" } : { color: "#FFF9EC", ambient: "#F4F8F2" }, minFace: 0 }; } }; };
+    ct.set(s.feet.filter((o) => (o as { m?: { name: string } }).m?.name !== "Pilot2000") as never);
+    return { cam: s.cam, cast: s.cast, light: gold ? [0.75, 0.6, 0.35] : [-0.6, 0.7, 0.6], chars: w.chars, solid: true, shadow: gold ? "#3A3A18" : "#3E4A24", shadowStrength: 0.45, site: gold ? { color: "#FFE9C6", ambient: "#FFEFD8" } : { color: "#FFF9EC", ambient: "#F4F8F2" }, minFace: 0 }; } }; };

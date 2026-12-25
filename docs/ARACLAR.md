@@ -90,7 +90,7 @@ Depo klasöründen, `SHORT=<klasör>` ile çalışır.
 | `SHORT=x node kit/cards/tools/film_qc.mjs [film adı]` | **çizmeden:** yetişmeyen el, kenarda kesilen baş ve el, altyazı altında kalan yüz ve el, sıçrayan eklem, kapanan yüz, kayan ayak |
 | `SHORT=x node kit/cards/tools/motion_qc.mjs <deneme>` | denemede kayan ayak, sıçrama, titreme, yere batma |
 | `node shorts/colditz/tools/faces_qc.mjs <modül> <deneme>` | bir elin veya kolun başkasının yüzüne geldiği kareler |
-| `node shorts/colditz/tools/cockpit_qc.mjs` | oturan pilot: gövdeden taşma, minder, kayma, yüz görünüyor mu (örnek araç) |
+| `node shorts/colditz/tools/cockpit_qc.mjs` | oturan pilot: gövdeden taşma, minder, kayma, yüz görünüyor mu (örnek araç; `s11` eki son sahnenin yeni çekimlerini ölçer) |
 | `SHORT=x node shorts/colditz/tools/film_qc.mjs all [ilk] [son]` | bütün film çizmeden, çekim çekim (1 saniye): `film/main.ts` gerekir, örnek `shorts/colditz/film/main.ts` |
 | `shorts/colditz/tools/frames.sh <klasör> 0.6 <kare> …`, sonra `python3 shorts/colditz/tools/labels.py <klasör> <çıktı>` | sahne kareleri; altında sahne, saniye ve cümle yazan sayfalar |
 | `DRAFT=1 shorts/colditz/tools/test.sh <ad> <Komp> 0.5 <kare>` | sessiz deneme klibi, dört tarayıcıyla, saniyede 6 karelik sayfalarla |
