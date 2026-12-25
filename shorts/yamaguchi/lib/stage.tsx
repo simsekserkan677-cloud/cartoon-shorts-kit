@@ -2,6 +2,7 @@
 // A place is built once (async: models, textures, skies) and then answers, for every frame, where the camera is and who stands where.
 // Order inside a frame: place.frame(f) → camera → characters (kit build + this short's overlay) → render.
 import { FPS, words as WORDS, type W } from "../timing";
+import { armFaults } from "./arms";
 import { planeQC } from "../../violet/lib/frameplanes";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
@@ -69,13 +70,17 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
     for (const { m, big, n } of boxes.current) if (!big && m.geometry.boundingBox && seenObj(m) && m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld).expandByScalar(0.1).containsPoint(p)) { fail.push(`CAM_CLEAR inside ${n}`); break; }
     const W = 1, H = 1, toScr = (v: THREE.Vector3) => { const q = v.clone().project(cam); return { x: (q.x + 1) / 2 * W, y: (1 - q.y) / 2 * H, z: q.z }; };
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), fwdV = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2).negate();
-    const faces: { i: number; x: number; y: number; rx: number; ry: number; d: number; hide: boolean }[] = [];
+    const faces: { i: number; x: number; y: number; rx: number; ry: number; d: number; hide: boolean }[] = [], balls: { i: number; n: string; x: number; y: number; r: number }[] = [];
     o.cast.forEach((a, i) => {
       const g = R_gs()[i]; if (!g) return; const jt = g.userData.joints; if (!jt) return;
       g.updateMatrixWorld(true); const c = g.localToWorld(jt.head.clone()); ((out.heads ??= []) as string[]).push(`${i}:${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)} k${(g.userData.size?.k ?? 1).toFixed(2)}`); const r = 0.25 * (g.userData.size?.k ?? 1) * (a.m.body.head), s = toScr(c), e = toScr(c.clone().addScaledVector(right, r)), rad = Math.abs(e.x - s.x) * (9 / 16) / (9 / 16);
       if (s.z > 1 || c.clone().sub(p).dot(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2)) > 0) return; // behind the camera
       const rx = Math.abs(e.x - s.x), ry = rx * (1080 / 1920);   // screen fractions: radius in x and in y
       const onScreen = s.x + rx > 0 && s.x - rx < 1 && s.y + ry > 0 && s.y - ry < 1; if (!onScreen) return;
+      // arms and hands of everybody in the picture (user, 25 December 2026): ARM_IN_BODY, ARM_HIDDEN, HANDS_OVERLAP
+      if (rx > 0.012) for (const t of armFaults(`${i} ${a.m.name}`, a.m.body, jt, g.worldToLocal(p.clone()), { front: a.over?.handFront, hide: a.over?.hideArm })) fail.push(t);
+      // … and no hand of one person over the hand of another
+      if (rx > 0.012) for (const sd of ["R", "L"] as const) { if (a.over?.hideArm?.[sd] || a.over?.hideHand === sd || a.over?.hideHand === "both") continue; const hq = toScr(g.localToWorld(jt[`hand${sd}`].clone())), b0 = { i, n: `${a.m.name} ${sd}`, x: hq.x * 9 / 16, y: hq.y, r: ry * 0.27 * (a.m.body.hand ?? 1) / a.m.body.head }; for (const q of balls) if (q.i !== i && Math.hypot(q.x - b0.x, q.y - b0.y) < q.r + b0.r) fail.push(`HANDS_OVERLAP ${b0.n} / ${q.n}`); balls.push(b0); }
       const eyes = s.y - 0.0 * ry, mouth = s.y + 0.32 * ry, featIn = s.x > 0 && s.x < 1 && eyes > 0 && mouth < 1;
       const tear = 1.0;
       faces.push({ i, x: s.x, y: s.y, rx, ry, d: c.distanceTo(p), hide: false });

@@ -19,20 +19,20 @@ export const own = (m: Member, x: number, turn: number, f: number, seed: number,
     if (n === "Soot") { R = P(sh + 0.12, 0.0, 0.2); L = P(-sh - 0.16, 0.0, 0.38); w = -1; lean = [0.03, 0.05]; }
     if (n === "Office") { L = P(-0.36, 0.42 + br, 0.6); eL = [1.1, -0.5, -0.35]; }
     if (n === "Ninety") { R = P(0.32, 0.3 + br, 0.7); L = P(-sh - 0.16, 0.0, 0.42); eR = [1.35, -0.3, -0.15]; w = -1; lean = [0, 0.035]; }
-    if (n === "Boss") { L = P(-0.4, 0.36 + br, 0.9); eL = [1.2, -0.3, -0.3]; props.push({ t: "ledger", hand: "L", yaw: turn + 0.12, tilt: 0.08 }); R = P(side(b, 0.12) + 0.14, 0.14, 0.12); eR = [1.4, 0.1, -0.35]; }
+    if (n === "Boss") { L = P(-0.64, 0.34 + br, 0.98); eL = [1.4, 0.0, -0.3]; props.push({ t: "ledger", hand: "L", yaw: turn + 0.12, tilt: 0.08 }); R = P(side(b, 0.12) + 0.14, 0.14, 0.12); eR = [1.4, 0.1, -0.35]; }
     if (n === "Clerk") { R = P(sh + 0.46, 0.2 + br, 0.4); props.push({ t: "tsquare", hand: "R", dir: dir(0.3, 1, -0.04), yaw: turn }); w = -1; }
-    if (n === "Keeper") { L = P(-0.18, 0.44 + br, 0.74); eL = [1.2, -0.2, -0.3]; props.push({ t: "abacus", hand: "L", yaw: turn + 0.04, tilt: 0.05 }); }
+    if (n === "Keeper") { L = P(-0.24, 0.44 + br, 0.78); eL = [1.4, 0.0, -0.3]; R = P(sh + 0.17, 0.06, 0.2); eR = [1.2, -0.3, -0.4]; props.push({ t: "abacus", hand: "L", yaw: turn + 0.04, tilt: 0.05 }); }
     if (n === "Draftsman") { R = P(0.42, 0.56 + br, 0.74); eR = [1.2, -0.3, -0.3]; props.push({ t: "cup", hand: "R", dir: 1 }); L = P(-side(b, 0.1) - 0.12, 0.1, 0.5); eL = [1.4, 0.0, -0.2]; w = -1; }
-    if (n === "Grandma") { R = P(0.08, 0.34 + br, 0.68); eR = [1.2, -0.3, -0.2]; props.push({ t: "bundle", hand: "R", yaw: turn }); lean = [0, 0.13]; }
+    if (n === "Grandma") { R = P(0.2, 0.34 + br, 0.66); eR = [1.2, -0.3, -0.2]; props.push({ t: "bundle", hand: "R", yaw: turn }); L = P(-sh - 0.36, 0.08, 0.3); lean = [0, 0.13]; }
     if (n === "Farmer") { L = P(-sh - 0.4, 0.02, 0.32); props.push({ t: "basket", hand: "L", yaw: turn }); R = P(sh + 0.1, 0.02, 0.2); w = -1; }
-    if (n === "Schoolboy") { props.push({ t: "satchel", side: 1 }); R = P(-0.07, 0.36 + br, 0.6); eR = [1.1, -0.6, -0.1]; L = P(-sh - 0.2, 0.1, 0.3); }
+    if (n === "Schoolboy") { props.push({ t: "satchel", side: 1 }); R = P(0.2, 0.4 + br, 0.48); eR = [1.4, -0.35, -0.15]; L = P(-sh - 0.2, 0.1, 0.3); }
   }
   if (n === "Wife") { // both hands carry the child: one under it, one at its back; nothing comes near its face
-    R = P(0.22, 0.02 + br, 0.7); L = P(-0.53, 0.28 + br, 0.76); eR = [1.1, -0.35, -0.3]; eL = [1.2, -0.3, -0.3]; props.push({ t: "baby", look: BABY, body: P(0.0, 0.2 + br, 0.5), head: P(-0.15, 0.63 + br, 0.76), tilt: -0.26, ex: E.calm, turn: 0 }); }
+    R = P(0.3, 0.1 + br, 0.76); L = P(-0.53, 0.28 + br, 0.76); eR = [1.9, 0.0, -0.4]; eL = [1.2, -0.3, -0.3]; props.push({ t: "baby", look: BABY, body: P(0.0, 0.2 + br, 0.5), head: P(-0.15, 0.63 + br, 0.76), tilt: -0.26, ex: E.calm, turn: 0 }); }
   return { m, faceCam: false, pose: stand(m, { at, turn, weight: w, R, L, elbowR: eR, elbowL: eL, lean: lean && Math.abs(turn) < 0.2 ? lean : undefined }), over: { seed, ex: o.ex ?? REST[n] ?? E.calm, props, /* the bent elbow points at the lens from the side: the ball stays before the forearm */ ...(n === "Grandma" || n === "Schoolboy" ? { handFront: 0.4 } : {}), ...o.over } }; };
 
-const studio = async (scene: THREE.Scene, gl: THREE.WebGLRenderer, wall = "#8FA3A6") => { const env = await hdr("brown_photostudio_01_1k"), floorM = std("#A39B8E", 0.92); setEnv(scene, gl, env, { intensity: 0.9 }); scene.background = new THREE.Color(wall); keyLight(scene, { dir: LIGHT, color: "#FFF3DE", intensity: 2.2, size: 9, mapSize: 4096 }).aim([0, 1, 0]); scene.add(new THREE.HemisphereLight("#EAF4FF", "#A08A70", 0.8)); mesh(new THREE.PlaneGeometry(40, 10), floorM, [0, 0, 2], scene, [-Math.PI / 2, 0, 0]); mesh(new THREE.PlaneGeometry(60, 20), std(wall, 0.95), [0, 8, -2.6], scene); const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); scene.add(chars); return chars; };
-const out = (chars: THREE.Object3D, cam: Cam, cast: Actor[]) => ({ cam, cast, light: LIGHT, chars, shadow: "#4A3428", shadowStrength: 0.5, site: SITE });
+export const studio = async (scene: THREE.Scene, gl: THREE.WebGLRenderer, wall = "#8FA3A6") => { const env = await hdr("brown_photostudio_01_1k"), floorM = std("#A39B8E", 0.92); setEnv(scene, gl, env, { intensity: 0.9 }); scene.background = new THREE.Color(wall); keyLight(scene, { dir: LIGHT, color: "#FFF3DE", intensity: 2.2, size: 9, mapSize: 4096 }).aim([0, 1, 0]); scene.add(new THREE.HemisphereLight("#EAF4FF", "#A08A70", 0.8)); mesh(new THREE.PlaneGeometry(40, 10), floorM, [0, 0, 2], scene, [-Math.PI / 2, 0, 0]); mesh(new THREE.PlaneGeometry(60, 20), std(wall, 0.95), [0, 8, -2.6], scene); const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); scene.add(chars); return chars; };
+export const out = (chars: THREE.Object3D, cam: Cam, cast: Actor[]) => ({ cam, cast, light: LIGHT, chars, shadow: "#4A3428", shadowStrength: 0.5, site: SITE });
 /** the frame that shows h metres around (x, y) from distance d */
 const view = (x: number, y: number, h: number, d = 13): Cam => ({ pos: [x, y + 0.12, d], target: [x, y, 0], fov: (2 * Math.atan(h / 2 / d) * 180) / Math.PI });
 /** width a member needs in a row (D): body, arms, things in his hands, head */

@@ -1,10 +1,16 @@
-// Yamaguchi short · compositions. Step 1: the cast sheets. (The film itself, B-<place> and the tests T… come with the next steps.)
+// Yamaguchi short · compositions. Step 1: the cast sheets. Step 2: P1 … the places, the plane, the things. (The film itself, B-<place> and the tests T… come with the next steps.)
 // B-… must be as long as the whole film: Remotion cuts a <Sequence> at the end of its composition, a shorter one shows the same frame again and again.
 import React from "react";
 import { Composition } from "remotion";
 import { ALL, TSUTOMU, TSUTOMUS } from "./cast";
 import { Stage, type PlaceBuilder } from "./lib/stage";
 import { buildBody, buildFaces, buildHands, buildLine, buildPortrait, buildTsutomu } from "./places/cast";
+import { buildField } from "./places/field";
+import { buildRuins } from "./places/ruins";
+import { fieldLooks, ruinLooks } from "./places/looks";
+import { buildSootWalk, buildWalkers } from "./places/dev_walk";
 import { FPS } from "./timing";
 const sheet = (id: string, build: PlaceBuilder, n: number, w: number, h: number) => <Composition key={id} id={id} component={() => <Stage build={build} from={0} words={[]} />} durationInFrames={n} fps={FPS} width={w} height={h} />;
-export const Root: React.FC = () => (<>{sheet("Line", buildLine([TSUTOMU, ...ALL.filter((m) => !TSUTOMUS.includes(m))], 3.2), 2, 2400, 750)}{sheet("Four", buildTsutomu(16 / 9), 1, 1920, 1080)}{sheet("FourFaces", buildTsutomu(3), 5, 2400, 800)}{sheet("Body", buildBody, ALL.length, 1920, 1080)}{sheet("Faces", buildFaces, ALL.length, 1920, 600)}{sheet("Portrait", buildPortrait, ALL.length, 1200, 1200)}{sheet("Hands", buildHands, ALL.length * 2, 720, 720)}</>);
+/** step 2: one place, frame = view; upright like the film */
+const place = (id: string, build: PlaceBuilder, n = 3) => sheet(id, build, n, 1080, 1920);
+export const Root: React.FC = () => (<>{place("DevSoot", buildSootWalk, 90)}{sheet("DevWalk", buildWalkers, 300, 1920, 1080)}{place("P1", buildField(false, fieldLooks(false)))}{place("P2", buildField(true, fieldLooks(true)))}{place("P3", buildRuins(ruinLooks))}{sheet("Line", buildLine([TSUTOMU, ...ALL.filter((m) => !TSUTOMUS.includes(m))], 3.2), 2, 2400, 750)}{sheet("Four", buildTsutomu(16 / 9), 1, 1920, 1080)}{sheet("FourFaces", buildTsutomu(3), 5, 2400, 800)}{sheet("Body", buildBody, ALL.length, 1920, 1080)}{sheet("Faces", buildFaces, ALL.length, 1920, 600)}{sheet("Portrait", buildPortrait, ALL.length, 1200, 1200)}{sheet("Hands", buildHands, ALL.length * 2, 720, 720)}</>);

@@ -1,0 +1,11 @@
+// Yamaguchi short · one frame of a place: camera, people (metres), soft shadows under feet and things. Every place answers `view(f)`; the film will answer it later in the same way.
+import type * as THREE from "three";
+import { contact, headAt, who, type At } from "./act";
+import type { Actor, Cam, FrameOut, Keep, Place } from "./stage";
+import type { V3 } from "../../../kit/character/skeleton";
+/** soft shadow of a thing: x, height, z, width, depth, turn */
+export type Put = [number, number, number, number, number, number?];
+export type Look = { cam: Cam; cast?: At[]; /** people posed elsewhere (walking) */ walkers?: Actor[]; put?: Put[]; /** size and middle of the sharp sun shadow */ aim?: [number, V3]; minFace?: number; keep?: Keep[]; planes?: FrameOut["planes"]; site?: FrameOut["site"]; /** moves the things of the place for this frame */ act?: (f: number) => void };
+export type Site = { light: V3; site?: FrameOut["site"]; shadow?: string; shadowStrength?: number };
+export const shown = (scene: THREE.Scene, chars: THREE.Object3D, s: Site, view: (f: number) => Look, o: { aim?: (size: number, at: V3) => void; ground?: (x: number, z: number) => number; tick?: (f: number) => void; shadows?: number } = {}): Place => { const ct = contact(o.shadows ?? 14, o.ground); /* the patch was written as light values: without this it is a violet stain */ ct.g.traverse((m) => { const t = ((m as THREE.Mesh).material as THREE.MeshBasicMaterial)?.map; if (t && t.colorSpace !== "srgb") { t.colorSpace = "srgb"; t.needsUpdate = true; } }); scene.add(ct.g); return { frame: (f) => { const v = view(f), L = v.cast ?? []; if (v.aim) o.aim?.(...v.aim); ct.set(L); for (const w of v.walkers ?? []) for (const k of ["footR", "footL"] as const) { const p = w.pose[k].p, x = p[0] / 2, z = p[2] / 2, y = o.ground?.(x, z) ?? 0; ct.put(x, y + 0.004, z, 0.42, 0.42); } for (const p of v.put ?? []) ct.put(...p); o.tick?.(f); v.act?.(f); return { cam: v.cam, cast: [...L.map((a) => who(a, f, v.cam.pos)), ...(v.walkers ?? [])], solid: true, light: s.light, chars, site: v.site ?? s.site, shadow: s.shadow, shadowStrength: s.shadowStrength, minFace: v.minFace, keep: v.keep, planes: v.planes }; } }; };
+export { headAt };

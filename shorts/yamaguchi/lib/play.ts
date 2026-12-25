@@ -4,13 +4,14 @@ import * as THREE from "three";
 import type { Pose3 } from "../../../kit/character/skeleton";
 import { E, type Expr, type Extras, type Member, type Prop } from "./chars";
 import { body, bump, headM, mix, mixF, mixV, ramp, stance, steps, type Foot, type Gait, type HandAt, type V3 } from "./move";
+import { side } from "./rig";
 import type { Actor, Cam } from "./stage";
 import type { Feet, Hooks, Shot, Take } from "./take";
 export type Who = { a: Actor; ft: Feet; p: Pose3; /** hands and head in metres */ R: V3; L: V3; head: V3 };
 export type Act = { m: Member; x: number; z: number; y?: number; g: number; R?: HandAt; L?: HandAt; fwd?: number; sd?: number; up?: number; curl?: number; feet?: { R: Foot; L: Foot }; air?: { R?: boolean; L?: boolean }; eR?: V3; eL?: V3; /** head beside the lens (rad) */ look?: number; tilt?: number; ex?: Expr; seed?: number; props?: Prop[]; over?: Extras; /** how much they breathe and sway (1) */ alive?: number; open?: number };
 const m3 = (p: V3): V3 => [p[0] / 2, p[1] / 2, p[2] / 2];
 /** the arm hanging at the side of this body */
-export const rest = (m: Member, k = 0): V3 => [0.53 * m.body.w + 0.22 + 0.04 * k, 0.12, 0.16 + 0.05 * k];
+export const rest = (m: Member, k = 0): V3 => [Math.max(0.53 * m.body.w + 0.22, side(m.body, 0.34) + 0.2, side(m.body, 0.12) + 0.2) + 0.04 * k, 0.12, 0.16 + 0.05 * k];
 export const act = (c: Cam, f: number, o: Act): Who => { const y = o.y ?? 0, s = o.seed ?? 0, k = o.alive ?? 1, br = Math.sin(f / 9 + s * 1.7) * k, at: V3 = [o.x * 2, y * 2, o.z * 2], az = Math.atan2(c.pos[0] - o.x, c.pos[2] - o.z), feet = o.feet ?? stance(o.m, at, o.g, { open: o.open });
   const p = body({ m: o.m, at, g: o.g, feet, air: o.air, up: (o.up ?? -0.02) + 0.008 * br, fwd: (o.fwd ?? 0) + 0.008 * Math.sin(f / 11 + s) * k, sd: (o.sd ?? 0) + 0.014 * Math.sin(f / 17 + s * 2.3) * k, curl: o.curl, R: o.R ?? { b: rest(o.m, br) }, L: o.L ?? { b: rest(o.m, -br) }, eR: o.eR ?? [0.8, -0.3, -0.5], eL: o.eL ?? [0.8, -0.3, -0.5], head: { turn: az + (o.look ?? 0), tilt: (o.tilt ?? 0) + 0.02 * Math.sin(f / 13 + s * 2) * k } });
   return { a: { m: o.m, faceCam: false, pose: p, over: { seed: s, ex: o.ex ?? E.calm, props: o.props, ...o.over } }, ft: { m: o.m, x: o.x, z: o.z, y }, p, R: m3(p.handR), L: m3(p.handL), head: headM(o.m, p) }; };

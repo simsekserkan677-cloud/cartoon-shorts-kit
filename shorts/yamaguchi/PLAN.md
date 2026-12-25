@@ -49,7 +49,8 @@ Tsutomu'nun dört hâli tıpatıp aynı adam olsun: aynı yüz şekli, göz, ka�
 Her karakteri büyük ve net göster, yüz ve el yakın planı da ekle. Sonra dur, onayımı bekle.
 
 ## 2. State of the work
-- **Step 1, characters: drawn, checked twice, shown to the user on 25 December 2026. WAITING FOR APPROVAL.** Nothing of step 2 is started.
+- **Step 1, characters: APPROVED on 25 December 2026 ("Karakterlerin hepsi onaylandı, çok güzel olmuş"). FROZEN: `cast.ts`, `lib/` (characters, clothes, hair, faces, hand things) and `places/cast.ts` are not changed any more.** The last corrected versions (commit 7830f08) are the ones to use.
+- **Step 2, places, plane, things: in work.**
 - Main was up to date before the start: the lessons of the Colditz short were already in it, nothing had to be merged.
 
 ## 3. Step 1 in the code
@@ -70,3 +71,47 @@ Her karakteri büyük ve net göster, yüz ve el yakın planı da ekle. Sonra du
 - When a bent elbow points at the lens the forearm covers the ring of the hand: `handFront: 0.4`.
 - Short sleeves on a sharply bent arm cut into the shirt: `armFront: 0.09`.
 - A change found by text search hit the wrong value (the shorts instead of the sleeve): compare the new picture with the old one after every edit.
+
+## 6. The user's order for step 2 (25 December 2026, word for word)
+Karakterlerin hepsi onaylandı, çok güzel olmuş. En son düzeltilmiş hâllerini kullan, artık karakterlere dokunma.
+
+ŞİMDİ SADECE 2. ADIM: Mekânlar, uçak ve eşyalar.
+
+MEKÂNLAR (1945 Japonya'sı, detaylı, boş köşe yok):
+1) Hiroşima, sabah: işe giden yol, kenarında hendek ve tarla, uzakta şehir, açık yaz gökyüzü
+2) Patlamadan sonra aynı tarla: tozlu, karanlık hava, uzakta duman
+3) Yıkılmış şehir: yıkıntılar, duman, boş sokaklar. Ceset, kan, acı çeken insan yok
+4) Tren istasyonu ve buharlı tren, trenin içi: ahşap koltuklar, pencereler
+5) Nagazaki: tepeler, liman, evler
+6) Ofis: çizim masaları, gemi çizimleri, cetveller, dosyalar, büyük pencereler (şirket adı ve logo yok)
+7) Tsutomu'nun evi: önce sağlam, sonra bir kısmı yıkılmış
+8) Tünel: taş duvar, loş ışık, güvenli his
+9) Final (2000'li yıllar): 93 yaşındaki Tsutomu için sakin, umutlu, güneşli bir yer; yeşil Nagazaki manzarası
+
+UÇAK: 1945'in dört pervaneli büyük bombardıman uçağı (B-29) gibi, gerçekçi, parlak gümüş metal, panel çizgileri, perçinler, camlı burun. İşaret, yazı, bayrak yok. Önden, yandan, alttan ve yakın plan göster. Yerden bakınca gökyüzünde nasıl göründüğünü ve iki küçük paraşütü de göster.
+
+EŞYALAR: Tsutomu'nun çantası, ofis eşyaları, yanık merhemi, trendeki eşyalar.
+
+KURALLAR:
+- Oyuncak gibi durmasın: gerçekçi malzeme, ışık ve gölge.
+- Mekânlar birbirinden renk ve ışıkla ayrılsın. Okunur tabela yazısı, logo, bayrak olmasın. Final hariç modern eşya olmasın.
+- Her mekâna onaylı karakterlerden uygun olanı koy: boyu kapıya, masaya, trene uysun; ayağı yere bassın, hiçbir şeyin içine girmesin.
+- Hepsi dikey video kadrajına uysun, altyazı için yer kalsın.
+- Göstermeden önce her görseli yakından kontrol et, düzelt, bir daha kontrol et. Düzelttiğin hataları yakın plan önce/sonra göster.
+- Bana sadece SON hâlleri ve önce/sonra görselini gönder, ara denemeleri gönderme.
+
+Sonra dur, onayımı bekle.
+
+## 7. Kullanıcının ara notu (25 Aralık 2026, 2. adım sürerken), kelimesi kelimesine
+"İki şeyi kontrol et ve düzelt:
+1) KOLLAR: Patlamadan sonraki Tsutomu'nun bir karesinde kolu gövdesinin içine giriyordu ve iki eli üst üste biniyordu. Bütün mekânlarda ve bütün karakterlerde kontrol et: kollar gövdenin içine girmesin, eller üst üste binmesin, iki kol da görünsün ve doğal dursun. Aynı hata hareket ederken de olmasın.
+2) GÖKYÜZÜ: Patlama sonrası duman hortuma benzemesin, yerden geniş başlayıp yukarı doğru yayılan doğal duman olsun. Bulutların alt kenarı yırtık kâğıt gibi keskin durmasın, ufka doğru yumuşakça dağılsın.
+Başka hiçbir şeyi değiştirme. Yakın plan önce/sonra göster, sonra dur, onayımı bekle."
+
+### 7a. What was done for this note (waiting for the user's approval)
+- **Arms:** cause = a negative "out" value of the left hand. `lib/arms.ts` + `tools/arms_qc.mjs sheet|places|walk` measure everybody without drawing (720 + 360 + 2700 poses, 0 faults; a control pose with the old fault is always found). Changed poses only: sooty Tsutomu, boss, wife, clerk with the abacus, old woman, schoolboy; hanging hands and the walk of everybody. The drawings of the characters are untouched. Every new place goes into `VIEWS` (`places/looks.ts`).
+- **A number alone is not enough:** the boss's hand behind his belly from the side and the wife's hand off the cloth were only seen by eye.
+- **Sky:** `lib/smoke.ts` (`fireSmoke`): wide on the ground, rises, spreads, melts into the haze. The pale hills before the dark sky were the "torn paper" edge: not drawn after the blast.
+- **Left as it is, to be fixed with the user's leave:** ruined city, soot marks stick out over the top of one wall (views 0 and 2).
+- `DevSoot`, `DevWalk` (`places/dev_walk.ts`): test compositions for walking, not part of the film.
+- Places 4-9, the plane and the things wait until the user has answered. `lib/train.ts` is written, not yet drawn.
