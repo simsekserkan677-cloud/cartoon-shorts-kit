@@ -66,8 +66,8 @@ Kurallar: Mekânlar çok güzel, detaylı ve dolu olsun, boş duvar veya boş ze
 | 2 places and the plane | **approved** (24 December 2026), frozen except the 3 corrections of section 5 |
 | 3 tests of the hard moves | **approved and frozen** (24 December 2026): "4 test videosunu çok beğendim, 3. adımı ONAYLIYORUM. Testlerde hiçbir şeyi değiştirme." The takes `takes/*.ts` are never edited; the film copies what it needs |
 | 4 first, middle, last frame of every scene | **sent** (24 December 2026, night): 37 frames, `out/kareler`; not approved yet |
-| 5 preview with sound | **sent** (24 December 2026, night): `out/colditz/hapisteki_ucak_onizleme.mp4`, 540×960, 2000 frames, 66.67 s; not approved yet. Tools: `tools/film.mjs`, `tools/music.py`, `tools/sound_check.py`. STOP here |
-| 6 final | only after the user's approval in the morning |
+| 5 preview with sound | **approved** (25 December 2026): "Önizlemeyi ONAYLIYORUM." Everything before scene 11 (frames 0-1836) is frozen: picture, sound, captions, times |
+| 6 final | **ordered** (section 11): first the longer last scene, checked frame by frame, then the final without waiting; commit, push, send, STOP |
 
 Frozen files: `cast.ts`, `lib/face.ts`, `lib/hair.ts`, `lib/hats.ts`, `lib/wardrobe.ts`, `lib/chars.ts`, `lib/cloth.ts`. Check after every step: the pages of step 1 must come out the same (`SHORT=colditz … sheets.mjs`, then compare).
 
@@ -250,3 +250,26 @@ Moved: the joke with the lookout and the guard in front of the fake wall stands 
 > Uçak yine iskelet hâlinde kalsın. Başka hiçbir şeyi değiştirme, sonra kaldığın yerden devam et.
 
 So: shots 1b, 1c, 1d are **approved and frozen**. Only 1a (frames 0-62) changes: slow dolly in, Bill points, Jack lifts the lantern, its light wanders over the skeleton; the canvas hangs at the side and does not fly.
+
+## 11. The user's last order (25 December 2026, word for word; it replaces all earlier messages)
+> SON KARARIM BU, önceki bütün mesajlarımın yerine geçer. Önizlemeyi ONAYLIYORUM. Sadece SON SAHNEYİ uzat, başka hiçbir şeye dokunma.
+>
+> Son sahne: uçuş toplam 5-6 saniye sürsün. YENİ SES YOK, Liam'ın MP3'ünü kullan. "the glider races forward..." ile "and the plane flies!" arasındaki sessizliği yaklaşık 2 saniye uzat. Liam'ın sesini kesme, hızlandırma, yavaşlatma; sadece aradaki boşluk uzasın. Altyazıyı da buna göre kaydır. Sıra:
+> a) Uçak yerden kalkıp yükseliyor, seyirciler ve yaşlı Bill heyecanla izliyor (yaklaşık 2 saniye, müzik yükseliyor).
+> b) Uçak yakından ve BÜYÜK süzülüyor, mavi-beyaz kareleri ve gülen pilot net. Liam tam burada "and the plane flies!" diyor (yaklaşık 2 saniye).
+> c) Bill gözleri dolu, gülümseyerek yukarı bakıyor, uçak arkada altın rengi güneşe doğru gidiyor (yaklaşık 2 saniye). Müzik yumuşakça bitiyor, video birden kesilmiyor.
+>
+> Hareketler akıcı olsun, uçak titremesin, hiçbir şey iç içe geçmesin. Eller yuvarlak, parmak yok. Karakter ve kalabalık sesi olmasın, yazı ekleme.
+>
+> Son sahneyi kare kare kontrol et. Sonra beklemeden 6. ADIMA geç: FİNAL.
+>
+> - 2160x3840 çiz, lanczos ile 1080x1920'ye küçült. 30 fps, H.264 High, CRF 14, preset slow, yuv420p, bt709, ses AAC 320 kbps.
+> - Son sahneden önceki hiçbir sahne, ses, altyazı ve zamanlama değişmesin.
+> - Bitince videoyu baştan sona kontrol et: donma, siyah kare, ses kayması, altyazı hatası, iç içe geçme var mı bak, varsa düzelt.
+> - Her şeyi commit edip push et.
+> - Final videoyu bana gönder ve dur.
+
+How it is built:
+- The voice file stays as it is; 2.000 s of silence are put into the pause after "forward..." (64.62 s) when the film is mixed (`VOICE_GAP` in `timing.ts`, `tools/music.py`). Word times after it move by 60 frames. Film: 2124 frames = 70.8 s.
+- s11 (1837-1970) = test d as approved; new shots s11a, s11b, s11c in `scenes/s11.ts` and `places/flight.ts`. The approved take, places and people are not edited.
+- Final: scenes 1-10 are drawn from the approved state first (`out/colditz/final`), the last scene after its check.
