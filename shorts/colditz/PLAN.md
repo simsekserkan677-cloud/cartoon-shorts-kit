@@ -65,9 +65,9 @@ Kurallar: Mekânlar çok güzel, detaylı ve dolu olsun, boş duvar veya boş ze
 | 1 characters | **approved and frozen** (24 December 2026). Only change after it: the sleeper's pyjamas plain mustard yellow |
 | 2 places and the plane | **approved** (24 December 2026), frozen except the 3 corrections of section 5 |
 | 3 tests of the hard moves | **approved and frozen** (24 December 2026): "4 test videosunu çok beğendim, 3. adımı ONAYLIYORUM. Testlerde hiçbir şeyi değiştirme." The takes `takes/*.ts` are never edited; the film copies what it needs |
-| 4 first, middle, last frame of every scene | **sent** (24 December 2026, night): 37 frames, `out/kareler`; not approved yet |
+| 4 first, middle, last frame of every scene | **sent** (24 December 2026, night): 37 frames, `out/kareler`; approved with the preview |
 | 5 preview with sound | **approved** (25 December 2026): "Önizlemeyi ONAYLIYORUM." Everything before scene 11 (frames 0-1836) is frozen: picture, sound, captions, times |
-| 6 final | **ordered** (section 11): first the longer last scene, checked frame by frame, then the final without waiting; commit, push, send, STOP |
+| 6 final | **done and sent** (25 December 2026, end of section 11): the longer last scene, then the final. STOP: the next step is the user's |
 
 Frozen files: `cast.ts`, `lib/face.ts`, `lib/hair.ts`, `lib/hats.ts`, `lib/wardrobe.ts`, `lib/chars.ts`, `lib/cloth.ts`. Check after every step: the pages of step 1 must come out the same (`SHORT=colditz … sheets.mjs`, then compare).
 
@@ -276,10 +276,15 @@ How it is built:
 | Shot | Frames | Seconds | What |
 |---|---|---|---|
 | s11 | 1837-1960 | 61.2-65.3 | test d as approved (its frames 0-122): the rope, the run, the wheel leaves the ground at 64.9 s |
-| s11a | 1960-2006 | 65.3-66.9 | the glider climbs on the rope; old Bill lifts his arm, the teenager holds her hands to her chest, the girl hops, the tall man cheers; the music climbs |
+| s11a | 1960-2006 | 65.3-66.9 | the glider climbs on the rope; old Bill lifts his arm, the teenager holds her hands to her chest, the girl hops, the tall man claps; the music climbs |
 | s11b | 2006-2062 | 66.9-68.7 | the lens flies beside the glider and comes closer; checks and laughing pilot; "and the plane flies!" (67.1-68.3 s) |
 | s11c | 2062-2124 | 68.7-70.8 | evening light: Bill, eyes full, hand to his heart; the glider flies to the golden sun; music and picture melt away (the picture into golden light, never black) |
 
 - New files: `scenes/s11.ts` (people, cameras, one smooth path of the glider per shot), `places/flight.ts` (the airfield seen towards the end of the runway and from the air, and the same field in the evening). The approved take, places and people are not edited. The sun of s11c stands where the light came from all the time, only lower.
 - Sky of s11c: `kloppenheim_06_puresky` (Poly Haven, CC0, `tools/fetch_assets.py`), graded in the shader.
 - Final: scenes 1-10 are drawn from the approved state first (`out/colditz/final`), the last scene after its check.
+
+**Done (25 December 2026): `out/colditz/hapisteki_ucak_final.mp4`** (git-ignored): 1080x1920, 30 fps, 2124 frames = 70.80 s, H.264 High CRF 14, yuv420p, bt709, 22.9 Mbit/s, AAC 320k, 205.7 MB; every frame drawn at 2160x3840.
+- Checks of the MP4: no black frame, no frozen picture, voice drift 0.0 ms, 173 captions with the voice, -14.2 LUFS, peak -2.0 dBFS; frames 0-1959 as in the approved preview, sound identical up to 64.62 s.
+- Found and fixed in the last scene before the final: old Bill's hand near the teenager's hair and at his own cheek (65.7-66.6 s), his elbow cut at the left edge (65.3-66.8 s), the wing tip at the right edge (65.3 s), a raised fist that seemed to hold the rope, spectators cut at the edge from the air (66.9 s), a hard line in the hills, turf like water and a dull sun (68.7-70.3 s).
+- Found and fixed in the final: 18 frames (62-79, 2.1-2.6 s) without one light of the attic: drawn again (`kit/cards/tools/light_steps.py`).
