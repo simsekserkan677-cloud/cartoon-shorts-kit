@@ -156,3 +156,16 @@ Sonra 2. adımın kalanını DURMADAN bitir: tren istasyonu ve trenin içi, Naga
 > Kalan mekânlar bitmediyse (trenin içi, final) onları da tamamla. Sonra son hâlleri ve önce/sonra görselini göster, dur, onayımı bekle.
 
 FROZEN from here on, as the user saw them (pictures `bo2`, `st4`, `ho1`, `tu1`): bomb, plane, train, station, whole house, tunnel. Only the named faults, holes, floating feet and cut hands may be corrected there.
+
+### 8d. What was done for 8c (state of step 2, waiting for approval)
+- **Broken house** (`places/home.ts`, `after`): sky, light and smoke of the approved field after the blast (`DUST`, `SITE_D`, `fieldSmoke`); no trees as balls, no big stones, no garden slabs. Rubble = `lib/bits.ts`: tiles whole and broken, clay, plaster, boards, laths, paper, thousands of crumbs, dust on everything. The table lies on its front edge (two legs broken).
+- **Tunnel, view 3**: low platform instead of the bench, soles 1.7 cm over the ground, one shadow under each foot (`view.ts`: who sits has the shadow under the feet, not under the hips).
+- **Office**: floor to the wall, no land above the floor (`bay.ts`: land near the lens stays 2 m under it). **Nagasaki**: paving 14 m deep.
+- **Train inside** (`places/carriage.ts`): seats 0.25 m high, so all soles stand on the floor; a small box under the short legs of the grandmother.
+- **Finale** (`places/final.ts`, P9): garden with rail above the green Nagasaki of the 2000s: cable-stayed bridge, white ferries, yachts, flats with balconies, hydrangeas, slim lamp.
+- **Things** (`places/still.ts`): bag, desk, ointment, luggage.
+- Checks: `arms_qc.mjs places` (also prints how high the soles of seated people are); compositions `P…m` = every view with the camera moved left/right, to find gaps.
+- Seat height for soles on the floor: `(0.034 + 0.647 · leg − 0.16 − 0.07 · torso) / 2` m → hero 0.245, wife 0.225, farmer 0.25, grandmother 0.15.
+
+## 8e. Kullanıcının notu (25 Aralık 2026, 2. adım sürerken), kelimesi kelimesine
+"Tüneldeki oturuş güzel olmuş. Tek hata: annenin sağdaki bacağı bankın ve minderin içine giriyor. İki bacağı da bankın ÖNÜNDEN aşağı insin, dizleri bankın kenarında dursun, ayakları yere bassın. Başka hiçbir şeyi değiştirme. Oturan bütün karakterlerde de (trenin içi dahil) bacakların koltuğa veya banka girmediğini kontrol et."
