@@ -12,8 +12,10 @@ export const morning = (f: number): Look => { const n = f - T.b3 + 2, [x, z] = a
   const e = ease(f, T.b1, T.b2), u = ease(f, T.b2, T.b3), c = f < T.b2 ? cam(mixV([1.5, 2.1, -2.75], [0.74, 1.62, -1.3], e), mixV([-0.12, 0.86, -7.2], [0.36, 0.88, -4.6], e), 52, 0.12) : shot(H, { az: 1.02 - 0.12 * u, el: -0.03, d: 2.75 - 0.2 * u, fx: 0.4, fy: 0.252, fov: 50 });
   const w = run(c, n + 200, { m: TSUTOMU, from: ahead(B2, BG, BV, -200), y: 0.02, g: BG, v: BV, swing: 0.32, seed: 1, ex: f < T.b2 ? E.calm : { ...E.warm, gaze: [-0.25, -0.1] }, arms: bagArm, props: [], look: f < T.b2 ? 0 : -0.1, fwd: 0.03 });
   w.a.over = { ...w.a.over, props: [{ t: "bag", hand: "R", yaw: w.a.pose.turn - 0.75 }] }; return { cam: c, walkers: [w.a], aim: [8, [1.2, 0, z - 0.6]] }; };
+/** the walk of test 3 through a longer lens: he is bigger, less bare road under him */
+export const closer = (q: number): Look => { const L = view3(q); return aimed({ ...L, cam: { ...L.cam, fov: L.cam.fov * 0.8 } }, 0.02); };
 /** place b (frames of test 3): the walk before, then the test */
-export const b = (q: number): Look => (q < T.b3 - (T.b3 - 2) ? morning(q + T.b3 - 2) : view3(q));
+export const b = (q: number): Look => (q < T.b3 - (T.b3 - 2) ? morning(q + T.b3 - 2) : closer(q));
 // ---- c: a plane, seen from the field: the lens looks up, the small bright cross comes into the picture on "A plane"
 export const c1 = (f: number, k: { plane: Bomber; chutes: THREE.Group[] }): Look => { const L = upLooks(1, k), t = (f - T.c1) / (T.c2 - T.c1); k.chutes.forEach((q) => { q.visible = false; }); k.plane.spin(f * 0.5); k.plane.g.position.set(62 + 6 * (t - 1), 672, -1010 + 9 * (t - 1)); const el = tr(f, [T.c1 - 14, 0.2], [T.c1 + 21, 0.545], [T.c2 + 6, 0.572]); return { ...L, cam: cam([0.2, 1.5, 6], [0.2 + tr(f, [T.c1, -1.5], [T.c1 + 20, 2.6], [T.c2, 3.2]), 1.5 + 58 * Math.tan(el), -52], 25 - 2 * t, 0.3) }; };
 /** near: test 1 · then the two parachutes, the plane far away */
