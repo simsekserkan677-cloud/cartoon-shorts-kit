@@ -26,7 +26,7 @@ export const NA = T.s11b - T.s11a, NB = T.s11c - T.s11b, NC = T.end - T.s11c;
 /** direction of the low sun of the last shot: where the light of the airfield comes from, only lower */
 export const SUN: V3 = (() => { const h = Math.hypot(0.78, 0.46), e = 0.215; return [(-0.78 / h) * Math.cos(e), Math.sin(e), (0.46 / h) * Math.cos(e)]; })();
 const FS: V3 = [SUN[0] / Math.cos(0.215), 0, SUN[2] / Math.cos(0.215)], RS: V3 = [-FS[2], 0, FS[0]];
-const WA = path({ p: [5.0, 3.8, -6.2], yaw: Math.PI / 2 + 0.01, v: 12, nose: 0.02, climb: (t) => mix(0.42, 0.68, sm(t / 1.4)), bank: (t) => 0.035 * Math.sin(t * 1.9 + 0.4) }, NA);
+const WA = path({ p: [5.9, 3.85, -6.55], yaw: Math.PI / 2 + 0.01, v: 12, nose: 0.02, climb: (t) => mix(0.42, 0.68, sm(t / 1.4)), bank: (t) => 0.035 * Math.sin(t * 1.9 + 0.4) }, NA);
 const WB = path({ p: [28.2, 13, -12.6], yaw: Math.PI / 2 + 0.25, v: 12.5, nose: 0.0, climb: (t) => 0.05 - 0.05 * sm(t / 1.6), bank: (t) => mix(0.07, 0.3, sm((t - 0.1) / 1.5)), turn: true }, NB);
 export const CC: V3 = [6.2, 1.12, -9.6];
 const cc = (d: number, r: number, y: number): V3 => [CC[0] + FS[0] * d + RS[0] * r, y, CC[2] + FS[2] * d + RS[2] * r];
