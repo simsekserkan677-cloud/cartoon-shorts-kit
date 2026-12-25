@@ -142,6 +142,7 @@ kit/cards/tools/watch.sh out/x/final 600                                        
 # kontrol ve kodlama
 python3 shorts/violet/tools/check_frames.py out/x/final/png
 python3 kit/cards/tools/compare.py out/x/final/png out/x/preview.mp4                      # 8'in üstüne gözle bak
+python3 kit/cards/tools/light_steps.py out/x/final/png out/x/preview.mp4 1.5              # kesme olmayan yerde STEP = eksik ışık: o kareleri sil, final.sh yeniden çizer
 shorts/violet/tools/encode.sh out/x/final/png out/x/mix.wav out/x/final.mp4
 python3 shorts/violet/tools/check_mp4.py out/x/final.mp4 out/x/preview.mp4 <ses.mp3>
 ```

@@ -298,6 +298,8 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Bir çekim, dik kadraja sığacak genişlikte kurulur.** İki işçi, tezgâh ve testere 52° kamerayla iki yandan kesildi; insanları birbirine yaklaştırmak, dirsekleri gövdeye almak ve kamerayı geri çekmek çözdü. Kenarı çekimin SON karesinde de kontrol et, çünkü kamera ileri gidince dirsek yeniden kesiliyor.
 - **Son çizim sürerken deneme** (16 GB, 2 çizim tarayıcısı): aynı anda yalnız BİR küçük deneme tarayıcısı. İki deneme açılınca bellek bitti, sistem denemeyi kapattı ve beyaz kare geldi (final etkilenmedi).
 - **Video siyahla değil ışıkla biter** (Colditz): son 17 karede görüntü altın rengi ışıkta erir; siyah kare olmaz, ses de aynı anda söner.
+- **Bir ışık bir dizi kare boyunca eksik kalabilir** (Colditz finali, 62-79. kareler, 2,1-2,6 s): çizim parçası bir çekimin ortasında başlayıp aynı tarayıcıda yeni çekime geçince ışıklardan biri gelmedi, parça bitince görüntü bir anda aydınlandı. `compare.py` yalnız iki uçtaki sıçramayı gösterir, sıralamada altyazıların arasında kaybolur. Finalden sonra **`kit/cards/tools/light_steps.py`** çalıştırılır: kesme olmayan yerde "STEP" yazıyorsa o kareler silinir, `final.sh` temiz tarayıcıda yeniden çizer.
+- **Finale başlamadan her yeni çekimin ilk ve son karesi 2160×3840 çizilir:** kesik dirsek ve kenara değen kanat ucu küçük önizlemede görülmemişti.
 
 ## 14. Açık kalan kusurlar
 
