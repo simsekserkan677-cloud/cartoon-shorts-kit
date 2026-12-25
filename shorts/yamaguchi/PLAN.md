@@ -178,3 +178,39 @@ FROZEN from here on, as the user saw them (pictures `bo2`, `st4`, `ho1`, `tu1`):
 - **Rubble**: dust and grain on every piece (`coat`). **Finale**: hydrangea heads made of small four-petal flowers.
 - The table top with its wedges is the one of the whole house the user liked: it stays the same in both houses.
 - For step 4: frame the wife in the whole house (view 1) so that her feet are inside; watch the far coach of the station (two faces in one plane 23 m away); the clerk's left forearm lies behind the abacus.
+
+## 8g. Kullanıcının notu (2. adım sürerken, 8e'den sonra), kelimesi kelimesine: önceki her şeyin önüne geçer
+"Annenin bacakları düzelmiş, güzel. Şimdi sadece BEBEĞİ düzelt: kafası çok büyük, vücudu görünmüyor.
+
+- Bebeğin kafasını küçült: annesinin kafasının yaklaşık yarısı kadar olsun.
+- Battaniyeye sarılı vücudu görünsün. Altı sivri külah gibi bitmesin.
+- Bebek annesinin kucağında düzgün dursun.
+
+Bu bebeği annesinin olduğu bütün sahnelerde kullan. Başka hiçbir şeyi değiştirme. Önce/sonra göster, sonra dur, onayımı bekle."
+
+The wife's legs in the tunnel are APPROVED: frozen. Only the baby may change; the wife's face, hair, clothes and legs stay as they are.
+
+**Done (25 December 2026):** the baby's head is 0.47 of the mother's (k 0.56 → 0.34), a swaddled body with a full round foot end, two flaps, a soft band with a knot; it lies across her front, the head at her left arm, one hand under the foot end, one under the back. Same in every place and on the sheet. `arms_qc` places 1320, sheet 720, legs 7: 0 faults.
+
+## 8h. Step 2 APPROVED, step 3 ordered (user, 25 December 2026, word for word)
+"2. adım onaylandı: bütün mekânlar, uçak, bomba, eşyalar ve yeni bebek çok güzel. Artık onlara dokunma.
+
+ŞİMDİ SADECE 3. ADIM: Zor hareket testleri. Her biri 3-5 saniyelik kısa, sessiz video olsun:
+1) Uçak bulutların üstünde uçuyor, dört pervane dönüyor
+2) Bomba bulutların arasından düşüyor, sonra tek ve yumuşak beyaz ışık (yanıp sönme yok)
+3) Tsutomu yürüyor, yukarı bakıyor, hendeğe atlıyor
+4) Patlama onu kaldırıyor, havada dönüyor, tarlaya düşüyor (acı, kan, yara gösterme)
+5) Buharlı tren istasyondan kalkıyor, tekerlekler dönüyor, duman çıkıyor
+6) Ofiste patronla konuşurken aynı beyaz ışık odayı dolduruyor
+7) Tsutomu koşuyor, karısını ve bebeğini görüyor, sevinçle duruyor
+
+KURALLAR:
+- Hareketler akıcı ve doğal olsun; titreme, zıplama, donma olmasın.
+- Kollar gövdeye, bacaklar yere veya eşyaya girmesin. Ayaklar yerde kaymasın. Ellerde parmak yok.
+- Tren ve uçak doğru yöne gitsin. Kamera hareket edince boşluk görünmesin.
+- Karakterler sadece ifade yapsın, ses çıkarmasın.
+- Her testi kare kare kontrol et, hatayı düzelt, sonra göster.
+
+Sonra dur, onayımı bekle."
+
+**FROZEN from now on:** all places, the plane, the bomb, the things, the people and the baby.
