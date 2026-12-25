@@ -9,7 +9,7 @@ export const a3 = hook(TSUTOMU_OFFICE, LANE + 0.016, { ...E.hopeful, mouth: "sli
 // ---- b: Hiroshima, 1945. Tsutomu is walking to work · then test 3 as approved
 const BV = 1.12, BG = 0.22, B2: [number, number] = [0.62, -3.1], bagArm = (sd: 1 | -1, b: V3): V3 => (sd > 0 ? [b[0] + 0.05, b[1] - 0.06, b[2] * 0.5 + 0.08] : b);
 export const morning = (f: number): Look => { const n = f - T.b3 + 2, [x, z] = ahead(B2, BG, BV, n), H: V3 = [x, 0.02 + headH(TSUTOMU) - 0.03, z];
-  const e = ease(f, T.b1, T.b2), u = ease(f, T.b2, T.b3), c = f < T.b2 ? cam(mixV([1.75, 3.3, -1.0], [0.72, 1.72, -1.25], e), mixV([0.1, 0.85, -7.2], [0.42, 0.9, -4.6], e), 52, 0.12) : shot(H, { az: 1.02 - 0.12 * u, el: -0.03, d: 2.75 - 0.2 * u, fx: 0.4, fy: 0.252, fov: 50 });
+  const e = ease(f, T.b1, T.b2), u = ease(f, T.b2, T.b3), c = f < T.b2 ? cam(mixV([1.5, 2.1, -2.75], [0.74, 1.62, -1.3], e), mixV([-0.12, 0.86, -7.2], [0.36, 0.88, -4.6], e), 52, 0.12) : shot(H, { az: 1.02 - 0.12 * u, el: -0.03, d: 2.75 - 0.2 * u, fx: 0.4, fy: 0.252, fov: 50 });
   const w = run(c, n + 200, { m: TSUTOMU, from: ahead(B2, BG, BV, -200), y: 0.02, g: BG, v: BV, swing: 0.32, seed: 1, ex: f < T.b2 ? E.calm : { ...E.warm, gaze: [-0.25, -0.1] }, arms: bagArm, props: [], look: f < T.b2 ? 0 : -0.1, fwd: 0.03 });
   w.a.over = { ...w.a.over, props: [{ t: "bag", hand: "R", yaw: w.a.pose.turn - 0.75 }] }; return { cam: c, walkers: [w.a], aim: [8, [1.2, 0, z - 0.6]] }; };
 /** place b (frames of test 3): the walk before, then the test */
