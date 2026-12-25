@@ -169,3 +169,12 @@ FROZEN from here on, as the user saw them (pictures `bo2`, `st4`, `ho1`, `tu1`):
 
 ## 8e. Kullanıcının notu (25 Aralık 2026, 2. adım sürerken), kelimesi kelimesine
 "Tüneldeki oturuş güzel olmuş. Tek hata: annenin sağdaki bacağı bankın ve minderin içine giriyor. İki bacağı da bankın ÖNÜNDEN aşağı insin, dizleri bankın kenarında dursun, ayakları yere bassın. Başka hiçbir şeyi değiştirme. Oturan bütün karakterlerde de (trenin içi dahil) bacakların koltuğa veya banka girmediğini kontrol et."
+
+### 8f. What was done for 8e and found on the way (state of step 2, waiting for approval)
+- **Wife on the low platform** (`places/tunnel.ts`, view 2): turned and moved forward; both legs come down in front of the edge, soles on the ground with a shadow under each. New test `arms_qc.mjs legs`: thighs and shins of all 7 seated people against the box of their seat, 0 mm inside.
+- **Train**: the grandmother sits further forward (her shin was 11 mm in the seat). The farmer sits as `FARMER_SEATED` (same man, the skirt of his smock is short at the hips): his thighs came through the cloth before. He sits nearer to the aisle, both hands seen.
+- **Office**: the outer piers end at the window openings; there was a gap of 21 cm beside the frame that was only visible at full size.
+- **Whole house**: step stone level with the soles; the hole in the wall beside the picture niche closed; nothing else.
+- **Rubble**: dust and grain on every piece (`coat`). **Finale**: hydrangea heads made of small four-petal flowers.
+- The table top with its wedges is the one of the whole house the user liked: it stays the same in both houses.
+- For step 4: frame the wife in the whole house (view 1) so that her feet are inside; watch the far coach of the station (two faces in one plane 23 m away); the clerk's left forearm lies behind the abacus.
