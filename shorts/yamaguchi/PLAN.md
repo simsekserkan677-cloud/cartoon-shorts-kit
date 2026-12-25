@@ -115,3 +115,28 @@ Başka hiçbir şeyi değiştirme. Yakın plan önce/sonra göster, sonra dur, o
 - **Left as it is, to be fixed with the user's leave:** ruined city, soot marks stick out over the top of one wall (views 0 and 2).
 - `DevSoot`, `DevWalk` (`places/dev_walk.ts`): test compositions for walking, not part of the film.
 - Places 4-9, the plane and the things wait until the user has answered. `lib/train.ts` is written, not yet drawn.
+
+## 8. The user's answer (25 December 2026), word for word: it wins now
+"Kolları ve gökyüzünü onaylıyorum, çok güzel olmuş. Yıkılmış şehirdeki duvardan taşan is lekesini de düzelt.
+Sonra 2. adımın kalanını DURMADAN bitir: tren istasyonu ve trenin içi, Nagazaki, ofis, ev (sağlam ve yıkılmış hâli), tünel, final mekânı, uçak ve paraşütler, eşyalar.
+- Biten üç mekânı (sabah tarlası, patlama sonrası tarla, yıkılmış şehir) bozma. Karakterlere dokunma.
+- Her yeni mekânda kolları, elleri, ayakların yere basmasını ve iç içe geçmeyi kontrol et, hatayı kendin düzelt.
+- Uçak gerçekçi olsun, oyuncak gibi durmasın.
+- Her mekânda ayrı ayrı onay bekleme. Hepsi bitince sadece son hâllerini ve önce/sonra görselini tek seferde göster, sonra dur, onayımı bekle."
+- FROZEN from now on: arms, sky, P1, P2, P3 (except the soot marks over the wall tops), all characters.
+
+### 8b. Order that came in during the work (25 December 2026), word for word
+> Uçağı, paraşütleri ve bulutları onaylıyorum, çok güzel olmuş. Onlara dokunma.
+>
+> EK: BOMBAYI DA YAP (sadece dış görünüş)
+> - 1945'te Hiroşima'ya atılan bombanın dıştan görünüşü gibi gerçekçi olsun: uzun, kalın, koyu gri-yeşil metal gövde, yuvarlak burun, arkada kutu şeklinde kuyruk kanatları. Mat metal, hafif çizikler, kaynak ve perçin izleri, doğal ışık ve gölge.
+> - Üstünde yazı, bayrak, işaret, resim olmasın.
+> - Bombada paraşüt YOK. İki paraşüt ayrı, onlar ölçüm aletlerini taşıyor.
+> - Sahne: "Then the whole sky turns white" cümlesinden hemen önce, en fazla 1-2 saniye. Bomba bulutların arasından burnu aşağı, sessiz ve ağır düşsün, kamera yavaşça takip etsin. Sonra yumuşak beyaz ışık.
+> - Saygılı ve gerilimli olsun, havalı ya da eğlenceli değil. Patlamanın insanlara etkisini gösterme.
+> - Yandan, önden ve düşerken göster. Oyuncak gibi durmasın, hataları düzelt.
+>
+> Onaylanan hiçbir şeyi bozma. Sonra dur, onayımı bekle.
+
+- FROZEN from here on: `lib/plane.ts`, `lib/clouds.ts`, `places/air.ts` (plane, parachutes, clouds). The bomb gets its own files: `lib/bomb.ts`, `places/fall.ts`.
+- The bomb is a short, silent, earnest picture of 1-2 s right before "Then the whole sky turns white!"; no cool angle, no speed lines, no effect on people.
