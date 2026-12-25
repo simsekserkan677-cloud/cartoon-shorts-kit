@@ -6,7 +6,7 @@ import { Captions } from "./Captions";
 import { T, words } from "./timing";
 import { buildField } from "./places/field"; import { buildRuins } from "./places/ruins"; import { buildNagasaki } from "./places/nagasaki"; import { buildFall } from "./places/fall"; import { buildHome } from "./places/home"; import { buildOffice } from "./places/office"; import { buildTunnel } from "./places/tunnel"; import { buildStill } from "./places/still";
 import { ditchField } from "./tests/t3"; import { blastField } from "./tests/t4"; import { rollingStation } from "./tests/t5";
-import { played, whitened } from "./scenes/kit"; import { a1, a2, a3, b, c4, leap, sky, up, whiteAfter } from "./scenes/s1"; import { at4, blast, h1, i1, naga, ride, roll, station } from "./scenes/s2"; import { buildM, m12, n1 } from "./scenes/s3"; import { broken, buildT, r1, r2, tunnel } from "./scenes/s4";
+import { played, whitened } from "./scenes/kit"; import { a1, a2, a3, b, c4, leap, sky, up, whiteAfter } from "./scenes/s1"; import { at4, blast, h1, i1, naga, ride, roll, station } from "./scenes/s2"; import { buildM, m12, n1 } from "./scenes/s3"; import { broken, buildR2, buildT, r1, tunnel } from "./scenes/s4";
 /** one entry per place: a place is built once and stays while its shots run */
 export const PLACES: { id: string; from: number; to: number; build: PlaceBuilder }[] = [
   { id: "a1", from: T.a1, to: T.a2, build: buildField(true, a1) },
@@ -29,7 +29,7 @@ export const PLACES: { id: string; from: number; to: number; build: PlaceBuilder
   { id: "p", from: T.p1, to: T.q1, build: buildHome(true, broken) },
   { id: "q", from: T.q1, to: T.r1, build: buildTunnel(tunnel) },
   { id: "r1", from: T.r1, to: T.r2, build: buildNagasaki(r1) },
-  { id: "r2", from: T.r2, to: T.r3, build: buildStill(r2) },
+  { id: "r2", from: T.r2, to: T.r3, build: buildR2 },
   { id: "r3", from: T.r3, to: T.t1, build: buildTunnel(tunnel) },
   { id: "t", from: T.t1, to: T.end, build: buildT },
 ];
