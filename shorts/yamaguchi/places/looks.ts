@@ -35,11 +35,13 @@ export const stationLooks = (f: number): Look => {
   if (f === 1) return { cam: cam([-1.5, 1.05, 0.9], [2.0, 1.05, -5.4], 58), aim: [10, [1, 0, -5]] };
   return { cam: cam([-3.0, 1.8, -15.4], [0.3, 0.75, -23.5], 58), cast: [P(GRANDMA, -1.42, -19.0, { turn: -0.2, ex: E.calm, seed: 2 }), P(SCHOOLBOY, -2.0, -21.6, { turn: 0.05, ex: E.curious, seed: 5 })], aim: [11, [-1, 0, -21]] }; };
 /** inside the train: on the seat behind the back at z = b sits somebody facing the lens */
+/** the same farmer, sitting: the long skirt of his smock is short at the hips, otherwise the thighs come through the cloth */
+const FARMER_SEATED: At["m"] = { ...FARMER, name: "FarmerSeated", top: { ...FARMER.top, hem: 0.03, flare: 0.04 } };
 const ON = (m: At["m"], x: number, b: number, o: Partial<At> = {}): At => P(m, x, b + 0.27, { seat: SEAT, turn: 0, ...o });
 export const carriageLooks = (f: number): Look => { const lap = { R: [0.34, 0.2, 0.62] as [number, number, number], L: [0.34, 0.2, 0.62] as [number, number, number] }, T = (b: number) => ON(TSUTOMU_SOOT, b === 0 ? 0.76 : 0.92, b, { ex: E.tired, seed: 1, ...lap }), G = (b: number) => ON(GRANDMA, b === 0 ? -0.86 : -0.92, b, { /* short legs: she sits further to the front, so that the shins hang before the edge */ z: b + 0.35, ex: E.calm, seed: 2 }), B = P(SCHOOLBOY, 0.0, -2.9, { turn: 0, ex: E.curious, seed: 5 });
   if (f === 0) return { cam: cam([0.0, 1.6, 3.3], [0.0, 0.74, 0], 76), cast: [T(0), G(0), B], aim: [6, [0, 0.8, 0]] };
   if (f === 1) return { cam: cam([-0.32, 1.25, 0.95], [1.0, 0.7, -1.9], 56), cast: [T(-1.9)], aim: [5, [0.5, 0.8, -1.4]] };
-  return { cam: cam([0.95, 1.42, 0.95], [-0.98, 0.8, -2.6], 58), cast: [G(-1.9), ON(FARMER, -0.93, -3.8, { ex: E.neutral, seed: 4 })], aim: [5, [-0.4, 0.8, -1.8]] }; };
+  return { cam: cam([0.95, 1.42, 0.95], [-0.98, 0.8, -2.6], 58), cast: [G(-1.9), ON(FARMER_SEATED, -0.72, -3.8, { ex: E.neutral, seed: 4, R: lap.R })], aim: [5, [-0.4, 0.8, -1.8]] }; };
 /** Nagasaki: 0 the bandaged hero on the lane above the harbour, 1 harbour, ships and hills, 2 the wife with the child in front of the neighbour's gate */
 export const nagaLooks = (f: number): Look => {
   if (f === 0) return { cam: cam([0.02, LANE + 1.72, 3.2], [0.42, LANE + 0.72, -4], 56, 0.2), cast: [P(TSUTOMU_OFFICE, -0.26, 0.2, { y: LANE, turn: 0.2, ex: E.hopeful, seed: 1 })], aim: [14, [0, LANE - 2, -6]] };
@@ -72,7 +74,7 @@ export const fallLooks = (f: number, k: Fall): Look => { const v: [number, [numb
 /** the drawing office: 0 the bandaged hero and the boss, 1 clerk and draftsman at a drafting table, 2 the keeper at the wall of files */
 export const officeLooks = (f: number): Look => {
   if (f === 0) return { cam: cam([0.0, LANE + 1.5, 3.42], [0.0, LANE + 0.96, -2], 54, 0.05), cast: [P(BOSS, -0.45, -0.25, { y: LANE, turn: 0.3, ex: E.sceptical, seed: 1 }), P(TSUTOMU_OFFICE, 0.43, -0.2, { y: LANE, turn: -0.28, ex: E.tell, seed: 2 })], aim: [7, [0, LANE, -1.2]] };
-  if (f === 1) return { cam: cam([-2.35, LANE + 2.0, 3.7], [-2.78, LANE + 0.95, -0.6], 56, 0.05), cast: [P(CLERK, -3.3, -0.72, { y: LANE, turn: 0.3, ex: E.curious, seed: 3, R: [0.98, 0.5, 0.35], L: [0.52, 0.62, 0.4] }), P(DRAFTSMAN, -2.2, -0.5, { y: LANE, turn: 0.2, ex: E.listen, seed: 4 })], aim: [6, [-2.4, LANE, -0.8]] };
+  if (f === 1) return { cam: cam([-2.35, LANE + 2.0, 3.7], [-2.71, LANE + 0.95, -0.6], 56, 0.05), cast: [P(CLERK, -3.3, -0.72, { y: LANE, turn: 0.3, ex: E.curious, seed: 3, R: [0.98, 0.5, 0.35], L: [0.52, 0.62, 0.4] }), P(DRAFTSMAN, -2.2, -0.5, { y: LANE, turn: 0.2, ex: E.listen, seed: 4 })], aim: [6, [-2.4, LANE, -0.8]] };
   return { cam: cam([-1.75, LANE + 1.55, 3.55], [-4.0, LANE + 1.0, 0.75], 54, 0.05), cast: [P(KEEPER, -3.72, 1.5, { y: LANE, turn: 0.7, ex: E.listen, seed: 5 })], aim: [6, [-3.4, LANE, 0]] }; };
 /** all views of all places, for the check without drawing (tools/arms_qc.mjs): name, view, how many */
 /** the seats of the places as boxes [x0, x1, y0, y1, z0, z1] (m): `arms_qc.mjs legs` measures that no leg of who sits goes into them. A new seat is written here too */

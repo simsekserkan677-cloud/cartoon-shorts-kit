@@ -16,7 +16,7 @@ export const carry = (m: At["m"]): Partial<At> => { const b = m.body, sh = side(
     case "Keeper": return { L: [0.24, 0.44, 0.78], elbowL: [1.4, 0, -0.3], R: [sh + 0.17, 0.06, 0.2], elbowR: [1.2, -0.3, -0.4], props: one((p) => ({ t: "abacus", hand: "L", yaw: p.turn + 0.04, tilt: 0.05 })) };
     case "Draftsman": return { R: [0.42, 0.56, 0.74], elbowR: [1.2, -0.3, -0.3], L: [side(b, 0.1) + 0.12, 0.1, 0.5], elbowL: [1.4, 0, -0.2], weight: -1, props: one(() => ({ t: "cup", hand: "R", dir: 1 })) };
     case "Grandma": return { R: [0.2, 0.34, 0.66], elbowR: [1.2, -0.3, -0.2], L: [sh + 0.36, 0.08, 0.3], over: { handFront: 0.4 }, props: one((p) => ({ t: "bundle", hand: "R", yaw: p.turn })) };
-    case "Farmer": return { L: [sh + 0.4, 0.02, 0.32], R: [sh + 0.1, 0.02, 0.2], weight: -1, props: one((p) => ({ t: "basket", hand: "L", yaw: p.turn })) };
+    case "FarmerSeated": case "Farmer": return { L: [sh + 0.4, 0.02, 0.32], R: [sh + 0.1, 0.02, 0.2], weight: -1, props: one((p) => ({ t: "basket", hand: "L", yaw: p.turn })) };
     case "Schoolboy": return { R: [0.2, 0.4, 0.48], elbowR: [1.4, -0.35, -0.15], L: [sh + 0.2, 0.1, 0.3], over: { handFront: 0.4 }, props: () => [{ t: "satchel", side: 1 }] };
     case "Wife": return { R: [0.3, 0.1, 0.76], L: [0.53, 0.28, 0.76], elbowR: [1.9, 0, -0.4], elbowL: [1.2, -0.3, -0.3], props: (p) => { const P = (r: number, u: number, d: number): V3 => local(p.hips, p.turn, r, u + (p.handR[1] - p.hips[1] - 0.1), d); return [{ t: "baby", look: BABY, body: P(0, 0.2, 0.5), head: P(-0.15, 0.63, 0.76), tilt: -0.26, ex: E.calm, turn: 0 }]; } };
   } return {}; };
