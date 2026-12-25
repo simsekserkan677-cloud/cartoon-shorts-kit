@@ -248,3 +248,23 @@ So: finish test 4 and the office, send ALL test videos, and do NOT stop there: g
 > FİNALİ YAPMA. Düzenli olarak commit + push et. Önizleme bitince videoyu ve düzelttiğin hataların kısa listesini gönder, sonra dur, onayımı bekle.
 
 So: no final render, no merge into main yet. Commit and push often. At the end send the preview and a short list of the faults corrected, then stop.
+
+## 9. Step 4: what stands where (built 25 December 2026, night)
+Every cut comes from a word of `words_en.json` (table `T` in `timing.ts`); one place = one file entry in `Main.tsx`.
+
+| Seconds | Shots | Picture | Words |
+|---|---|---|---|
+| 0.0-4.5 | a1 a2 a3 | the same man, the same step, the same spot in the picture: ditch field, ruined city, Nagasaki lane | This man survived ... three days |
+| 4.5-9.5 | b1 b2 b3 | summer morning, he walks to work, looks up | Hiroshima, 1945 ... He looks up |
+| 9.5-15.0 | c1 c2 c3 c4 | the plane small in the sky, close in the air, two parachutes, the bomb and the white light | A plane ... turns white! |
+| 15.0-22.4 | d1 e1 e2 e3 | tests 3 and 4 as approved | He dives ... He's burned |
+| 22.4-26.9 | g1 g2 g3 | he sits up, he stands, he thinks of home | He can barely hear ... one thing |
+| 26.9-32.2 | h1 i1 j1 j2 k1 | wife with the baby at the door; ruined city; station; train | To go home ... Nagasaki |
+| 32.2-45.2 | l1 l2 m1 m2 n1 m3 m4 m5 | lane, office, the city seen from far, test 6 | Still covered ... fills the room! |
+| 45.2-51.3 | o1 o2 o3 p1 p2 | he ducks under the desk, stands up; the house | He thinks ... is gone |
+| 51.3-60.1 | q1 q2 r1 r2 r3 s1 s2 | test 7; wife on the lane, ointment, tunnel; the family | He runs ... their lives |
+| 60.1-64.8 | t1 t2 t3 | at ninety-three above the bay, white birds | He lives ... again |
+
+- The approved tests stay as they are. Where a caption would lie on a hand or a face only the lens is turned a little (`lift`, `aimed` in `scenes/kit.ts`); poses and places stay.
+- `tools/film_qc.mjs` measures every frame of every shot without drawing: caption over hand or face, edges, right 15 %, ground, arms, jumps.
+- Sound: `music.py`, an own quiet score (piano, strings, clarinet, horn) at half the voice, wind, insects, engine, train, gulls, paper. No human sound.
