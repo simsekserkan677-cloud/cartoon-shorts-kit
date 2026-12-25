@@ -3,13 +3,14 @@
 **Her yeni videoya başlamadan önce bu dosya baştan sona okunur.** Sonra `CLAUDE.md` (kısa kurallar) ve `docs/ARACLAR.md` (hazır kodlar, nasıl kullanılır).
 
 - Bu dosya Parker videosunda ("Köprüyü Satan Adam", Aralık 2026) çıkan hataları, nedenlerini, çözümlerini ve bir daha olmaması için ne yapılacağını anlatır.
-- **"Colditz" yazan maddeler** "Hapisteki Uçak" videosundan (24 Aralık 2026).
+- **"Colditz" yazan maddeler** "Hapisteki Uçak" videosundan (24-25 Aralık 2026). O maddelerde saniyeler Colditz videosunun saniyeleridir.
+- Colditz bitince kullanıcının o oturumdaki bütün mesajları baştan sona yeniden tarandı. Konulara eklenenlerin dışında üç yeni bölüm var: 16 (savaş ve hassas konular), 17 (hikâye, sürpriz, kurgu), 18 (Colditz'in bütün hata listesi).
 - Goddard, Mitchell ve Violet videolarının dersleri `CLAUDE.md`'nin 1-13. bölümlerinde durur; hepsi hâlâ geçerlidir.
 - Yeni bir videoda yeni bir ders çıkınca buraya, kendi konusunun altına yazılır. Eski ders silinmez.
 - Her maddenin düzeni: **ne oldu** → neden → çözüm → **bir daha:** kural.
 - "D" = karakter ölçüsü, 1 D = 0,5 metre. Saniyeler Parker videosunun saniyeleridir.
 
-İçindekiler: [Beğenilenler ve beğenilmeyenler](#0-kullanıcının-beğendiği-ve-beğenmediği) · [Çalışma düzeni](#1-çalışma-düzeni) · [Karakter](#2-karakter) · [Yüz ve ifade](#3-yüz-ve-ifade) · [El ve eşya](#4-el-ve-eşya) · [Kıyafet ve saç](#5-kıyafet-ve-saç) · [Hareket](#6-hareket) · [Kamera](#7-kamera) · [Işık](#8-işık) · [Mekân](#9-mekân) · [Su, duman, efekt](#10-su-duman-efekt) · [Altyazı](#11-altyazı) · [Ses ve müzik](#12-ses-ve-müzik) · [Render](#13-render) · [Açık kalan kusurlar](#14-açık-kalan-kusurlar) · [Kontrol listesi](#15-göstermeden-önce-kontrol-listesi)
+İçindekiler: [Beğenilenler ve beğenilmeyenler](#0-kullanıcının-beğendiği-ve-beğenmediği) · [Çalışma düzeni](#1-çalışma-düzeni) · [Karakter](#2-karakter) · [Yüz ve ifade](#3-yüz-ve-ifade) · [El ve eşya](#4-el-ve-eşya) · [Kıyafet ve saç](#5-kıyafet-ve-saç) · [Hareket](#6-hareket) · [Kamera](#7-kamera) · [Işık](#8-işık) · [Mekân](#9-mekân) · [Su, duman, efekt](#10-su-duman-efekt) · [Altyazı](#11-altyazı) · [Ses ve müzik](#12-ses-ve-müzik) · [Render](#13-render) · [Açık kalan kusurlar](#14-açık-kalan-kusurlar) · [Kontrol listesi](#15-göstermeden-önce-kontrol-listesi) · [Savaş ve hassas konular](#16-savaş-ve-hassas-konular) · [Hikâye, sürpriz, kurgu](#17-hikâye-sürpriz-kurgu) · [Colditz hata listesi](#18-colditz-hata-listesi)
 
 ---
 
@@ -43,6 +44,33 @@
 | Seste insan kahkahası | Karakterlerden hiç ses çıkmaz (bkz. 12) |
 | Önizleme videosunun mesajda bulunamaması | Video tek başına, indirilebilir dosya olarak gönderilir |
 | İngilizce yazılması | Kullanıcıya her zaman Türkçe yazılır |
+### Colditz: çok beğendi (yeni videoda bu fikirlerin benzeri aranır)
+| Ne | Sözü | Neden iyiydi |
+|---|---|---|
+| **Bölünmüş ekran:** üstte uçak, altta gardiyanlar (4,5-8,4 s) | "bölünmüş ekran ve gardiyanlar harika, onlara dokunma" | Ev kesilip açılmış gibi: üst katta esirler uçağı yapıyor, hemen altlarında iki gardiyan çay içiyor, çaya tavandan talaş düşüyor. İzleyici biliyor, gardiyanlar bilmiyor; şaka yazısız anlaşılıyor |
+| **Düşen takma bıyık** (15,5-17,0 s) | "çok beğendiklerim" | Tek fikir, bir buçuk saniye: Tombul Esir gardiyan kılığında, bıyığı düşüyor, gözü yana kayıyor. Sonuç yüzde okunuyor |
+| **Kâğıt uçak** (24,7-28,3 s) | "çok beğendiklerim" | Görünmeyen rüzgârı gösteriyor; küçük bir eşya büyük fikri anlatıyor |
+| **Canlanan plan** (39,8-45,4 s) | "çok beğendiklerim" | Mavi kâğıttaki çizim kendi hareket ediyor. Karışık düzenek (küvet, ip, uçak) 5,6 saniyede anlaşılıyor ve bunun yalnız bir plan olduğu belli |
+| Karakterler | "hepsini çok beğendim" | 10 ana kişi, 7 arka plan esiri, bugünden ve 2000 yılından 4 kişi, uçuş alanında 9 seyirci; hepsi siluetinden ayrılıyor |
+| Mekânlar ve uçak | "çok beğendim" | Her yerin kendi ışığı: soğuk kar, sıcak fener, parlak 2000 yılı |
+| Uçuş alanı, gökyüzü, gerilen ip | "harika olmuş", "gökyüzü ve gerilen ip harika" | Sıcak ışık, açık ve dolu hangarlar, birbirinden farklı seyirciler, her karede bağlı ip |
+| Dört zor hareket denemesi | "4 test videosunu çok beğendim" | Önce deneme olarak onaylandı, sonra filmde aynen kullanıldı |
+| Uzayan son sahne | "Finali beğendim" | Uçuş 5,9 saniye, uçak büyük, yumuşak bitiş |
+
+### Colditz: beğenmedi, düzelttirdi (bir daha yapma)
+| Ne | Doğrusu |
+|---|---|
+| Uyuyan mahkûmun mavi-beyaz çizgili pijaması | Mahkûma çizgili pijama giydirilmez, toplama kampını hatırlatıyor. Düz hardal sarısı oldu (bkz. 16) |
+| Uçak fikri doğmadan önce duvarda uçak ve kanat çizimleri | Önce kuş çizimleri, eski takvim, manzara; uçak çizimi ancak fikirden sonra (bkz. 17) |
+| Çatıda dökülmüş süt gibi duran, yuvarlak lekeli kar | Kalın, kenarı yumuşak, gölgesi hafif mavi kar (bkz. 10) |
+| Havada biten tahta, çatıya oturmayan direkler | Her direk demir pabuçla taban kirişine oturur |
+| Düz ve boş hangarlar, tabelanın altından görünen ağaçlar, örtülü araba | Kapı, pencere, metal doku, içeride planörler; işe yaramayan eşya kaldırılır |
+| Seyircinin elinin büyükannenin gözünü kapatması | Kimsenin eli veya kolu başkasının yüzüne gelmez, hareket ederken de |
+| Pilotun kolunun ve dirseğinin gövdeden dışarı çıkması | Kollar ve gövde kokpitin içinde, dışarıda yalnız baş ve omuzlar |
+| Pilotun koltuğa oturmaması, kokpit kenarının ağzını kapatması | Tam minderde oturur, yüzün tamamı görünür, araçla birlikte hareket eder |
+| İlk 2 saniyede Bill ve Jack'in neredeyse hiç kıpırdamaması | Kamera ve karakterler ilk kareden hareketli (bkz. 17) |
+| En önemli anın (uçuşun) kısa ve küçük kalması, videonun birden bitmesi | 5-6 saniye, büyük, yumuşak bitiş (bkz. 17) |
+| Herkesin elleri belinde durması | Pozlar farklı ve canlı |
 
 ---
 
@@ -55,6 +83,12 @@
 - **Senaryodan sapma söylenir.** Parker'da diploma yere düşmedi (yamuk asılı kaldı), 9. sahnede kamera köprü boyunca uçmadı (kesme oldu), tavuklar yoktu, hücre kapısı çarpmadı (gardiyan kilitledi). **Bir daha:** sahne listesi baştan uygulanabilir yazılır, sapma önizlemeyle birlikte bildirilir.
 - **Yaptığımın yan etkisi:** bir düzenleme, karışımı dosyaya yazan satırı sildi. **Bir daha:** düzenlenen araç hemen bir kez çalıştırılır.
 - **Final sürerken bulunan kusur** görüntü donmuşsa düzeltilmez, saniyesiyle bildirilir ve karar kullanıcıya bırakılır (diz yaması böyle kaldı).
+- **Mesaj iş sürerken gelir** (Colditz'de sekiz kez): yeni söz hemen `PLAN.md`'ye kelimesi kelimesine yazılır, süren çizim boşuna durdurulmaz, istenen düzeltilir, sonra **kalınan yerden** devam edilir. Bitmiş iş baştan yapılmaz.
+- **"Son kararım bu" bütün eski mesajların yerine geçer,** eski izinlerin de (ilk mesajdaki "main'e birleştir" gibi). Yeni mesajda olmayan bir izin kendiliğinden kullanılmaz, sonda tek cümleyle sorulur.
+- **"Uyuyorum, bekleme" denince** adımlar beklemeden sürer, her adımda commit + push yapılır, final ise yine onay bekler.
+- **"Onaylandı, dokunma" ölçülerek korunur:** yeni önizleme ile onaylı önizleme kare kare, ses örnek örnek karşılaştırılır. Colditz'de son sahne uzarken ses 64,62 saniyeye kadar aynı kaldı.
+- **Zaman kazandıran:** onaylı bölümün finali kendi paketiyle hemen başladı, bu sırada yalnız son sahne düzeltildi. İki final klasörü sonda birleşti.
+- **Bir düzeltme yeni bir hata çıkarabilir** (çocuğun çorabı düzelince bacağı altından göründü). **Bir daha:** düzeltilen yerin çevresi de yeniden çizilip bakılır.
 
 ---
 
@@ -69,6 +103,8 @@
 - **Uzak kol gövdenin arkasında kayboluyordu** (gardiyan) → el biraz dışa alındı. **Bir daha:** iki kol da omuzdan ele kadar görünür.
 - **Ten rengi:** kullanıcı bir kişi için ten rengi söylerse beyaz baş kuralı o kişi için geçmez (esmer işçi, düz tenli polis).
 - **Küçük kişiler** (kız, gazeteci çocuk) kendi oranlarıyla kurulur: bacak 0,56, gövde 0,62, kol 0,60. Büyük kişinin küçültülmüşü değildir.
+- **Aynı kişinin genci ve yaşlısı** (Colditz, iki Bill): aynı gözler, aynı gülümseme ve tek ortak işaret (bordo atkı) kalır; saç, kırışık, kıyafet değişir. İkisi yan yana çizilip bakılır.
+- **İki ayrı zamanın insanları karışmaz:** 2000 yılının kişileri ayrı listededir ve savaş sahnelerine hiç girmez.
 
 ---
 
@@ -82,6 +118,9 @@
 - **Kahkaha fazla uslu kaldı** → 34 karelik öne katlanma ve geri atılma, ağız 1,25 / 1,4 kat, gözyaşı 30. kareden sonra. **Bir daha:** gülme bütün gövdeyledir: katlanır, geri atılır, omuzlar titrer. Sesi yoktur.
 - **Yeterli ifade:** kişi başına en az 5. Motorun hazır ifadeleri: sakin, sıcak, sinsi, göz kırpma, gururlu, mutlu, gülme, şaşkın, korkmuş, umutlu, para gözlü, üzgün, ağlama, endişeli, kızgın, sert, kuşkulu, uykulu, düdük, hayran.
 - **Tabela Parker'ın ağzını kapatıyordu** (64,5-67,5 s) → tabela çene altına indi. **Bir daha:** yüzün önüne giren her şey (el, tabela, direk, parmaklık, kâğıt) hatadır.
+- **Esneme bıyığın altında kayboluyordu** (Colditz, tombul gardiyan) → ağız açılınca bıyık yukarı kalkar.
+- **Kaşlar saça giriyordu** (Tombul Esir) → saç çizgisi ile kaş arasında boşluk bırakılır.
+- **Gözyaşı:** gözleri dolu demek akan su demek değildir. Son sahnede damla fazla büyüktü, 0,22'ye indi.
 
 ---
 
@@ -103,6 +142,10 @@
 ---
 - **Kalabalıkta el başkasının yüzüne gelir** (Colditz, uçuş alanı: kızıl sakallının eli büyükannenin gözünü kapattı). Gözle tek kareye bakmak yetmez, çünkü insanlar kıpırdıyor. Çözüm: araları aç, dıştaki kolu kaldır ve **her kareyi ölç**: `node shorts/colditz/tools/faces_qc.mjs <modül> <deneme>`. Kamera açısı değişince aynı kalabalık yeniden ölçülür: önden temiz duran dizilişte yandan bakınca 212 karede temas çıktı.
 - **Araca, kokpite veya koltuğa oturan kişi** ayakta duran pozdan çömeltilmez; önce koltuk ölçülür. Kalça minderin üstüne (kaç cm, yazılı), sırt arkalığa, el kola, ayak pedala; bütün noktalar **aracın kendi ölçüsünde** verilir ve araçla birlikte taşınır, böylece kayamaz. Dirsek aşağı ve içe döner. Colditz'de pilotun dirseği gövdenin 12 cm dışındaydı. Ölçüm: `node shorts/colditz/tools/cockpit_qc.mjs` (gövde, kenar, minder, kayma, ağız ve omuz görünüyor mu).
+- **Genel kural (kullanıcı Colditz'de her adımda tekrarladı): kimsenin eli veya kolu başkasının yüzüne gelmez, hareket ederken de.** Kendi yüzüne de değmez: Bill'in kalkan eli önce gencin saçına, sonra kendi yanağına değdi (65,7-66,6 s) → el göğüs hizasında kaldı.
+- **El kendi saçının arkasında kalıyordu** (planı gösteren Bill, 36,3 s'de aşçının kolu) → el saçtan uzağa, öne alındı.
+- **Eşya başkasının koluna değiyordu:** fener iri adamın dirseğine (17-18 s), döşeme tahtası omzunun arkasına (34,3 s), havaya atılan şapkalar ellerin üstüne (50,0 s). **Bir daha:** eşyanın bütün yolu çevresindeki herkesin koluyla karşılaştırılır.
+- **Havada duran küçük parça:** rulo planın ucundaki halka. Eldeki eşyanın her parçası yakından bakılır.
 
 ## 5. Kıyafet ve saç
 
@@ -152,6 +195,9 @@
 - **Durağan çekim gözle değil ölçüyle bulunur** (Colditz: 7 çekim) → `film_qc.mjs` artık `STILL` yazıyor: en canlı el veya baş bir saniyede ekran yüksekliğinin %2'sinden az geziyorsa çekim donuk görünür. `LIVE=1` ile bütün sayılar gelir. **Bir daha:** çizimden önce `STILL` satırı kalmaz (cansız nesnenin hareket ettiği çekimler hariç).
 - **Çekim başında alttan yükselen yüz yazıya giriyordu** (Colditz 14,1 sn, "camps."): önceki cümlenin son kelimesi kesmeden sonra da ekranda kalır → kişi ilk karede yazının üstünde başlar.
 - **Kapı açan el** kapının noktasından hesaplanır (`doorAt`); kapının arkasında kalıp yarısı görünen kişi çıkarılır, yoksa havada el ve testere görünür.
+- **Örtü, kapı, kanat hiçbir şeyin içinden geçmez** (Colditz): kapı bavulun içinden geçti, maketin kanadı ziyaretçinin yüzüne girdi, kanat ucundaki kumaş üst üste bindi; savrulan örtüden vazgeçildi. Neden: büyük ve ince parçaların süpürdüğü alan hesaba katılmadı. **Bir daha:** açılan kapının yayı ve kanadın ucundan ucuna alanı kuşbakışı boş olur; örtü uçurulmaz, kenarda birinin elinde durur.
+- **Pozlar farklı olur:** "herkes elleri belinde durmasın". Aynı karede iki kişinin kol duruşu aynı olmaz.
+- **Uçuş gibi hareketlerde titreme** kare farkının ikinci farkıyla ölçülür: çekim boyunca düz kalmalı, tek karede sıçramamalı.
 
 ## 7. Kamera
 
@@ -175,6 +221,8 @@
 - **Dirsek de kenarda kesilir** (Colditz, 66,8 s): `film_qc.mjs` kenarda yalnız baş ve elleri ölçer. Kamera yaklaşan çekimde son karenin kenarları yakınlaştırılır, dirsekler `shorts/colditz/tools/edge_qc.mjs` ile ölçülür.
 - **Arkadaki ip, direk gibi ince şeyler birinin elinden çıkıyormuş gibi görünebilir:** o kişinin eli çizgiden uzak tutulur (el çırpma gibi).
 - Havadan bakan çekimde arkadaki küçük insanlar ilk karelerde kenarda kesilebilir: başlangıç yerini, hiç görünmeyecekleri ya da bütün görünecekleri kadar kaydır.
+- **Kanat ucu da kenarda kesilir** (65,3 s) → uçak biraz uzaktan başlatıldı; `edge_qc.mjs` artık kanat uçlarını da yazar.
+- **Dikey karede çok kişi:** iki işçi yan yana sığmadı (atölye denemesi), 46,1 s'de çekiç tutan el kesildi, 48,7 s'de askerin yüzü kapı kanadının arkasında kaldı. Çekimin son karesi de bakılır.
 
 ## 8. Işık
 
@@ -198,6 +246,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Alçak güneşe karşı bakınca çim su gibi parlar** (Colditz, son çekim): zeminde `roughness = 1`, pürüz haritası kapalı, `envMapIntensity` 0,35; önüne biraz çim eklenir.
 - Güneşe karşı duran kumaş kapkara kalmaz: kareli kumaşın kendi resmi `emissiveMap` olarak 0,62 güçle verilir, ışık kumaştan geçiyormuş gibi olur.
 - Bir sahne akşama dönerken güneş aynı yönde kalır, yalnız alçalır (yükseklik 12°).
+- **Batan güneş düz ve donuk bir daireydi** (68,7 s) → çekirdek parlak, çevresinde altın renkli hale, gökyüzü biraz koyu. Güneş ancak çevresinden aydınlıksa parlak görünür.
 
 ## 9. Mekân
 
@@ -228,6 +277,10 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 ---
 - **Çatıdaki kar düz leke değil, kalın bir örtüdür:** kendi ağı olan, kenarı yuvarlanan, gölgesi mavi bir tabaka; kiremidin içinden geçmesin diye mahyada yükselir (`shorts/colditz/lib/roofsnow.ts`).
 - **Kesitten bakılan duvarda parlak bir kıymık** (Colditz 33,0 s): önce direği genişlettim, işe yaramadı. O noktadan bir ışın gönderince parçanın adı çıktı: duvardaki alet askısı, yalnız ucu görünüyordu. Kural: neyin göründüğünü tahmin etme, ışınla adını sor (`Raycaster`), sonra yalnız onu gizle.
+- **Final sahnesinin yeri en güzel yer olur** (kullanıcı, uçuş alanı): sıcak ışık, dolu ve açık hangarlar, birbirinden farklı insanlar, rüzgârla dolan tulum. Düz duvar, boş kutu bina ve ne olduğu anlaşılmayan eşya konmaz.
+- **Tabela gerçekten bir yere asılır:** altından arkadaki ağaçlar görünüyorsa duvar eksiktir.
+- **Kendi videosunu ele veren eşya duvara asılmaz** (bkz. 17).
+- **Uzak tepeler** kamera dönünce dikey çizgiyle kesiliyordu → tepeler çepeçevre halka olarak kuruldu.
 
 ## 10. Su, duman, efekt
 
@@ -244,6 +297,8 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 
 ---
 - **Yukarı uçan kar** tek karede bile okunsun: parlak baş üstte, soluk kuyruk altta; pervazdan kopan toz da yukarı gider; pencerenin tamamı kadrajda olur (`shorts/colditz/lib/updraft.ts`).
+- **Dökülmüş süt gibi kar** (Colditz, çatı; kullanıcının sözü). Neden: kar, kiremidin üstüne boyanmış beyaz bir lekeydi; kalınlığı, kenarı, gölgesi yoktu. Çözüm: kar **ayrı ve kalın bir ağ**dır; kenarı yuvarlanarak biter, ışığa bakmayan yanı mavidir (#9FB8E2), demir korkulukların arkasında birikir, arada çıplak kiremit kalır (`roofSnow`, yürüyüş tahtasında `deckSnow`). **Bir daha:** yakından görünen kar asla yalnız doku değildir. Yağan kar ise tane tane çizilir (yukarıda "Kar yağışı").
+- **Kar ağı görünmüyordu ama gölgesi vardı** → üçgenler ters yöndeydi → çevrildi (bkz. 9, at).
 
 ## 11. Altyazı
 
@@ -251,6 +306,8 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - Sözcük gelirken küçük bir zıplama: −14, −6, +2 px (iki karede 1,03 ve 1,02 büyüme). Sonraki sözcük gelene kadar ya da bitişinden 10 kare sonrasına kadar durur.
 - **0,64-0,70 yükseklik bandı boş kalır:** yüz ve el buraya girmez. Yanda sarkan el tam buraya düşer: uzak çekimde yüzü 0,24-0,29'a almak eli bandın üstüne taşır.
 - Sözcükler senaryoyla tek tek karşılaştırılır; Whisper özel adları ve sayıları başka yazabilir (`words.py` farkları listeler).
+- **Altyazının bandı deneme çekilirken de boş bırakılır:** onaylı iki uçuş denemesinde yazıya yer kalmamıştı, filmde kamera biraz yükseltildi. **Bir daha:** denemeler altyazılı bakılır.
+- Kesmeden sonra da ekranda kalan kelime yeni çekimin ilk karesindeki yüzü ve eli de etkiler (14,1 s).
 
 ---
 
@@ -268,6 +325,9 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Otomatik yazıya dökme (words.py) söylenmeyen kelime uydurabilir** (Colditz) → metin elde olduğu için kelimeler metinden alındı, yalnız zamanlar sesten eşleştirildi. **Bir daha:** `words_en.json` kelime kelime `script.txt` ile karşılaştırılır.
 - **Onaylı sesin sonunu değiştirmek** (Colditz): bütün karışım yeniden yapılırsa ses düzeyi her yerde azıcık değişir. Onaylı karışım örneği örneğine tutulur, yeni son aynı düzeye getirilip trampet sesinin içinde 60 ms ile bağlanır (`shorts/colditz/tools/music.py`, `KEEP`).
 - **Seste boşluk uzatmak:** ses dosyasına dokunulmaz; gerçekten sessiz yerde (dalga ölçülür, burada 64,90 s) sessizlik eklenir, altyazı süreleri tek sabitten kayar (`VOICE_GAP`, `timing.ts`). Ölçen araçlar da aynı sabiti okur.
+- **Kalabalık sesi de yoktur** (kullanıcı, Colditz'de dört kez): uğultu, tezahürat, alkış, sevinç sesi eklenmez. Karakterin ağzı cümle okur gibi oynamaz. Heyecan yüzle, elle, müzikle anlatılır.
+- **Kelime başları erken işaretlenmişti** (20 kelime, en çok 0,9 s; bazıları sessizliğe denk geliyordu) → kelime zamanları sesin sessizlikleriyle karşılaştırılıp düzeltildi. **Bir daha:** altyazıdan önce bu karşılaştırma yapılır; `sound_check.py` sessizlikte duran altyazıyı listeler.
+- **Colditz sonucu:** kayma 0,0 ms, −14,2 LUFS, tepe −2,0 dB, müzik anlatıcının 6 dB altında, son 1,4 saniyede müzik sessizliğe iner.
 
 ---
 
@@ -300,6 +360,9 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Video siyahla değil ışıkla biter** (Colditz): son 17 karede görüntü altın rengi ışıkta erir; siyah kare olmaz, ses de aynı anda söner.
 - **Bir ışık bir dizi kare boyunca eksik kalabilir** (Colditz finali, 62-79. kareler, 2,1-2,6 s): çizim parçası bir çekimin ortasında başlayıp aynı tarayıcıda yeni çekime geçince ışıklardan biri gelmedi, parça bitince görüntü bir anda aydınlandı. `compare.py` yalnız iki uçtaki sıçramayı gösterir, sıralamada altyazıların arasında kaybolur. Finalden sonra **`kit/cards/tools/light_steps.py`** çalıştırılır: kesme olmayan yerde "STEP" yazıyorsa o kareler silinir, `final.sh` temiz tarayıcıda yeniden çizer.
 - **Finale başlamadan her yeni çekimin ilk ve son karesi 2160×3840 çizilir:** kesik dirsek ve kenara değen kanat ucu küçük önizlemede görülmemişti.
+- **Colditz finali:** 2124 kare, 70,8 s, 22,9 Mbit/s, 206 MB; 2 saat 55 dakika. Kare başına şeritte ortalama 10 saniye. Üç şerit birlikte (iki onaylı bölümde, bir son sahnede) belleğe sığdı.
+- **"Context Lost" yazısı** 21 kez çıktı, araç o parçayı her seferinde temiz tarayıcıda yeniden çizdi. Tek başına hata değildir; ölçüm (`check_frames`, `compare`, `light_steps`) temizse bırakılır.
+- **Final dosyasının kendisi de kontrol edilir:** siyah kare, donma, ses kayması, her çekimin baş, orta, son karesi MP4'ün içinden bakılır.
 
 ## 14. Açık kalan kusurlar
 
@@ -310,6 +373,11 @@ Bitmiş videoda duruyor, dokunulmayacak; yenisinde olmasın:
 - Şapkalar yandan görünüşte perspektifle dönmüyor.
 - Kızın belinde küçük bir basamak; pazarcı kadının başörtüsü ucu; topuz, baş dönerken arkaya geçiyor.
 - Palto giyerken eller şapka kenarına 0,16 D kadar yetişmiyor.
+**Colditz** (kullanıcıya söylendi, onaylı olduğu için dokunulmadı):
+- 11,3-14,1 s: sabahlıklı yaşlı subayın eteğinin altından ince renkli çizgili pijama paçası görünüyor. Bitmiş videoda kalır, ama bundan sonra mahkûmda böyle bir çizgi de olmaz (bkz. 16).
+- 31,5 s: kapı açılırken Jack'in yüzünün yarısı kısa süre kapının arkasında.
+- 46-48 s: altyazı aşçının kâse tutan eline değiyor; 59,5-61 s: "eighty-three" yaşlı Bill'in eline çok yakın.
+- 61-64 s: uzun otla biçilmiş pist arasındaki çizgi biraz sert.
 
 ---
 
@@ -327,3 +395,98 @@ Bitmiş videoda duruyor, dokunulmayacak; yenisinde olmasın:
 10. Seste insan sesi olarak yalnız anlatıcı var. Müzik −6 dB, karışım −14 LUFS, tepe −2 dB civarı.
 11. Onaylanan hiçbir şey değişmedi (`git diff`).
 12. Hatalar saniyesiyle, önce / sonra; düzeltilemeyen açıkça yazılmış. Mesaj Türkçe, video tek başına ek.
+13. Savaş, hapis gibi konularda 16. bölümün yasak listesi tek tek bakılmış.
+14. Hiçbir sürpriz söylenmeden önce görünmüyor: her sürprizin ilk göründüğü kare yazılmış (bkz. 17).
+15. İlk 2 saniyede kamera ve en az iki kişi belirgin hareket ediyor.
+16. En önemli an 5-6 saniye ve büyük; video yumuşak bitiyor.
+17. Kimsenin eli, kolu, eşyası başkasının ya da kendi yüzüne gelmiyor (`faces_qc.mjs`); araçtaki kişinin kolu gövdenin içinde (`cockpit_qc.mjs`).
+18. Örtü, kapı, kanat, ip hiçbir şeyin içinden geçmiyor.
+19. Dirsek ve kanat uçları çekimin son karesinde de kadrajda (`edge_qc.mjs`).
+20. Finalden sonra `light_steps.py`: kesme olmayan yerde ışık sıçraması yok.
+
+---
+
+## 16. Savaş ve hassas konular
+
+Colditz (2. Dünya Savaşı, esir kampı) için kullanıcının koyduğu kurallar. Her savaş, hapis ya da acı içeren konuda geçerlidir.
+
+- **Mahkûma çizgili pijama ya da çizgili takım giydirilmez.** Ne oldu: arka plandaki uyuyan mahkûma mavi-beyaz çizgili pijama çizmiştim. Neden kötü: toplama kampını hatırlatıyor. Çözüm: düz hardal sarısı; yüz, saç, başlık aynı kaldı. **Bir daha:** savaş ve hapis konusunda bütün mahkûm kıyafetleri ilk çizimde düz renktir (hardal, haki, kahverengi, gri; yama ve örgü olabilir). Paça, manşet gibi görünen küçük yerlere de bakılır.
+- **Kesin yasak:** Nazi sembolü, gamalı haç, Hitler, selam, kan, ölüm, ateş eden silah. **Bayrak da yok:** hiçbir ülkenin, hiçbir yerde (kale, müze, uçak, uçuş alanı).
+- **Gardiyanlar** sade gri üniformalıdır: sembol, rütbe, kol bandı, rozet yok. Komik olan onların habersizliğidir.
+- **El sallama selama benzemez:** dirsek bükük, el iki yana sallanır; düz ve öne uzanmış kol çizilmez.
+- **Kan gibi duran leke de yasaktır:** kar üstünde kırmızı kiremit kana benzedi (27 s), çatı gri arduvaz oldu.
+- **Kişiler gerçek kişilere benzetilmez,** gerçek fotoğraf, film karesi, şarkı, logo kullanılmaz.
+- **Gerçekte olmayan şey gerçekmiş gibi gösterilmez:** küvetle fırlatma yalnız plandı, bu yüzden mavi kâğıtta canlandı, sonra gerçeğe dönüldü.
+- **Kaynakta doğrulanamayan ayrıntı kullanıcıya söylenir** (çarşafın mavi-beyaz karesi kullanıcının isteğiydi, kaynakta bulunmadı).
+- **Rüzgâr tulumu bayrak değildir,** düz turuncu-beyaz kumaş olarak uçuş alanında istenmiştir.
+
+---
+
+## 17. Hikâye, sürpriz, kurgu
+
+- **Sürpriz, metinde söylenmeden önce görüntüde belli olmaz.** Ne oldu: Bill kara bakarken duvarda uçak çizimleri vardı, oysa fikir daha doğmamıştı. **Bir daha:** sahne listesine her sürpriz için "söylendiği saniye, ilk göründüğü kare, o zamana kadar ne görünür" yazılır. Colditz'in listesi:
+
+| Sürpriz | Söylendiği an | O zamana kadar görünen |
+|---|---|---|
+| Karın yukarı uçması | 23,9 s "up!" | Bill sıkılmış, pencere; ilk taneler 22,5 saniyede ters gider |
+| Uçak fikri | 25-27 s "glider" | Duvarda kuşlar, takvim, manzara |
+| Uçağın çarşaftan yapılması | 35 s "sheets" | Loş ışıkta çıplak iskelet; ortada hiç kareli kumaş yok |
+| Uçağın uçması | 67-68 s "flies!" | Gerilen ip, koşan uçak, yükseliş |
+
+- **İlk 2 saniye** izleyicinin kaydırıp kaydırmayacağına karar verdiği andır. Kamera ilk kareden yaklaşır, bir kişi koluyla gösterir, öteki bir şey yapar (feneri kaldırır), ışık gezer. Donuk ya da yavaş açılış olmaz.
+- **İlk sahne en güçlü fikirle başlar:** gizlice yapılan koca uçak ve bir kat aşağıda habersiz gardiyanlar.
+- **En önemli an kısa ve küçük kalmaz.** Ne oldu: uçuş 2 saniyeden kısaydı, uçak uzakta küçüktü, video "flies!" der demez bitiyordu. Neden: görüntü, sesin bıraktığı süreye sıkışmıştı. Çözüm: sesin sessiz yerine 2 saniye eklendi (ses kesilmeden, hızlanmadan), uçuş üç çekim oldu:
+  1. yükselir, seyirciler izler, müzik büyür (yaklaşık 2 s);
+  2. yakından ve büyük, sürücünün yüzü net, asıl cümle tam burada (yaklaşık 2 s);
+  3. duygu: kahramanın yüzü önde, uçak arkada uzaklaşır (yaklaşık 2 s).
+
+  **Bir daha:** sahne listesi yazılırken en önemli an seçilir, ona 5-6 saniye ayrılır, ses kısa ise boşluk baştan planlanır ve kullanıcıya söylenir.
+- **Video birden bitmez:** son kelimeden sonra 2-2,5 saniye kalır, müzik yumuşakça söner, görüntü altın ışıkta erir (son 17 kare). Siyah kare yok.
+- **Ekranda ne söyleniyorsa o görünür.** Her kelimenin karesi `PLAN.md`'de tabloya yazılır, sahne kareleri filmin kendi saniyelerinden alınır.
+- **Boş an yok:** çekimlerin çoğunda karakter vardır. Colditz: 39 çekim, ortalama 1,8 s (en kısa 0,7, en uzun 3,6 s), ilk 25 saniyede 13 çekim.
+- **Espri tek fikirdir:** kur, bir kez göster, tepkiyi yüzde tut, kes. Yazıyla açıklanmaz.
+- **Aynı anda iki yer göstermek gerekiyorsa** kesme yerine ev kesilip açılır (üst kat, alt kat). Kod: `shorts/colditz/lib/guardroom.ts`, `scenes/s1.ts`.
+- **Yeri değişen espri söylenir:** gözcü ve gardiyan şakası 6. sahneden 5. sahnenin sonuna alındı ("behind a fake wall"), çünkü 6. sahne 4,6 saniyede üç iş gösteriyordu.
+
+---
+
+## 18. Colditz hata listesi
+
+Kimin bulduğu yazılıdır. Ayrıntısı olanın yanında bölüm numarası var.
+
+| Nerede | Hata | Neden | Çözüm |
+|---|---|---|---|
+| Karakterler | çizgili pijama (**kullanıcı**) | dönemin çağrışımı düşünülmedi | düz hardal (16) |
+| Karakterler | rulo planın halkası havada | rulonun ucu ayrı çizilen bir parçaydı, tam oturmuyordu | ucuna oturtuldu (4) |
+| Karakterler | esneme bıyık altında, kaş saçta, kol atkının üstünde | parçalar tek tek bakılmıştı | ağızla kalkan bıyık, kaşa boşluk, kol atkının altında (3) |
+| Karakterler | çorap düzelince bacak altından çıktı | düzeltmenin yan etkisi | bacak da daraltıldı (1) |
+| Kale | duman ışık huzmesi gibi, duvarda beyaz kartlar, sapı kesik sazlar | düz ve parlak doku | kıvrılan soluk duman, dik payanda, dipte kar (9, 10) |
+| Oda | fikirden önce uçak çizimleri (**kullanıcı**) | hikâyenin sırası düşünülmedi | kuş, takvim, manzara (17) |
+| Oda | Bill'in eli Tombul'un saçının arkasında | iki kişi fazla yakın | araları açıldı (4) |
+| Atölye | kapı bavulun içinden geçti, kiriş ve payanda başların arkasından çıktı, dirsek kesildi | kapının yolu ve başların çevresi bakılmadı | eşya kaydırıldı, payandalar bu karede takılmadı (6, 7) |
+| Çatı | süt gibi kar, havada biten tahta (**kullanıcı**) | kar yalnız dokuydu, direğin altı boştu | kalın kar ağı, demir pabuç (10) |
+| Plan | yazı çizginin üstünde, çekiç sapının üstünde dik | yükseklik ve yer tahminle verildi | yazılar açıldı, çekiç yatırıldı (9) |
+| Müze | maketin kanadı ve direk yüzün önünde | kanadın alanı hesaplanmadı | ziyaretçi salondan çıkarıldı (7) |
+| Uçuş alanı | boş hangar, örtülü araba, tabela altından ağaç (**kullanıcı**) | arka plan yarım bırakılmıştı | dolu hangarlar, dokuz seyirci, tulum (9) |
+| Uçuş alanı | el büyükannenin gözünde (**kullanıcı**) | tek kareye bakılmıştı, insanlar kıpırdıyor | her kare ölçülür (4) |
+| Test b | sepetin altında her karede koyulaşan mor leke | temas gölgeleri üst üste birikti | eskisi geri alınır (8) |
+| Test b | iki işçi kenarda kesildi | dikey kare dar | yaklaştırıldı, kamera geri (13) |
+| Test c | el saçın arkasında (0,3-0,7), sonda kâğıdın kenarı kesik | yol ve son kare bakılmadı | el öne, kâğıt bütün (4) |
+| Test d | pilotun kolu gövdeden dışarıda, kenar ağzında, koltukta değil (**kullanıcı**) | ayakta duran poz çömeltilmişti | bütün noktalar uçağın ölçüsünde, koltuk ölçüldü (4) |
+| 0-2 s | açılış donuk (**kullanıcı**) | hareket yalnız örtüye bırakılmıştı, kişiler duruyordu | kamera, kol, fener, ışık birlikte (17) |
+| 8,4; 17,0; 26,3; 28,3; 32,5; 50,0; 52,8; 53,7 s | çekim donuk | kimse yer değiştirmiyordu | `STILL` ölçümü, kıpırtı, buhar (6) |
+| 14,1 s | altyazı Jack'in çenesinde | önceki kelime kesmeden sonra da duruyor | yazının üstünden başlar (6, 11) |
+| 17-18 s | fener iri adamın dirseğinde, sallanırken ayak kaydı | yollar karşılaştırılmadı | fener uzağa, sarsma yalnız gövdede (4, 6) |
+| 27 s | karda kan gibi kırmızı kiremit | doku kırmızıydı | gri arduvaz (16) |
+| 33,0 s | duvarın yanında parlak kıymık | alet askısının ucu | ışınla adı bulundu, gizlendi (9) |
+| 34,3; 36,3 s | tahta omzun, kol saçın arkasında | derinlik sırası | öne alındı (4) |
+| 35,7 s | yatanın bacakları bozuk | öne uzanan bacak kısalıyor | battaniye (9) |
+| 46,1; 48,7; 50,0; 52,9 s | kesik el, kapının arkasında yüz, şapka elin üstünde, el babanın yüzünde | baş ve son kare taşıyor | kişi ve eşya kaydırıldı (4, 7) |
+| 49 s | kapının dışı afiş gibi | boyalı düz resim | gerçek yol ve ağaçlar (9) |
+| Son sahne | kısa, küçük, birden biten uçuş (**kullanıcı**) | sesin süresine sıkıştı | 5,9 saniye, üç çekim (17) |
+| 65,3-66,8 s | kesik dirsek, kesik kanat ucu, el yanakta, ip birinin elinden çıkıyor gibi | küçük önizlemede görülmedi | kamera ve yol kaydı, el indi, alkış (4, 7) |
+| 66,9 s | havadan bakışta kesik seyirciler, dikey çizgili tepeler | arka plan önden bakış için kurulmuştu | yol kaydı, halka tepeler (7, 9) |
+| 68,7 s | güneş donuk, çimen su gibi | alçak ışıkta parlama | hale, pürüzlü zemin (8) |
+| Final, 2,1-2,6 s | 18 kare karanlık | aynı tarayıcıda çekim değişince bir ışık gelmedi | yeniden çizildi, `light_steps.py` (13) |
+
+**Bu listeden çıkan sonuç:** kullanıcının bulduğu 8 konunun yarısı çizim hatası değil, **anlam** hatasıydı (çağrışım, hikâye sırası, donuk açılış, kısa kalan son). Ölçüm araçları bunları bulmaz. **Bir daha:** her adımdan önce video, ilk kez gören biri gibi baştan sona okunur: "Bu bana neyi hatırlatıyor? Bunu daha bilmem gerekmiyor muydu? En güzel an yeterince uzun mu?"

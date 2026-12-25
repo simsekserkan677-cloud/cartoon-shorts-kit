@@ -288,3 +288,20 @@ How it is built:
 - Checks of the MP4: no black frame, no frozen picture, voice drift 0.0 ms, 173 captions with the voice, -14.2 LUFS, peak -2.0 dBFS; frames 0-1959 as in the approved preview, sound identical up to 64.62 s.
 - Found and fixed in the last scene before the final: old Bill's hand near the teenager's hair and at his own cheek (65.7-66.6 s), his elbow cut at the left edge (65.3-66.8 s), the wing tip at the right edge (65.3 s), a raised fist that seemed to hold the rope, spectators cut at the edge from the air (66.9 s), a hard line in the hills, turf like water and a dull sun (68.7-70.3 s).
 - Found and fixed in the final: 18 frames (62-79, 2.1-2.6 s) without one light of the attic: drawn again (`kit/cards/tools/light_steps.py`).
+
+## 12. After the final (25 December 2026, word for word)
+> Finali beğendim. Şimdi bu videoda öğrendiğin HER ŞEYİ kaydet, sonra main'e birleştir. Biten videoya ve sahnelerine dokunma.
+>
+> 1) docs/DERSLER.md: bu oturumdaki BÜTÜN mesajlarımı baştan sona tekrar tara. Bütün hataları, nedenlerini, çözümlerini, beğendiğim ve beğenmediğim şeyleri konulara ayırarak yaz. Eski dersleri silme. Özellikle şunları unutma:
+> - Savaş videosunda mahkûma çizgili pijama giydirme, toplama kampını hatırlatıyor. Nazi sembolü, kan, ölüm ve ateş eden silah yok.
+> - Eller yuvarlak, parmak yok. Kimsenin eli veya kolu başkasının yüzüne gelmesin.
+> - Araçtaki karakterin kolu gövdeden dışarı çıkmasın, koltuğa tam otursun, yüzü kapanmasın.
+> - Örtü, kapı, kanat gibi parçalar hiçbir şeyin içinden geçmesin.
+> - Kar dökülmüş süt gibi değil, kalın ve gölgeli olsun.
+> - Sürpriz, metinde söylenmeden önce görüntüde belli olmasın.
+> - İlk 2 saniye donuk olmasın, kamera ve karakterler hareketli olsun.
+> - En önemli an kısa ve küçük kalmasın, 5-6 saniye sürsün ve büyük görünsün. Video birden bitmesin.
+> - Karakterler ses çıkarmasın, sadece ifade yapsın. Kalabalık sesi yok.
+> - Çok beğendiklerim: bölünmüş ekranda üstte uçak altta gardiyanlar, düşen takma bıyık, kâğıt uçak, canlanan plan
+
+Done: all messages of the session read again; `docs/DERSLER.md` (topics 0-15 extended, new 16 sensitive subjects, 17 story and surprise, 18 list of all faults), `docs/ARACLAR.md` (section 9: parts to copy), `CLAUDE.md` (section 16). The film, its scenes and its code are not touched. **The short is finished: its folder is frozen like the older ones.**

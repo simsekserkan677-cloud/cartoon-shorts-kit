@@ -1,10 +1,10 @@
 # ARAÇLAR
 
-Parker videosunda (ve öncekilerde) geliştirilen kodların yeni videoda nasıl kullanılacağı. Neden böyle yapıldığı `docs/DERSLER.md`'de, kurallar `CLAUDE.md`'de.
+Parker ve Colditz videolarında (ve öncekilerde) geliştirilen kodların yeni videoda nasıl kullanılacağı. Neden böyle yapıldığı `docs/DERSLER.md`'de, kurallar `CLAUDE.md`'de.
 
 **Üç temel kural**
 - **Karakterler hazır değildir.** Kod yeniden kullanılır, kişiler kullanılmaz. `kit/cards` eski kadroları bilerek dışarı vermez.
-- **Bitmiş videonun kodu değişmez** (`shorts/goddard, mitchell, violet, parker`). Motorun bir parçası değişecekse o dosya yeni videonun `lib/` klasörüne kopyalanır ve orada değiştirilir.
+- **Bitmiş videonun kodu değişmez** (`shorts/goddard, mitchell, violet, parker, colditz`). Motorun bir parçası değişecekse o dosya yeni videonun `lib/` klasörüne kopyalanır ve orada değiştirilir.
 - Her şey `../../kit/cards` üzerinden alınır.
 
 ## 1. Yeni videoya başlamak
@@ -77,7 +77,7 @@ Bunlar başlangıç noktasıdır; her videonun ışığı kendine göre değişi
 - **Yüzey:** `ashlar` taş, `boards` tahta, `steelPlate` perçinli çelik; `weather(…)` ile ton farkı ve is; `worldUV(geo, boy)` ile uzamayan doku.
 - **Parçalar:** `Bag` çok parçayı tek ağa toplar (`b.box, b.cyl, b.bar, b.add`, sonunda `scene.add(b.build())`: **eklemeyi unutma**).
 - **Hazırlar:** `gasLamp, sacks, fishBox, bollard, ropeCoil, seaChest, suitcase, bench, framed, sheet, cityMap, tollBooth, carpentry, lampPost, gull, hen`; gemiler `steamer, tug, ferry, tallShip`; şehir `town(rows(…))`; köprü `bridge`.
-- **Temas gölgesi:** `const ct = contact(); ct.set(ayaklar); ct.put(x, y, z, en, boy)`. Engebeli yerde `contact(16, (x, z) => yükseklik)`.
+- **Temas gölgesi:** `const ct = contact(); ct.set(ayaklar); ct.put(x, y, z, en, boy)`. Engebeli yerde `contact(16, (x, z) => yükseklik)`. **Dikkat:** `kit/cards`'ın verdiği `contact` her karede yeniden `set` edilince gölgeleri üst üste biriktirir (videoda koyulaşan mor leke). Hareketli sahnede düzeltilmiş sürümü kopyala: `shorts/colditz/lib/act.ts`, `contact`.
 - **Efektler:** `puffs` toz ve kar, `prints` ayak izi, `snowfall` kar, `beam` ışık demeti, `motes` toz zerresi, `plume` duman, `coinRain` para, `berg` buzdağı.
 
 ## 6. Kontroller
@@ -90,6 +90,7 @@ Depo klasöründen, `SHORT=<klasör>` ile çalışır.
 | `SHORT=x node kit/cards/tools/film_qc.mjs [film adı]` | **çizmeden:** yetişmeyen el, kenarda kesilen baş ve el, altyazı altında kalan yüz ve el, sıçrayan eklem, kapanan yüz, kayan ayak |
 | `SHORT=x node kit/cards/tools/motion_qc.mjs <deneme>` | denemede kayan ayak, sıçrama, titreme, yere batma |
 | `node shorts/colditz/tools/faces_qc.mjs <modül> <deneme>` | bir elin veya kolun başkasının yüzüne geldiği kareler |
+| `node shorts/colditz/tools/edge_qc.mjs` | dirsek, el ve kanat ucunun yan kenara uzaklığı (`film_qc` yalnız baş ve ele bakar); yeni videoda kare listesini ve sahneyi değiştir |
 | `node shorts/colditz/tools/cockpit_qc.mjs` | oturan pilot: gövdeden taşma, minder, kayma, yüz görünüyor mu (örnek araç; `s11` eki son sahnenin yeni çekimlerini ölçer) |
 | `SHORT=x node shorts/colditz/tools/film_qc.mjs all [ilk] [son]` | bütün film çizmeden, çekim çekim (1 saniye): `film/main.ts` gerekir, örnek `shorts/colditz/film/main.ts` |
 | `shorts/colditz/tools/frames.sh <klasör> 0.6 <kare> …`, sonra `python3 shorts/colditz/tools/labels.py <klasör> <çıktı>` | sahne kareleri; altında sahne, saniye ve cümle yazan sayfalar |
@@ -112,6 +113,8 @@ Depo klasöründen, `SHORT=<klasör>` ile çalışır.
 ```bash
 python3 shorts/x/music.py <ses.mp3> out/x/mix.wav
 ```
+
+Colditz'in sesi (`shorts/colditz/tools/music.py`) şunları ekler: testere, rüzgâr, tebeşir, bez, kar, ip gerilmesi, tekerlek (`e_saw, e_wind, e_chalk, e_flap, e_snow, e_rope, e_wheels`); sesin içine sessizlik koymak (`gap_voice`, `VOICE_GAP`); yumuşak bitiş (`soft_end`); onaylı karışımın başını örneği örneğine korumak (dördüncü bağımsız değişken: onaylı `mix.wav`).
 
 ## 8. Önizleme ve final
 
@@ -148,3 +151,25 @@ python3 shorts/violet/tools/check_mp4.py out/x/final.mp4 out/x/preview.mp4 <ses.
 ```
 
 Bellek, süre ve bütün ayar sayıları: `docs/DERSLER.md` 7, 8, 12 ve 13. bölümler.
+
+## 9. Colditz'den alınabilecek parçalar
+
+Bitmiş videonun dosyası **değişmez**: parça yeni videonun `lib/` klasörüne kopyalanır, orada değiştirilir. Kişiler (`cast.ts`, `crowd.ts`, `lib/onlookers.ts`) alınmaz, her videoda yenileri çizilir.
+
+| Dosya (`shorts/colditz/`) | Ne işe yarar |
+|---|---|
+| `lib/roofsnow.ts` | çatıda ve tahta yolda kalın, kenarı yumuşak, gölgesi mavi kar (`roofSnow`, `deckSnow`) |
+| `lib/updraft.ts` | yukarı uçan kar ve pervazdan kopan toz (`updraft`, `powder`) |
+| `lib/pen.ts`, `lib/planlive.ts`, `takes/tplan.ts` | mavi kâğıtta kendi hareket eden çizim: titremeyen kalem, tek sayıdan yürüyen ip, küvet, uçak (`wayAt`) |
+| `lib/guardroom.ts`, `scenes/s1.ts` | kesilip açılmış ev: üst katta iş, alt katta habersiz gardiyanlar |
+| `lib/drape.ts` | her karede yeniden hesaplanan kumaş (`cloth`): örtü, çarşaf |
+| `lib/glider.ts` | iki kişilik planör, iskelet ve kaplı (`glider`, `gingham`, `timber`) |
+| `takes/tfly.ts` | araca oturan kişi: bütün noktalar aracın kendi ölçüsünde (`pilot`, `SEAT`), vince kadar gergin ip |
+| `scenes/s11.ts` | uçan bir şeyin titremeyen yolu (`path`) ve yanında uçan kamera |
+| `places/flight.ts` | aynı alanın gündüzü ve altın akşamı, güneş ve hale, havadan görünen tepeler |
+| `lib/castle.ts`, `lib/land.ts`, `lib/valley.ts` | kayalıkta şato; kar, kaya, ağaç, çim, nehir; pencereden görünen vadi |
+| `lib/hangar.ts` | içi dolu hangar, planörler, rüzgâr tulumu, ip çit |
+| `lib/weekend.ts` | 2000 yılının hafta sonu kıyafetleri (tişört, kapüşon, polo, polar, bluz, tüvit) |
+| `places/meadow.ts` | kemerli kapının dışında gerçek yol, çit, çiçekli ağaçlar (yalnız görünen dilim) |
+| `Main.tsx`, `SoftEnd` | videonun altın ışıkta eriyerek bitmesi |
+| `film/main.ts` | bütün çekimlerin tek listesi: `film_qc` bütün filmi bununla ölçer |

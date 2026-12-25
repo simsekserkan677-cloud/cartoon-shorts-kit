@@ -18,6 +18,8 @@ They apply to every new short unless the user says otherwise. When a later user 
 8. **Nobody is cut by the frame edge** in any frame of the shot, not only in the middle one.
 9. **Measure without drawing first** (`film_qc.mjs`, `motion_qc.mjs`), then look, then draw big.
 10. **Write to the user in Turkish.** Send a video alone, as a downloadable file.
+11. **No surprise is seen before it is spoken; the first 2 seconds move; the most important moment gets 5-6 seconds and is big** (section 16).
+12. **War and prison stories:** no striped prisoner clothes, no Nazi symbol, flag, salute, blood, death or firing weapon (section 16).
 
 ## 0. Working rules
 - **Read the short's `PLAN.md` first at every step.** Every new user instruction goes into it straight away.
@@ -201,10 +203,11 @@ They apply to every new short unless the user says otherwise. When a later user 
 **Start a short with `node scripts/new_short.mjs <name>`; take everything from `kit/cards`.** How to use it: `docs/ARACLAR.md`.
 - `kit/cards/index.ts`: the newest engine (Parker short): characters, round hands, clothes brush, expressions, movement, camera, light, surfaces, sea, sky, smoke, snow, ships, horse, town. It does not export the old casts, on purpose. `kit/cards/light.ts`: the four approved lights in numbers.
 - `kit/cards/walk.ts`: the walk whose feet do not slide at the stop. Do not use the older one in `shorts/parker/lib/play.ts`.
-- **Never edit the code of a finished short** (`shorts/goddard, mitchell, violet, parker`): its video could not be drawn again. Copy the file into the new short's `lib/` and change it there.
+- **Never edit the code of a finished short** (`shorts/goddard, mitchell, violet, parker, colditz`): its video could not be drawn again. Copy the file into the new short's `lib/` and change it there.
 - **Tools, all with `SHORT=<folder>`:** `kit/cards/tools/` (`words.py`, `film_qc.mjs`, `motion_qc.mjs`, `sheets.mjs`, `look.mjs`, `six.sh`, `bad.py`, `sound.py`, `preview.sh`, `final.sh`, `watch.sh`, `compare.py`) and `shorts/violet/tools/` (`stills.mjs`, `clip.mjs`, `final.mjs`, `check_frames.py`, `encode.sh`, `check_mp4.py`). `DRAFT=1` only for previews.
 - **Older parts still useful:** `shorts/violet/lib/`: `liner.ts` (liners, lifeboats), `ice.ts`, `blast.ts`, `world.ts` (`dayWorld`, `nightWorld`); smoke out of funnels: `funnels` in `places/ships.ts`. Pass the short's own `words` to `<Stage>`, or `HAND_VS_CAPTION` checks against old captions.
-- **Assets:** `python3 shorts/violet/tools/fetch_assets.py` and `python3 shorts/parker/tools/fetch_assets.py` once in a new container (`public/ph/` is not in git).
+- **Parts of the Colditz short** (snow on roofs, snow that flies up, the living blueprint, a house cut open, a seated pilot, the path of a flying thing, soft end): list in `docs/ARACLAR.md`, section 9. Copy, never edit.
+- **Assets:** `python3 shorts/violet/tools/fetch_assets.py` and `python3 shorts/parker/tools/fetch_assets.py` (for Colditz parts also `shorts/colditz/tools/fetch_assets.py`) once in a new container (`public/ph/` is not in git).
 
 ## 14. Rules of the Parker short (user, 23 December 2026): they win where they differ
 - **Error check:** hands, faces and edges are zoomed in on in the first, middle and last frame of every shot, and **every shot with movement is looked at with 6 frames per second.** Every fault is reported with its second, fixed, and shown "before / after" close up; what cannot be fixed is said openly.
@@ -234,3 +237,21 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Red cheeks, circles and paint-like red faces are out.** At most a soft faint pink that comes and goes (`flushAt`).
 - **`B-…` compositions are as long as the whole film,** otherwise every picture shows the same frame. If the first two pictures are the same, the tool is wrong.
 - **Join preview parts with the concat filter** (`preview.sh`), never with the demuxer: it froze 2 seconds.
+
+## 16. Rules of the Colditz short (user, 24-25 December 2026): they win where they differ
+- **War, prison and other painful subjects:**
+  - Never dress a prisoner in striped pyjamas or stripes of any kind: it recalls a concentration camp. Plain colours (mustard, khaki, brown, grey), patches and knitting are fine; look at trouser ends and cuffs too.
+  - No Nazi symbol, Hitler, salute, flag of any country, blood, death or firing weapon. Guards wear plain grey without any badge. A wave has a bent elbow, so it never reads as a salute. No red stain on snow or cloth.
+  - What never happened in reality is shown as a plan (the living blueprint). People of another time (the year 2000) never appear in the war scenes.
+- **No surprise before its word.** For every surprise write down the second it is spoken, the first frame it is seen in, and what is seen until then: drawings of a plane on the wall gave the idea away; the checked bed sheets stay hidden until "sheets".
+- **The first 2 seconds are never still:** the camera moves from frame 0, somebody points, somebody else does something, the light wanders. Here the viewer decides whether to scroll on.
+- **The most important moment is never short or small:** 5-6 seconds, three shots (it rises and people watch · close and big, the key words fall here · the hero's face with it behind). If the voice is too short, put silence into a silent spot of it; never cut or stretch the voice. **The video never ends abruptly:** the music fades and the picture melts into light, not black.
+- **Nobody's hand or arm comes over anybody's face,** in no frame of a movement, nor over the own face. Measure every frame (`shorts/colditz/tools/faces_qc.mjs`).
+- **Somebody in a vehicle:** sits exactly on the measured seat, arms and body stay inside the hull, the whole face and the shoulders are seen, no rim over the mouth, and moves with the vehicle (`cockpit_qc.mjs`: all points in the vehicle's own metres).
+- **Cloth, doors and wings pass through nothing:** keep the area they sweep empty.
+- **Lying snow is thick:** its own mesh with a soft round edge and a bluish shadow, never a white stain ("spilt milk").
+- **No sound of a crowd either:** no murmur, cheer or applause.
+- **Poses differ;** not everybody with hands on the hips.
+- **What the user liked most:** the split screen (plane above, unaware guards below), the false moustache that falls off, the paper plane, the plan that comes to life. Look for ideas of this kind: one idea, shown once, understood without text.
+- **The user's messages arrive during the work:** write them into `PLAN.md` at once and go on from where you were. "My last decision" replaces everything before it, permissions too.
+- **After the final run `kit/cards/tools/light_steps.py`:** a light can be missing for a run of frames after a cut inside one browser.
