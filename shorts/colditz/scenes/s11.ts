@@ -41,7 +41,7 @@ const pilot = (c: Cam, f: number, ex: Parameters<typeof act>[2]["ex"], back = fa
 /** a look from p: yaw (deg, 0 = −z, 90 = +x) and up (deg) */
 const look3 = (p: V3, yaw: number, up: number, fov = 50): Cam => { const a = (yaw * Math.PI) / 180; return cam(p, [p[0] + 10 * Math.sin(a), p[1] + 10 * Math.tan((up * Math.PI) / 180), p[2] - 10 * Math.cos(a)], fov); };
 // ---- s11a ----
-const A0 = look3([-14.9, 0.98, -2.75], 79.6, 7.0), A1 = look3([-14.6, 0.98, -2.86], 80.2, 8.4), EA: V3 = [-14.5, 0, -2.9];
+const A0 = look3([-14.9, 0.98, -2.75], 78.9, 7.0), A1 = look3([-14.76, 0.98, -2.8], 78.9, 8.4), EA: V3 = [-14.5, 0, -2.9];
 /** a spot by yaw (deg) and distance (m) from the lens */
 const at = (yaw: number, d: number): [number, number] => [EA[0] + d * Math.sin((yaw * Math.PI) / 180), EA[2] - d * Math.cos((yaw * Math.PI) / 180)];
 const shotA = (f: number): Shot => { const t = f - T.s11a, c = glide(ramp(t, -8, NA + 6), A0, A1), S = (T0: number, k = 0) => Math.sin((2 * Math.PI * (t + k)) / T0), hop = (T0: number, k = 0) => Math.max(0, S(T0, k));

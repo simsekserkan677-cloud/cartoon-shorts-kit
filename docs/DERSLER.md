@@ -172,6 +172,8 @@
 - **Uzağa giden şeyin yanındaki kişi:** kamera alçalırsa (1,0 m) kişi tam boy ve yüzü yukarıda kalır, uçak da göğe doğru görünür. Göz hizasından yukarı bakınca yüz alta düşüp kesildi.
 - **Yükselen bir şeyi kamera takip ederse yükseldiği görülmez** (Colditz, uçağın tırmanışı): kamera 4,5° kalkınca uçak karede yerinde durdu, yalnız küçüldü. Kamera en çok 1-2° kalkar; uçak karede aşağıdan yukarı gider.
 - **Uçan bir şeyin yanında uçan kamera:** kamera uçağın kendi yönüne bağlı hesaplanır (açı + uzaklık), uçağın yolu çekim başına bir kez küçük adımlarla (saniyede 480) hesaplanır. Böylece ne uçak ne kamera titrer (`shorts/colditz/scenes/s11.ts`, `path`).
+- **Dirsek de kenarda kesilir** (Colditz, 66,8 s): `film_qc.mjs` kenarda yalnız baş ve elleri ölçer. Kamera yaklaşan çekimde son karenin kenarları yakınlaştırılır, dirsekler `shorts/colditz/tools/edge_qc.mjs` ile ölçülür.
+- **Arkadaki ip, direk gibi ince şeyler birinin elinden çıkıyormuş gibi görünebilir:** o kişinin eli çizgiden uzak tutulur (el çırpma gibi).
 - Havadan bakan çekimde arkadaki küçük insanlar ilk karelerde kenarda kesilebilir: başlangıç yerini, hiç görünmeyecekleri ya da bütün görünecekleri kadar kaydır.
 
 ## 8. Işık
