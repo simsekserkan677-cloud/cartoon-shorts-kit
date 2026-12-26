@@ -52,6 +52,8 @@
 - **Character style rejected (26 December 2026), word for word:** "Karakter tarzı yanlış, onaylamıyorum. Eklediğim görsel ve Yamaguchi videosunun kodu asıl tarzımız: büyük kafa, iri yuvarlak gözler, küçük burun, kısa beden, kalın koyu kontur, sade yumuşak yüz. Gerçekçi oran ve yüz detayı isteğim iptal. Eski videoların karakter koduyla BÜTÜN karakterleri baştan yap. Kıyafet, saç, şapka kalsın; yüzler, boylar birbirinden farklı olsun (subay, avukat, gazeteci, genç karışmasın), eski videodaki kişileri kopyalama, eller parmaksız. Skill ve karakter tarzı dosyasını da doğru tarza göre düzelt, yanlışı sil. Bana eski tarzla yan yana göster, sonra dur ve onayımı bekle."
 - "Az kullanım hakkım kaldı, tasarruflu yap: hazır kodu kullan, tek karakter sayfası üret, ara görsel ve uzun açıklama yapma."
 
+- **Step 1 APPROVED (26 December 2026), word for word:** "Tarz çok güzel olmuş, onaylıyorum, değiştirme. Yalnız şu hataları düzelt: 1) Mabel'in önlüğü bir duruşta yırtık gibi, altından sarı elbise çıkıyor. 2) Yargıcın saçı bir duruşta boynuz gibi sivri duruyor. 3) Postacının çantası askıdan kopuk, havada duruyor. 4) Polis şefinin göbeği yandan sivri uçlu görünüyor, yuvarlat. 5) Komşu ve oğlanın kalkan eli yandan bakınca yüzünü kapatıyor. Düzeltmeleri tek görselde kısaca göster, sonra 2. adıma geç (mekânlar ve eşyalar), göster ve dur. Az kullanım hakkım var, tasarruflu yap."
+
 ## 2. State
 - Step 1 (characters): the realistic cast was **rejected and deleted**; the whole cast is drawn again in the style of the Yamaguchi short and shown, **waiting for approval**. Nothing is approved yet. Steps 2-6 have not begun.
 - Voice: 47.04 s = 1411 frames, used untouched. Word times: `words_en.json` (text corrected after `script.txt`).
