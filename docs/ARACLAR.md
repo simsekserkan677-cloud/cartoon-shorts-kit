@@ -202,3 +202,11 @@ Aynı kural: dosya **değişmez**, yeni videonun `lib/` klasörüne kopyalanır.
 `lib/sleeper.ts` (`sleeper`, `cover`: kanepede tam vücut yatan kişi, `up` 0→1 ile doğal doğrulup oturur, yorgan her karede bedene yeniden serilir), `places/tests.ts` (`roofEvent`, `roomEvent`, `muleEvent`: olay saati `e(F)` ile ağır çekim), `scenes/film.ts` (her mekân `xOf(film)`), `radio(..., broken)`.
 `lib/pilot.ts` (`pilot(heli, f, cam)`: cam kabinde oturan pilot, araçla birlikte eğilir ve hareket eder; `walkers` içine verilir), ölçüm: `node shorts/hodges/tools/pilot_qc.mjs`. Kulaklık: şapkada `phones`.
 Önizleme: `SHORT=hodges DRAFT=1 node shorts/hodges/tools/film.mjs out/p1 0.5 3`, sonra `kit/cards/tools/preview.sh`.
+
+## 13. Morgan'dan alınabilecek parçalar (`shorts/morgan/`, düz kart kişiler)
+Kopyala, bitmiş videoda değiştirme. Remotion kullanmaz: three.js doğrudan tarayıcıda çizer.
+- `lib/puppet.ts`, `pen.ts`, `card3d.ts`: kâğıt kişi çizimi, yüz ifadeleri (`E`), duruş (`Pose`). `lib/actor.ts`: `Actor` (kişiyi 3D yere koyar, kameraya döndürür, gölge), `pose(anahtarlar, f)`, `inBed` (yatakta yarı uzanan kişi).
+- `lib/places.ts`: yol, kamyon kabini, hastane odası, park, bayi, sokak. `lib/vehicles.ts`, `lib/devices.ts` (monitör, şok cihazı, serum, solunum cihazı).
+- `film.ts`: bütün film; her plan bir satır, kesmeler `words_en.json` sayılarından.
+- Ölç: `bash shorts/morgan/tools/lanes.sh qc` (30 saniye, bütün planlar) · kare: `lanes.sh stills`, sonra `film_sheet.py` · önizleme: `lanes.sh 0.5`, `music.py`, `captions.mjs out/m/cap 540`, `preview.py`.
+- Final: `tools/final.sh` (2160x3840 PNG, Lanczos; durursa kaldığı yerden sürer) → `captions.mjs out/m/cap1080 1080` → `compose.py` → `shorts/violet/tools/encode.sh out/m/final_c out/m/mix.wav out/m/morgan_final.mp4`.

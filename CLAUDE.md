@@ -272,3 +272,9 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Work economically:** no needless pictures or long texts, tests at low resolution, draw only what changed. Quality and final settings are never lowered. Approval messages are short.
 - **Character style = the Yamaguchi video** (the realistic cast was rejected): big head, large round eyes, small nose, short body, thick dark outline, plain soft face, detailed clothes, round hands without fingers. Skill `.claude/skills/karakter-tarzi/`. New people in every video; nobody may be mixed up: head shape, eyes, brows, nose and height all differ.
 - **Show two people beside an older video before drawing a whole cast.**
+
+## 19. Rules of the Morgan short (user, 26 December 2026)
+- **At a moment of feeling (joy, shock, the joke) the camera is close to the hero and the face is big.** A group is shown briefly, then a cut to the face alone. The user had to ask for this twice.
+- **While the camera moves nothing covers a face:** measured in the whole path, not only in the first, middle and last frame.
+- One control picture for each step; no other pictures.
+- Flat paper people in a 3D world, code and tools: `docs/ARACLAR.md`, section 13. All faults: `docs/DERSLER.md`, section 21.

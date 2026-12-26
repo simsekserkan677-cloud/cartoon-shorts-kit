@@ -617,3 +617,18 @@ Kod: `shorts/hodges/`, tek başına çalışan kopyası ve ayarları: `.claude/s
 
 **Bir daha:** karakter önden, yandan ve **arkadan** bakılmadan bitmiş sayılmaz. Bir paket verilmeden önce boş klasörde çalıştırılır.
 **Kullanıcı isteği:** tasarruflu çalış: hazır kodu kullan, tek karakter sayfası, ara görsel yok, onay mesajı kısa. Kalite ve final ayarı düşmez.
+
+## 21. Morgan (Bill Morgan, kazı kazan) hata listesi (26 Aralık 2026)
+Kâğıt gibi düz kart kişiler, 3D dünya. Motor: `shorts/morgan/lib` (kullanımı `docs/ARACLAR.md` 13).
+
+| Hata | Sebep | Çözüm |
+|---|---|---|
+| Yastık Bill'i, kasa dükkâncıyı, araba Lisa'yı kapattı (kullanıcı buldu) | yalnız örnek karelere bakıldı, kamera hareketi ölçülmedi | her yüzün 21 noktasına her üç karede bir ışın atılır: `clip.mjs … qc` |
+| Kabindeki kişinin ayakkabısı, komada dimdik duran kişi (kullanıcı buldu) | duruş olaya göre kurulmadı | yatan kişi yarı uzanmış, kolları yorganın üstünde gevşek (`inBed`) |
+| Araba sevincinde kişiler küçük, sevinçte ve "heart attack"te yüz küçük (kullanıcı iki kez söyledi) | herkesi ve her şeyi aynı kareye sığdırma isteği | **duygu anında kahraman yakın ve büyük:** ekip kısa görünür, sonra kesme ve yalnız yüz |
+| CLEAR'da elcikler göğse değmiyordu | kart kişinin omzu yataktan uzak | alçak basamak; elin hedefe uzaklığı her karede ölçülür (`REACH`) |
+| Büyük kartı tutan kollar havada bitti | yalnız el ve kol çizildi | büyük eşyayı da kişinin kendisi tutar; bedensiz kol olmaz |
+| Kart, verilirken Bill'in başının arkasında kayboldu | kişiler fazla yakın | buluşma noktası iki yüzün arasında, boşlukta |
+| Gizlenen kişilerin gölgesi yerde kaldı | yalnız kart gizlendi | kişi gölgesiyle birlikte gizlenir |
+
+**İyi giden:** kesmeler kelime sayısına bağlı (`w(i)`), bütün film tek dosya (`film.ts`), her adımda tek kontrol görseli. Döngü: son kare, yüz ilk kareyle aynı yerde ve boyda, yarım saniyede ilk kareye erir; son cümle ilk cümleye bağlanır.

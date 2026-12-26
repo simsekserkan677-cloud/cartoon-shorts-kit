@@ -41,6 +41,9 @@ heart beats again · eyes open · ring · car · second card's amount.
 
 - Fourth note: movements approved, characters frozen. Two changes: **car scene: Bill and Lisa near the camera and big, the car behind them;** **CLEAR: Mack turns to the bed, puts the paddles on Bill's chest, a small light flashes, Bill jumps a little.** Then the scene frames (step 4). Spend little.
 
+## Fifth note (user, preview approved)
+"Önizlemeyi onaylıyorum, hiçbir şeyi bozma." One change: in the joy after "Two hundred fifty thousand" and in "heart attack" the camera goes near Bill, his face big. Done in shots 28 (crew for 22 frames, then a cut to Bill) and 29. Then final, commit, push, merge into main.
+
 ## State
 Steps 1-4 approved and frozen ("Hiçbir şeyi değiştirme"). Step 5 (preview with sound: `music.py`, `captions.mjs`, `preview.py`) sent, waiting for approval. The whole film is `film.ts`: 30 shots, cuts tied to `words_en.json`, 1431 frames.
 - Measure: `tools/lanes.sh qc` (all shots) · frames: `lanes.sh stills` + `film_sheet.py` · draw: `lanes.sh <scale>`.

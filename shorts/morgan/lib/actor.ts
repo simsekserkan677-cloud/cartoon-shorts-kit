@@ -5,10 +5,12 @@ const mix = (a: unknown, b: unknown, q: number): unknown => typeof a === "number
 /** [frame, pose, "fly" = no slowing at this key]; eyes and mouth change in the middle, everything else glides */
 export type Key = [number, Pose, "fly"?];
 export const pose = (K: Key[], f: number): Pose => { if (f <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (f <= K[i][0]) { const [a, A, ka] = K[i - 1], [b, B, kb] = K[i], q = (f - a) / (b - a); return mix(A, B, ka && kb ? q : ka ? 1 - (1 - q) ** 2 : kb ? q * q : ease(q)) as Pose; } return K[K.length - 1][1]; };
+/** more pixels per card, only for the final drawing */
+const SHARP = () => (window as unknown as { SHARP?: number }).SHARP ?? 1;
 export class Actor {
   mesh: THREE.Mesh; rep!: Report; private c: Ctx; private cv: HTMLCanvasElement; private sh: THREE.Mesh[] = []; pose!: Pose;
   constructor(s: THREE.Object3D, public who: Who, public at: V3, private o: { px?: number; shade?: number; tint?: string; under?: (c: Ctx) => void; over?: (c: Ctx, f: number) => void } = {}) {
-    const px = o.px ?? 3.5; this.mesh = cardMesh(() => undefined, undefined, px); const t = (this.mesh.material as THREE.MeshBasicMaterial).map!; this.cv = t.image as HTMLCanvasElement; this.c = this.cv.getContext("2d")!; this.mesh.position.set(...at); if (o.tint) (this.mesh.material as THREE.MeshBasicMaterial).color.set(o.tint); s.add(this.mesh); if (o.shade !== 0) for (let i = 0; i < 2; i++) this.sh.push(shade(s, at[0], at[2] + 0.01, 0.34, 0.16, 0.7, at[1] + 0.007));
+    const px = (o.px ?? 3.5) * SHARP(); this.mesh = cardMesh(() => undefined, undefined, px); const t = (this.mesh.material as THREE.MeshBasicMaterial).map!; this.cv = t.image as HTMLCanvasElement; this.c = this.cv.getContext("2d")!; this.mesh.position.set(...at); if (o.tint) (this.mesh.material as THREE.MeshBasicMaterial).color.set(o.tint); s.add(this.mesh); if (o.shade !== 0) for (let i = 0; i < 2; i++) this.sh.push(shade(s, at[0], at[2] + 0.01, 0.34, 0.16, 0.7, at[1] + 0.007));
     this.mesh.userData.cut = (x: number, y: number) => this.c.getImageData(Math.round((x + 190) * px), Math.round((y + 430) * px), 1, 1).data[3] > 100;
   }
   draw(p: Pose, cam: THREE.Vector3, f = 0, w = this.who) {
@@ -25,7 +27,7 @@ export class Actor {
 }
 /** Bill in the hospital bed as approved: half reclined, loose arms on the blanket, wires in the monitor. jolt 0..1: the shock lifts him */
 export const inBed = (s: THREE.Scene, w: Ward, tint?: string) => {
-  let pts: number[][] = []; const px = 5, me: Who = { ...BILL_GOWN, over: (g) => { BILL_GOWN.over!(g); const t = g.c.getTransform(); pts = PATCH.map(([u, v]) => { const [x, y] = g.P(u, v), q = t.transformPoint({ x, y }); return [q.x, q.y]; }); } }, z = w.bedAt[2] + 0.885, a = new Actor(s, me, [0, 0.575, z], { px, shade: 0, tint }), m = a.mesh, b = me.body;
+  let pts: number[][] = []; const px = 5 * SHARP(), me: Who = { ...BILL_GOWN, over: (g) => { BILL_GOWN.over!(g); const t = g.c.getTransform(); pts = PATCH.map(([u, v]) => { const [x, y] = g.P(u, v), q = t.transformPoint({ x, y }); return [q.x, q.y]; }); } }, z = w.bedAt[2] + 0.885, a = new Actor(s, me, [0, 0.575, z], { px: 5, shade: 0, tint }), m = a.mesh, b = me.body;
   const ink = new THREE.MeshStandardMaterial({ color: "#1B1214", roughness: 0.55 }), dark = std("#1B1214", 0.6), cols = PATCH.map(([, , c]) => std(c, 0.5)), ground: THREE.Object3D[] = [], ray = new THREE.Raycaster(), seen = new Map<string, number>(); s.traverse((q) => { if ((q as THREE.Mesh).isMesh && q !== m) ground.push(q); }); s.updateMatrixWorld(true); const top = (x: number, Z: number) => { const k = x.toFixed(3) + "," + Z.toFixed(3); if (!seen.has(k)) { ray.set(new THREE.Vector3(x, 1.5, Z), new THREE.Vector3(0, -1, 0)); seen.set(k, ray.intersectObjects(ground, false)[0]?.point.y ?? 0); } return seen.get(k)!; };
   const g = new THREE.Group(); s.add(g); m.rotation.set(-0.36, 0, 0); m.updateMatrixWorld(true); const Z0 = m.localToWorld(new THREE.Vector3(0, (40 + b.H * 0.74) * U, 0.02)).z;
   return { a, draw: (e: Expr, cam: THREE.Vector3, o: { tilt?: number; nod?: number; jolt?: number } = {}) => {
