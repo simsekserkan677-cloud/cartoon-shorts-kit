@@ -39,8 +39,14 @@ heart beats again · eyes open · ring · car · second card's amount.
 
 - Third note: **characters and places approved, frozen.** While the camera moves **nothing may cover a face** (pillow over Bill, till over Mr Papas, car over Lisa). Then the movement tests. Again: no extra tries, no extra pictures.
 
+- Fourth note: movements approved, characters frozen. Two changes: **car scene: Bill and Lisa near the camera and big, the car behind them;** **CLEAR: Mack turns to the bed, puts the paddles on Bill's chest, a small light flashes, Bill jumps a little.** Then the scene frames (step 4). Spend little.
+
 ## State
-Steps 1 and 2 approved and frozen. Step 3 (movement tests) shown as one silent film, waiting for approval: `tools/moves.ts` + `tools/clip.mjs`; `clip.mjs … qc` measures every frame without drawing (faces covered or cut, hands cut, hand on a face).
+Steps 1-3 approved and frozen. Step 4 (scene frames) shown in one picture, waiting for approval. The whole film is `film.ts`: 30 shots, cuts tied to `words_en.json`, 1431 frames.
+- Measure: `tools/lanes.sh qc` (all shots) · frames: `lanes.sh stills` + `film_sheet.py` · draw: `lanes.sh <scale>`.
+- **Loop:** shot 30 ends with Bill's face at the place and size of shot 1, frame 0 (difference under 1 % of the frame); in step 5 the last 14 frames melt into frame 0. "Not bad, considering..." + "This man was dead for fourteen minutes" also reads as one sentence.
+- Step 5: captions at y 0.67, music (tense, excited, cheerful; very quiet), preview with sound. Voice copy: `out/m/voice/liam.mp3` (never in git).
+- Known and small: in the shock Mack's hand is under 2 cm short for one frame; bare floor below the three people in the TV shots, the captions and the phone's own buttons lie there.
 
 ## To mind when the scenes are framed (step 4)
 - Bill's left hand touches the frame edge (shop, car); Bruno's camera reaches Bill's arm (TV): more room between them.

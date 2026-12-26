@@ -35,7 +35,7 @@ export const cab = async (s: S, gl: GL) => {
   for (const x of [-0.5, 0.5]) box(s, [0.7, 0.2, 0.025], cr, [x, 2.06, 0.95], [1.3, 0, 0], 0.01); const star = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 + Math.PI / 2, q = i % 2 ? 0.03 : 0.066; star[i ? "lineTo" : "moveTo"](Math.cos(a) * q, Math.sin(a) * q); } put(s, new THREE.ExtrudeGeometry(star, { depth: 0.012, bevelSize: 0.006, bevelThickness: 0.004, bevelSegments: 2 }), std("#F2B632", 0.4), [0.12, 1.72, 0.42], [0, 0.2, 0.1]); pipe(s, [[0.12, 2.09, 0.42], [0.125, 1.9, 0.42], [0.12, 1.785, 0.424]], 0.003, dk, 8);
   box(s, [0.26, 0.5, 0.86], dk, [0.08, 0.29, 0.1], undefined, 0.05); pipe(s, [[0.08, 0.5, 0.3], [0.09, 0.72, 0.31], [0.1, 0.92, 0.3]], 0.012, std("#C9CED6", 0.2, 0.9), 10); ball(s, 0.042, std("#1B1A1E", 0.25), [0.1, 0.95, 0.3]); cyl(s, 0.045, 0.24, std("#2F7F6A", 0.35, 0.4), [0.08, 0.66, 0.0]); cyl(s, 0.05, 0.07, std("#D9DEE4", 0.2, 0.9), [0.08, 0.815, 0.0]); box(s, [0.3, 0.02, 0.22], face(paint(300, 220, (c) => { c.fillStyle = "#F4EFE0"; c.fillRect(0, 0, 300, 220); say(c, "ROAD MAP", 150, 40, 34, "#1D4F78"); c.lineWidth = 5; for (const [a, col] of [[60, "#D24434"], [110, "#2F7F6A"], [150, "#E59A2A"]] as const) { c.strokeStyle = col; c.beginPath(); c.moveTo(10, a + 20); c.bezierCurveTo(100, a - 20, 180, a + 80, 290, a); c.stroke(); } })), [0.62, 0.635, 0.1], [0, 0.3, 0]);
 };
-export type Ward = { mon: { g: THREE.Group; plugs: V3[]; screen: THREE.CanvasTexture }; bedAt: V3 };
+export type Ward = { mon: { g: THREE.Group; plugs: V3[]; screen: THREE.CanvasTexture }; bedAt: V3; cart: THREE.Object3D };
 /** hospital room. mood "cold": night, dark blue, the devices glow · "warm": morning sun through the blinds */
 export const ward = async (s: S, gl: GL, o: { mood: "cold" | "warm"; hr?: number; paddles?: boolean }): Promise<Ward> => {
   const cold = o.mood === "cold"; await env(s, gl, "studio_small_09_1k", cold ? 0.16 : 0.42); s.background = new THREE.Color(cold ? "#0E1830" : "#DCEBF4");
@@ -64,7 +64,7 @@ export const ward = async (s: S, gl: GL, o: { mood: "cold" | "warm"; hr?: number
   if (cold) { s.add(new THREE.HemisphereLight("#8FB0E0", "#2E3E5E", 1.0)); sun(s, [-0.9, 0.75, 0.45], "#8FB4FF", 1.3, 3.6, [0, 0.8, -0.3]); lamp(s, w3(mon.g, [-0.1, 1.4, 0.7]), o.hr === 0 ? "#FF6A50" : "#5CFFA8", 0.9, 2.6); lamp(s, [0.2, 2.6, 0.7], "#CFE0FF", 4.2, 6, true); }
   else { s.add(new THREE.HemisphereLight("#FFF8EA", "#C9B49A", 1.35)); sun(s, [-1, 0.62, 0.35], "#FFDDA0", 3.4, 3.6, [0, 0.8, -0.3]); lamp(s, [0.6, 2.5, 2.4], "#FFF1DC", 3, 6); }
   for (const [x, z, ry, col] of [[1.75, 0.35, -1.0, "#4E8C8A"], [1.85, 2.2, -1.4, "#4E8C8A"], [-1.75, 1.7, 1.2, "#C9853E"]] as const) { const c = await chair(col); c.position.set(x, 0, z); c.rotation.y = ry; s.add(c); }
-  return { mon: { g: mon.g, plugs: mon.plugs.map((p) => w3(mon.g, p)), screen: mon.screen }, bedAt };
+  return { mon: { g: mon.g, plugs: mon.plugs.map((p) => w3(mon.g, p)), screen: mon.screen }, bedAt, cart: df };
 };
 
 /** a soft cloud of steam, lit from above */

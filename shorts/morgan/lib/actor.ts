@@ -20,6 +20,8 @@ export class Actor {
   world(x: number, y: number) { this.mesh.updateMatrixWorld(true); return this.mesh.localToWorld(new THREE.Vector3(x * U, -y * U, 0.004)); }
   /** where on this card the point w of the world is seen from the lens */
   seen(w: THREE.Vector3, cam: THREE.Vector3): [number, number] { this.mesh.updateMatrixWorld(true); const a = this.mesh.worldToLocal(cam.clone()), b = this.mesh.worldToLocal(w.clone()), q = a.z / (a.z - b.z); return [(a.x + (b.x - a.x) * q) / U, -(a.y + (b.y - a.y) * q) / U]; }
+  /** the hand position (body units) that puts the hand on the point w of the world, as the lens sees it */
+  reach(w: THREE.Vector3, cam: THREE.Vector3, hip: [number, number], lean = 0): [number, number] { const [x, y] = this.seen(w, cam), a = x - hip[0], b = y + hip[1]; return [a * Math.cos(lean) + b * Math.sin(lean), -a * Math.sin(lean) + b * Math.cos(lean)]; }
 }
 /** Bill in the hospital bed as approved: half reclined, loose arms on the blanket, wires in the monitor. jolt 0..1: the shock lifts him */
 export const inBed = (s: THREE.Scene, w: Ward, tint?: string) => {
