@@ -5,12 +5,13 @@
 - Bu dosya Parker videosunda ("Köprüyü Satan Adam", Aralık 2026) çıkan hataları, nedenlerini, çözümlerini ve bir daha olmaması için ne yapılacağını anlatır.
 - **"Colditz" yazan maddeler** "Hapisteki Uçak" videosundan (24-25 Aralık 2026). O maddelerde saniyeler Colditz videosunun saniyeleridir.
 - Colditz bitince kullanıcının o oturumdaki bütün mesajları baştan sona yeniden tarandı. Konulara eklenenlerin dışında üç yeni bölüm var: 16 (savaş ve hassas konular), 17 (hikâye, sürpriz, kurgu), 18 (Colditz'in bütün hata listesi).
+- **"Yamaguchi" yazan maddeler** "İki Bombadan Sağ Kurtulan Adam" videosundan (25-26 Aralık 2026); saniyeler o videonundur. Bütün hata listesi: bölüm 19.
 - Goddard, Mitchell ve Violet videolarının dersleri `CLAUDE.md`'nin 1-13. bölümlerinde durur; hepsi hâlâ geçerlidir.
 - Yeni bir videoda yeni bir ders çıkınca buraya, kendi konusunun altına yazılır. Eski ders silinmez.
 - Her maddenin düzeni: **ne oldu** → neden → çözüm → **bir daha:** kural.
 - "D" = karakter ölçüsü, 1 D = 0,5 metre. Saniyeler Parker videosunun saniyeleridir.
 
-İçindekiler: [Beğenilenler ve beğenilmeyenler](#0-kullanıcının-beğendiği-ve-beğenmediği) · [Çalışma düzeni](#1-çalışma-düzeni) · [Karakter](#2-karakter) · [Yüz ve ifade](#3-yüz-ve-ifade) · [El ve eşya](#4-el-ve-eşya) · [Kıyafet ve saç](#5-kıyafet-ve-saç) · [Hareket](#6-hareket) · [Kamera](#7-kamera) · [Işık](#8-işık) · [Mekân](#9-mekân) · [Su, duman, efekt](#10-su-duman-efekt) · [Altyazı](#11-altyazı) · [Ses ve müzik](#12-ses-ve-müzik) · [Render](#13-render) · [Açık kalan kusurlar](#14-açık-kalan-kusurlar) · [Kontrol listesi](#15-göstermeden-önce-kontrol-listesi) · [Savaş ve hassas konular](#16-savaş-ve-hassas-konular) · [Hikâye, sürpriz, kurgu](#17-hikâye-sürpriz-kurgu) · [Colditz hata listesi](#18-colditz-hata-listesi)
+İçindekiler: [Beğenilenler ve beğenilmeyenler](#0-kullanıcının-beğendiği-ve-beğenmediği) · [Çalışma düzeni](#1-çalışma-düzeni) · [Karakter](#2-karakter) · [Yüz ve ifade](#3-yüz-ve-ifade) · [El ve eşya](#4-el-ve-eşya) · [Kıyafet ve saç](#5-kıyafet-ve-saç) · [Hareket](#6-hareket) · [Kamera](#7-kamera) · [Işık](#8-işık) · [Mekân](#9-mekân) · [Su, duman, efekt](#10-su-duman-efekt) · [Altyazı](#11-altyazı) · [Ses ve müzik](#12-ses-ve-müzik) · [Render](#13-render) · [Açık kalan kusurlar](#14-açık-kalan-kusurlar) · [Kontrol listesi](#15-göstermeden-önce-kontrol-listesi) · [Savaş ve hassas konular](#16-savaş-ve-hassas-konular) · [Hikâye, sürpriz, kurgu](#17-hikâye-sürpriz-kurgu) · [Colditz hata listesi](#18-colditz-hata-listesi) · [Yamaguchi hata listesi](#19-yamaguchi-hata-listesi)
 
 ---
 
@@ -89,6 +90,9 @@
 - **"Onaylandı, dokunma" ölçülerek korunur:** yeni önizleme ile onaylı önizleme kare kare, ses örnek örnek karşılaştırılır. Colditz'de son sahne uzarken ses 64,62 saniyeye kadar aynı kaldı.
 - **Zaman kazandıran:** onaylı bölümün finali kendi paketiyle hemen başladı, bu sırada yalnız son sahne düzeltildi. İki final klasörü sonda birleşti.
 - **Bir düzeltme yeni bir hata çıkarabilir** (çocuğun çorabı düzelince bacağı altından göründü). **Bir daha:** düzeltilen yerin çevresi de yeniden çizilip bakılır.
+- **Zor hareketler sessiz video olarak gösterilir, kare olarak değil** (Yamaguchi; kullanıcı: "Bana kareleri değil, bütün testlerin VİDEOLARINI gönder"). **Bir daha:** hareket denemesi her zaman kısa MP4'tür.
+- **"Önceki mesajımdaki 'dur, onayımı bekle' geçersiz"** (Yamaguchi) → yeni mesaj yalnız o cümleyi kaldırdı, işin geri kalanı aynı kaldı. Söz `PLAN.md`'ye yazıldı, durmadan sürdü.
+- **Gece önizleme, sabah onay, sonra final** (Yamaguchi): önizleme aynen onaylandı. Bunu sağlayan: her çekim çizilmeden ölçüldü, sonra saniyede 6 kareyle bakıldı, düzeltilen çekim tek başına yeniden çizildi.
 
 ---
 
@@ -105,6 +109,9 @@
 - **Küçük kişiler** (kız, gazeteci çocuk) kendi oranlarıyla kurulur: bacak 0,56, gövde 0,62, kol 0,60. Büyük kişinin küçültülmüşü değildir.
 - **Aynı kişinin genci ve yaşlısı** (Colditz, iki Bill): aynı gözler, aynı gülümseme ve tek ortak işaret (bordo atkı) kalır; saç, kırışık, kıyafet değişir. İkisi yan yana çizilip bakılır.
 - **İki ayrı zamanın insanları karışmaz:** 2000 yılının kişileri ayrı listededir ve savaş sahnelerine hiç girmez.
+- **Beyaz baş yerine doğal ten** (Yamaguchi): temiz sargı ve is beyaz yüzde görünmezdi. Karar kullanıcıya söylendi, onaylandı.
+- **Bebek:** başı annesinin başının yaklaşık yarısı (0,47). İlk çizimde baş çok büyüktü, gövde görünmüyordu (**kullanıcı**) → kundak gövdesi, ayak ucu yuvarlak, annenin iki eliyle tutulur, başı bir kolun üstünde.
+- **Gerçek bir halktan kişiler karikatür olmaz** (Yamaguchi): aynı çizim dili, doğal göz ve ten, kişiler saç, kaş, yaş, boy ve kıyafetle ayrılır.
 
 ---
 
@@ -146,6 +153,12 @@
 - **El kendi saçının arkasında kalıyordu** (planı gösteren Bill, 36,3 s'de aşçının kolu) → el saçtan uzağa, öne alındı.
 - **Eşya başkasının koluna değiyordu:** fener iri adamın dirseğine (17-18 s), döşeme tahtası omzunun arkasına (34,3 s), havaya atılan şapkalar ellerin üstüne (50,0 s). **Bir daha:** eşyanın bütün yolu çevresindeki herkesin koluyla karşılaştırılır.
 - **Havada duran küçük parça:** rulo planın ucundaki halka. Eldeki eşyanın her parçası yakından bakılır.
+- **Kol gövdenin içine giriyor, iki el üst üste biniyordu** (Yamaguchi, **kullanıcı**) → sol elin "dışa" değeri eksi yazılmıştı → `lib/arms.ts` + `tools/arms_qc.mjs` herkesi her mekânda, nefes alırken ve yürürken çizmeden ölçer. **Bir daha:** yeni kişi ve yeni mekân önce bu ölçümden geçer; ölçüm eski hatayı da bulabiliyor mu diye bir kez bozuk pozla denenir.
+- **Ölçüm tek başına yetmez:** patronun karnının arkasında kalan el ve kumaşa değmeyen el yalnız gözle bulundu.
+- **El, karşısındakinin defterinin arkasında kayboldu** (Yamaguchi, ofis, **kullanıcı**) → iki kişi ayrıldı. **Bir daha:** konuşan iki kişinin elleri ve eşyaları arasında boşluk kalır, dört el de görünür.
+- **Elin gölgesi koldan kopuktu** (Yamaguchi, 60-65 s): el düz bir top olarak çizildiği için gölge vermiyordu → kolun ucuna görünmeyen, yalnız gölge veren bir top kondu (`SHADE`, `lib/chars.ts`).
+
+---
 
 ## 5. Kıyafet ve saç
 
@@ -166,6 +179,9 @@
 - **Şapka:** arka kenarı ayrı disk gibi görünüyordu, tüyün ucu düz kesilmişti (çizim kâğıdı küçüktü, `OV` 3,24 yapıldı), balıkçının şapkasının altı boş beyazdı. **Bir daha:** şapka üç açıdan, üst kenarıyla birlikte bakılır.
 - **Desen dönünce kayboldu:** alıcının sağ dizindeki yama 8,67-9,0. saniyede kayboluyor. Yama bacağın dokusunda bir yanda; bacak dönünce dikişin öte yanına geçiyor. **Bir daha:** bacağa ve kola konan yama, leke ya da çizgi yürürken 6 kare/s ile özellikle izlenir; yama dikişten uzağa ve biraz geniş çizilir.
 - **Kare köşeli bel** (kız, genç alıcı) → bel halkası yuvarlatıldı.
+- **Saç teli başın kenarında kendi üstüne katlanıyordu** (Yamaguchi) → tel, başın kenarında kesilir (`lockPath`, `LIMB`). Kır şakak ayrı tutamla değil, aynı saçın üstüne ince gri çizgiyle boyanır; ayrı tutam peruk gibi durur.
+- **Diz gömleğin içinden çıkıyordu** (çömelirken ve koşarken) → paça gömleğin ucundan başlar (`hemClip`). **Oturan kişinin gömleği kâse gibiydi** → etek ucu belde kalır (`tightHem`).
+- **Kuşaktaki düğüm haç gibi okundu** → düz bant. Her işaretin uzaktan neye benzediğine bakılır.
 
 ---
 
@@ -198,6 +214,10 @@
 - **Örtü, kapı, kanat hiçbir şeyin içinden geçmez** (Colditz): kapı bavulun içinden geçti, maketin kanadı ziyaretçinin yüzüne girdi, kanat ucundaki kumaş üst üste bindi; savrulan örtüden vazgeçildi. Neden: büyük ve ince parçaların süpürdüğü alan hesaba katılmadı. **Bir daha:** açılan kapının yayı ve kanadın ucundan ucuna alanı kuşbakışı boş olur; örtü uçurulmaz, kenarda birinin elinde durur.
 - **Pozlar farklı olur:** "herkes elleri belinde durmasın". Aynı karede iki kişinin kol duruşu aynı olmaz.
 - **Uçuş gibi hareketlerde titreme** kare farkının ikinci farkıyla ölçülür: çekim boyunca düz kalmalı, tek karede sıçramamalı.
+- **Tren sözü gelmeden görünüyordu** (Yamaguchi, 29,7 s) → önce gar için ayrı çekim kondu, tren tam kelimesinde girdi (17).
+- **Savrulma sahnesi** (Yamaguchi, test 4): kişi bütün olarak döner, kollar açık, yüz görünür; acı gösterilmez, düştüğü yerde toz kalkar.
+
+---
 
 ## 7. Kamera
 
@@ -223,6 +243,10 @@
 - Havadan bakan çekimde arkadaki küçük insanlar ilk karelerde kenarda kesilebilir: başlangıç yerini, hiç görünmeyecekleri ya da bütün görünecekleri kadar kaydır.
 - **Kanat ucu da kenarda kesilir** (65,3 s) → uçak biraz uzaktan başlatıldı; `edge_qc.mjs` artık kanat uçlarını da yazar.
 - **Dikey karede çok kişi:** iki işçi yan yana sığmadı (atölye denemesi), 46,1 s'de çekiç tutan el kesildi, 48,7 s'de askerin yüzü kapı kanadının arkasında kaldı. Çekimin son karesi de bakılır.
+- **Kameranın hızı da ölçülür** (Yamaguchi, `tools/lens_qc.mjs`): bakılan noktanın saniyede kare yüksekliğinin kaçta kaçı kadar kaydığı. 0,004'ün altı donuk, 0,6'nın üstü hızlı. Ofis konuşması 0,006 idi, donuk duruyordu → 0,05-0,07; yıkıntı ve eşya çekimleri üçte bir yavaşlatıldı (0,46-0,55).
+- **Altyazı ele ya da yüze gelince** poz değil, yalnız kameranın bakışı biraz çevrilir (`lift`, `aimed`, `scenes/kit.ts`): onaylı hareket aynı kalır.
+
+---
 
 ## 8. Işık
 
@@ -247,6 +271,9 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - Güneşe karşı duran kumaş kapkara kalmaz: kareli kumaşın kendi resmi `emissiveMap` olarak 0,62 güçle verilir, ışık kumaştan geçiyormuş gibi olur.
 - Bir sahne akşama dönerken güneş aynı yönde kalır, yalnız alçalır (yükseklik 12°).
 - **Batan güneş düz ve donuk bir daireydi** (68,7 s) → çekirdek parlak, çevresinde altın renkli hale, gökyüzü biraz koyu. Güneş ancak çevresinden aydınlıksa parlak görünür.
+- **Tek yumuşak beyaz ışık** (Yamaguchi): bir kez yükselir, bütün kareyi doldurur, bir an bembeyaz kalır, yumuşakça söner. Işık kareyi doldurmadan kesme yapılınca sıçrama gibi duruyordu (14,4 s). Ölçü: kare ortalaması yükselirken hiç geri düşmez. Kod: `lib/whitelight.ts`.
+
+---
 
 ## 9. Mekân
 
@@ -281,6 +308,12 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Tabela gerçekten bir yere asılır:** altından arkadaki ağaçlar görünüyorsa duvar eksiktir.
 - **Kendi videosunu ele veren eşya duvara asılmaz** (bkz. 17).
 - **Uzak tepeler** kamera dönünce dikey çizgiyle kesiliyordu → tepeler çepeçevre halka olarak kuruldu.
+- **Yıkıntı köşeli oyuncak taşlara benziyordu** (Yamaguchi, **kullanıcı**) → farklı boyda kırık kiremit, sıva, çıta, tahta, kâğıt, binlerce kırıntı, hepsinin üstünde toz (`lib/bits.ts`).
+- **Zeminin bittiği yerde yeşil boşluk göründü** (ofis, Nagazaki, **kullanıcı**) → zemin duvara kadar ve kameranın arkasına kadar uzatıldı. **Bir daha:** her mekân kamera sağa ve sola kaymış olarak da çizilir (`P…m` kompozisyonları).
+- **Oturanın bacağı bankın içindeydi** (**kullanıcı**) → iki bacak bankın önünden iner, taban yere basar, her ayağın altında gölge. Oturma yüksekliği bacaktan hesaplanır; `arms_qc.mjs legs` oturan herkesi koltuğun kutusuyla karşılaştırır.
+- **2000'li yıllar** yalnız final mekânında: köprü, feribot, balkonlu evler, ince lamba. 1945 sahnelerinde modern eşya yok; okunur tabela, logo, bayrak hiçbir yerde yok.
+
+---
 
 ## 10. Su, duman, efekt
 
@@ -299,6 +332,11 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Yukarı uçan kar** tek karede bile okunsun: parlak baş üstte, soluk kuyruk altta; pervazdan kopan toz da yukarı gider; pencerenin tamamı kadrajda olur (`shorts/colditz/lib/updraft.ts`).
 - **Dökülmüş süt gibi kar** (Colditz, çatı; kullanıcının sözü). Neden: kar, kiremidin üstüne boyanmış beyaz bir lekeydi; kalınlığı, kenarı, gölgesi yoktu. Çözüm: kar **ayrı ve kalın bir ağ**dır; kenarı yuvarlanarak biter, ışığa bakmayan yanı mavidir (#9FB8E2), demir korkulukların arkasında birikir, arada çıplak kiremit kalır (`roofSnow`, yürüyüş tahtasında `deckSnow`). **Bir daha:** yakından görünen kar asla yalnız doku değildir. Yağan kar ise tane tane çizilir (yukarıda "Kar yağışı").
 - **Kar ağı görünmüyordu ama gölgesi vardı** → üçgenler ters yöndeydi → çevrildi (bkz. 9, at).
+- **Yangın dumanı hortuma benziyordu** (Yamaguchi, **kullanıcı**) → yerden geniş başlar, yükselir, yayılır, gökyüzünde erir (`lib/smoke.ts`, `fireSmoke`). **Yıkık evin üstündeki duman uçan kayalara benziyordu** → aynı yumuşak duman ve gri gökyüzü.
+- **Bulutun alt kenarı yırtık kâğıt gibiydi** → koyu gökyüzünün önündeki açık renkli tepelerdi, patlama sonrası çizilmez.
+- **Bomboş mavi gökyüzü** (9,5 s) → ince yüksek bulutlar. Bulut denizi: `lib/clouds.ts`.
+
+---
 
 ## 11. Altyazı
 
@@ -328,6 +366,7 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Kalabalık sesi de yoktur** (kullanıcı, Colditz'de dört kez): uğultu, tezahürat, alkış, sevinç sesi eklenmez. Karakterin ağzı cümle okur gibi oynamaz. Heyecan yüzle, elle, müzikle anlatılır.
 - **Kelime başları erken işaretlenmişti** (20 kelime, en çok 0,9 s; bazıları sessizliğe denk geliyordu) → kelime zamanları sesin sessizlikleriyle karşılaştırılıp düzeltildi. **Bir daha:** altyazıdan önce bu karşılaştırma yapılır; `sound_check.py` sessizlikte duran altyazıyı listeler.
 - **Colditz sonucu:** kayma 0,0 ms, −14,2 LUFS, tepe −2,0 dB, müzik anlatıcının 6 dB altında, son 1,4 saniyede müzik sessizliğe iner.
+- **Hafif ortam sesi** (Yamaguchi): rüzgâr, böcek, motor, tren, martı, kâğıt; anlatıcının yaklaşık 18 dB altında. Patlama için çarpıcı efekt kullanılmadı.
 
 ---
 
@@ -420,6 +459,14 @@ Colditz (2. Dünya Savaşı, esir kampı) için kullanıcının koyduğu kuralla
 - **Kaynakta doğrulanamayan ayrıntı kullanıcıya söylenir** (çarşafın mavi-beyaz karesi kullanıcının isteğiydi, kaynakta bulunmadı).
 - **Rüzgâr tulumu bayrak değildir,** düz turuncu-beyaz kumaş olarak uçuş alanında istenmiştir.
 
+**Yamaguchi (iki atom bombasından sağ kurtulan adam) için eklenenler:**
+- **Saygılı, duygulu, gerilimli;** komik sahne, alay, abartılı yüz yok.
+- **Yara, kan, ceset, acı çeken insan gösterilmez.** Yanık yalnız temiz beyaz sargı, kuru gri is ve yıpranmış kıyafetle anlatılır; is hiçbir zaman kırmızı, kahverengi ya da mavi olmaz.
+- **Patlama bulutu yalnız uzaktan;** yıkık şehirde duman, yıkıntı ve boş sokak var, kimse yok.
+- **Uçakta ve bombada işaret, yazı, bayrak yok.** Bomba yalnız dışarıdan, en çok 2 saniye ve sözünden hemen önce.
+- **Beyaz ışık yanıp sönmez** (ışığa duyarlı izleyici ve saygı).
+- **Umutla biter:** yaşlı adam güneşli, yeşil Nagazaki'nin üstünde, beyaz kuşlar, görüntü sıcak ışıkta erir.
+
 ---
 
 ## 17. Hikâye, sürpriz, kurgu
@@ -447,6 +494,7 @@ Colditz (2. Dünya Savaşı, esir kampı) için kullanıcının koyduğu kuralla
 - **Espri tek fikirdir:** kur, bir kez göster, tepkiyi yüzde tut, kes. Yazıyla açıklanmaz.
 - **Aynı anda iki yer göstermek gerekiyorsa** kesme yerine ev kesilip açılır (üst kat, alt kat). Kod: `shorts/colditz/lib/guardroom.ts`, `scenes/s1.ts`.
 - **Yeri değişen espri söylenir:** gözcü ve gardiyan şakası 6. sahneden 5. sahnenin sonuna alındı ("behind a fake wall"), çünkü 6. sahne 4,6 saniyede üç iş gösteriyordu.
+- **İlk 4,5 saniye tek hareket, üç yer** (Yamaguchi): aynı adam, aynı adım, karede aynı nokta; tarla yolu, yıkık şehir, Nagazaki sokağı. Bütün hikâye bir bakışta anlaşılır.
 
 ---
 
@@ -490,3 +538,32 @@ Kimin bulduğu yazılıdır. Ayrıntısı olanın yanında bölüm numarası var
 | Final, 2,1-2,6 s | 18 kare karanlık | aynı tarayıcıda çekim değişince bir ışık gelmedi | yeniden çizildi, `light_steps.py` (13) |
 
 **Bu listeden çıkan sonuç:** kullanıcının bulduğu 8 konunun yarısı çizim hatası değil, **anlam** hatasıydı (çağrışım, hikâye sırası, donuk açılış, kısa kalan son). Ölçüm araçları bunları bulmaz. **Bir daha:** her adımdan önce video, ilk kez gören biri gibi baştan sona okunur: "Bu bana neyi hatırlatıyor? Bunu daha bilmem gerekmiyor muydu? En güzel an yeterince uzun mu?"
+
+---
+
+## 19. Yamaguchi hata listesi
+
+| Yer / saniye | Hata | Neden | Çözüm (konu) |
+|---|---|---|---|
+| Karakter | saç katlanıyor, kır şakak peruk gibi, el kemere giriyor | kenar ve derinlik | (4, 5) |
+| Mekân | kol gövdede, eller üst üste (**kullanıcı**) | eksi "dışa" değeri | `arms_qc.mjs` (4) |
+| Mekân | hortum gibi duman, yırtık kâğıt gibi bulut (**kullanıcı**) | dar taban, açık tepeler | `fireSmoke` (10) |
+| Yıkık ev | uçan kaya gibi duman, oyuncak taş (**kullanıcı**) | iri ve tek boy parça | küçük, karışık yıkıntı (9, 10) |
+| Tünel | annenin ayağı havada, bacağı bankın içinde (**kullanıcı**) | koltuk yüksekliği tahminle | bacaktan hesap (9) |
+| Tünel | bebeğin başı çok büyük (**kullanıcı**) | oran bakılmadı | 0,47 (2) |
+| Ofis, Nagazaki | zeminde yeşil boşluk (**kullanıcı**) | zemin kısa | kamera kaydırılarak bakılır (9) |
+| Test 6 | el defterin arkasında (**kullanıcı**) | iki kişi fazla yakın | ayrıldı (4) |
+| 4,5-6,6 | adam küçük, yol boş | kamera uzak | yaklaştı (7) |
+| 9,5-10,4 | boş gökyüzü | bulut yok | ince bulut (10) |
+| 11,4-12,7 | altyazı paraşütün yükünde | yükseklik | yukarı alındı (11) |
+| 14,4-15,4 | ışık kareyi doldurmadan kesme | iki çekimin ışığı ayrı | tek dalga (8) |
+| 15,0-16,7 | altyazı yüze yakın | kamera sabit | onunla iner (7) |
+| 19,6-23,9 | gömlek kâse gibi | etek ucu | `tightHem` (5) |
+| 29,7-30,6 | tren sözünden önce | çekim yok | ayrı gar çekimi (6, 17) |
+| 35,4-37,0; 41,8-45,2 | kamera donuk | hız ölçülmemişti | `lens_qc.mjs` (7) |
+| 38,2-39,5; 55,5-56,4 | kamera hızlı | hız ölçülmemişti | üçte bir yavaş (7) |
+| 45,2-49,4; 51,3-54,6 | diz gömlekten çıkıyor | paça belden başlıyor | `hemClip` (5) |
+| 57,6-58,9 | kişi tahtanın kenarında | yer | yana alındı (9) |
+| 60,1-64,8 | elin gölgesi kopuk | el gölge vermiyordu | `SHADE` (4) |
+
+**Bu listeden çıkan sonuç:** ağır bir konuda da kullanıcının bulduğu hatalar hep aynı dört yerden geldi: kol ve el, oturan bacak, zemin boşluğu, dumanın biçimi. **Bir daha:** yeni mekân gösterilmeden önce bu dördüne ayrıca bakılır.

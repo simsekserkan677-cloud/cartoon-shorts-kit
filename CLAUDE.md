@@ -255,3 +255,15 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **What the user liked most:** the split screen (plane above, unaware guards below), the false moustache that falls off, the paper plane, the plan that comes to life. Look for ideas of this kind: one idea, shown once, understood without text.
 - **The user's messages arrive during the work:** write them into `PLAN.md` at once and go on from where you were. "My last decision" replaces everything before it, permissions too.
 - **After the final run `kit/cards/tools/light_steps.py`:** a light can be missing for a run of frames after a cut inside one browser.
+
+## 17. Rules of the Yamaguchi short (user, 25-26 December 2026): they win where they differ
+- **A real and painful event is told with respect:** moved and tense, never funny, no mockery, no exaggerated faces. No wound, blood, body or person in pain; burns are shown by clean white bandages, dry grey soot and worn clothes only. The cloud of the blast is seen from far away only.
+- **People of a real nation are drawn naturally,** never as a caricature. Things of the time only (modern things only where the story is modern); no flag, military sign, company name or readable sign.
+- **A white light is one soft swell:** it grows, fills the whole picture, goes away softly; it never flickers, and no cut comes before the picture is all white (`shorts/yamaguchi/lib/whitelight.ts`).
+- **Smoke of a fire starts wide on the ground and spreads upwards;** never a tornado, never flying rocks. Rubble is small and mixed (tiles, plaster, laths, dust), never big square stones.
+- **Arms:** never inside the body, hands never on each other, all hands seen, while moving too: `arms_qc.mjs` before anything is drawn. **Seated legs** come down in front of the seat, soles on the floor, a shadow under each foot.
+- **No hole at the edge of the floor:** look at every place with the camera moved left and right.
+- **A baby's head is about half its mother's;** the swaddled body is seen and lies in both her arms.
+- **Tests of hard moves are sent as silent videos,** not as pictures.
+- **Speed of the camera is measured** (`lens_qc.mjs`): under 0.004 frame heights a second it looks frozen, over 0.6 it is too fast.
+- Code to copy: `docs/ARACLAR.md`, section 10. All faults: `docs/DERSLER.md`, section 19.

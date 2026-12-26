@@ -173,3 +173,23 @@ Bitmiş videonun dosyası **değişmez**: parça yeni videonun `lib/` klasörün
 | `places/meadow.ts` | kemerli kapının dışında gerçek yol, çit, çiçekli ağaçlar (yalnız görünen dilim) |
 | `Main.tsx`, `SoftEnd` | videonun altın ışıkta eriyerek bitmesi |
 | `film/main.ts` | bütün çekimlerin tek listesi: `film_qc` bütün filmi bununla ölçer |
+
+## 10. Yamaguchi'den alınabilecek parçalar
+
+Aynı kural: dosya **değişmez**, yeni videonun `lib/` klasörüne kopyalanır. Kişiler (`cast.ts`) alınmaz.
+
+| Dosya (`shorts/yamaguchi/`) | Ne işe yarar |
+|---|---|
+| `lib/arms.ts`, `tools/arms_qc.mjs [sheet] [places] [legs] [walk]` | herkesin kolu, eli, oturan bacağı; çizmeden ölçer |
+| `tools/film_qc.mjs [çekim …] [v]` | bütün film çizmeden: altyazı elde ya da yüzde mi, kenar, zemin, kol, sıçrama |
+| `tools/lens_qc.mjs` | kameranın hızı: `STILL` donuk, `FAST` hızlı, `JUMP` sıçrama |
+| `tools/film.mjs <klasör> <ölçek> <şerit> [çekim,çekim]` | önizleme parçaları; 16 GB bellekte bu videoda en çok 3 şerit |
+| `scenes/kit.ts` (`lift`, `aimed`) | pozu değiştirmeden kameranın bakışını biraz çevirir (altyazı yüzden, elden uzaklaşır) |
+| `lib/whitelight.ts` | tek, yumuşak beyaz ışık (`whiteLight`, `swell`) |
+| `lib/smoke.ts` (`fireSmoke`) | yerden geniş başlayan yangın dumanı |
+| `lib/clouds.ts` (`cloudSea`) | uçağın altında bulut denizi |
+| `lib/plane.ts`, `lib/bomb.ts`, `lib/train.ts` | dört pervaneli uçak ve paraşütler, işaretsiz bomba, tekerlekleri ve kolları gerçekten dönen buharlı tren |
+| `lib/japan.ts`, `lib/bay.ts`, `places/nagasaki.ts` | 1945 Japon evleri, çitler, direkler; aynı limanın 1945'i ve 2000'leri |
+| `lib/rubble.ts`, `lib/bits.ts` | yıkık şehir ve yıkık ev: kiremit, sıva, tahta, toz |
+| `places/carriage.ts`, `places/office.ts`, `places/tunnel.ts`, `places/home.ts` | trenin içi, çizim ofisi, tünel, sağlam ve yıkık ev |
+| `lib/chars.ts` (`hemClip`, `tightHem`, `SHADE`) | paça gömleğin ucundan başlar, oturanın eteği belde kalır, el gölge verir |
