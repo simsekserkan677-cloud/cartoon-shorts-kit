@@ -48,7 +48,7 @@ const billGown: Garment = (g) => { // hospital gown with small leaves
   g.poly([[-0.44, 0.02, 1], [-0.24, 0.22], [0, 0.27], [0.24, 0.22], [0.44, 0.02, 1]], "#FAF8FC", 2.4); g.line([[-0.5, 0.08], [-0.28, 0.255], [0, 0.31], [0.28, 0.255], [0.5, 0.08]], 2, "#4E9C92"); g.fold([[-0.6, 0.4], [-0.1, 0.52], [0.4, 0.46]], 0.3); g.fold([[0.7, 0.62], [0.2, 0.74], [-0.3, 0.7]], 0.3); g.fold([[-0.8, 0.8], [-0.4, 0.88]], 0.3); g.line([[-1.1, 0.965], [0, 0.98], [1.1, 0.965]], 1.8, "#4E9C92");
 };
 /** the two patches on the chest [across, height, colour] */
-const PATCH = [[-0.3, 0.38, "#E2553A"], [0.36, 0.5, "#E9C04A"]] as const;
+export const PATCH = [[-0.3, 0.38, "#E2553A"], [0.36, 0.5, "#E9C04A"]] as const;
 const patches = (g: G) => { for (const [u, v, col] of PATCH) { const [x, y] = g.P(u, v); dot(g.c, x, y, 5, "#FFFFFF", 1.9); dot(g.c, x, y, 2, col); } };
 /** the wires of the patches run to a plug of a device: `to` in body units. Used in every hospital picture, so no wire hangs loose. */
 export const wired = (to: [number, number]) => (g: G) => { PATCH.forEach(([u, v, col], i) => { const [x, y] = g.P(u, v), X = to[0], Y = to[1] + i * 5; for (const [w, k] of [[4, INK], [1.9, col]] as const) { g.c.beginPath(); g.c.moveTo(x, y); g.c.bezierCurveTo(x + 14, y + 26, X * 0.62, y + 40 - i * 8, X, Y); g.c.lineWidth = w; g.c.strokeStyle = k; g.c.lineCap = "round"; g.c.stroke(); } }); patches(g); };

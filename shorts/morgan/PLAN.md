@@ -34,5 +34,13 @@ heart beats again · eyes open · ring · car · second card's amount.
   - the wire on Bill's chest in the gown never hangs loose: in the hospital it is **plugged into a device**.
 - Show before / after side by side; close ups of the main people: surprised, overjoyed, sad/crying, eyes closed (coma). Then step 2: places and things, wait for approval.
 
+- Second note (win over the above): characters approved, frozen. Only: **Bill in the truck has no shoes**; **Bill in coma lies half reclined in the hospital bed, arms loose on top of the blanket**. Then places and things.
+- **Spend little:** no needless tries, no extra pictures; **one control picture per step**.
+
 ## State
-Step 1 approved with the three changes above. Step 2 (places and things): in work.
+Step 1 approved and frozen. Step 2 (places and things) shown in one picture (`tools/places_sheet.ts`, `places_join.py`), waiting for approval. Step 3 only after that.
+
+## To mind when the scenes are framed (step 4)
+- Bill's left hand touches the frame edge (shop, car); Bruno's camera reaches Bill's arm (TV): more room between them.
+- The road picture has a lot of bare asphalt below: the camera comes closer.
+- Coma: `inBed` in `places_sheet.ts` = half reclined, arms are 3D tubes lying on the blanket, wires plugged into the monitor. Copy it, do not pose the arms on the card.

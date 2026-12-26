@@ -22,7 +22,7 @@ const LINE2: Item[] = [
   { n: "GARY", t: "TV muhabiri, 35", w: GARY, p: { e: E.grin, turn: 0.4, R: A(-56, 4), L: A(56, -36), fR: [-18, 0, -1], fL: [28, 0, 1] } },
   { n: "BRUNO", t: "kameraman, 48", w: BRUNO, p: { e: E.doubt, turn: -0.4, R: A(-72, -8), L: A(72, -8), fR: [-28, 0, -1], fL: [28, 0, 1] } }];
 const BILLS: Item[][] = [[
-  { n: "KAMYONDA", t: "iş kıyafeti", w: BILL_WORK, under: (c) => { seat(c); for (const x of [0, 27]) stroke(c, [[-10 + x, -78], [6 + x, -65], [26 + x, -64], [40 + x, -58], [45 + x, -44], [46 + x, -10], [51 + x, -3.6], [62 + x, -3.6]], 7.2); shape(c, [[66, -14, 1], [78, -14, 1], [90, -5], [92, 0, 1], [65, 0, 1]], "#C08A3E", 2.6); }, p: { e: E.shock, turn: 0.6, legs: false, hip: [0, 62], R: A(36, -22, { p: "wheel", b: 0.4 }), L: A(52, -72, { b: -0.6 }) } },
+  { n: "KAMYONDA", t: "iş kıyafeti", w: BILL_WORK, under: (c) => { seat(c); for (const x of [0, 27]) stroke(c, [[-10 + x, -78], [6 + x, -65], [26 + x, -64], [40 + x, -58], [45 + x, -44], [46 + x, -10], [51 + x, -3.6], [62 + x, -3.6]], 7.2); }, p: { e: E.shock, turn: 0.6, legs: false, hip: [0, 62], R: A(36, -22, { p: "wheel", b: 0.4 }), L: A(52, -72, { b: -0.6 }) } },
   { n: "KOMADA", t: "önlük, temiz sargı", w: BILL_GOWN, under: pillow, over: blanket, p: { e: E.asleep, legs: false, hip: [0, 40], R: A(-62, -36), L: A(62, -36), tilt: 0.09 } },
   { n: "GÖZLERİNİ AÇIYOR", t: "12 gün sonra", w: BILL_GOWN, under: pillow, over: blanket, p: { e: E.wake, legs: false, hip: [0, 40], R: A(-62, -36), L: A(62, -36) } },
   { n: "EVLENME TEKLİFİ", t: "yüzük elde, diz çökmüş", w: BILL, p: { e: E.love, turn: 0.7, hip: [-16, 60], R: A(-46, -14), L: A(74, -66, { p: "ring" }), fR: [-88, 2, -1], kR: -1, fL: [46, 0, 1], kL: -1 } }], [
