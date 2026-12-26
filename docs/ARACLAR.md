@@ -196,3 +196,6 @@ Aynı kural: dosya **değişmez**, yeni videonun `lib/` klasörüne kopyalanır.
 
 ## 11. Karakter tarzı ve motoru (Yamaguchi tarzı, Hodges kadrosu)
 `.claude/skills/karakter-tarzi/SKILL.md`: adımlar, ayar değerleri, yasaklar; `kod/` çalışan kopya. Kaynağı `shorts/hodges/`. Kişiler yeniden kullanılmaz, yalnız motor.
+
+## 12. 1950'ler Amerika'sı (Hodges, `shorts/hodges/`)
+`lib/fifties.ts` (`kit50`, `radio`, `couch`, `quilt`, `car`, `helicopter`, `meteorite`), `lib/home.ts` (`home`: ahşap ya da tuğla ev, çatıda delik, açık kapı), `lib/mule.ts`, `lib/wagon.ts`; örnek kullanım `places/inside.ts` ve `places/outside.ts`. Kopyala, bitmiş videoda değiştirme.

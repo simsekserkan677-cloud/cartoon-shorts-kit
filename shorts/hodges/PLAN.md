@@ -55,7 +55,8 @@
 - **Step 1 APPROVED (26 December 2026), word for word:** "Tarz çok güzel olmuş, onaylıyorum, değiştirme. Yalnız şu hataları düzelt: 1) Mabel'in önlüğü bir duruşta yırtık gibi, altından sarı elbise çıkıyor. 2) Yargıcın saçı bir duruşta boynuz gibi sivri duruyor. 3) Postacının çantası askıdan kopuk, havada duruyor. 4) Polis şefinin göbeği yandan sivri uçlu görünüyor, yuvarlat. 5) Komşu ve oğlanın kalkan eli yandan bakınca yüzünü kapatıyor. Düzeltmeleri tek görselde kısaca göster, sonra 2. adıma geç (mekânlar ve eşyalar), göster ve dur. Az kullanım hakkım var, tasarruflu yap."
 
 ## 2. State
-- Step 1 (characters): the realistic cast was **rejected and deleted**; the whole cast is drawn again in the style of the Yamaguchi short and shown, **waiting for approval**. Nothing is approved yet. Steps 2-6 have not begun.
+- Step 1 (characters): **approved and frozen**; the five faults named with the approval are fixed and shown.
+- Step 2 (places and things): built and shown on one page (`out/mekanlar/mekanlar.jpg`), **waiting for approval**. Places: `places/inside.ts` (living room before / after, court, museum, table of things), `places/outside.ts` (Ann's house, hole in the roof, door held by the stone, Air Force field, farm road, new house). Compositions RoomA, RoomB, Yard, Field, Court, Door, Museum, Farm, NewHome, Things. Steps 3-6 have not begun.
 - Voice: 47.04 s = 1411 frames, used untouched. Word times: `words_en.json` (text corrected after `script.txt`).
 
 ## 3. Cast
@@ -65,4 +66,5 @@
 hands round, whole, not overlapping · no arm or thing inside a body · nothing floats, contact shadow · faces whole and free, no caption on them · nobody cut by the edge · feet do not slide · no surprise before its word (the rock, the mules, the house and car) · first 2 s move · no empty floor · no hole at the edge of the floor · smoke and dust soft, no balls · no blood, clothes stay on · no sound of a character
 
 ## 5. Small flaws left (backlog)
-- A raised hand (Neighbour, Boy) comes before the face when the body is turned: raise it only when they face the lens.
+- The places are shown without captions: in the scenes (step 4) move faces and hands out of the caption band (y 0.60-0.74); QC `FACE_VS_CAPTION` marks Yard, NewHome, Court.
+- Museum: Ann stands right of x 0.80 (edge of the safe area); place her further in for the scene.

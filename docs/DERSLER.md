@@ -588,5 +588,16 @@ Kod: `shorts/hodges/`, tek başına çalışan kopyası ve ayarları: `.claude/s
 | Ceketin altından beyaz gömlek üçgeni | önler fazla açılıyor | kapalı cekette `apart` 0,01-0,02 |
 | Palto ve cübbede kol bedene giriyor | giysi aşağıda genişliyor | eller 0,3 D dışarıda; `arms_qc` 0 hata |
 
+**Kullanıcının bulduğu beş hata (26 Aralık 2026):** yırtık görünen önlük, boynuz gibi saç, havada çanta, sivri göbek, yüzü kapatan el. Hepsi küçük sayfada gözden kaçtı: **her duruş büyük boyda, dört yönden** bakılır.
+
+| Hata (mekânlar, gösterilmeden önce düzeltildi) | Sebep | Çözüm |
+|---|---|---|
+| Ahşap eşyalar gri, tavan kapkara | ham doku renksiz; tavana ışık gelmiyor | dokuya `tint`, tavana hafif `emissive` |
+| Çatıda ve duvarda tekrar eden leke | doku her 1,7 m'de tekrar ediyor | `coat(m, { even: [renk, 0.62] })` |
+| Evin altı siyah boşluk | temel tek tek ayak | ayakların arasına tuğla etek |
+| Tekerlek çamurluğun dışında siyah disk | arkasındaki disk tam daire | yarım daire + gövde renginde kemer; kabuğun yönüne yakından bak |
+| Yargıcın çenesi kürsünün ardında | kürsü 1,58 m | kürsü 1,30 m |
+| Kürekler gibi katır gözü | at gözünün beyazı öne taşıyor | koyu, küçük göz |
+
 **Bir daha:** karakter önden, yandan ve **arkadan** bakılmadan bitmiş sayılmaz. Bir paket verilmeden önce boş klasörde çalıştırılır.
 **Kullanıcı isteği:** tasarruflu çalış: hazır kodu kullan, tek karakter sayfası, ara görsel yok, onay mesajı kısa. Kalite ve final ayarı düşmez.
