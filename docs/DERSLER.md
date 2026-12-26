@@ -629,6 +629,7 @@ Kâğıt gibi düz kart kişiler, 3D dünya. Motor: `shorts/morgan/lib` (kullan�
 | CLEAR'da elcikler göğse değmiyordu | kart kişinin omzu yataktan uzak | alçak basamak; elin hedefe uzaklığı her karede ölçülür (`REACH`) |
 | Büyük kartı tutan kollar havada bitti | yalnız el ve kol çizildi | büyük eşyayı da kişinin kendisi tutar; bedensiz kol olmaz |
 | Kart, verilirken Bill'in başının arkasında kayboldu | kişiler fazla yakın | buluşma noktası iki yüzün arasında, boşlukta |
+| Finalde 21,2. sn: zemin bir kare boyunca bacakların üstüne çıktı | yalnız 2160x3840 çizimde olur (zeminin köşesi merceğin hizasında) | finali önizlemeyle blok blok karşılaştır; o kareyi mercek 2 mm yukarıda yeniden çiz (`ONLY=<kare>`) |
 | Gizlenen kişilerin gölgesi yerde kaldı | yalnız kart gizlendi | kişi gölgesiyle birlikte gizlenir |
 
 **İyi giden:** kesmeler kelime sayısına bağlı (`w(i)`), bütün film tek dosya (`film.ts`), her adımda tek kontrol görseli. Döngü: son kare, yüz ilk kareyle aynı yerde ve boyda, yarım saniyede ilk kareye erir; son cümle ilk cümleye bağlanır.

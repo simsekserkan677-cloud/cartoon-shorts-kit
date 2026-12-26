@@ -45,7 +45,8 @@ heart beats again · eyes open · ring · car · second card's amount.
 "Önizlemeyi onaylıyorum, hiçbir şeyi bozma." One change: in the joy after "Two hundred fifty thousand" and in "heart attack" the camera goes near Bill, his face big. Done in shots 28 (crew for 22 frames, then a cut to Bill) and 29. Then final, commit, push, merge into main.
 
 ## State
-Steps 1-4 approved and frozen ("Hiçbir şeyi değiştirme"). Step 5 (preview with sound: `music.py`, `captions.mjs`, `preview.py`) sent, waiting for approval. The whole film is `film.ts`: 30 shots, cuts tied to `words_en.json`, 1431 frames.
+**Finished.** Final `out/m/morgan_final.mp4` (not in git): 1080x1920, 30 fps, 1431 frames, 47.70 s, drawn at 2160x3840, CRF 14. Checked frame by frame against the approved preview.
+- Frame 637 (21.2 s, shot 14) had the floor over the legs, only at full size: drawn again with the lens 2 mm higher (`ONLY=637 clip.mjs ... final 14_hayir`).
 - Measure: `tools/lanes.sh qc` (all shots) · frames: `lanes.sh stills` + `film_sheet.py` · draw: `lanes.sh <scale>`.
 - **Loop:** shot 30 ends with Bill's face at the place and size of shot 1, frame 0 (difference under 1 % of the frame); in step 5 the last 14 frames melt into frame 0. "Not bad, considering..." + "This man was dead for fourteen minutes" also reads as one sentence.
 - Step 5: captions at y 0.67, music (tense, excited, cheerful; very quiet), preview with sound. Voice copy: `out/m/voice/liam.mp3` (never in git).
