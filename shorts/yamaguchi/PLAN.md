@@ -286,3 +286,15 @@ Every cut comes from a word of `words_en.json` (table `T` in `timing.ts`); one p
 | 60.1-64.8 | shadow of the hand loose beside the arm; corner of the bench in the picture | an unseen ball at the end of the arm throws the shadow; camera starts further round |
 
 What stays: at 30.3 s two boards of the station roof lie less than 1.5 mm apart (not visible); the elbow of somebody in the office reaches x 0.86-0.90 (no face, not cut).
+
+## 11. Step 5 APPROVED, step 6 ordered (user, 26 December 2026, word for word) — it wins over everything above
+> Sesli önizlemeyi onaylıyorum, çok güzel olmuş. ŞİMDİ 6. ADIM: FİNAL.
+>
+> - Önizlemedeki sahneleri, sırayı, süreleri, sesi ve altyazıyı aynen kullan. Hiçbir şeyi değiştirme.
+> - 2160x3840 çiz, lanczos ile 1080x1920'ye indir. 30 fps, H.264 High, CRF 14, preset slow, yuv420p, bt709, AAC 320 kbps.
+> - Bitince baştan sona kontrol et: donuk veya siyah kare, takılma, altyazı kayması, ses kopması, iç içe geçme, parmak, boşluk. Hata varsa sadece o sahneyi düzelt.
+> - Önizlemeyle finali karşılaştır, bozulan bir şey olmasın.
+> - Kodları commit + push et ve main'e birleştir.
+> - Final MP4'ü bana gönder; süresini, boyutunu ve düzelttiğin hataları kısaca yaz. Sonra dur.
+
+So: everything is frozen as in the approved preview (`out/yamaguchi/Yamaguchi_onizleme_540x960.mp4`, mix `out/y/mix.wav`). Only the shadow of the hands (section 10, announced to the user) reaches the scenes that were drawn before that correction.
