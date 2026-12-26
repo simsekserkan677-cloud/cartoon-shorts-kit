@@ -572,3 +572,18 @@ Kimin bulduğu yazılıdır. Ayrıntısı olanın yanında bölüm numarası var
 | 60,1-64,8 | elin gölgesi kopuk | el gölge vermiyordu | `SHADE` (4) |
 
 **Bu listeden çıkan sonuç:** ağır bir konuda da kullanıcının bulduğu hatalar hep aynı dört yerden geldi: kol ve el, oturan bacak, zemin boşluğu, dumanın biçimi. **Bir daha:** yeni mekân gösterilmeden önce bu dördüne ayrıca bakılır.
+
+## 20. Hodges (Ann Hodges, göktaşı) · 1. adım, karakterler (26 Aralık 2026)
+Kod: `shorts/hodges/`, tek başına çalışan kopyası ve ayarları: `.claude/skills/karakter-tarzi/`.
+
+| Hata | Sebep | Çözüm |
+|---|---|---|
+| Diz yaması kişi dönünce bacağın yanına, arkadan da görünür yere kaydı | tüpün dokusu dünya eksenine bağlıydı | `limb(..., legs()/arms())`: doku kişiyle ve uzuvla döner |
+| Topuk paçayı deliyor, tabanda yarık | ayakkabının arkası yüksek, taban arkada açık | arka alçaltıldı, uçlar kapatıldı |
+| Açık ağızda dil düz kırmızı dolgu | dil çeneyle inmiyordu, gölge yoktu | dil iner, ağzın içi derinleştikçe kararır |
+| Yukarı bakınca göz bembeyaz | bakış sınırsızdı | yukarı en çok 0,22, kapak birlikte açılır |
+| Saç ayrımında parlak leke | ince saç tabanı tel gibi parlıyordu | tabanda parlaklık 0,16 |
+| At kuyruğu havada, çanta karton gibi | kök başa değmiyor; köşeler sert | kök kafanın içinden başlar; yumuşak kutu, kapak, toka |
+
+**Bir daha:** karakter önden, yandan ve **arkadan** bakılmadan bitmiş sayılmaz. "0 fail" yatay sayfalarda yalnız çizimin bittiğini söyler. Bir paket verilmeden önce boş klasörde çalıştırılır (eksik dosyalar ancak orada çıktı).
+**Kullanıcı isteği:** tasarruflu çalış: denemeler küçük, yalnız değişen sahne yeniden çizilir, onay mesajı kısa. Kalite ve final ayarı düşmez.

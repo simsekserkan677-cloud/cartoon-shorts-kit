@@ -1,0 +1,63 @@
+# Hodges short · PLAN
+
+**Before anything else: read `docs/DERSLER.md` from start to end, then `CLAUDE.md`, then `docs/ARACLAR.md`.** Every new instruction of the user goes into this file straight away.
+
+## 1. The user's order (word for word)
+> YENİ VİDEO: Göktaşı çarpan kadın (Ann Hodges, 1954). Tarz önceki videolarımızla aynı: 3D dünya + düz kart karakterler. ÖNCE docs/DERSLER.md ve CLAUDE.md'yi oku. Bu videoya başladıysan kaldığın yerden devam et, aşağısı en güncel hâli.
+> 
+> AZ HATA, KENDİ KENDİNİ KONTROL (çok önemli)
+> - Başlamadan DERSLER.md'deki eski hatalardan bir kontrol listesi çıkar, aynı hataları tekrarlama.
+> - Bana bir şey göstermeden ÖNCE kendin kontrol et: her planın başını, ortasını, sonunu yakın plan incele. Ayrıca hareketli yerlerde ardışık karelere bak.
+> - Özellikle ara: parmak/bozuk el, kolun veya eşyanın bedene girmesi, iç içe geçme, havada duran nesne, kesilen baş/kol, altyazının yüzü kapatması, boş kare, sesle uyumsuz görüntü.
+> - Hata bulursan ben söylemeden düzelt, sonra tekrar kontrol et. Hata kalmayana kadar tekrarla.
+> - Sonunda bana bulduğun hataları saniyesiyle, önce/sonra kareyle kısaca göster.
+> - Onayladığım sahne bozulmasın; bir şeyi düzeltince etrafını da tekrar kontrol et.
+> 
+> GERÇEKÇİLİK
+> - Gerçek ahşap, kumaş, metal, taş dokuları, doğal ışık ve gölgeler, derinlik, 1954 Alabama'ya uygun ev, eşya ve kıyafetler.
+> - Karakterler gerçekçi oranlarda; yüz, cilt, saç ve kırışıklar detaylı ve gölgeli, çocuk çizgi filmi gibi durmasın.
+> - Her karakter açıkça farklı: yüz şekli, yaş, boy, kilo, saç, kıyafet, duruş. Eski videolarınkine benzemesin, kalabalıkta kopya kişi olmasın.
+> 
+> KURALLAR
+> - Ellerde kesinlikle parmak ve çizgi yok, eller yuvarlak, üst üste binmez, kesilmez, eşya düzgün otursun.
+> - Karakterler sadece ifade yapar, ses çıkarmaz. Anlatıcı sadece Liam.
+> - Kamera hiç boş kalmasın, ilk 25 saniye çok dikkat çekici, kamera hareketli ama aşırı hızlı değil, plan değişimleri sık ve akıcı.
+> - Gerçek fotoğraf, şarkı, logo yok. Yaralanma kanlı gösterilmesin, kıyafetler üstünde kalsın.
+> - Her adımda dur, onayımı bekle. İyileştirmeleri commit edip main'e birleştir.
+> 
+> SES (hazır, Liam)
+> (ses dosyası kullanıcıda; repoya konmaz)
+> Videoyu bu sese göre yap. Ekstra duraklama ekleme, sesi hızlandırma veya yavaşlatma. Linki indiremezsen söyle, dosyayı ben yüklerim.
+> 
+> SENARYO (değiştirme)
+> This woman was hit by a meteorite while sleeping on her couch!
+> Alabama, 1954. Suddenly... BOOM! A space rock crashes through Ann Hodges' roof, bounces off her radio, and slams into her hip!
+> The room fills with dust. She thinks the chimney fell. Then she sees it. A black rock... from outer space.
+> Crowds surround her house. Police take the rock. The Air Force flies in.
+> Ann wants it back. But her landlady says: my house, my rock! The fight goes to court.
+> Ann finally gets it. But now nobody wants to buy it. She even uses it to hold her door, then gives it to a museum.
+> But a farmer nearby? His mules stopped at another piece. He sold it... and bought a house and a car!
+> The rock hit her... but the luck hit him.
+> 
+> BİLGİ: Ann 1954'te 30'lu yaşlarda beyaz bir kadın. Çiftçi Julius McKinney siyahi bir çiftçi, saygılı ve gerçekçi çiz. Göktaşı siyah, greyfurt kadar; çiftçininki daha küçük.
+> 
+> SIRA: 1) karakterler 2) mekânlar ve eşyalar 3) zor hareket testleri (çatıdan geçen taş, radyodan sekme, toz, katırlar) 4) sahne kareleri 5) sesli önizleme 540x960 6) final (2160x3840 çiz, 1080x1920'ye indir, 30fps, H.264 High, CRF 14, preset slow, yuv420p, bt709, AAC 320k).
+> 
+> Şimdi 1. ADIM: karakterleri göster ve dur.
+
+### Later messages (26 December 2026)
+- Make this character style a skill (`.claude/skills/karakter-tarzi/`), self-contained with working code, zip it as `karakter-tarzi.skill`, commit, push, merge into main. Hands without fingers; new characters in every video, the style stays. **Done.**
+- **Work economically:** no needless pictures or long texts, tests at low resolution, draw only the scenes that changed. Quality and final settings stay as they are. Keep approval messages short.
+
+## 2. State
+- Step 1 (characters): shown, **waiting for approval**. Nothing is approved yet. Steps 2-6 have not begun.
+- Voice: 47.04 s = 1411 frames, used untouched. Word times: `words_en.json` (text corrected after `script.txt`).
+
+## 3. Cast
+22 figures: Ann in three looks and 19 other people, all new. Faces `heads.ts`, clothes `cast.ts`, poses and expressions `places/cast.ts`, pages `tools/cast_sheet.py`, arms `tools/arms_qc.mjs`.
+
+## 4. Checklist from the old faults (every scene)
+hands round, whole, not overlapping · no arm or thing inside a body · nothing floats, contact shadow · faces whole and free, no caption on them · nobody cut by the edge · feet do not slide · no surprise before its word (the rock, the mules, the house and car) · first 2 s move · no empty floor · no hole at the edge of the floor · smoke and dust soft, no balls · no blood, clothes stay on · no sound of a character
+
+## 5. Small flaws left (backlog)
+- Seam between collar and shoulder from behind (Grandpa, Julius, Farmhand): small points at the collar corners, seen only close up. Look again if somebody is shown from behind.

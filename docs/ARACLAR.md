@@ -193,3 +193,6 @@ Aynı kural: dosya **değişmez**, yeni videonun `lib/` klasörüne kopyalanır.
 | `lib/rubble.ts`, `lib/bits.ts` | yıkık şehir ve yıkık ev: kiremit, sıva, tahta, toz |
 | `places/carriage.ts`, `places/office.ts`, `places/tunnel.ts`, `places/home.ts` | trenin içi, çizim ofisi, tünel, sağlam ve yıkık ev |
 | `lib/chars.ts` (`hemClip`, `tightHem`, `SHADE`) | paça gömleğin ucundan başlar, oturanın eteği belde kalır, el gölge verir |
+
+## 11. Gerçekçi karakter motoru (Hodges)
+`.claude/skills/karakter-tarzi/SKILL.md`: adımlar, ayar değerleri, yasaklar; `kod/` çalışan kopya. Kaynağı `shorts/hodges/`. Kişiler yeniden kullanılmaz, yalnız motor.

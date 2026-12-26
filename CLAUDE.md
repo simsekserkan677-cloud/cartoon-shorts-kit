@@ -267,3 +267,7 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Tests of hard moves are sent as silent videos,** not as pictures.
 - **Speed of the camera is measured** (`lens_qc.mjs`): under 0.004 frame heights a second it looks frozen, over 0.6 it is too fast.
 - Code to copy: `docs/ARACLAR.md`, section 10. All faults: `docs/DERSLER.md`, section 19.
+
+## 18. Rules of the Hodges short (user, 26 December 2026)
+- **Work economically:** no needless pictures or long texts, tests at low resolution, draw only what changed. Quality and final settings are never lowered. Approval messages are short.
+- **Realistic characters** (true proportions, shaded skin, hair, wrinkles): skill `.claude/skills/karakter-tarzi/`. New people in every video, the same style, round hands without fingers.
