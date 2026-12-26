@@ -1,4 +1,5 @@
 // Hodges short · STEP 4: what happens in every shot. f = frame of the film. Faces stand above the caption (y 0.62-0.72 of the picture stays free of faces and hands).
+import { pilot } from "../lib/pilot";
 import * as THREE from "three";
 import { cam, type At } from "../lib/act";
 import { E, type Expr } from "../lib/chars";
@@ -76,7 +77,7 @@ export const yardAfter: Film = (f, H) => { put(H.rock, null); const car: Look["p
   const h = ramp(f, 854, 861), r = ramp(f, 877, 884); return { cam: glide(f, T.h3, T.i1, [0.3, 1.65, 13.5], [0.15, 1.6, 12.9], [0.05, 1.0, 8.8], [0.06, 1.02, 8.8], 41), cast: [{ m: BIRDIE, x: 0.3, z: 8.95, turn: -0.1, seed: 3, ex: f < 877 ? E.stern : E.firm, /* my house: the arm goes back to the house; my rock: both hands to the chest */ L: [mix(mix(0.36, 0.85, h), 0.26, r), mix(mix(0.36, 0.72, h), 0.5, r), mix(mix(0.4, 0.0, h), 0.55, r)], elbowL: [1.1, -0.8, 0], R: [mix(0.36, 0.26, r), mix(0.36, 0.5, r), mix(0.4, 0.55, r)] }, { m: ANN, x: -0.5, z: 8.6, turn: 0.4, seed: 1, ex: f < 880 ? E.startled : E.sceptical, R: [0.36, 0.44, 0.5], L: [0.36, 0.44, 0.5] }], put: car, aim }; };
 
 // ---------------------------------------------------------------- the Air Force
-export const fieldShot: Film = (f, H) => { const u = ramp(f, T.g1 - 6, 768), h = 3.4 * (1 - u); if (H.heli) { H.heli.position.set(-0.7 + 0.6 * (1 - u), h, -2.4 - 2.2 * (1 - u)); H.heli.rotation.set(0.1 * (1 - u), 0.75, 0.03 * Math.sin(f / 7) * (1 - u)); } return { cam: glide(f, T.g1, T.h1, [1.35, 1.35, 8.4], [1.0, 1.55, 7.6], [0.0, 1.75, -1.8], [-0.02, 1.2, -1.8], 46), cast: [{ m: MAJOR, x: 0.82, z: 2.9, turn: -0.2, seed: 1, ex: E.firm, R: [0.24, 0.42, 0.5], L: [0.42, 0.14, 0.3] }], put: [[-0.7, 0.03, -2.4, 3.2 * (0.4 + 0.6 * u), 4.4 * (0.4 + 0.6 * u), 0.75]], aim: [9, [0, 1, -1]] }; };
+export const fieldShot: Film = (f, H) => { const u = ramp(f, T.g1 - 6, 768), h = 3.4 * (1 - u); if (H.heli) { H.heli.position.set(-0.7 + 0.6 * (1 - u), h, -2.4 - 2.2 * (1 - u)); H.heli.rotation.set(0.1 * (1 - u), 0.75, 0.03 * Math.sin(f / 7) * (1 - u)); } const c = glide(f, T.g1, T.h1, [1.35, 1.35, 8.4], [1.0, 1.55, 7.6], [0.0, 1.75, -1.8], [-0.02, 1.2, -1.8], 46); return { cam: c, walkers: H.heli ? [pilot(H.heli, f, c.pos)] : [], cast: [{ m: MAJOR, x: 0.82, z: 2.9, turn: -0.2, seed: 1, ex: E.firm, R: [0.24, 0.42, 0.5], L: [0.42, 0.14, 0.3] }], put: [[-0.7, 0.03, -2.4, 3.2 * (0.4 + 0.6 * u), 4.4 * (0.4 + 0.6 * u), 0.75]], aim: [9, [0, 1, -1]] }; };
 
 // ---------------------------------------------------------------- the court
 export const courtShot: Film = (f, H) => { const P: Look["put"] = [[0, 0.004, -1.0, 0.6, 0.6], [-0.95, 0.004, -0.15, 1.2, 0.8], [0.95, 0.004, -0.15, 1.2, 0.8], [0, 0.004, -1.9, 3.0, 0.5]]; const J: At = { m: JUDGE, x: 0, z: -2.82, y: 0.445, ex: f < T.j1 ? E.stern : E.warm, body: 1, seed: 1, R: [0.66, 0.2, 0.3], L: [0.66, 0.2, 0.3] };
