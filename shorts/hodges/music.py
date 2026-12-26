@@ -36,5 +36,5 @@ def crash():
     x = np.pad(S.e_slam(), (0, S.SR // 2))
     for q in range(14): i = int((0.05 + 0.9 * S.rng.random()) * S.SR); k = S.e_knock(260 + 500 * S.rng.random()) * 0.35 * S.rng.random(); x[i:i + len(k)] += k
     return x
-FX = [(40, lambda: S.e_whoosh(0.7, 200, 1600), -13, 0.1), (196, lambda: S.e_whoosh(0.7, 200, 1800), -12, 0.2), (214, boom, -6, 0.1), (246, lambda: S.e_whoosh(0.6, 300, 2400), -11, 0.2), (264, crash, -5, 0.1), (307, crash, -8, 0.2), (342, crash, -6, 0.25), (342, S.e_ting, -15, 0.25), (380, S.e_stamp, -9, 0.0), (424, S.e_step, -16, 0.2), (727, rotor, -11, 0.2), (1200, S.e_step, -17, -0.2), (1212, S.e_step, -17, -0.2), (1222, S.e_neigh, -16, -0.3)]          # frame, sound, dB against the voice, pan
+FX = [(40, lambda: S.e_whoosh(0.7, 200, 1600), -13, 0.1), (152, lambda: S.e_whoosh(1.4, 150, 900), -17, -0.2), (194, lambda: S.e_whoosh(0.75, 200, 1800), -12, 0.1), (214, boom, -6, 0.1), (246, lambda: S.e_whoosh(0.6, 300, 2400), -11, 0.2), (264, crash, -5, 0.1), (307, crash, -8, 0.2), (342, crash, -6, 0.25), (342, S.e_ting, -15, 0.25), (380, S.e_stamp, -9, 0.0), (424, S.e_step, -16, 0.2), (727, rotor, -11, 0.2), (1200, S.e_step, -17, -0.2), (1212, S.e_step, -17, -0.2), (1222, S.e_neigh, -16, -0.3)]          # frame, sound, dB against the voice, pan
 if __name__ == "__main__": S.mix(sys.argv[1], S.room(B), FX, sys.argv[2])
