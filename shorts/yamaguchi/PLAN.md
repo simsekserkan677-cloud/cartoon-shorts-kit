@@ -268,3 +268,21 @@ Every cut comes from a word of `words_en.json` (table `T` in `timing.ts`); one p
 - The approved tests stay as they are. Where a caption would lie on a hand or a face only the lens is turned a little (`lift`, `aimed` in `scenes/kit.ts`); poses and places stay.
 - `tools/film_qc.mjs` measures every frame of every shot without drawing: caption over hand or face, edges, right 15 %, ground, arms, jumps.
 - Sound: `music.py`, an own quiet score (piano, strings, clarinet, horn) at half the voice, wind, insects, engine, train, gulls, paper. No human sound.
+
+## 10. Step 5: faults found in the preview and corrected (night of 25-26 December 2026)
+| Seconds | Fault | Correction |
+|---|---|---|
+| 4.5-6.6 | small man, much bare road | lens closer |
+| 9.5-10.4 | empty blue sky | thin high clouds |
+| 11.4-12.7 | caption on the load of the second parachute | picture lifted, parachute higher |
+| 14.4-15.4 | the white light did not fill the picture before the cut, the road was suddenly there | one light: grows on "white!", all white for a moment, goes away softly |
+| 15.0-16.7 | caption near his face while he lands in the ditch | lens goes down with him |
+| 19.6-23.9 | shirt like a bowl under the seated man | hem stays at the waist (`tightHem`) |
+| 29.7-30.6 | the train was seen before its word | own shot in front of the station |
+| 35.4-37.0, 41.8-45.2 | office talk almost without camera movement | the lens comes round and closer |
+| 38.2-39.5, 55.5-56.4 | camera too fast over the ruins and the still life | a third slower; cloth bundles on the empty mat |
+| 45.2-49.4, 51.3-54.6 | knee through the shirt while crouching and running | trouser legs start at the hem (`hemClip`) |
+| 57.6-58.9 | wife stood on the edge of the boards | beside them, family in the middle |
+| 60.1-64.8 | shadow of the hand loose beside the arm; corner of the bench in the picture | an unseen ball at the end of the arm throws the shadow; camera starts further round |
+
+What stays: at 30.3 s two boards of the station roof lie less than 1.5 mm apart (not visible); the elbow of somebody in the office reaches x 0.86-0.90 (no face, not cut).
