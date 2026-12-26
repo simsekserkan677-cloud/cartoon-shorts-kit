@@ -298,3 +298,11 @@ What stays: at 30.3 s two boards of the station roof lie less than 1.5 mm apart 
 > - Final MP4'ü bana gönder; süresini, boyutunu ve düzelttiğin hataları kısaca yaz. Sonra dur.
 
 So: everything is frozen as in the approved preview (`out/yamaguchi/Yamaguchi_onizleme_540x960.mp4`, mix `out/y/mix.wav`). Only the shadow of the hands (section 10, announced to the user) reaches the scenes that were drawn before that correction.
+
+### 11a. State of step 6: DONE (26 December 2026)
+- `out/yamaguchi/Yamaguchi_FINAL_1080x1920.mp4` (not in git): 1943 frames, 64.77 s, 1080x1920, 30 fps, H.264 High, CRF 14 slow, yuv420p, bt709, 23.5 Mbit/s, AAC 48 kHz 316 kbit/s, 192.7 MB. Sound = `out/y/mix.wav` of the approved preview.
+- Drawing: `final.sh` with 3 lanes everywhere (12 GB of memory), 04:46-08:02. 19 times a browser lost its graphics or a part was drawn again; no broken frame was kept.
+- Checks: every frame against the preview (mean difference 1.9 of 255, largest 3.4), light changes only at cuts, voice shift 0.0 ms, 182 words on time, -14.0 LUFS, peak -2.4 dBFS, no gap in the sound. `check_mp4.py` reports the two wanted white moments (f437-455, f1343-1361) and the last bright frame as "empty / frozen": wanted.
+- Looked at: first, middle, last frame of every shot at full quality, three pictures a second out of the MP4. No fault, so nothing was drawn anew after the preview.
+- What stays (also in the approved preview): f1702-1709 a strand of the wife's hair shines faintly purple while her head turns.
+

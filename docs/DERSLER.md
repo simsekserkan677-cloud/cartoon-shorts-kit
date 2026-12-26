@@ -402,6 +402,11 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 - **Colditz finali:** 2124 kare, 70,8 s, 22,9 Mbit/s, 206 MB; 2 saat 55 dakika. Kare başına şeritte ortalama 10 saniye. Üç şerit birlikte (iki onaylı bölümde, bir son sahnede) belleğe sığdı.
 - **"Context Lost" yazısı** 21 kez çıktı, araç o parçayı her seferinde temiz tarayıcıda yeniden çizdi. Tek başına hata değildir; ölçüm (`check_frames`, `compare`, `light_steps`) temizse bırakılır.
 - **Final dosyasının kendisi de kontrol edilir:** siyah kare, donma, ses kayması, her çekimin baş, orta, son karesi MP4'ün içinden bakılır.
+- **Yamaguchi finali:** 1943 kare, 64,77 s, 23,5 Mbit/s, 193 MB; 3 saat 15 dakika. Üç şerit bütün mekânlarda (deniz, şehir ve gemiler dahil) 12 GB belleğe sığdı; kare başına şeritte 15-26 saniye. Önce ağır yer tek başına iki şeritle ölçüldü, sonra üçe çıkıldı.
+- **Bilerek bembeyaz olan an** `check_frames.py` ve `check_mp4.py` için "boş" ve "donuk" sayılır (Yamaguchi, 14,6-15,2 ve 44,8-45,4 s) → hata değildir, ama her seferinde kare numarasıyla doğrulanır.
+- **`FLASH` işareti** hızlı kamera, yürüyen kişi, çit ve altyazı değişiminde de çıkar → final ve onaylı önizleme aynı beş karede üst üste konup bakılır; ikisi aynıysa bırakılır.
+
+---
 
 ## 14. Açık kalan kusurlar
 
