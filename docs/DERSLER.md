@@ -599,5 +599,17 @@ Kod: `shorts/hodges/`, tek başına çalışan kopyası ve ayarları: `.claude/s
 | Yargıcın çenesi kürsünün ardında | kürsü 1,58 m | kürsü 1,30 m |
 | Kürekler gibi katır gözü | at gözünün beyazı öne taşıyor | koyu, küçük göz |
 
+| Hata (hareketler ve sahneler; çoğunu kullanıcı buldu) | Sebep | Çözüm |
+|---|---|---|
+| Ann'in vücudu yok, yorgan dik önlük gibi | yalnız üst gövde çizildi, altı yorganla gizlendi | yatan ve oturan kişi HER ZAMAN tam çizilir: iki kol, iki bacak, ayaklar; yorgan üstüne serilir (`lib/sleeper.ts`) |
+| Uyanırken eğik tahta gibi | gövde tek parça döndü, bacak yoktu | gövde kalçadan dikleşir, ayaklar kendi yolundan yere iner, sonda gerçek oturuş (`sit`) |
+| Dizden etek yorganı deliyor | sert etek ucu | yatarken etek kısa ve dar (`lift`, `flare`) |
+| Kol gövdeye yapışık, güdük | dirsek yönü ters işaretli (sağ = eksi x) | dirsek yönünü önden bakıp dene |
+| Çatı deliği kuş yuvası gibi | her yöne bakan gevşek tahtalar | siyah iç, düz kesik tahta sıraları, etrafında kopmuş kiremit; hiçbir tahta dışa dikilmez |
+| Katır kulağı patlak göz gibi | kulak kameraya bakıyordu | kulak dünyada hep yukarı bakar |
+| Taş deliğin yanından geçiyor | yol ayrı hesaplandı | taşın yolu deliğin ortasından geçer, delik o karede açılır |
+| Çarpma belli değil | çok hızlı ve uzak | yakın plan, olay saati yavaşlatılır (`e(F)`), sesin süresi değişmez |
+| Kapı sahnesinde taş belli değil | kamera uzak, taş küçük | kapı, taş ve Ann aynı karede, taş altyazının dışında |
+
 **Bir daha:** karakter önden, yandan ve **arkadan** bakılmadan bitmiş sayılmaz. Bir paket verilmeden önce boş klasörde çalıştırılır.
 **Kullanıcı isteği:** tasarruflu çalış: hazır kodu kullan, tek karakter sayfası, ara görsel yok, onay mesajı kısa. Kalite ve final ayarı düşmez.

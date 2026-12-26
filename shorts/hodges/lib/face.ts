@@ -31,6 +31,7 @@ export const E = {
   dazed: { droop: 0.24, mouth: "worry", brow: { ang: 0.24, h: 0.03 }, gaze: [-0.2, 0.1] }, tired: { droop: 0.4, mouth: "line", brow: { ang: 0.18, h: 0.015 } }, firm: { mouth: "tight", brow: { ang: -0.07, h: 0.004 } }, tell: { mouth: "small", brow: { ang: 0.17, h: 0.045 } },
   relief: { eye: "shut", mouth: "slight", brow: { ang: 0.18, h: 0.04 } }, sceptical: { droop: 0.27, mouth: "skew", brow: { ang: -0.07, h: 0.0 }, quirk: 0.058, gaze: [-0.35, 0] }, stern: { mouth: "frown", brow: { ang: -0.15, h: 0.0 } }, think: { mouth: "skew", brow: { ang: 0.06, h: 0.03 }, gaze: [0.6, -0.55] },
   curious: { mouth: "line", brow: { ang: 0.1, h: 0.055 }, gaze: [0.5, -0.25] }, listen: { mouth: "line", brow: { ang: 0.13, h: 0.045 }, gaze: [-0.4, 0] }, down: { droop: 0.34, mouth: "line", brow: { ang: 0.2, h: 0.02 }, gaze: [0, 0.75] }, sad: { droop: 0.2, mouth: "frown", brow: { ang: 0.33, h: 0.02 } },
+  asleep: { eye: "shut", mouth: "slight", brow: { ang: 0.06, h: 0.012 } },
 } satisfies Record<string, Expr>;
 export type FaceState = { ex: Expr; f: number; seed: number; /** head turn seen from the lens (rad, + = towards the right of the picture) */ t: number; dy: number; sweat?: number };
 

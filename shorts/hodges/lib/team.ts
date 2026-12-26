@@ -1,0 +1,12 @@
+// Hodges short · A PAIR OF MULES THAT WALKS AND STOPS. Each hoof stands still on the ground while it carries; after the stop the hooves are set beside each other one by one. Way in metres, hooves in D.
+import { STAND } from "../places/outside";
+import type { HorseState } from "./mule";
+const DUTY = 0.64, REACH = 0.36, CYCLE = (2 * REACH) / DUTY / 2, // way of one full round of steps (m)
+  sm = (t: number) => { const x = Math.min(1, Math.max(0, t)); return x * x * (3 - 2 * x); }, ramp = (f: number, a: number, b: number) => sm((f - a) / (b - a));
+/** way of the hoofs (m) at frame f: even walk of v m/s that brakes over the last frames before `stop` */
+export const way = (f: number, v: number, stop: number, T = 14) => { const u = v / 30; if (f < stop - T) return u * f; const e = Math.min(1, (f - stop + T) / T); return u * (stop - T + T * (e - (e * e) / 2)); };
+const step = (s: number, ph: number): [number, number] => { const p = (((s / CYCLE + ph) % 1) + 1) % 1; if (p < DUTY) return [REACH - (2 * REACH * p) / DUTY, 0]; const u = (p - DUTY) / (1 - DUTY); return [-REACH + 2 * REACH * sm(u), 0.2 * Math.sin(Math.PI * u)]; };
+/** mule number i (0, 1) of the pair */
+export const paced = (f: number, i: number, o: { v: number; stop: number }): HorseState => { const s = way(f, o.v, o.stop), off = i * 0.31, PH = [0, 0.5, 0.75, 0.25], hoof = PH.map((q, n): [number, number] => { const a = step(s, q + off); if (f <= o.stop) return a; const e = step(way(o.stop, o.v, o.stop), q + off), first = e[1] > 0.01, t0 = o.stop + (first ? 0 : 5 + ((n * 2 + i * 3) % 4) * 7), k = ramp(f, t0, t0 + 10); return [e[0] * (1 - k), e[1] * (1 - k) + (Math.abs(e[0]) > 0.05 ? 0.13 * Math.sin(Math.PI * k) : 0)]; });
+  const go = 1 - ramp(f, o.stop - 12, o.stop + 4), d = i * 5, jolt = ramp(f, o.stop - 8 + d, o.stop + 3 + d) * (1 - ramp(f, o.stop + 14 + d, o.stop + 34 + d)), look = ramp(f, o.stop + 20 + d, o.stop + 46 + d), nod = Math.sin((s / CYCLE + off) * 4 * Math.PI), br = Math.sin(f / 11 + i * 2);
+  return { ...STAND, crouch: 0.05 * go + 0.02 * go * nod + 0.05 * jolt + 0.02 * look, back: 0.13 * jolt, rear: 0.045 * jolt, neck: (i ? 0.66 : 0.78) + 0.05 * go * nod + 0.34 * jolt - 0.52 * look + 0.012 * br, head: (i ? 1.05 : 0.92) + 0.04 * go * nod - 0.3 * jolt + 0.24 * look, ears: (i ? 0.2 : 0.3) + 0.5 * jolt + (i ? 0.28 : 0.12) * look, eye: 0.35 + 0.5 * jolt, jaw: 0, tail: (i ? -0.2 : 0.2) + 0.35 * Math.sin(f / 9 + i * 2), sway: 0.1 * go, f: f + i * 7, hoofF: [hoof[0], hoof[1]], hoofH: [hoof[2], hoof[3]] }; };
