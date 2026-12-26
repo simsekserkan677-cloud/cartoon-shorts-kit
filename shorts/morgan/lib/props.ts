@@ -1,6 +1,6 @@
 // Morgan short · things in a hand. The origin is the middle of the hand ball: the ball is drawn after the thing and lies on its edge.
 import { curve, dark, dot, INK, light, oval, rng, rrect, shape, soft, stroke, type Ctx } from "./pen";
-export type PropKind = "card" | "cardBack" | "coin" | "ring" | "clip" | "paddle" | "paddleL" | "mic" | "camera" | "wheel" | "key" | "tissue";
+export type PropKind = "card" | "card1" | "card2" | "card3" | "cardBack" | "coin" | "ring" | "clip" | "paddle" | "paddleL" | "mic" | "camera" | "wheel" | "key" | "tissue";
 const grad = (c: Ctx, x: number, y0: number, y1: number, a: string, b: string) => { const g = c.createLinearGradient(x, y0, x, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
 /** the lottery card: own design, no real brand */
 export const card = (c: Ctx, o: { open?: number } = {}) => {
@@ -13,6 +13,7 @@ export const card = (c: Ctx, o: { open?: number } = {}) => {
 export const drawProp = (c: Ctx, k: PropKind) => {
   c.save(); c.lineJoin = c.lineCap = "round";
   if (k === "card") card(c);
+  if (k === "card1" || k === "card2" || k === "card3") card(c, { open: Number(k[4]) }); // fields scratched open
   if (k === "cardBack") { rrect(c, -23, -34, 46, 31, 3, "#F4EBDC", 2.6); for (const y of [-28, -24, -20, -16, -12]) stroke(c, [[-18, y], [y < -14 ? 18 : 4, y]], 1.2, "#C9B9A4"); }
   if (k === "coin") { dot(c, 0, -10.5, 6.6, "#E9C04A", 2.2); dot(c, 0, -10.5, 4.3, "#F8DE86", 1, "#A87B1C"); }
   if (k === "ring") { // an open box, the hinge at the back

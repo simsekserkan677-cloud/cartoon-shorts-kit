@@ -37,10 +37,14 @@ heart beats again · eyes open · ring · car · second card's amount.
 - Second note (win over the above): characters approved, frozen. Only: **Bill in the truck has no shoes**; **Bill in coma lies half reclined in the hospital bed, arms loose on top of the blanket**. Then places and things.
 - **Spend little:** no needless tries, no extra pictures; **one control picture per step**.
 
+- Third note: **characters and places approved, frozen.** While the camera moves **nothing may cover a face** (pillow over Bill, till over Mr Papas, car over Lisa). Then the movement tests. Again: no extra tries, no extra pictures.
+
 ## State
-Step 1 approved and frozen. Step 2 (places and things) shown in one picture (`tools/places_sheet.ts`, `places_join.py`), waiting for approval. Step 3 only after that.
+Steps 1 and 2 approved and frozen. Step 3 (movement tests) shown as one silent film, waiting for approval: `tools/moves.ts` + `tools/clip.mjs`; `clip.mjs … qc` measures every frame without drawing (faces covered or cut, hands cut, hand on a face).
 
 ## To mind when the scenes are framed (step 4)
 - Bill's left hand touches the frame edge (shop, car); Bruno's camera reaches Bill's arm (TV): more room between them.
 - The road picture has a lot of bare asphalt below: the camera comes closer.
 - Coma: `inBed` in `places_sheet.ts` = half reclined, arms are 3D tubes lying on the blanket, wires plugged into the monitor. Copy it, do not pose the arms on the card.
+- Faces free while the camera moves: the positions of `tools/moves.ts` are measured (Bill in bed 0.885 from the head end; Mr Papas x 0.22, z −1.24, on the step; Lisa x −0.86, Bill x −1.7 left of the car). Run `clip.mjs … qc` for every new shot before drawing it.
+- Car scene: the people are small beside the car; add a close shot of the two.
