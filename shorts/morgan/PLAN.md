@@ -27,5 +27,12 @@ See `script.txt`.
 ## Surprises (never seen before their word)
 heart beats again · eyes open · ring · car · second card's amount.
 
+## User's notes after step 1 (win over everything above)
+- "Karakterler çok güzel, onaylıyorum. KARAKTERLERİ BOZMA": faces, clothes, colours, heights, arms, legs, line width are **frozen**. Never draw them again; only these places change:
+  - **no shoes on anybody:** a thin dark line foot.
+  - **Bill's hair in every outfit = the version with the fringe lying to the side** (not spiky).
+  - the wire on Bill's chest in the gown never hangs loose: in the hospital it is **plugged into a device**.
+- Show before / after side by side; close ups of the main people: surprised, overjoyed, sad/crying, eyes closed (coma). Then step 2: places and things, wait for approval.
+
 ## State
-Step 1 (characters): sheets made, waiting for approval.
+Step 1 approved with the three changes above. Step 2 (places and things): in work.

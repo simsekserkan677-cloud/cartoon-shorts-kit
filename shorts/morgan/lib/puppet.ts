@@ -18,7 +18,7 @@ export type Face = { eye: { s: number; sep: number; y?: number; lash?: boolean; 
 export type Garment = (g: G) => void;
 export type Body = { rx: number; ry: number; sq?: number; jaw?: number; W: number; B: number; belly?: number; H: number; leg: number; arm: number; hem?: { len: number; w: number }; limb?: number };
 export type Head = { t: number; rx: number; ry: number; f: Face; e: Expr; c: Ctx };
-export type Who = { name: string; body: Body; face: Face; wear: Garment; shoe: { col: string; sole?: string; kind?: "sneaker" | "boot" | "shoe" | "heel" | "slipper" | "bare" }; /** behind the body and the head */ back?: (h: Head) => void; /** on the skin, under the eyes */ skin?: (h: Head) => void; /** over the face: hair, glasses, hats */ front?: (h: Head) => void; /** on the body, over the clothes, in body units */ over?: (g: G) => void };
+export type Who = { name: string; body: Body; face: Face; wear: Garment; /** behind the body and the head */ back?: (h: Head) => void; /** on the skin, under the eyes */ skin?: (h: Head) => void; /** over the face: hair, glasses, hats */ front?: (h: Head) => void; /** on the body, over the clothes, in body units */ over?: (g: G) => void };
 export type Arm = { h: [number, number]; /** side of the elbow: 1 = outwards */ b?: number; p?: PropKind; a?: number; s?: number; /** drawn behind the body */ z?: -1 };
 export type Pose = { e: Expr; R: Arm; L: Arm; /** feet: x and height over the ground; toes −1 left, 1 right */ fR?: [number, number, number?]; fL?: [number, number, number?]; kR?: number; kL?: number; hip?: [number, number]; lean?: number; turn?: number; tilt?: number; nod?: number; /** which arm is drawn first (under the other); default R */ first?: "L"; legs?: false };
 /** what a check may ask: where everything ended up (in the drawing's own units, y up is negative) */
@@ -67,15 +67,8 @@ const limb = (c: Ctx, s: P, e: P, h: P, w: number) => {
   c.save(); c.translate(-w * 0.17, -w * 0.13); line(); c.lineWidth = w * 0.2; c.strokeStyle = "rgba(170,140,150,.34)"; c.stroke(); c.restore();
 };
 const hand = (c: Ctx, x: number, y: number) => { dot(c, x, y, HAND, INK); oval(c, x - 2.4, y - 2.7, 2.1, 1.4, "rgba(190,160,170,.42)", 0, INK, -0.6); };
-const shoe = (c: Ctx, w: Who, x: number, y: number, d: number) => {
-  const { col, sole = "#F2EDE2", kind = "sneaker" } = w.shoe; c.save(); c.translate(x, y); c.scale(d, 1);
-  if (kind === "bare") { c.lineCap = "round"; c.beginPath(); c.moveTo(0, -4); c.lineTo(14, -3.6); c.lineWidth = 7.4; c.strokeStyle = INK; c.stroke(); c.restore(); return; }
-  const top = kind === "boot" ? -19 : kind === "sneaker" ? -14 : -11, g = c.createLinearGradient(0, top, 0, 0); g.addColorStop(0, light(col, 0.2)); g.addColorStop(1, dark(col, 0.2));
-  if (kind === "heel") { shape(c, [[-7, -12, 1], [3, -11], [12, -5], [19, -3], [19, 0, 1], [6, 0, 1], [-2, -5], [-4, 0, 1], [-8, 0, 1]], g, 2.6); c.restore(); return; }
-  shape(c, [[-8, top, 1], [5, top, 1], [8, -9], [16, -8], [21, -3], [21, 0, 1], [-8, 0, 1]], g, 2.8); rrect(c, -9.4, -3.6, 31.5, 4.6, 2, sole, 2);
-  if (kind !== "slipper") for (const i of [0, 1, 2]) stroke(c, [[4 + i * 2.6, top + 3.4 + i * 1.9], [9 + i * 2.4, top + 4.4 + i * 1.6]], 1.4, sole);
-  c.restore();
-};
+/** no shoes: the leg ends in a short line of the same width */
+const foot = (c: Ctx, x: number, y: number, d: number, w: number, flat = false) => { c.beginPath(); c.moveTo(x, y - 8); if (!flat) c.quadraticCurveTo(x, y - w / 2, x + d * 5, y - w / 2); c.lineTo(x + d * 16, y - w / 2); c.lineWidth = w; c.strokeStyle = INK; c.lineCap = c.lineJoin = "round"; c.stroke(); };
 
 export const headPath = (b: Body): P[] => { const p: P[] = [], n = 28, q = 2 + (b.sq ?? 0) * 2; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, C = Math.cos(a), S = Math.sin(a), r = 1 / (Math.abs(C) ** q + Math.abs(S) ** q) ** (1 / q), y = r * S; p.push([b.rx * r * C * (1 + (b.jaw ?? 0) * y), b.ry * y]); } return p; };
 
@@ -128,7 +121,7 @@ export const person = (c: Ctx, w: Who, p: Pose): Report => {
   body(() => { if (w.back) inHead(() => w.back!(head)); if (p.R.z === -1) arm(p.R, -1); if (p.L.z === -1) arm(p.L, 1); });
   if (p.legs !== false) for (const k of [-1, 1]) {
     const f = (k < 0 ? p.fR : p.fL) ?? [k * (hipX + 5), 0, k], s: P = rot(k * hipX, -6) as unknown as P, an: P = [f[0], -f[1] - 8], r = bend(s, an, (b.leg - 8) / 2 + 3, (b.leg - 8) / 2 + 3, (k < 0 ? p.kR : p.kL) ?? k * -1);
-    rep.over = Math.max(rep.over, r.over); limb(c, s, r.e, r.h, LIMB * 1.06 * L); shoe(c, w, r.h[0], r.h[1] + 8, f[2] ?? k);
+    rep.over = Math.max(rep.over, r.over); limb(c, s, r.e, r.h, LIMB * 1.06 * L); foot(c, r.h[0], r.h[1] + 8, f[2] ?? k, LIMB * 1.06 * L, Math.abs(r.h[1] - r.e[1]) < Math.abs(r.h[0] - r.e[0]) * 0.4);
   }
   body(() => {
     const o = g.outline(); c.save(); c.beginPath(); curve(c, o, true); c.clip(); w.wear(g);
