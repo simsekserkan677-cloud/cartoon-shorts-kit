@@ -23,19 +23,22 @@ const put = (o: THREE.Object3D | undefined, p: V3 | null, f = 0) => { if (!o) re
 // ---------------------------------------------------------------- the couch, asleep; the blow; the dust
 const COUCH: V3 = [-0.55, 0.85, -1.5];
 const eRoom = (F: number) => (F < T.b1 ? 2 + F * 0.25 : F < T.d1 ? HIT - 1.8 + (F - T.c2) * 0.25 : F < 342 ? OFF - (342 - F) * 0.16 : F < T.d2 ? OFF + (F - 342) * 0.36 : F < 380 ? HURT - (380 - F) * 0.34 : F < T.e1 ? HURT + (F - 380) * 0.34 : F < T.e2 ? HURT + 8.2 + (F - T.e1) * 0.62 : F < T.n1 ? HURT + 42.3 + (F - T.e2) : 600 + (F - T.n1));
+/** she blinks round these frames */
+const BLINKS = [414, 419, 439, 467, 525, 1341, 1357];
 const roomCam = (e: number, F: number): Cam => {
   if (F < T.a2) return glide(F, 0, T.a2, [-0.3, 1.5, 2.55], [-0.56, 1.35, 1.95], [-0.53, 0.88, -1.45], [-0.57, 0.84, -1.45], 45, 43);
   if (F < T.b1) return glide(F, T.a3, T.b1, [-0.2, 1.35, 1.75], [0.05, 1.6, 2.9], [-0.55, 0.72, -1.45], [-0.32, 0.86, -1.5], 46);
   if (F < T.d1) return knock(glide(F, T.c2, T.d1, [0.0, 1.25, 4.1], [0.0, 1.25, 3.9], [0.0, 1.42, -1.5], [0.0, 1.3, -1.5], 52), e, HIT, 0.05);
   if (F < T.d2) return knock(glide(F, T.d1, T.d2, [0.44, 1.46, 0.0], [0.28, 1.36, 0.12], [0.84, 1.1, -1.85], [0.76, 0.98, -1.85], 42), F, 342, 0.03);
   if (F < T.e1) return knock(glide(F, T.d2, T.e1, [-0.4, 1.55, 1.95], [-0.5, 1.46, 1.6], [-0.54, 0.76, -1.45], [-0.57, 0.78, -1.45], 48), F, 380, 0.03);
-  if (F < T.e2) return glide(F, T.e1, T.e2, [0.3, 1.4, 3.7], [0.0, 1.45, 3.0], [-0.16, 1.02, -1.5], [-0.24, 1.0, -1.5], 49);
-  if (F < T.e3) return glide(F, T.e2, T.e3, [-0.6, 1.3, 1.0], [-0.42, 1.25, 0.8], [-0.24, 1.08, -1.5], [-0.24, 1.1, -1.5], 44);
+  /* she sits, from the waist up: only slow pushes, a cut between the angles */
+  if (F < T.e2) return glide(F, T.e1, T.e2, [-0.34, 1.24, 0.82], [-0.3, 1.2, 0.5], [-0.3, 1.13, -1.37], [-0.3, 1.13, -1.37], 44);
+  if (F < T.e3) return glide(F, T.e2, T.e3, [0.42, 1.22, 0.55], [0.36, 1.2, 0.4], [-0.29, 1.13, -1.37], [-0.29, 1.13, -1.37], 44);
   if (F < T.e4) return glide(F, T.e3, T.e4, [0.5, 0.9, 1.7], [0.6, 1.0, 1.35], [0.78, 2.3, -1.3], [0.76, 2.5, -1.3], 48);
-  if (F < T.e5) return glide(F, T.e4, T.e5, [0.05, 1.35, 1.2], [-0.12, 1.3, 0.8], [-0.24, 1.06, -1.5], [-0.27, 1.08, -1.5], 44);
+  if (F < T.e5) return glide(F, T.e4, T.e5, [-0.7, 1.25, 0.62], [-0.62, 1.22, 0.42], [-0.29, 1.13, -1.37], [-0.29, 1.13, -1.37], 44);
   if (F < T.f1) return glide(F, T.e5, T.s1, [0.85, 0.75, 1.0], [0.6, 0.42, 0.35], [0.5, 0.0, -0.62], [0.5, 0.05, -0.62], 36);
-  return glide(F, T.n1, T.n2, [0.35, 1.45, 2.9], [0.05, 1.4, 2.2], [-0.02, 1.02, -1.5], [-0.12, 0.98, -1.5], 48); };
-export const room = roomEvent({ e: eRoom, cam: roomCam, minFace: 0, mien: (F) => (F >= T.n1 ? { ex: F < 1349 ? E.tired : E.worry } : F >= T.e4 ? { ex: F < 527 ? { ...E.worry, gaze: [0.2, 0.2] } : { ...E.startled, gaze: [0.7, 0.75] }, nod: 0.05 * ramp(F, 524, 532) } : F >= T.e2 ? { ex: F < 472 ? E.dazed : { ...E.worry, gaze: [0.55, -0.75] }, nod: 0.06 * ramp(F, 468, 478) } : {}) });
+  return glide(F, T.n1, T.n2, [-0.26, 1.22, 0.7], [-0.3, 1.2, 0.48], [-0.3, 1.13, -1.37], [-0.3, 1.13, -1.37], 44); };
+export const room = roomEvent({ e: eRoom, cam: roomCam, minFace: 0, mien: (F) => { if (F < T.e1) return {}; const w = 0.022 * Math.sin(F / 13) + 0.012 * Math.sin(F / 5.3), ex: Expr = F >= T.n1 ? (F < 1349 ? E.startled : { ...E.worry, eye: "wide" }) : F >= T.e4 ? (F < 527 ? { ...E.worry, gaze: [0.2, 0.1] } : { ...E.stunned, gaze: [0.7, 0.75] }) : F >= T.e2 ? (F < 468 ? E.startled : { ...E.worry, eye: "wide", gaze: [0.45, -0.75] }) : F < 424 ? E.stunned : F < 440 ? { ...E.startled, gaze: [-0.65, 0.1] } : { ...E.startled, gaze: [0.6, 0.05] }, d = Math.min(...BLINKS.map((q) => Math.abs(F - q))); return { nod: w + 0.05 * ramp(F, 524, 532) * (F < T.e5 ? 1 : 0), ex: d <= 1 ? { ...ex, eye: "shut", droop: 0 } : d === 2 ? { ...ex, droop: 0.5 } : ex }; } });
 
 // ---------------------------------------------------------------- the sky and the roof
 export const skyShot = roofEvent({ e: (F) => (F - T.a2) * 0.85, cam: (_e, F, r) => { const c = glide(F, T.a2, T.a3, [0.6, 7.0, 6.5], [0.5, 6.9, 6.2], [0, 0, 0], [0, 0, 0], 40); return { ...c, target: [r[0] - 0.35, r[1] - 0.9, r[2]] }; } });

@@ -603,6 +603,7 @@ Kod: `shorts/hodges/`, tek başına çalışan kopyası ve ayarları: `.claude/s
 |---|---|---|
 | Ann'in vücudu yok, yorgan dik önlük gibi | yalnız üst gövde çizildi, altı yorganla gizlendi | yatan ve oturan kişi HER ZAMAN tam çizilir: iki kol, iki bacak, ayaklar; yorgan üstüne serilir (`lib/sleeper.ts`) |
 | Uyanırken eğik tahta gibi | gövde tek parça döndü, bacak yoktu | gövde kalçadan dikleşir, ayaklar kendi yolundan yere iner, sonda gerçek oturuş (`sit`) |
+| Doğrulma hareketi hâlâ beğenilmedi (son söz) | yatıştan oturuşa geçişte her kare eğik ve garip durur | hareketi gösterme: yatarken yalnız gözler açılır, sonra belden yukarı yakın plana KES; altı tozla örtülü; yavaş yakınlaşma, göz kırpma, bakış değişimi |
 | Dizden etek yorganı deliyor | sert etek ucu | yatarken etek kısa ve dar (`lift`, `flare`) |
 | Kol gövdeye yapışık, güdük | dirsek yönü ters işaretli (sağ = eksi x) | dirsek yönünü önden bakıp dene |
 | Çatı deliği kuş yuvası gibi | her yöne bakan gevşek tahtalar | siyah iç, düz kesik tahta sıraları, etrafında kopmuş kiremit; hiçbir tahta dışa dikilmez |
