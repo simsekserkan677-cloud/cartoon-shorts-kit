@@ -194,5 +194,5 @@ Aynı kural: dosya **değişmez**, yeni videonun `lib/` klasörüne kopyalanır.
 | `places/carriage.ts`, `places/office.ts`, `places/tunnel.ts`, `places/home.ts` | trenin içi, çizim ofisi, tünel, sağlam ve yıkık ev |
 | `lib/chars.ts` (`hemClip`, `tightHem`, `SHADE`) | paça gömleğin ucundan başlar, oturanın eteği belde kalır, el gölge verir |
 
-## 11. Gerçekçi karakter motoru (Hodges)
+## 11. Karakter tarzı ve motoru (Yamaguchi tarzı, Hodges kadrosu)
 `.claude/skills/karakter-tarzi/SKILL.md`: adımlar, ayar değerleri, yasaklar; `kod/` çalışan kopya. Kaynağı `shorts/hodges/`. Kişiler yeniden kullanılmaz, yalnız motor.

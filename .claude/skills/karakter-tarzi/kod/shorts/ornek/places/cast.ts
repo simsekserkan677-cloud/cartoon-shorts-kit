@@ -1,57 +1,34 @@
-// Hodges short · CAST SHEETS: one person from three sides, the whole line, black shapes, portraits.
+// Hodges short · CAST SHEETS: everybody in rows at true height, the shapes alone, three sides, six faces.
 import * as THREE from "three";
-import { loadPeople } from "../lib/people";
-import type { Ex, Extras, Member } from "../lib/chars";
-import { tallOf } from "../lib/chars";
-import { headAt, who, type At } from "../lib/act";
-import { D_SCALE, type Cam, type Place, type PlaceBuilder } from "../lib/stage";
-import { solve } from "../lib/rig";
+import { D_SCALE, keyLight, setEnv, type Actor, type Cam, type Place, type PlaceBuilder } from "../lib/stage";
+import * as C from "../lib/chars";
+import { E, stand, type Expr, type Extras, type Hand, type Member, type Prop } from "../lib/chars";
+import { SH_S, side } from "../lib/rig";
 import { EVERYBODY } from "../cast";
-import { out, studio } from "./studio";
-import type { V3 } from "../../../kit/character/skeleton";
-const view = (x: number, y: number, h: number, d = 14): Cam => ({ pos: [x, y + 0.25, d], target: [x, y, 0], fov: (2 * Math.atan(h / 2 / d) * 180) / Math.PI });
-const make = (fn: (f: number) => { l: (At & { over?: Extras })[]; cam: Cam }): PlaceBuilder => async (scene, gl): Promise<Place> => { await loadPeople(); const chars = await studio(scene, gl); return { frame: (f) => { const { l, cam } = fn(f), cast = l.map((a) => who(a, 40 + f, a.over?.shape ? cam.pos : cam.pos)); return out(chars, cam, cast); } }; };
-/** the pose everybody likes to stand in */
-export const POSE: Record<string, Partial<At>> = {
-  Ann: { L: [0.34, 0.3, 0.12], elbowL: [1, 0, -0.55], tilt: 0.05, weight: 1 },
-  AnnDust: { R: [0.5, 0.42, 0.42], L: [0.52, 0.36, 0.4], shrug: 0.7, tilt: -0.05 },
-  AnnCourt: { R: [0.2, 0.16, 0.42], L: [0.42, -0.02, 0.06], nod: -0.03 },
-  Birdie: { R: [0.4, 0.34, 0.1], L: [0.4, 0.34, 0.1], elbowR: [1, 0, -0.5], elbowL: [1, 0, -0.5], nod: -0.05 },
-  Chief: { R: [0.3, 0.36, 0.5], L: [0.3, 0.36, 0.5], elbowR: [1, 0.1, -0.4], elbowL: [1, 0.1, -0.4], open: 0.1 },
-  Major: { nod: -0.05, lean: [0, -0.02], R: [0.5, -0.14, 0.06], L: [0.5, -0.14, 0.06], elbowR: [0.6, 0, -1], elbowL: [0.6, 0, -1] },
-  Judge: { R: [0.36, 0.2, 0.36], elbowR: [0.8, -0.6, -0.5], nod: 0.06 },
-  Lawyer: { R: [0.6, 0.62, 0.5], elbowR: [0.5, -1, -0.4], L: [0.2, 0.74, 0.42], elbowL: [0.7, -1, -0.2], nod: -0.04, twist: 0.08 },
-  Eugene: { R: [0.33, 0.36, 0.22], elbowR: [1, 0, -0.5], L: [0.46, 0.0, 0.06], open: 0.1 },
-  Julius: { R: [0.2, 0.86, 0.36], L: [0.47, 0.02, 0.08], tilt: 0.04 },
-  Mabel: { R: [0.12, 0.8, 0.46], L: [0.46, 0.34, 0.1], elbowL: [1, 0, -0.5], tilt: -0.05 },
-  Curator: { R: [0.28, 0.6, 0.52], L: [0.3, 0.54, 0.5], lean: [0, 0.05], nod: 0.03 },
-  Dealer: { R: [0.2, 0.7, 0.5], L: [0.5, 0.0, 0.1], look: 0.1, tilt: 0.06 },
-  Neighbour: { R: [0.78, 1.18, 0.3], elbowR: [0.6, -1, -0.2], L: [0.44, -0.02, 0.04], tilt: 0.07 },
-  Teen: { R: [0.2, 0.34, 0.36], L: [0.5, 0.02, 0.02], shrug: 0.25, tilt: 0.06 },
-  Boy: { R: [0.62, 1.22, 0.2], L: [0.4, 0.02, 0.06], nod: -0.1 },
-  Girl: { R: [0.34, 0.0, 0.1], L: [0.2, 0.44, 0.34], tilt: 0.09 },
-  Grandpa: { R: [0.3, 0.16, 0.42], elbowR: [0.8, -0.5, -0.5], L: [0.42, 0.0, 0.16], nod: 0.04 },
-  Hotrod: { R: [0.34, 0.34, 0.14], elbowR: [1, 0, -0.5], L: [0.48, 0.02, 0.0], open: 0.14, tilt: -0.07, lean: [0.03, -0.03] },
-  Press: { R: [0.5, 0.56, 0.55], elbowR: [0.6, -1, -0.3], L: [0.46, 0.0, 0.08], lean: [0, 0.05] },
-  Mailman: { R: [0.18, 0.72, 0.4], elbowR: [0.7, -1, -0.2], L: [0.42, 0.34, 0.24], elbowL: [1, 0, -0.5], nod: 0.02 },
-  Farmhand: { R: [0.56, 0.02, 0.1], L: [0.32, 0.4, 0.32], elbowL: [1, 0, -0.4], open: 0.12 },
-};
+import { hdr } from "../../goddard/lib/assets";
+import { mesh, std } from "../../goddard/lib/set";
+import { local, type V3 } from "../../../kit/character/skeleton";
+const LIGHT: V3 = [-0.5, 0.8, 0.75], SITE = { color: "#FFF8EC", ambient: "#FBFDFF" };
+/** the first one is the resting face */
+export const X6: Record<string, Expr[]> = { Ann: [E.calm, E.warm, E.startled, E.sad, E.firm, E.moved], AnnDust: [E.stunned, E.dazed, E.worry, E.startled, E.tired, E.down], AnnCourt: [E.firm, E.calm, E.sad, E.warm, E.sceptical, E.tired], Birdie: [E.sceptical, E.stern, E.firm, E.think, E.startled, E.neutral], Eugene: [E.worry, E.calm, E.startled, E.sad, E.firm, E.moved], Chief: [E.firm, E.neutral, E.curious, E.startled, E.sceptical, E.warm], Major: [E.neutral, E.stern, E.think, E.startled, E.firm, E.tell], Lawyer: [E.think, E.tell, E.firm, E.sceptical, E.startled, E.warm], Judge: [E.neutral, E.stern, E.sceptical, E.think, E.tired, E.startled], Curator: [E.glad, E.startled, E.curious, E.warm, E.think, E.moved], Dealer: [E.sceptical, E.think, E.firm, E.warm, E.tired, E.curious], Julius: [E.warm, E.curious, E.startled, E.glad, E.moved, E.calm], Mabel: [E.glad, E.startled, E.moved, E.warm, E.curious, E.calm], Neighbour: [E.startled, E.worry, E.sceptical, E.warm, E.sad, E.curious], Teen: [E.startled, E.glad, E.worry, E.curious, E.warm, E.calm], Boy: [E.glad, E.startled, E.curious, E.warm, E.worry, E.listen], Girl: [E.curious, E.startled, E.warm, E.worry, E.sad, E.calm], Grandpa: [E.tired, E.listen, E.startled, E.warm, E.curious, E.firm], Hotrod: [E.neutral, E.sceptical, E.startled, E.glad, E.curious, E.calm], Press: [E.curious, E.startled, E.tell, E.think, E.glad, E.firm], Mailman: [E.uneasy, E.startled, E.warm, E.calm, E.worry, E.curious], Farmhand: [E.calm, E.stern, E.startled, E.sceptical, E.glad, E.neutral] };
+/** how everybody stands on the sheets */
+export const own = (m: Member, x: number, turn: number, f: number, seed: number, o: { z?: number; ex?: Expr; over?: Extras; bare?: boolean } = {}): Actor => { const b = m.body, br = 0.008 * Math.sin(f / 9 + seed), at: [number, number] = [x, o.z ?? 0], sh = side(b, SH_S), hp = stand(m, { at, turn }).hips, props: Prop[] = [], P = (r: number, u: number, d: number): V3 => local(hp, turn, r, u, d), n = m.name; let R: Hand | undefined, L: Hand | undefined, eR: V3 | undefined, eL: V3 | undefined, w: 1 | -1 = 1, lean: [number, number] | undefined; const hipR = () => { R = P(side(b, 0.12) + 0.2, 0.16, 0.14); eR = [1.4, 0.1, -0.35]; }, hipL = () => { L = P(-side(b, 0.12) - 0.2, 0.16, 0.14); eL = [1.4, 0.1, -0.35]; }, t = b.torso, a = b.arm;
+  if (!o.bare) {
+    if (n === "Ann") { L = P(-sh - 0.3, 0.12, 0.3); w = -1; } if (n === "AnnDust") { R = P(sh + 0.34, 0.42 + br, 0.4); L = P(-sh - 0.34, 0.36 + br, 0.4); eR = [1.2, -0.7, -0.2]; eL = [1.2, -0.7, -0.2]; }
+    if (n === "Birdie") { hipR(); hipL(); } if (n === "Chief") { hipR(); L = P(-side(b, 0.3) - 0.26, 0.12, 0.3); } if (n === "Eugene") { R = P(sh + 0.26, 0.2, 0.3); w = -1; lean = [0.02, 0.03]; }
+    if (n === "Lawyer") { L = P(-sh - 0.36, 0.7 * t + br, 0.55); eL = [1, -1, -0.2]; } if (n === "Judge") { lean = [0, 0.09]; R = P(sh + 0.3, 0.1, 0.24); L = P(-sh - 0.3, 0.1, 0.24); } if (n === "Curator") { R = P(0.36, 0.52 + br, 0.76); eR = [1.3, -0.4, -0.2]; }
+    if (n === "Dealer") { R = P(0.34, 0.5 + br, 0.92); eR = [1.4, -0.3, -0.2]; L = P(-side(b, 0.3) - 0.32, 0.08, 0.26); } if (n === "Julius") { L = P(-sh - 0.24, 0.12, 0.3); } if (n === "Mabel") hipL();
+    const up = Math.abs(turn) < 0.4; if (n === "Neighbour" && up) { R = P(sh + 0.42 * a, 1.42 * t + br, 0.36); eR = [1.2, -0.9, 0]; } if (n === "Teen") { R = P(sh + 0.5, 0.3 + br, 0.3); w = -1; } if (n === "Boy" && up) { R = P(sh + 0.52, 0.98 + br, 0.3); eR = [1.2, -0.9, 0]; }
+    if (n === "Girl") { L = P(-sh - 0.3, 0.1, 0.26); } if (n === "Grandpa") { lean = [0, 0.14]; R = P(sh + 0.2, 0.06, 0.44); } if (n === "Hotrod") { hipR(); w = -1; lean = [0.03, 0]; } if (n === "Press") { R = P(0.4, 0.5 + br, 0.76); eR = [1.3, -0.4, -0.2]; w = -1; } if (n === "Mailman") { props.push({ t: "satchel", side: 1 }); R = P(sh + 0.22, 0.1, 0.24); L = P(-sh - 0.5, 0.34, 0.3); } if (n === "Farmhand") { hipL(); }
+  } else if (n === "Judge" || n === "Grandpa") lean = [0, 0.08];
+  return { m, faceCam: false, pose: stand(m, { at, turn, weight: w, R, L, elbowR: eR, elbowL: eL, lean: lean && Math.abs(turn) < 0.2 ? lean : undefined }), over: { seed, ex: o.ex ?? X6[n][0], props, ...o.over } }; };
+export const studio = async (scene: THREE.Scene, gl: THREE.WebGLRenderer, wall = "#A9C2C4") => { const env = await hdr("brown_photostudio_01_1k"), floorM = std("#B3A48E", 0.92); setEnv(scene, gl, env, { intensity: 0.9 }); scene.background = new THREE.Color(wall); keyLight(scene, { dir: LIGHT, color: "#FFF3DE", intensity: 2.2, size: 9, mapSize: 4096 }).aim([0, 1, 0]); scene.add(new THREE.HemisphereLight("#EAF4FF", "#A08A70", 0.8)); mesh(new THREE.PlaneGeometry(40, 10), floorM, [0, 0, 2], scene, [-Math.PI / 2, 0, 0]); mesh(new THREE.PlaneGeometry(60, 20), std(wall, 0.95), [0, 8, -2.6], scene); const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); scene.add(chars); return chars; };
+export const out = (chars: THREE.Object3D, cam: Cam, cast: Actor[]) => ({ cam, cast, light: LIGHT, chars, shadow: "#4A3428", shadowStrength: 0.5, site: SITE });
+const view = (x: number, y: number, h: number, d = 13): Cam => ({ pos: [x, y + 0.12, d], target: [x, y, 0], fov: (2 * Math.atan(h / 2 / d) * 180) / Math.PI });
+export const ROWS: [number, number][] = [[0, 6], [6, 11], [11, 17], [17, 22]];
+/** frame 0-3 = the rows at one scale, 4-7 = only their shapes */
+export const line: PlaceBuilder = async (scene, gl): Promise<Place> => { const chars = await studio(scene, gl); return { frame: (f) => { const [a, b] = ROWS[f % 4], who = EVERYBODY.slice(a, b), g = 12.6 / who.length; return out(chars, view(0, 0.93, 2.24), who.map((m, i) => own(m, (i - (who.length - 1) / 2) * g, 0, 0, i, { over: f > 3 ? { shape: true } : {} }))); } }; };
 /** frame = person: front, three quarters, side, back */
-export const body = make((f) => { const m = EVERYBODY[f % EVERYBODY.length], P = POSE[m.name] ?? {}, H = tallOf(m.body) * D_SCALE; void H; return { l: [0, 0.75, 1.5, 3.14].map((t, i) => ({ m, x: [-1.44, -0.4, 0.55, 1.42][i], z: 0, turn: t, body: 0, look: [0, 0.35, 1.0, 2.6][i], seed: 0 + i, over: { ex: { ...MOOD[m.name][0], gaze: [0, 0] as [number, number] }, seed: i }, ...(i < 2 ? P : {}), ...(i === 1 ? { look: 0.35 } : {}) })), cam: view(0, 0.94, 2.16) }; });
-/** head and chest, from the front and three quarters */
-export const bust = make((f) => { const n = f % 100, m = EVERYBODY[n % EVERYBODY.length], H = headAt({ m, x: 0, z: 0 }); return { l: [0, 0.8].map((t, i) => ({ m, x: (i - 0.5) * 0.72, z: 0, turn: t, body: 0, look: [0, 0.35][i], over: { ex: { smile: 0.1 }, seed: i } })), cam: view(0, H[1] - 0.12, 0.76, 6) }; });
-/** everybody in one line at true height; +50 = only the black shapes */
-const GROUPS: [string, number][][] = [["Ann", "AnnDust", "AnnCourt", "Birdie", "Eugene", "Chief"], ["Major", "Lawyer", "Judge", "Curator", "Dealer", "Julius", "Mabel"], ["Neighbour", "Teen", "Boy", "Girl", "Grandpa"], ["Hotrod", "Press", "Mailman", "Farmhand"]].map((g) => g.map((n) => [n, EVERYBODY.findIndex((m) => m.name === n)] as [string, number]));
-export const line = make((f) => { const g = GROUPS[f % 50 % 4], w = 6.3 / g.length, big = Math.min(1.12, w); return { l: g.map(([n, i], k) => ({ m: EVERYBODY[i], x: (k - (g.length - 1) / 2) * big, z: 0, turn: 0, body: 0, look: 0, seed: i, ex: MOOD[n]?.[0] ?? {}, ...POSE[n], over: { ex: MOOD[n]?.[0] ?? {}, seed: i, shape: f >= 50 } })), cam: view(0, 0.98, 2.24, 18) }; });
-const LOOK: Record<string, Ex> = {
-  calm: { smile: 0.12 }, glad: { smile: 0.75, cheek: 0.55, dimple: 0.4, squint: 0.2 }, grin: { smile: 0.95, cheek: 0.75, upper: 0.35, jaw: 0.22, squint: 0.35, dimple: 0.5 }, wow: { browIn: 0.8, browOut: 0.85, wide: 0.9, jaw: 0.5, funnel: 0.1, upper: 0.4 }, scared: { browIn: 1, browOut: 0.25, wide: 0.95, stretch: 0.55, jaw: 0.28, lower: 0.35 }, sad: { browIn: 0.9, frown: 0.6, squint: 0.15, shrugL: 0.4, gaze: [0, -0.25] }, tired: { browIn: 0.35, frown: 0.3, blink: 0.16, gaze: [0, -0.2] }, firm: { browDown: 0.75, press: 0.6, squint: 0.35, frown: 0.25 }, cross: { browDown: 1, sneer: 0.45, frown: 0.6, press: 0.3, squint: 0.4 }, doubt: { browDown: [0.7, 0], browOut: [0, 0.9], browIn: 0.1, mouthL: 0.5, press: 0.3, squint: [0.3, 0] }, sly: { smile: [0.7, 0.1], squint: 0.45, browOut: [0, 0.5], dimple: [0.5, 0], gaze: [0.3, 0] }, puzzled: { browIn: 0.5, browDown: [0.5, 0], browOut: [0, 0.6], pucker: 0.45, gaze: [0.25, 0.1] }, think: { browDown: 0.25, pucker: 0.35, gaze: [0.35, 0.28], browOut: [0, 0.4] }, moved: { browIn: 0.75, smile: 0.5, cheek: 0.3, squint: 0.15 }, aim: { gaze: [0.45, 0.35], browIn: 0.5, browOut: 0.6, wide: 0.4, jaw: 0.16 }, sleep: { blink: 1, jaw: 0.05 },
-};
-/** six faces for each; the first one is the person's own look in rest */
-export const MOOD: Record<string, Ex[]> = Object.fromEntries(Object.entries({ Ann: "calm sleep wow sad firm moved", AnnDust: "scared wow puzzled aim sad tired", AnnCourt: "firm calm sad glad doubt tired", Birdie: "cross firm doubt sly wow calm", Chief: "firm calm puzzled wow doubt glad", Major: "calm firm think wow doubt glad", Judge: "firm calm doubt think tired wow", Lawyer: "sly firm grin doubt wow think", Eugene: "calm scared sad cross wow moved", Julius: "calm puzzled wow glad moved grin", Mabel: "glad wow moved grin puzzled calm", Curator: "glad wow think grin calm moved", Dealer: "doubt sly firm think puzzled tired", Neighbour: "aim wow scared doubt glad sad", Teen: "wow glad scared grin aim calm", Boy: "grin wow aim glad scared sly", Girl: "aim wow glad scared sad calm", Grandpa: "puzzled firm wow glad tired aim", Hotrod: "sly wow grin doubt aim calm", Press: "aim wow sly think glad firm", Mailman: "puzzled wow glad calm scared aim", Farmhand: "firm aim wow doubt glad calm" }).map(([n, l]) => [n, l.split(" ").map((k) => LOOK[k])]));
+export const body: PlaceBuilder = async (scene, gl): Promise<Place> => { const chars = await studio(scene, gl); return { frame: (f) => { const m = EVERYBODY[f % EVERYBODY.length]; return out(chars, view(0, 0.93, 2.24), [0, 0.62, Math.PI / 2, Math.PI].map((t, i) => own(m, (i - 1.5) * 1.95, t, 0, i))); } }; };
 /** frame = person: six faces */
-export const faces = make((f) => { const m = EVERYBODY[f % EVERYBODY.length], M = MOOD[m.name], H = headAt({ m, x: 0, z: 0 }); return { l: M.map((ex, i) => ({ m, x: ((i % 3) - 1) * 1.6, z: 0, y: i < 3 ? 0 : -4, turn: 0, body: 0, look: [0, 0.25, -0.2, 0.15, -0.25, 0.1][i], seed: i, over: { ex, seed: i, noLegs: true } })).slice(0, 6).map((a, i) => ({ ...a, y: 0, x: (i - 2.5) * 0.5 })), cam: view(0, H[1] + 0.005, 0.44, 7) }; });
-/** frame = person: big, front, three quarters and side */
-export const portrait = make((f) => { const m = EVERYBODY[f % EVERYBODY.length], ex = MOOD[m.name][0], H = headAt({ m, x: 0, z: 0 }); return { l: [0, 0.75, 1.5].map((t, i) => ({ m, x: (i - 1) * 0.6, z: 0, turn: t, body: 0, look: [0, 0.55, 1.45][i], over: { ex: { ...ex, gaze: [0, 0] as [number, number] }, seed: i } })), cam: view(0, H[1] - 0.03, 0.56, 7) }; });
-/** two frames per person: right hand, left hand of the standing pose */
-export const hands = make((f) => { const m = EVERYBODY[(f >> 1) % EVERYBODY.length], a: At = { m, x: 0, z: 0, turn: 0, body: 0, seed: 0, ...POSE[m.name], over: { ex: MOOD[m.name][0], seed: 0 } } as At, w = who(a, 40, [0, 1, 10]), j = solve(w.pose, m.body), h = f & 1 ? j.handL : j.handR; return { l: [a], cam: view(h.x * D_SCALE, h.y * D_SCALE + 0.02, 0.34, 6) }; });
-void THREE; void (0 as unknown as Ex | Member | V3);
+export const faces: PlaceBuilder = async (scene, gl): Promise<Place> => { const chars = await studio(scene, gl); return { frame: (f) => { const m = EVERYBODY[f % EVERYBODY.length], gp = 2.15, t = C.TALL(m) * D_SCALE, h = ((gp * 6 + 0.1) * D_SCALE) / 4; return out(chars, view(0, t - h * 0.46, h, 16), X6[m.name].map((ex, i) => own(m, (i - 2.5) * gp, [0, 0.36, 0, -0.36, 0, 0][i], 4, i, { ex, bare: true }))); } }; };

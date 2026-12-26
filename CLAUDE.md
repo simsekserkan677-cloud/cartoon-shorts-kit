@@ -270,4 +270,5 @@ They apply to every new short unless the user says otherwise. When a later user 
 
 ## 18. Rules of the Hodges short (user, 26 December 2026)
 - **Work economically:** no needless pictures or long texts, tests at low resolution, draw only what changed. Quality and final settings are never lowered. Approval messages are short.
-- **Realistic characters** (true proportions, shaded skin, hair, wrinkles): skill `.claude/skills/karakter-tarzi/`. New people in every video, the same style, round hands without fingers.
+- **Character style = the Yamaguchi video** (the realistic cast was rejected): big head, large round eyes, small nose, short body, thick dark outline, plain soft face, detailed clothes, round hands without fingers. Skill `.claude/skills/karakter-tarzi/`. New people in every video; nobody may be mixed up: head shape, eyes, brows, nose and height all differ.
+- **Show two people beside an older video before drawing a whole cast.**

@@ -1,4 +1,4 @@
-// Yamaguchi short · DRAWING on the head card: curves, ink lines, the round head that turns (`turner`), combed hair (`sweep`), nap of felt and wool.
+// Hodges short (engine of the Yamaguchi short) · DRAWING on the head card: curves, ink lines, the round head that turns (`turner`), combed hair (`sweep`), nap of felt and wool.
 // Units: D (head width = 1), origin = head centre, y down.
 import { INK } from "../../../kit/character/paint";
 import { rim, type Head } from "../../violet/lib/head";

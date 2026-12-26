@@ -49,15 +49,18 @@
 - Make this character style a skill (`.claude/skills/karakter-tarzi/`), self-contained with working code, zip it as `karakter-tarzi.skill`, commit, push, merge into main. Hands without fingers; new characters in every video, the style stays. **Done.**
 - **Work economically:** no needless pictures or long texts, tests at low resolution, draw only the scenes that changed. Quality and final settings stay as they are. Keep approval messages short.
 
+- **Character style rejected (26 December 2026), word for word:** "Karakter tarzı yanlış, onaylamıyorum. Eklediğim görsel ve Yamaguchi videosunun kodu asıl tarzımız: büyük kafa, iri yuvarlak gözler, küçük burun, kısa beden, kalın koyu kontur, sade yumuşak yüz. Gerçekçi oran ve yüz detayı isteğim iptal. Eski videoların karakter koduyla BÜTÜN karakterleri baştan yap. Kıyafet, saç, şapka kalsın; yüzler, boylar birbirinden farklı olsun (subay, avukat, gazeteci, genç karışmasın), eski videodaki kişileri kopyalama, eller parmaksız. Skill ve karakter tarzı dosyasını da doğru tarza göre düzelt, yanlışı sil. Bana eski tarzla yan yana göster, sonra dur ve onayımı bekle."
+- "Az kullanım hakkım kaldı, tasarruflu yap: hazır kodu kullan, tek karakter sayfası üret, ara görsel ve uzun açıklama yapma."
+
 ## 2. State
-- Step 1 (characters): shown, **waiting for approval**. Nothing is approved yet. Steps 2-6 have not begun.
+- Step 1 (characters): the realistic cast was **rejected and deleted**; the whole cast is drawn again in the style of the Yamaguchi short and shown, **waiting for approval**. Nothing is approved yet. Steps 2-6 have not begun.
 - Voice: 47.04 s = 1411 frames, used untouched. Word times: `words_en.json` (text corrected after `script.txt`).
 
 ## 3. Cast
-22 figures: Ann in three looks and 19 other people, all new. Faces `heads.ts`, clothes `cast.ts`, poses and expressions `places/cast.ts`, pages `tools/cast_sheet.py`, arms `tools/arms_qc.mjs`.
+22 figures: Ann in three looks and 19 other people, all new. Faces and bodies `cast.ts`, clothes `wardrobe.ts`, poses and expressions `places/cast.ts`, pages `tools/cast_sheet.py`, arms `tools/arms_qc.mjs`.
 
 ## 4. Checklist from the old faults (every scene)
 hands round, whole, not overlapping · no arm or thing inside a body · nothing floats, contact shadow · faces whole and free, no caption on them · nobody cut by the edge · feet do not slide · no surprise before its word (the rock, the mules, the house and car) · first 2 s move · no empty floor · no hole at the edge of the floor · smoke and dust soft, no balls · no blood, clothes stay on · no sound of a character
 
 ## 5. Small flaws left (backlog)
-- Seam between collar and shoulder from behind (Grandpa, Julius, Farmhand): small points at the collar corners, seen only close up. Look again if somebody is shown from behind.
+- A raised hand (Neighbour, Boy) comes before the face when the body is turned: raise it only when they face the lens.

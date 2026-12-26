@@ -1,9 +1,9 @@
-// Hodges short · CLOTHES: garments painted in one piece from the collar to the hem. a = angle round the body (0 = front, + = the wearer's
+// Hodges short (engine of the Yamaguchi short) · CLOTHES: garments painted in one piece from the collar to the hem. a = angle round the body (0 = front, + = the wearer's
 // left, seen on the right of the picture), s = height (D) above the hips; below the hips s is negative. Every cloth has a real weave, seams,
 // stitches, folds and a soft shadow under the chin.
 import { INK } from "../../../kit/character/paint";
 import { rnd, tone, type P } from "./draw";
-export const TOP = 1.28; let S = 3; const PX = 500; /** sharpness of the next sheets: 3 = heroes, 2 = crowd */ export const sharp = (n: number) => { S = n; };
+export const TOP = 1.28; const S = 3, PX = 500;   // px per D of height, times S
 type Cx = CanvasRenderingContext2D;
 
 // ---------------------------------------------------------------- weaves (small repeating tiles) ----
@@ -18,7 +18,7 @@ const tile = (w: Weave): HTMLCanvasElement => { let c = tiles.get(w); if (c) ret
   else if (w === "leather") { for (let i = 0; i < 1500; i++) { const a = rnd(i) * n, b = rnd(i * 3.7) * n, r = 3 + 6 * rnd(i * 5); x.strokeStyle = i % 2 ? D(0.1) : L(0.055); x.lineWidth = 1.3; x.beginPath(); x.ellipse(a, b, r, r * 0.7, rnd(i) * 3, 0, 5.4); x.stroke(); } for (let i = 0; i < 26; i++) { const a = rnd(i * 9) * n, b = rnd(i * 11) * n; x.strokeStyle = D(0.13); x.lineWidth = 1.6; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(a + 30 * rnd(i), b + 26, a + 8, b + 60 * rnd(i * 2)); x.stroke(); } }
   else for (let i = 0; i < 5200; i++) { x.strokeStyle = i % 2 ? L(w === "velvet" ? 0.1 : 0.08) : D(0.1); x.lineWidth = 1; const a = rnd(i) * n, b = rnd(i * 3.3) * n; x.beginPath(); x.moveTo(a, b); x.lineTo(a + (w === "velvet" ? 1 : 5 * (rnd(i * 7) - 0.5)), b + (w === "velvet" ? 6 : 5 * (rnd(i * 9) - 0.5))); x.stroke(); }
   tiles.set(w, c); return c; };
-export const lay = (x: Cx, w: Weave, W: number, H: number, k = 1) => { const p = x.createPattern(tile(w), "repeat")!; p.setTransform(new DOMMatrix().scale(k)); x.save(); x.fillStyle = p; x.fillRect(0, 0, W, H); x.restore(); };
+const lay = (x: Cx, w: Weave, W: number, H: number, k = 1) => { const p = x.createPattern(tile(w), "repeat")!; p.setTransform(new DOMMatrix().scale(k)); x.save(); x.fillStyle = p; x.fillRect(0, 0, W, H); x.restore(); };
 
 // ---------------------------------------------------------------- patterns of the time, soot, gauze ----
 /** small woven patterns, no stripes: kasuri = little blurred crosses of white thread in indigo, plum = small blossoms, dots, leaf */

@@ -1,4 +1,4 @@
-// Hodges short · THE STAGE (the Goddard stage with stricter checks: CHAR_VISIBLE, CHAR_SIZE, FACE_CUT, HAT_IN_FRAME, FACE_OVERLAP, CAM_STATIC): one ThreeCanvas per place (mounted only while that place is on screen, inside a <Sequence>).
+// Colditz short (from the Violet stage) · THE STAGE (the Goddard stage with stricter checks: CHAR_VISIBLE, CHAR_SIZE, FACE_CUT, HAT_IN_FRAME, FACE_OVERLAP, CAM_STATIC): one ThreeCanvas per place (mounted only while that place is on screen, inside a <Sequence>).
 // A place is built once (async: models, textures, skies) and then answers, for every frame, where the camera is and who stands where.
 // Order inside a frame: place.frame(f) → camera → characters (kit build + this short's overlay) → render.
 import { FPS, words as WORDS, type W } from "../timing";
@@ -9,18 +9,17 @@ import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "re
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { hatSide } from "./hats";
 import { disposeCharacter, type Env } from "../../../kit/character/build";
 import { applySiteLight, type SiteLight } from "../../../kit/character/paint";
-import type { V3 } from "../../../kit/character/skeleton";
-import { buildMember, hatSide, hatTop, type Extras, type Member } from "./chars";
-import { HEAD_R, headK, type Pose } from "./rig";
-import { Shade } from "./shade";
+import type { Pose3, V3 } from "../../../kit/character/skeleton";
+import { buildMember, hatTop, type Extras, type Member } from "./chars";
 import { fontsReady } from "../../goddard/lib/assets";
 
 export const D_SCALE = 0.5;   // 1 D (head width) = 0.5 m; a standing character ≈ 1.65 m
 export type Cam = { pos: V3; target: V3; fov: number; roll?: number; /** near plane (m); raise it for shots over kilometres of sea */ near?: number };
 /** faceCam (default true): the head turns to the camera and the body turns about halfway (PLAN: faces always visible) */
-export type Actor = { m: Member; pose: Pose; over?: Partial<Extras>; faceCam?: boolean; /** how far the body turns to the camera (0..1, default 0.5) */ bodyCam?: number; /** the whole person moved and turned as one (tumbling in the air): from the space of the pose to the space of the group (D). Without it nothing changes */ tf?: THREE.Matrix4; /** no flat blot at y = 0 (somebody in a ditch, in the air) */ noBlot?: boolean };
+export type Actor = { m: Member; pose: Pose3; over?: Partial<Extras>; faceCam?: boolean; /** how far the body turns to the camera (0..1, default 0.5) */ bodyCam?: number; /** the whole person moved and turned as one (tumbling in the air): from the space of the pose to the space of the group (D). Without it nothing changes */ tf?: THREE.Matrix4; /** no flat blot at y = 0 (somebody in a ditch, in the air) */ noBlot?: boolean };
 /** a point that must stay out of the YouTube safe area; `must`: it must also be inside the frame */
 export type Keep = { p: V3; name: string; must?: boolean };
 /** hero: the cast member who must fill at least minH of the frame height (head top to feet, clipped to the frame) */
@@ -33,7 +32,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
   const { camera, scene, gl, advance, invalidate } = useThree(), cam = camera as THREE.PerspectiveCamera;
   const ref = useRef<{ place: Place | null; gs: THREE.Group[]; G: THREE.Object3D | null }>({ place: null, gs: [], G: null });
   const { width: VW, height: VH } = useVideoConfig(), wideSheet = VW > VH;   // the cast sheets are landscape pictures: no shorts QC there
-  const [, setReady] = useState(false), shades = useRef<Shade[]>([]);   // one self-shadow picture per person in the frame
+  const [, setReady] = useState(false);
   const [handle] = useState(() => delayRender("place: models, textures and skies", { timeoutInMilliseconds: 600000 }));
   useMemo(() => { gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; }, [gl]);
   /** puts the camera and the characters of frame `fr` (the previous characters are removed and disposed) */
@@ -51,10 +50,12 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
     const wrap = (x: number) => Math.atan2(Math.sin(x), Math.cos(x));
     o.cast.forEach((a) => { if (a.faceCam === false) return; const p = a.pose, az = Math.atan2(camD.x - p.hips[0], camD.z - p.hips[2]);
       a.pose = { ...p, turn: p.turn + (a.bodyCam ?? 0.5) * wrap(az - p.turn), head: { ...(p.head ?? {}), turn: az } }; });
-    R.gs = o.cast.map((a) => { const e = a.tf || a.noBlot ? { ...env, shadowStrength: 0 } : env; if (!a.tf) return buildMember(a.m, a.pose, e, fr, a.over); const c = camD.clone().applyMatrix4(a.tf.clone().invert()), g = buildMember(a.m, a.pose, { ...e, cam: [c.x, c.y, c.z] }, fr, a.over); g.applyMatrix4(a.tf); return g; }); R.G = G;
-    R.gs.forEach((g) => G.add(g)); applySiteLight(G, o.site); { const L = new THREE.Vector3(...o.light), P = shades.current; R.gs.forEach((g, i) => { const s = (P[i] ??= new Shade(1400, 2600)); s.draw(gl, g, L, o.cast[i]?.m.hat !== undefined ? 0.55 : 0.8); s.bind(g); }); } if (o.solid) R.gs.forEach((g) => g.traverse((m) => { const mm = m as THREE.Mesh, mt = mm.material as THREE.Material; if (mm.isMesh && mm.visible && !mm.userData.noCast && !mt.transparent && mt.side !== THREE.BackSide) mm.castShadow = true; }));
+    R.gs = o.cast.map((a) => { const e = a.tf || a.noBlot ? { ...env, shadowStrength: 0 } : env; if (!a.tf) return buildMember(a.m, a.pose, e, fr, a.over, pxPerD(a.pose, camD)); const c = camD.clone().applyMatrix4(a.tf.clone().invert()), g = buildMember(a.m, a.pose, { ...e, cam: [c.x, c.y, c.z] }, fr, a.over, pxPerD(a.pose, c)); g.applyMatrix4(a.tf); return g; }); R.G = G;
+    R.gs.forEach((g) => G.add(g)); applySiteLight(G, o.site); if (o.solid) R.gs.forEach((g) => g.traverse((m) => { const mm = m as THREE.Mesh, mt = mm.material as THREE.Material; if (mm.isMesh && mm.visible && !mm.userData.noCast && !mt.transparent && mt.side !== THREE.BackSide) mm.castShadow = true; }));
     if (!wideSheet && o.cast.length && !(process.env.REMOTION_DRAFT && fr % 5)) qc(fr, o, G); else console.log("QC " + JSON.stringify({ f: fr, fail: [] }));
   };
+  /** screen pixels per D at a head: the overlay canvas is drawn that sharp */
+  const pxPerD = (p: Pose3, camD: THREE.Vector3) => { const d = Math.max(0.6, camD.distanceTo(new THREE.Vector3(p.hips[0], p.hips[1] + 1.5, p.hips[2])) - 0.4); return gl.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * d); };
   /** QC: measured per frame and printed as one "QC {json}" line (tools/stills.mjs collects them and prints PASS/FAIL) */
   const boxes = useRef<{ m: THREE.Mesh; big: boolean; n: string }[] | null>(null);
   const zMeshes = useRef<THREE.Mesh[] | null>(null);
@@ -72,21 +73,21 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
     const faces: { i: number; x: number; y: number; rx: number; ry: number; d: number; hide: boolean }[] = [], balls: { i: number; n: string; x: number; y: number; r: number }[] = [];
     o.cast.forEach((a, i) => {
       const g = R_gs()[i]; if (!g) return; const jt = g.userData.joints; if (!jt) return;
-      g.updateMatrixWorld(true); const c = g.localToWorld(jt.head.clone()); ((out.heads ??= []) as string[]).push(`${i}:${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)} k${(g.userData.size?.k ?? 1).toFixed(2)}`); const r = HEAD_R * D_SCALE * (g.userData.size?.k ?? 1) * headK(a.m.body), s = toScr(c), e = toScr(c.clone().addScaledVector(right, r)), rad = Math.abs(e.x - s.x) * (9 / 16) / (9 / 16);
+      g.updateMatrixWorld(true); const c = g.localToWorld(jt.head.clone()); ((out.heads ??= []) as string[]).push(`${i}:${c.x.toFixed(2)},${c.y.toFixed(2)},${c.z.toFixed(2)} k${(g.userData.size?.k ?? 1).toFixed(2)}`); const r = 0.25 * (g.userData.size?.k ?? 1) * (a.m.body.head), s = toScr(c), e = toScr(c.clone().addScaledVector(right, r)), rad = Math.abs(e.x - s.x) * (9 / 16) / (9 / 16);
       if (s.z > 1 || c.clone().sub(p).dot(new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2)) > 0) return; // behind the camera
       const rx = Math.abs(e.x - s.x), ry = rx * (1080 / 1920);   // screen fractions: radius in x and in y
       const onScreen = s.x + rx > 0 && s.x - rx < 1 && s.y + ry > 0 && s.y - ry < 1; if (!onScreen) return;
       // arms and hands of everybody in the picture (user, 25 December 2026): ARM_IN_BODY, ARM_HIDDEN, HANDS_OVERLAP
       if (rx > 0.012) for (const t of armFaults(`${i} ${a.m.name}`, a.m.body, jt, g.worldToLocal(p.clone()), { front: a.over?.handFront, hide: a.over?.hideArm })) fail.push(t);
       // … and no hand of one person over the hand of another
-      if (rx > 0.012) for (const sd of ["R", "L"] as const) { if (a.over?.hideArm?.[sd] || a.over?.hideHand === sd || a.over?.hideHand === "both") continue; const hq = toScr(g.localToWorld(jt[`hand${sd}`].clone())), b0 = { i, n: `${a.m.name} ${sd}`, x: hq.x * 9 / 16, y: hq.y, r: ry * 0.27 * (a.m.body.hand ?? 1) / (a.m.body.head ?? 1) }; for (const q of balls) if (q.i !== i && Math.hypot(q.x - b0.x, q.y - b0.y) < q.r + b0.r) fail.push(`HANDS_OVERLAP ${b0.n} / ${q.n}`); balls.push(b0); }
+      if (rx > 0.012) for (const sd of ["R", "L"] as const) { if (a.over?.hideArm?.[sd] || a.over?.hideHand === sd || a.over?.hideHand === "both") continue; const hq = toScr(g.localToWorld(jt[`hand${sd}`].clone())), b0 = { i, n: `${a.m.name} ${sd}`, x: hq.x * 9 / 16, y: hq.y, r: ry * 0.27 * (a.m.body.hand ?? 1) / a.m.body.head }; for (const q of balls) if (q.i !== i && Math.hypot(q.x - b0.x, q.y - b0.y) < q.r + b0.r) fail.push(`HANDS_OVERLAP ${b0.n} / ${q.n}`); balls.push(b0); }
       const eyes = s.y - 0.0 * ry, mouth = s.y + 0.32 * ry, featIn = s.x > 0 && s.x < 1 && eyes > 0 && mouth < 1;
       const tear = 1.0;
       faces.push({ i, x: s.x, y: s.y, rx, ry, d: c.distanceTo(p), hide: false });
       // FACE_CUT: no slice of a head at a frame edge, even when its eyes are outside; HAT_IN_FRAME: cap or hair whole
       if (!featIn) fail.push(`FACE_CUT ${i} ${a.m.name} (${s.x.toFixed(2)},${s.y.toFixed(2)} r${rx.toFixed(2)})`);
       { const h = 2 * hatTop(a.m); if (featIn && s.y - ry * h < -0.004) fail.push(`HAT_IN_FRAME ${i} ${a.m.name} top ${(s.y - ry * h).toFixed(3)}`);
-        const hw = hatSide(a.m); if (featIn && (s.x - rx * hw < -0.004 || s.x + rx * hw > 1.004)) fail.push(`HAT_IN_FRAME ${i} ${a.m.name} side`); }
+        const hw = hatSide(a.m.look); if (featIn && (s.x - rx * hw < -0.004 || s.x + rx * hw > 1.004)) fail.push(`HAT_IN_FRAME ${i} ${a.m.name} side`); }
       // FACE_IN_FRAME: the whole head (and the tears) inside the frame, at any size
       if (featIn && (s.x - rx * tear < -0.005 || s.x + rx * tear > 1.005 || s.y - ry < -0.005 || s.y + ry > 1.005)) fail.push(`FACE_IN_FRAME ${i} (${s.x.toFixed(2)},${s.y.toFixed(2)} r${rx.toFixed(2)})`);
       if (rx > 0.02 && featIn && (s.x + rx * 0.5 > 0.85 || mouth > 0.8)) fail.push(`SAFE_AREA face ${i} (${s.x.toFixed(2)},${s.y.toFixed(2)})`);
@@ -119,7 +120,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
       // the head (with its hair) of a nearer character: painted on clear sheets, so the discs are compared
       faces.forEach((n) => { if (n.i === q.i || n.d >= q.d) return; for (const [u, v] of [[-0.55, -0.35], [0.55, -0.35], [-0.6, 0.15], [0.6, 0.15], [0, 0.7], [0, 0]]) if (((q.x + u * q.rx - n.x) / (n.rx * 1.12)) ** 2 + ((q.y + v * q.ry - n.y) / (n.ry * 1.12)) ** 2 < 1) { fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} by the head of ${o.cast[n.i].m.name}`); break; } });
       // the cap of a nearer character is painted (no geometry): compare the discs
-      faces.forEach((n) => { if (n.i === q.i || n.d >= q.d || !o.cast[n.i].m.hat) return; const cx = n.x, cy = n.y - n.ry * 1.05; if (Math.abs(q.x - cx) < n.rx * 1.15 + q.rx * 0.6 && Math.abs(q.y - cy) < n.ry * 0.5 + q.ry * 0.6) fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} by the cap of ${o.cast[n.i].m.name}`); }); });
+      faces.forEach((n) => { if (n.i === q.i || n.d >= q.d || !o.cast[n.i].m.look.hat) return; const cx = n.x, cy = n.y - n.ry * 1.05; if (Math.abs(q.x - cx) < n.rx * 1.15 + q.rx * 0.6 && Math.abs(q.y - cy) < n.ry * 0.5 + q.ry * 0.6) fail.push(`FACE_OVERLAP ${q.i} ${o.cast[q.i].m.name} by the cap of ${o.cast[n.i].m.name}`); }); });
     // HANDS: every hand is a whole round ball: not cut by the frame, not half covered by anything, not lying over another hand
     { const hs: { i: number; s: string; x: number; y: number; r: number; o: THREE.Object3D }[] = [], solids = blockers(G); R_gs().forEach((g) => g.children.forEach((m) => { const mm = m as THREE.Mesh; if (mm.isMesh && !mm.userData.hand && !mm.userData.front && mm.visible && !(mm.material as THREE.Material).transparent) solids.push(mm); })); const upV = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
       R_gs().forEach((g, i) => g.children.forEach((m) => { if (!m.userData.hand || m.scale.z > 0.01) return; const c = m.getWorldPosition(new THREE.Vector3()), R = m.scale.x * G.scale.x * g.scale.x; if (c.clone().sub(p).dot(fwdV) < 0.05) return; const q = toScr(c), rx = Math.abs(toScr(c.clone().addScaledVector(right, R)).x - q.x), ry = (rx * 9) / 16; if (q.x + rx < 0 || q.x - rx > 1 || q.y + ry < 0 || q.y - ry > 1) return;

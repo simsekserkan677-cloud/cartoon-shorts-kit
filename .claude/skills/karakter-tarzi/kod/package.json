@@ -2,7 +2,7 @@
   "name": "karakter-tarzi",
   "version": "1.0.0",
   "private": true,
-  "description": "Realistic card characters: engine and example cast",
+  "description": "Card characters with big heads and thick outlines: engine and example cast",
   "license": "MIT",
   "type": "module",
   "scripts": {

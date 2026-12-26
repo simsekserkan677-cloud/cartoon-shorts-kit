@@ -48,9 +48,8 @@ The script downloads them from Poly Haven's own file server, `https://dl.polyhav
 `docs/example_still.jpg` is frame 120 of the example, rendered by the kit itself (MIT, like the code). Its sky is the
 Poly Haven HDRI above (CC0).
 
-## Character heads
-- `public/people/heads.bin` (also inside `.claude/skills/karakter-tarzi/kod/`): base head and shape targets of MakeHuman / MPFB, **CC0**, taken from the PyPI package `anny` 0.6.2 (the package itself is Apache-2.0) and packed by `shorts/hodges/tools/bake_people.py`.
-- The skill also carries one studio HDRI of Poly Haven (CC0).
+## Character skill
+- `.claude/skills/karakter-tarzi/kod/` carries one studio HDRI of Poly Haven (CC0).
 
 ## What is NOT in the kit
 - No voices, no sound effects and no music: bring your own (your voice or a voice tool you have the rights to use; a CC0 sound library).
