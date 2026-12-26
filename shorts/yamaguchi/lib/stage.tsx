@@ -51,7 +51,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
     o.cast.forEach((a) => { if (a.faceCam === false) return; const p = a.pose, az = Math.atan2(camD.x - p.hips[0], camD.z - p.hips[2]);
       a.pose = { ...p, turn: p.turn + (a.bodyCam ?? 0.5) * wrap(az - p.turn), head: { ...(p.head ?? {}), turn: az } }; });
     R.gs = o.cast.map((a) => { const e = a.tf || a.noBlot ? { ...env, shadowStrength: 0 } : env; if (!a.tf) return buildMember(a.m, a.pose, e, fr, a.over, pxPerD(a.pose, camD)); const c = camD.clone().applyMatrix4(a.tf.clone().invert()), g = buildMember(a.m, a.pose, { ...e, cam: [c.x, c.y, c.z] }, fr, a.over, pxPerD(a.pose, c)); g.applyMatrix4(a.tf); return g; }); R.G = G;
-    R.gs.forEach((g) => G.add(g)); applySiteLight(G, o.site); if (o.solid) R.gs.forEach((g) => g.traverse((m) => { const mm = m as THREE.Mesh, mt = mm.material as THREE.Material; if (mm.isMesh && mm.visible && !mt.transparent && mt.side !== THREE.BackSide) mm.castShadow = true; }));
+    R.gs.forEach((g) => G.add(g)); applySiteLight(G, o.site); if (o.solid) R.gs.forEach((g) => g.traverse((m) => { const mm = m as THREE.Mesh, mt = mm.material as THREE.Material; if (mm.isMesh && mm.visible && !mm.userData.noCast && !mt.transparent && mt.side !== THREE.BackSide) mm.castShadow = true; }));
     if (!wideSheet && o.cast.length && !(process.env.REMOTION_DRAFT && fr % 5)) qc(fr, o, G); else console.log("QC " + JSON.stringify({ f: fr, fail: [] }));
   };
   /** screen pixels per D at a head: the overlay canvas is drawn that sharp */
