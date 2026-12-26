@@ -200,4 +200,5 @@ Aynı kural: dosya **değişmez**, yeni videonun `lib/` klasörüne kopyalanır.
 ## 12. 1950'ler Amerika'sı (Hodges, `shorts/hodges/`)
 `lib/fifties.ts` (`kit50`, `radio`, `couch`, `quilt`, `car`, `helicopter`, `meteorite`), `lib/home.ts` (`home`: ahşap ya da tuğla ev, çatıda delik, açık kapı), `lib/mule.ts`, `lib/wagon.ts`; örnek kullanım `places/inside.ts` ve `places/outside.ts`. Kopyala, bitmiş videoda değiştirme.
 `lib/sleeper.ts` (`sleeper`, `cover`: kanepede tam vücut yatan kişi, `up` 0→1 ile doğal doğrulup oturur, yorgan her karede bedene yeniden serilir), `places/tests.ts` (`roofEvent`, `roomEvent`, `muleEvent`: olay saati `e(F)` ile ağır çekim), `scenes/film.ts` (her mekân `xOf(film)`), `radio(..., broken)`.
+`lib/pilot.ts` (`pilot(heli, f, cam)`: cam kabinde oturan pilot, araçla birlikte eğilir ve hareket eder; `walkers` içine verilir), ölçüm: `node shorts/hodges/tools/pilot_qc.mjs`. Kulaklık: şapkada `phones`.
 Önizleme: `SHORT=hodges DRAFT=1 node shorts/hodges/tools/film.mjs out/p1 0.5 3`, sonra `kit/cards/tools/preview.sh`.

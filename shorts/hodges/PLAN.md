@@ -67,7 +67,7 @@
 - Step 1 (characters): **approved and frozen**; the five faults named with the approval are fixed and shown.
 - Step 2 (places, both cars): **approved and frozen**. Step 3 (hard moves; holes and the fall): **approved**, code in `places/tests.ts`.
 - Step 4 (scenes, `scenes/film.ts`): **approved**; the four faults named with it are fixed (Ann's whole body `lib/sleeper.ts`, clear hole `lib/home.ts`, door shot).
-- Step 5 (preview with sound, 540x960): drawn with `tools/film.mjs`, sound `music.py`; **waiting for approval**. Step 6 (final) only after it.
+- Step 5 (preview with sound, 540x960): drawn with `tools/film.mjs`, sound `music.py`; **approved**; the pilot asked for with the approval sits in the helicopter (`lib/pilot.ts`, `tools/pilot_qc.mjs`). Step 6 (final): `out/final`, reference `out/hodges_onizleme2.mp4`.
 - Voice: 47.04 s = 1411 frames, used untouched. Word times: `words_en.json` (text corrected after `script.txt`).
 
 ## 3. Cast

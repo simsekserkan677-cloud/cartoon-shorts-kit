@@ -611,6 +611,9 @@ Kod: `shorts/hodges/`, tek başına çalışan kopyası ve ayarları: `.claude/s
 | Taş deliğin yanından geçiyor | yol ayrı hesaplandı | taşın yolu deliğin ortasından geçer, delik o karede açılır |
 | Çarpma belli değil | çok hızlı ve uzak | yakın plan, olay saati yavaşlatılır (`e(F)`), sesin süresi değişmez |
 | Kapı sahnesinde taş belli değil | kamera uzak, taş küçük | kapı, taş ve Ann aynı karede, taş altyazının dışında |
+| Helikopterin içi boştu, kullanıcı fark etti | araç yalnız eşya sayılmıştı | uçan ya da giden her aracın içinde sürücüsü olur; `lib/pilot.ts`: bütün noktalar aracın kendi metresinde, boyu cama göre (`SIZE`) |
+| Pilotun ayakları tabandan 7 cm yukarıdaydı | bacak kısa, koltuk yüksek | bacak uzatıldı, ayak altına gölge kondu; `tools/pilot_qc.mjs` cama kalan payı ve ayak yüksekliğini çizmeden ölçer |
+| Kesmeden sonra düşen taş Ann'in elinin yanından geçiyordu (13,5 sn) | olay saati kesmeden sonra da sürüyor | yakın planda düşen parçalar gizlenir |
 
 **Bir daha:** karakter önden, yandan ve **arkadan** bakılmadan bitmiş sayılmaz. Bir paket verilmeden önce boş klasörde çalıştırılır.
 **Kullanıcı isteği:** tasarruflu çalış: hazır kodu kullan, tek karakter sayfası, ara görsel yok, onay mesajı kısa. Kalite ve final ayarı düşmez.
