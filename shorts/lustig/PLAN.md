@@ -139,3 +139,20 @@ This replaces the "dark blue shadow" note above.
 
 ## State
 Draft (step C) made and sent on 27 December 2026; waiting for the approval before the 4K final (step D). Left open: the closing door passes over the face of the dealer behind it (9.0-9.3 s); the hands of the victim are half behind the money (34-35.7 s); the brim of the hat leaves the picture in the close-up (15.7-17.1 s).
+
+## User note on the draft (27 December 2026) — verbatim
+> Taslaktaki bütün görüntüler ONAYLANDI, hiçbir sahneyi değiştirme. Sadece sesi düzelt:
+> Müzik Liam'ın sesini bastırıyor.
+> - Müziği şimdikinden yaklaşık 8 dB kıs. Liam konuşurken müzik onun sesinden yaklaşık 20 dB aşağıda kalsın.
+> - Liam konuşunca müzik otomatik biraz daha kısılsın, cümle aralarında hafifçe yükselsin. Geçişler yumuşak olsun.
+> - Müzik alttan duyulmaya devam etsin, tamamen kaybolmasın.
+> - Ses efektleri de Liam'ın sesini kapatmasın.
+> - Liam'ın sesi net ve önde olsun, hızı ve tonu değişmesin. Toplam ses seviyesi yaklaşık -14 LUFS kalsın, patlama olmasın.
+>
+> ÖNCE taslağı yeni sesle bana gönder, dinleyip onaylayacağım. ONAYIMDAN SONRA finali yap: 4K çiz, 1080x1920'ye indir, 30 fps, CRF 14. Finalde son karenin ilk kareye bağlanmasını ve sesle altyazının uyumunu kontrol et. Commit ve main'e birleştirme için ayrıca onayımı bekle.
+
+So: pictures frozen. No commit and no merge before the user's own yes for that.
+
+## User (27 December 2026): draft and sound APPROVED, everything frozen
+> FİNALİ YAP: 4K çiz, 1080x1920'ye indir, 30 fps, CRF 14. Bitince son karenin ilk kareye bağlanmasını ve sesle altyazının uyumunu kontrol et. Sorun yoksa onayımı beklemeden commit et, push et ve main'e birleştir. Eski videoların dosyalarına dokunma. Sonra final videoyu bana gönder.
+> Kontrolde bir sorun çıkarsa birleştirme, önce bana söyle.

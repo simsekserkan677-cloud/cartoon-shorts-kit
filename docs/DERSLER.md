@@ -6,12 +6,13 @@
 - **"Colditz" yazan maddeler** "Hapisteki Uçak" videosundan (24-25 Aralık 2026). O maddelerde saniyeler Colditz videosunun saniyeleridir.
 - Colditz bitince kullanıcının o oturumdaki bütün mesajları baştan sona yeniden tarandı. Konulara eklenenlerin dışında üç yeni bölüm var: 16 (savaş ve hassas konular), 17 (hikâye, sürpriz, kurgu), 18 (Colditz'in bütün hata listesi).
 - **"Yamaguchi" yazan maddeler** "İki Bombadan Sağ Kurtulan Adam" videosundan (25-26 Aralık 2026); saniyeler o videonundur. Bütün hata listesi: bölüm 19.
+- **Lustig** videosunun ("Eyfel Kulesi'ni Satan Adam", 27 Aralık 2026) bütün dersleri, ayarları ve kodlarının yeri: bölüm 22.
 - Goddard, Mitchell ve Violet videolarının dersleri `CLAUDE.md`'nin 1-13. bölümlerinde durur; hepsi hâlâ geçerlidir.
 - Yeni bir videoda yeni bir ders çıkınca buraya, kendi konusunun altına yazılır. Eski ders silinmez.
 - Her maddenin düzeni: **ne oldu** → neden → çözüm → **bir daha:** kural.
 - "D" = karakter ölçüsü, 1 D = 0,5 metre. Saniyeler Parker videosunun saniyeleridir.
 
-İçindekiler: [Beğenilenler ve beğenilmeyenler](#0-kullanıcının-beğendiği-ve-beğenmediği) · [Çalışma düzeni](#1-çalışma-düzeni) · [Karakter](#2-karakter) · [Yüz ve ifade](#3-yüz-ve-ifade) · [El ve eşya](#4-el-ve-eşya) · [Kıyafet ve saç](#5-kıyafet-ve-saç) · [Hareket](#6-hareket) · [Kamera](#7-kamera) · [Işık](#8-işık) · [Mekân](#9-mekân) · [Su, duman, efekt](#10-su-duman-efekt) · [Altyazı](#11-altyazı) · [Ses ve müzik](#12-ses-ve-müzik) · [Render](#13-render) · [Açık kalan kusurlar](#14-açık-kalan-kusurlar) · [Kontrol listesi](#15-göstermeden-önce-kontrol-listesi) · [Savaş ve hassas konular](#16-savaş-ve-hassas-konular) · [Hikâye, sürpriz, kurgu](#17-hikâye-sürpriz-kurgu) · [Colditz hata listesi](#18-colditz-hata-listesi) · [Yamaguchi hata listesi](#19-yamaguchi-hata-listesi)
+İçindekiler: [Beğenilenler ve beğenilmeyenler](#0-kullanıcının-beğendiği-ve-beğenmediği) · [Çalışma düzeni](#1-çalışma-düzeni) · [Karakter](#2-karakter) · [Yüz ve ifade](#3-yüz-ve-ifade) · [El ve eşya](#4-el-ve-eşya) · [Kıyafet ve saç](#5-kıyafet-ve-saç) · [Hareket](#6-hareket) · [Kamera](#7-kamera) · [Işık](#8-işık) · [Mekân](#9-mekân) · [Su, duman, efekt](#10-su-duman-efekt) · [Altyazı](#11-altyazı) · [Ses ve müzik](#12-ses-ve-müzik) · [Render](#13-render) · [Açık kalan kusurlar](#14-açık-kalan-kusurlar) · [Kontrol listesi](#15-göstermeden-önce-kontrol-listesi) · [Savaş ve hassas konular](#16-savaş-ve-hassas-konular) · [Hikâye, sürpriz, kurgu](#17-hikâye-sürpriz-kurgu) · [Colditz hata listesi](#18-colditz-hata-listesi) · [Yamaguchi hata listesi](#19-yamaguchi-hata-listesi) · [Hodges](#20-hodges-ann-hodges-göktaşı--1-adım-karakterler-26-aralık-2026) · [Morgan](#21-morgan-bill-morgan-kazı-kazan-hata-listesi-26-aralık-2026) · [Lustig](#22-lustig-videosu-he-sold-the-eiffel-tower-twice-27-aralık-2026)
 
 ---
 
@@ -353,7 +354,8 @@ Her mekânın kendi ışığı var; dördü de onaylandı. Kod: `kit/cards/light
 
 - **YENİ KURAL (24 Aralık 2026): karakterlerden hiç ses çıkmaz.** Gülme, bağırma, ağlama, şaşırma yalnız ifade ve hareketle gösterilir. Tek insan sesi anlatıcıdır. Eşya sesleri (damga, para, kapı, çekiç) ve hayvan sesleri (at, martı) kalabilir. İnsan çalsa da düdük eşya sesidir.
 - **Dört kahkaha çıkarıldı** (18,7; 19,9; 30,7; 62,7 s). Başka hiçbir şeyin düzeyi değişmesin diye karışımın kazancı eski hesapla tutuldu. **Bir daha:** hazır ses modülünde (`kit/cards/tools/sound.py`) insan sesi yoktur ve eklenmez.
-- **Sayılar:** ses kaydına dokunulmaz. Müzik anlatıcının 6 dB altında, 3 saniyelik pencerelerle izlenir (−8 … +3 dB), "kısma" etkisi yok. Karışım −14 LUFS.
+- **MÜZİK AYARI DEĞİŞTİ (Lustig, 27 Aralık 2026):** anlatıcı konuşurken müzik 20 dB aşağıda, aralarda yaklaşık 4 dB yukarı; sayılar bölüm 22.5. Aşağıdaki -6 dB maddeleri eski videoların kaydıdır, yeni videoda kullanılmaz.
+- **Sayılar (eski ayar):** ses kaydına dokunulmaz. Müzik anlatıcının 6 dB altında, 3 saniyelik pencerelerle izlenir (−8 … +3 dB), "kısma" etkisi yok. Karışım −14 LUFS.
 - **Tepe sınırı −2,7 dB.** −1 dB'de AAC kodlaması tepeleri +0,2 dB'ye çıkardı. −2,7 ile biten dosyanın tepesi −2,1 dB oldu.
 - **Efekt düzeyleri (anlatıcıya göre):** kapı 0, damga −2, at −5, çivi −6, vuruş −7, düdük −8, para −10, adım −11 … −16, martı −15 … −18 dB.
 - **Aynı ses iki kez** (düdük, 41,3-42 s) → çekim ve deneme ayrı ayrı ses istemişti. **Bir daha:** efekt listesi tek yerdedir, bir olay bir ses.
@@ -436,7 +438,7 @@ Bitmiş videoda duruyor, dokunulmayacak; yenisinde olmasın:
 7. Biri ya da bir şey başka bir şeyin içinden geçiyor mu? Aynı eşya iki yerde mi?
 8. Arkada donmuş kimse ya da toz var mı? Altta boş zemin var mı?
 9. Yama, düğme, desen dönerken kayboluyor mu?
-10. Seste insan sesi olarak yalnız anlatıcı var. Müzik −6 dB, karışım −14 LUFS, tepe −2 dB civarı.
+10. Seste insan sesi olarak yalnız anlatıcı var. Müzik konuşurken −20 dB (bölüm 22.5), karışım −14 LUFS, tepe −2 dB civarı.
 11. Onaylanan hiçbir şey değişmedi (`git diff`).
 12. Hatalar saniyesiyle, önce / sonra; düzeltilemeyen açıkça yazılmış. Mesaj Türkçe, video tek başına ek.
 13. Savaş, hapis gibi konularda 16. bölümün yasak listesi tek tek bakılmış.
@@ -447,6 +449,8 @@ Bitmiş videoda duruyor, dokunulmayacak; yenisinde olmasın:
 18. Örtü, kapı, kanat, ip hiçbir şeyin içinden geçmiyor.
 19. Dirsek ve kanat uçları çekimin son karesinde de kadrajda (`edge_qc.mjs`).
 20. Finalden sonra `light_steps.py`: kesme olmayan yerde ışık sıçraması yok.
+21. Sessizlikten sonra gelen kelimelerin altyazısı sesin dalgasıyla ölçülmüş; `qc.log` içindeki `ZFIGHT` satırlarına taslakta bakılmış (Lustig).
+22. Yüzde gölge ya da renk tülü yok; arka arkaya iki sahne aynı açıdan değil; bütün eşyalar dönemine uygun, gazete adı uydurma (Lustig).
 
 ---
 
@@ -633,3 +637,112 @@ Kâğıt gibi düz kart kişiler, 3D dünya. Motor: `shorts/morgan/lib` (kullan�
 | Gizlenen kişilerin gölgesi yerde kaldı | yalnız kart gizlendi | kişi gölgesiyle birlikte gizlenir |
 
 **İyi giden:** kesmeler kelime sayısına bağlı (`w(i)`), bütün film tek dosya (`film.ts`), her adımda tek kontrol görseli. Döngü: son kare, yüz ilk kareyle aynı yerde ve boyda, yarım saniyede ilk kareye erir; son cümle ilk cümleye bağlanır.
+
+## 22. Lustig videosu ("He Sold the Eiffel Tower... Twice", 27 Aralık 2026)
+
+Saniyeler bu videonundur. Oturumdaki bütün mesajlar baştan tarandı; video onaylı ve donmuştur.
+
+### 22.1 Hatalar, nedenleri, çözümleri
+
+| Hata | Neden | Çözüm ve bir daha |
+|---|---|---|
+| Kurbanın gövdesi masanın üstüne taştı, yeleğin altı yuvarlak kesik göründü (**kullanıcı**) | kart gövde, yukarıdaki kameraya doğru yatar ve masaya biner | kişi masa kenarından yarım metre geride (z ≈ -0,98), kamera 1,45-1,75 m yüksekte. Masa kenarı gövdeyi düz keser, eller masada durabilir |
+| Gölgedeki Lustig siyaha, sonra maviye boyanmış gibi durdu (**kullanıcı, üç mesaj**) | yüzün üstüne karartan bir renk kondu; mavi loşluk da aynı sonucu verdi, lamba ışığı denemesi iptal edildi | **yüze gölge ya da renk tülü konmaz.** Oda loş olur, kişi kendi ten ve kıyafet renginde kalır; gizemi çok ciddi yüz verir |
+| Rüşvet zarfı küçük kaldı, boş masa ekranı doldurdu (**kullanıcı**) | en önemli an tek geniş açıyla çekildi | o an parçalanır: zarf yakın plan → şaşkın yüz → sakin yüz → rahatlayan yüz. Anlatılan eşya ekranın en büyük şeyidir |
+| 4, 5 ve 6. sahneler aynı açıdandı (**kullanıcı**) | aynı salon, aynı kamera | arka arkaya sahneler aynı açıyı paylaşmaz: göz ve telefon yakın, masaya yakın, para yığını, sonra geniş açıda boş sandalye. Açılar sahne listesine baştan yazılır |
+| Kürk yakalı kadın ilk çizimde saçsız çıktı | `bobcut` saç türü `lib/hair.ts` içinde çizen dosyaya (`hair2.ts`) bağlanmamıştı; araç hata vermedi | tür bağlandı. Yeni saç türü seçilince önce o kişi tek çizilir; "tür yok" uyarısı olmadığı için gözle bakılır |
+| Masalarda kâğıt bardak vardı (**kullanıcı**) | hazır eşya, dönemine bakılmadan kondu | kaldırıldı, fincan kaldı. Her eşya için "bu yılda var mıydı?" diye sorulur (1925: fincan, çatal ahizeli telefon, daktilo) |
+| Gazetenin adı "THE TIMES" idi, gerçek bir gazete (**kullanıcı**) | `CLAUDE.md` bu adı örnek olarak öneriyordu; o satır düzeltildi | adı "PARIS NEWS" oldu. Gazete, şirket ve marka adları hep uydurma ve genel olur |
+| Müzik Liam'ı bastırdı (**kullanıcı**) | eski ayar: müzik sesin 6 dB altında, konuşurken kısılmıyor | konuşurken 20 dB aşağıda, aralarda yaklaşık 4 dB yukarı (22.5) |
+| Ahşap SOLD tabelası zayıf kaldı (**kullanıcı değiştirdi**) | küçük, sapı kol ağzına, köşesi çeneye giriyordu | kuleye asılı dev kırmızı fiyat etiketi; yüz, kule ve etiket ayrı durur |
+| Hurdacılar eski videodaki kişileri andırıyordu (**kullanıcı uyardı**) | beyaz sakallı yaşlı ve kasketli genç Parker'da da vardı | yeni kadro eski videoların kadro sayfasıyla karşılaştırılır |
+| Zarfı iten el zarfa değmiyordu (28 s) | kol yetmedi | kişi 8 cm, zarf 10 cm yaklaştırıldı; kol uzatılmaz |
+| Telefon lambaya benziyordu (25 s) | ağızlık tam merceğe bakıyordu | 60 derece döndürüldü, ahizesi görünür |
+| Yaklaşan kamerada eller kenarda kesildi (4,7 ve 52 s) | planın son karesi ölçülmedi | eller gövdeye alınır ya da yaklaşma azaltılır |
+| Ofisteki kitaplık boştu (4,7 s) | uzaktan bakıldı | yakın planın arkasındaki raf doldurulur |
+| Ağaçlar lahana gibi, korkuluk kirli sarıydı | iri yaprak topları, koyu doku | küçük, düzensiz yapraklar; açık renkli temiz taş |
+| Para desteleri titreşti (`ZFIGHT`) | yan yana desteler aynı yükseklikte | komşu desteler 2 mm farklı |
+
+**Onaylı videoda kalan kusurlar** (kullanıcıya söylendi, dokunulmaz, yenisinde olmasın):
+- 35,8-37,2 s: duvarın çıtası pencere camının önünden geçiyor, altında ince çizgi titriyor. Taslakta da vardı, geç fark edildi. **Bir daha:** çıta pencere boşluğunda kesilir; `ZFIGHT` satırları taslakta okunur, finalde değil.
+- "Twice!" ve "six" altyazısı yaklaşık 0,2 s, "So" (26 s) 0,1 s geç. **Bir daha:** sessizlikten sonra gelen her kelimenin başlangıcı, çizimden önce sesin dalgasından ölçülür; Whisper'ın saati tek başına yetmez.
+- 9,0-9,3 s kapanan kapı bir hurdacının yüzünden geçiyor; 34-35,7 s kurbanın elleri paranın arkasında; 15,7-17,1 s şapkanın kenarı kadrajdan çıkıyor.
+
+### 22.2 Kullanıcının beğendikleri
+- **Ten renkli, dokulu karakterler:** kendi ten rengi, desenli kumaş, düğme, köstek, papyon; herkes siluetinden ayrılıyor.
+- **Gerçekçi 3D dünya:** gerçek taş, ahşap, kadife, deniz, ağaç; her yerin kendi ışığı.
+- **İlk kare:** büyük "HE SOLD THIS" yazısı ve kuleye asılı dev kırmızı "SOLD" etiketi. Video sessizken bile bir bakışta anlaşılıyor.
+- **Ciddi yüzün sırıtışa dönmesi** ("Only Victor Lustig", 18,9 s): kamera aynı anda yaklaşır. Sürpriz yalnız yüzle verilir.
+- **Son karenin ilk kareye bağlanması:** duvardaki resim ilk karenin kendisi, ekranı doldurur, video başa döner.
+- **Müziğin alttan duyulması,** Liam'ın net ve önde kalması.
+
+### 22.3 Beğenmedikleri
+- Yüzde koyu gölge, siyah ya da mavi boya gibi duran yüz.
+- Anlatıcıyı bastıran yüksek müzik.
+- Boş masanın ekranı doldurması, aynı açının tekrarı, küçük kalan önemli eşya.
+
+### 22.4 Hikâye
+- **En şok edici an en başta:** "This man sold the Eiffel Tower. Twice!" Suç ve şaka ilk 3 saniyede söylenir, nasıl olduğu sonra anlatılır.
+- **Her 5 saniyede yeni olay:** kapanan kapı, sır, gerçek kimlik, şüphe, rüşvet, para, utanç, ikinci satış, Capone, hapis, belge. Metin yazılırken 5 saniyelik dilimlere bölünür, olaysız dilim kalmaz.
+- **Son cümle başa bağlanır:** "But history remembers him differently..." cümlesinin devamı, videonun ilk cümlesidir. Kapanış yazısı ve bekleme yoktur.
+- Sürpriz sırası korunur: "Only Victor Lustig" denene kadar görevli yalnızca ciddi bir memurdur.
+
+### 22.5 İşe yarayan ayarlar
+
+| Konu | Değer |
+|---|---|
+| Uzunluk | ses 57,52 s = 1726 kare, 30 fps; sesin hızı değişmez |
+| Müzik | Liam konuşurken -20 dB, aralarda ortalama 4 dB yukarı (kodda `DUCK` -20, `REST` -14), yumuşak geçiş |
+| Otomatik kısma | ses -38 dB'nin üstündeyse "konuşuyor"; 0,24 s'den kısa boşluk cümleden sayılır; yaklaşık 0,3 s'lik yumuşak eğri; her sahnede uzaklık yeniden eşitlenir |
+| Liam'ın sesi | filtre ve sıkıştırma yok; müzikte 2,6 kHz civarı 3 dB kısık, sessiz harflere yer açar |
+| Toplam ses | -14 LUFS, tepe -2,3 dB; efekt yok (istenirse o da sesin altında) |
+| Sahne süreleri | 36 plan, ortalama 1,6 s, en uzun 2,5 s; ilk 25 saniyede 16 plan |
+| Kamera | her planda baştan sona yavaş yaklaşma; hız %60 sabit + %40 yumuşak (`go`), kesmede durmaz. Masada yükseklik 1,45-1,75 m |
+| Işık, loş salon | ortam 0,13, gök ışığı 0,24, masada sıcak spot 26 (#FFD39A), lamba 3,2 (#FFC67E) |
+| Işık, aydınlık salon | ortam 0,36, gök ışığı 0,62, spot 46, tavan lambası 3,4 (#FFD9A0) |
+| Altyazı | Montserrat 900, 96 px, 20 px siyah kenar, yükseklik 0,67; kelime başladığı karede çıkar; 0. ve 1. karede yazı yok |
+| İlk yazı | "HE SOLD THIS" ilk 45 kare (1,5 s), kulenin tepesine değmez |
+| Döngü | son dört kare, ilk karenin 2160x3840 çizimidir; 1725. kare 0. kareyle piksel piksel aynı |
+| Final | 2160x3840 PNG → Lanczos 1080x1920, H.264 High, CRF 14, preset slow, AAC 320k; 13,4 Mbit/s, 99 MB |
+| Çizim hızı | 3 şerit, kare başına şeritte 8-10 s, dakikada yaklaşık 20 kare; 1726 kare 1 saat 25 dakika |
+
+`check_mp4.py` son dört kareye "frozen" der: döngüde bilerek aynıdırlar, hata değildir. "Context Lost" için bkz. bölüm 13.
+
+### 22.6 Az kullanım harcayan çalışma sırası
+1. **Karakter:** önce kahraman ve ikinci kişi, bir de ilk kare. Onay.
+2. **Sahne kareleri:** her sahneden bir kare, tek sayfada. Büyük düzeltmeler burada istenir, çünkü en ucuz yer burasıdır. Onay.
+3. **Düşük çözünürlüklü taslak** (540x960, sesli ve altyazılı): yalnız değişen plan yeniden çizilir, parçalar saklanır.
+4. **Ses onayı:** görüntü donduktan sonra ses ayrı düzeltilir; video kısmı yeniden çizilmez, aynı görüntüye yeni ses konur.
+5. **En son 4K,** bir kez.
+
+- Taslakta her planın baş, orta, son karesine ve araçların bütün uyarılarına bakılır; finalde bulunan kusur ya kalır ya da yeniden çizim ister.
+- Ses seviyesi taslaktan önce bu bölümdeki sayılarla kurulursa 4. adım tek turda biter.
+- Yeni mesaj eskisini iptal edebilir (lamba gölgesi 13 dakika sonra iptal edildi): süren iş yeni söze göre değişir, `PLAN.md`'ye yazılır.
+- "Sorun çıkarsa birleştirme" denmişse küçük kusur da söylenir, birleştirme bekler.
+
+### 22.7 Tekrar kullanılabilecek kodların yeri
+Kod taşınmadı. Bitmiş videonun dosyası **değiştirilmez**: gereken dosya yeni videonun klasörüne kopyalanır, orada değiştirilir. **Karakterler (`cast.ts`, `wardrobe.ts`) alınmaz,** her videoda yenileri çizilir.
+
+| Konu | Dosya (`shorts/lustig/`) | Ne işe yarar |
+|---|---|---|
+| Hareket | `lib/move.ts` | yumuşak eğriler (`tr`, `tv`, `ramp`, `bump`), yerinde duran ayak, hedefe giden el |
+| Hareket | `lib/act.ts`, `lib/play.ts` | duran, nefes alan kişi; kalabalık; temas gölgesi |
+| Hareket | `lib/walk.ts` | ayağı kaymadan yürüme ve durma |
+| Kamera | `lib/shots.ts` | `near` yüze yaklaşma, `lens` iki kamera arası, `go` hiç durmayan hız |
+| Kamera | `lib/act.ts` (`shot`) | yüzü ekranın istenen noktasına koyar |
+| Altyazı | `Captions.tsx` | kelime kelime altyazı, ilk iki karede yazı yok |
+| Altyazı | `timing.ts` | kelime saatleri (`wf`, `we`) ve bütün kesmelerin listesi (`T`) |
+| İlk yazı | `Title.tsx` | ilk 1,5 saniyenin büyük yazısı |
+| Ses | `music.py` (`mix_under`) | müziği sesin altına alır ve otomatik kısar |
+| Ses | `music.py` (`loop_room`) | müziği başa kesintisiz bağlar |
+| Döngü | `Main.tsx` (`Loop`) | son karede ilk karenin resmini gösterir. Resim `public/ph/lustig_first.png` git'te yoktur, ilk kare 2160x3840 çizilip konur |
+| Döngü | `places/rooms.ts` (`wallArt`) | duvardaki resme yaklaşan kamera |
+| Eşya | `lib/tag.ts` | asılı fiyat etiketi ve "x2" damgası |
+| Mekân | `lib/eiffel.ts`, `places/paris.ts` | 1925'in Eyfel Kulesi ve teras |
+| Mekân | `lib/decor.ts`, `places/rooms.ts`, `places/outside.ts` | salon, ofis, hücre, belge; kafe, telefon odası, gemi güvertesi |
+| Araç | `tools/film.mjs` | taslağı plan plan çizer, biten parçayı saklar |
+| Araç | `tools/shots.sh`, `tools/strip.sh` | her planın baş, orta, son karesi; çizilmiş parçalardan kare şeridi |
+| Araç | `tools/arms_qc.mjs` | kolları ve elleri çizmeden ölçer |
+
+Her videoda ortak olan araçlar (kelime saatleri, final, karşılaştırma, ışık kontrolü): `kit/cards/tools/`, kullanımı `docs/ARACLAR.md`.
+**Dikkat:** `kit/cards/tools/sound.py` içindeki `mix` ve ondan yararlanan şablon hâlâ eski -6 dB ayarındadır. Yeni videoda onun yerine `mix_under` kopyalanır.

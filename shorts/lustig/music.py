@@ -49,4 +49,34 @@ def loop_room():
     m = sum(q.st() for q in B.values()); t = S.tt(int(1.1 * S.SR))
     for c in range(2): ir = S.rng.standard_normal(len(t)) * np.exp(-t * 5) * 0.05; ir[0] = 1.0; w = signal.fftconvolve(m[c], ir); m[c] = w[:n]; m[c][:len(w) - n] += w[n:]
     return m
-if __name__ == "__main__": S.mix(sys.argv[1], loop_room(), [], sys.argv[2])
+DUCK, REST = -20.0, -14.0  # music against the voice in dB: while he speaks / between his sentences (the draft had -6 all the time)
+def mix_under(voice_path, m, out):
+    """the voice stays as it is (one constant gain, no filter, no compression); the music lies under it and gives way to it"""
+    from scipy.ndimage import minimum_filter1d
+    SR, g, I = S.SR, S.db_to_gain, S.integrated; n = m.shape[1]; v, _ = S.read_audio(voice_path, SR); v = np.atleast_2d(v); v = np.vstack([v, v]) if v.shape[0] == 1 else v; v = v[:, :n] if v.shape[1] >= n else np.pad(v, ((0, 0), (0, n - v.shape[1]))); lv = I(v)
+    # a little less music where the consonants are (2.6 kHz, -3 dB)
+    w = 2 * np.pi * 2600 / SR; a, A = np.sin(w) / 1.6, 10 ** (-3 / 40); m = signal.lfilter([1 + a * A, -2 * np.cos(w), 1 - a * A], [1 + a / A, -2 * np.cos(w), 1 - a / A], m, axis=1)
+    # even level all through: no loud climax, no hole; the ends are joined because the film is a loop
+    hop, win = SR // 4, 2 * SR
+    for _ in range(3): M = np.concatenate([m, m, m], 1); c = np.arange(0, n, hop); q = np.array([np.clip(lv + REST - I(M[:, n + k - win // 2:n + k + win // 2]), -18, 8) for k in c]); q = np.convolve(np.pad(q, 4, mode="wrap"), np.hanning(9)[1:-1] / np.hanning(9)[1:-1].sum(), "same")[4:-4]; m = m * g(np.interp(np.arange(n), np.append(c, n), np.append(q, q[0])))
+    # where does he speak? (10 ms steps; gaps under 0.24 s belong to the sentence)
+    h = SR // 100; e = np.sqrt(np.convolve(v.mean(0) ** 2, np.ones(3 * h) / (3 * h), "same")[::h]); talk = 20 * np.log10(e + 1e-9) > -38; k = 0
+    while k < len(talk):
+        j = k
+        while j < len(talk) and talk[j] == talk[k]: j += 1
+        if not talk[k] and j - k < 24: talk[k:j] = True
+        k = j
+    wide = np.convolve(np.pad(talk.astype(float), 4, mode="wrap"), np.ones(9), "same")[4:-4] > 0; H = np.hanning(33)[1:-1]; d = np.convolve(np.pad(wide.astype(float), 20, mode="wrap"), H / H.sum(), "same")[20:-20]; D = np.interp(np.arange(n), np.arange(len(d)) * h, d)
+    on = np.repeat(talk, h)[:n]; on = np.pad(on, (0, n - len(on)), mode="edge"); level = lambda t, z=slice(None): I(t[:, z][:, on[z]]) - I(v[:, z][:, on[z]])  # as the ear hears it (K-weighted), spoken moments only
+    m = m * g((DUCK - REST) * D); mid = np.arange(0, n, SR // 2); part = lambda k: slice(max(0, k - SR), min(n, k + SR))
+    for _ in range(3):  # the same distance to the voice in every scene
+        q = np.array([np.clip(DUCK - level(m, part(k)), -6, 6) if on[part(k)].mean() > 0.3 else 0.0 for k in mid]); q = np.convolve(np.pad(q, 1, mode="wrap"), [0.25, 0.5, 0.25], "same")[1:-1]; m = m * g(np.interp(np.arange(n), np.append(mid, n), np.append(q, q[0])))
+    m = m * g(DUCK - level(m))
+    x = v + m; gain = g(-14.0 - I(x)); top = g(-2.4)
+    for _ in range(3):
+        y = x * gain; r = np.minimum(1, top / np.maximum(np.abs(y).max(0), 1e-9)); L = SR // 125; r = minimum_filter1d(r, 2 * L + 1); z = np.hanning(2 * L + 1); r = np.convolve(np.pad(r, L, mode="edge"), z / z.sum(), "valid"); o = y * r; gain *= g(-14.0 - I(o))
+    S.write_wav(out, o); off = ~on
+    print(f"whole mix {I(o):.1f} LUFS, true peak {S.true_peak(o):.1f} dBTP, {n / SR:.3f} s · voice {lv:.1f} LUFS, gain {20 * np.log10(gain):+.1f} dB, limiter at most {20 * np.log10(r.min()):.1f} dB on {100 * np.mean(r < 0.97):.2f} % of the time")
+    print(f"music against voice: while he speaks {level(m):+.1f} dB, whole film {I(m) - lv:+.1f} dB, in the pauses (louder than while he speaks by) {I(m[:, off]) - I(m[:, on]):+.1f} dB; pauses {np.mean(off) * 100:.0f} % of the film")
+    print("while he speaks, per 3 s:", " ".join(f"{level(m, slice(a, a + 3 * SR)):+.0f}" for a in range(0, n - 3 * SR, 3 * SR))); stp = np.abs(np.diff((DUCK - REST) * d)).max() * 100; print(f"fastest change of the music {stp:.0f} dB a second")
+if __name__ == "__main__": mix_under(sys.argv[1], loop_room(), sys.argv[2])

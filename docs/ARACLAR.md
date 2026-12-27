@@ -108,7 +108,7 @@ Depo klasöründen, `SHORT=<klasör>` ile çalışır.
 `shorts/_template/music.py` küçük ama tam bir örnektir. `kit/cards/tools/sound.py` verir:
 - **Çalgılar:** `tuba, banjo, pizz, clar, horn, xylo, strings, piano, drum, snare, block, cym`; `stride` eşlik, `tune` ezgi.
 - **Efektler:** `e_stamp, e_knock, e_nail, e_coin, e_coins, e_neigh, e_whistle, e_creak, e_slam, e_horn, e_gull, e_whoosh, e_step, e_pop, e_ting`. **İnsan sesi yok ve eklenmez.**
-- **`mix(ses, müzik, FX, çıktı)`:** müzik −6 dB, karışım −14 LUFS, tepe sınırı −2,7 dB. Ses dosyasına dokunmaz, düzeyleri yazdırır.
+- **`mix(ses, müzik, FX, çıktı)`** (eski ayar; yeni videoda `mix_under`, bkz. 14): müzik −6 dB, karışım −14 LUFS, tepe sınırı −2,7 dB. Ses dosyasına dokunmaz, düzeyleri yazdırır.
 
 ```bash
 python3 shorts/x/music.py <ses.mp3> out/x/mix.wav
@@ -210,3 +210,12 @@ Kopyala, bitmiş videoda değiştirme. Remotion kullanmaz: three.js doğrudan ta
 - `film.ts`: bütün film; her plan bir satır, kesmeler `words_en.json` sayılarından.
 - Ölç: `bash shorts/morgan/tools/lanes.sh qc` (30 saniye, bütün planlar) · kare: `lanes.sh stills`, sonra `film_sheet.py` · önizleme: `lanes.sh 0.5`, `music.py`, `captions.mjs out/m/cap 540`, `preview.py`.
 - Final: `tools/final.sh` (2160x3840 PNG, Lanczos; durursa kaldığı yerden sürer) → `captions.mjs out/m/cap1080 1080` → `compose.py` → `shorts/violet/tools/encode.sh out/m/final_c out/m/mix.wav out/m/morgan_final.mp4`.
+
+## 14. Lustig'den alınabilecek parçalar (`shorts/lustig/`)
+Kopyala, bitmiş videoda değiştirme. Dosya dosya tam liste: `docs/DERSLER.md`, bölüm 22.7.
+- **Ses:** `music.py`: `loop_room` (müzik başa kesintisiz döner), `mix_under` (konuşurken müzik 20 dB aşağıda, aralarda hafifçe yukarı, her sahnede aynı uzaklık, sese filtre yok, -14 LUFS). Kullanım: `python3 shorts/lustig/music.py <ses.mp3> <mix.wav>`.
+- **Kamera:** `lib/shots.ts`: `near` (baştan sona yüz planı), `lens` (iki kamera arası), `go` (kesmede hiç durmayan yumuşak hız).
+- **Yerler:** `places/rooms.ts`: salon (loş ya da aydınlık), hurdacının ofisi (kitaplık dolu), kapanan çift kapı, Capone'un odası, hücre ve inen parmaklık, belge, duvardaki resim. `places/outside.ts`: Eyfel terası, kafe, telefon odası, gemi güvertesi. `places/paris.ts`, `lib/tag.ts`: Paris, asılı fiyat etiketi ve x2 damgası.
+- **Döngü:** `Main.tsx` içindeki `Loop`; `public/ph/lustig_first.png` git'te yok. Yeniden çiz: `SHORT=lustig JOBS=1 node kit/cards/tools/sheets.mjs <klasör> 2 Lustig:0`, çıkan resmi bu adla kopyala.
+- **Kontrol sayfaları:** `tools/shots.sh` (her planın ilk, orta, son karesi), `tools/strip.sh` (çizilmiş parçalardan kare şeridi).
+- **Final:** `SHORT=lustig kit/cards/tools/final.sh out/lustig/final 1726 <onaylı taslak.mp4> 3:0-1725`; mekân değişince ara sıra "Context Lost" yazar, parça kendiliğinden yeniden çizilir.

@@ -43,8 +43,8 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Narration:**
   - The user's file, untouched except a tempo change to hit the exact length (`atempo`).
   - Word times come from faster-whisper (`words_en.json`), and every cut is looked up from them (`timing.ts`: `wf(i)` = the frame where word i starts).
-- **Music bed: HALF the narration level** (−6 dB integrated loudness vs the voice). No ducking, no compression.
-  - **Ride the level** so every 3 s stretch stays about half the voice: climaxes (launches) otherwise reach −1 dB and cover the narration. See `shorts/goddard/tools/music.py`: original synthesized score, gain limited to −8..+3 dB and smoothed.
+- **Music bed: 20 dB under the narrator while he speaks** (section 20; until December 2026 it was half the level, −6 dB, without ducking).
+  - **Ride the level** so the distance to the voice is the same in every scene: climaxes (launches) otherwise reach −1 dB and cover the narration. See `shorts/goddard/tools/music.py`: original synthesized score, gain limited to −8..+3 dB and smoothed.
   - Master: one linear gain to −14 LUFS, soft limit at −1 dBTP. Check per-section levels; you cannot listen, so measure.
 - **No sound out of a character, ever** (user, 24 December 2026): no laugh, shout, cry, gasp or word, and no mouth that moves as if reading; it is all shown by face and movement. The narrator is the only human voice.
 - **Sound effects only when the user asks for them,** and then only of things and animals (stamp, door, coins, whistle, horse, gull). One event, one sound; always quieter than the voice.
@@ -120,7 +120,7 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **The bottom of the frame is never bare floor or grass:** bring the camera closer or aim higher.
 - **Aeroplanes, ships and cockpits are realistic and true to the year,** whole in the frame, big enough to read, never into each other.
 - **All on-screen text is English:** papers, signs, boards, labels, TV graphics.
-- **Real organisations:** do not imitate them. Use generic mastheads such as "The Times" in place of a real paper's name.
+- **Real organisations:** do not imitate them. Use invented mastheads such as "PARIS NEWS", never the name of a real paper ("The Times" is one too).
 - **History:**
   - Look it up and match the real objects. Example: Goddard's 1926 rocket had a thin pipe frame, the motor on top and the tanks below (not a cartoon fin rocket).
   - Real dates are exact: TUESDAY, January 13, 1920.
@@ -278,3 +278,14 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **While the camera moves nothing covers a face:** measured in the whole path, not only in the first, middle and last frame.
 - One control picture for each step; no other pictures.
 - Flat paper people in a 3D world, code and tools: `docs/ARACLAR.md`, section 13. All faults: `docs/DERSLER.md`, section 21.
+
+## 20. Rules of the Lustig short (user, 27 December 2026): they win where they differ
+- **Music lies 20 dB under the narrator while he speaks,** rises softly by about 4 dB between his sentences, never vanishes and never stands out: `mix_under` in `shorts/lustig/music.py`. This replaces "half the level, no ducking" of section 1. The voice gets no filter and keeps its speed and tone; -14 LUFS in all.
+- **No shadow or coloured veil over a face or a person,** not even for mystery: the room is dim, the person keeps their own colours, the serious face does the rest.
+- **Scenes in the same room never share the same angle,** and an empty table never fills the picture. The edge of the table cuts a body behind it in a straight line.
+- **A film that loops:** the last frame is the first frame itself, no caption in the first two frames, music without an ending. The last sentence leads into the first one.
+- **The most shocking thing comes first,** and something new happens every 5 seconds.
+- **The thing the story is about is the biggest thing in the picture** (envelope, money), then the faces one by one.
+- **Everything fits its year** (no paper cups in 1925); names of newspapers and firms are invented.
+- **Cheapest order:** characters, one frame per scene, low resolution draft, sound approval, 4K last and only once. Warnings of the tools are read at the draft, not at the final.
+- Settings in numbers, all faults and the files to copy: `docs/DERSLER.md`, section 22.
