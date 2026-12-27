@@ -1,0 +1,16 @@
+// Lustig short · THE CAST: new people only, style of the Yamaguchi short. Head shape, eyes, brows, nose and height of everybody differ.
+import type { Look } from "./lib/face";
+import type { Body } from "./lib/rig";
+import type { Member } from "./lib/chars";
+import type { Tube } from "./lib/cloth";
+import * as W from "./wardrobe";
+const trousers = (col: string, o: Partial<Tube> = {}) => ({ t: "trousers" as const, tube: { col, weave: "twill" as const, seam: "rgba(230,220,200,0.3)", leg: true, press: true, ...o } });
+// ---- Victor Lustig: long thin face, slicked-back black hair, thin moustache, one raised brow
+const L_FACE: Look = { head: { w: 0.86, h: 1.2, jaw: -0.12, crown: 0.02, chin: 0.045 }, skin: "#F1CDB0", eye: { col: "#4E8A78", s: 0.96, sep: 0.286, y: 0.0, wide: 1.16, lid: 0.1 }, brow: { col: "#1C171C", w: 1.08, th: 1.15, up: 0.034, tail: 0.008, h: -0.008, room: 0.075, max: 0.27 }, nose: { kind: "long", s: 0.92 }, mouthW: 0.98, mouthY: 0.052, ears: 0.92, thin: true, mous: { kind: "pencil", col: "#1C171C", hi: "#5A4A50" }, hair: { kind: "back", col: "#1F1A20", hi: "#6A6278" } };
+const L_BODY: Body = { leg: 1.24, torso: 1.06, arm: 1.12, w: 0.82, head: 0.98, limb: 0.86, shape: { chest: 0.08, waist: 0.05, depth: 0.88 } };
+export const LUSTIG: Member = { name: "Lustig", look: { ...L_FACE, hat: { kind: "fedora", col: "#EFE3C4", band: "#6E1B30", rim: 0.27, h: 0.36, tilt: -0.05, y: -0.095 } }, body: L_BODY, top: { paint: W.lustig, hem: -0.26, flare: 0.08, gap: 0.03 }, lower: trousers("#7E2138"), sleeve: { tube: { col: "#7E2138", weave: "twill" }, cuff: { col: "#6E1B30", h: 0.08, shirt: "#FFFFFF", btn: "#E9B432" } }, shoes: { kind: "oxford", col: "#2A1A1C" } };
+/** without the hat (faces on the sheet, scenes indoors) */
+export const LUSTIG_BARE: Member = { ...LUSTIG, name: "LustigBare", look: L_FACE };
+export const LUSTIG_JAIL: Member = { ...LUSTIG, name: "LustigJail", look: L_FACE, top: { paint: W.prisoner, hem: -0.14, flare: 0.05, gap: 0.04 }, lower: trousers("#74839A", { press: false }), sleeve: { tube: { col: "#7F8FA0", weave: "twill", seam: "rgba(40,50,70,0.45)" }, cuff: { col: "#73839A", h: 0.08, btn: "#E4E0D4" } }, crumple: 1.4, shoes: { kind: "boot", col: "#3A3230" } };
+// ---- the victim: short, plump, round face, thin red hair, round glasses, bow tie, mustard waistcoat
+export const VICTIM: Member = { name: "Victim", look: { head: { w: 1.18, h: 0.98, jaw: 0.12, crown: 0.0 }, skin: "#F8D2BA", eye: { col: "#7A4E2C", s: 0.94, sep: 0.31, y: 0.004, wide: 1.0 }, brow: { col: "#B4522A", w: 0.9, th: 1.3, up: 0.02, tail: 0.012, h: 0.03, max: 0.25 }, nose: { kind: "button", s: 1.3 }, mouthW: 0.86, mouthY: 0.012, ears: 0.96, double: true, glasses: 0.132, glassCol: "#C99A3A", hair: { kind: "sparse", col: "#C65A28", hi: "#F0A062" } }, body: { leg: 0.8, torso: 0.94, arm: 0.86, w: 1.2, head: 1.0, limb: 1.1, shape: { belly: 0.16, ball: 0.3, depth: 0.98 } }, armFront: 0.12, top: { paint: W.victim, hem: -0.24, flare: 0.05, gap: 0.03 }, lower: trousers("#4E4A56"), sleeve: { tube: { col: "#6E5140", weave: "herring", check: ["#5E4334", "#A87C54"] }, cuff: { col: "#5E4334", h: 0.08, shirt: "#FFFFFF", btn: "#3A2618" } }, shoes: { kind: "oxford", col: "#3A2620" } };
