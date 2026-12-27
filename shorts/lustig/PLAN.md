@@ -136,3 +136,6 @@ This replaces the "dark blue shadow" note above.
 > - "Only Victor Lustig" derken kamera yüzüne yaklaşsın, ciddi yüzü sinsi bir sırıtışa dönsün.
 >
 > Diğer sahneler ONAYLANDI, değiştirme. Bu sahneyi bir kere göster, sonra beklemeden sesli ve altyazılı düşük çözünürlüklü taslak videoyu tamamla. Taslağı bana gönder, 4K final için onayımı bekle.
+
+## State
+Draft (step C) made and sent on 27 December 2026; waiting for the approval before the 4K final (step D). Left open: the closing door passes over the face of the dealer behind it (9.0-9.3 s); the hands of the victim are half behind the money (34-35.7 s); the brim of the hat leaves the picture in the close-up (15.7-17.1 s).
