@@ -108,3 +108,31 @@ D. Final: 4K çiz, 1080x1920'ye indir, 30 fps, CRF 14. Onayımdan sonra commit e
 - Frames 0-1 have no caption, so that the picture on the wall and the first frame are the same.
 - Still to come in step C: ashamed face of the victim (1, 7), closing hotel door (2), eyes close up (2, 4), phone close up (4), relieved smile (5), pile of money (6).
 - `CAM_CLEAR` in the cell and on the deck is a false alarm (one box round the whole merged room).
+
+## User notes after step B (all scenes and all characters APPROVED: do not design again)
+Only these 5 things: 
+1. Scene 5 (bribe): camera closer, no empty table filling the screen. Envelope big and clear, Lustig pushes it to the victim. In order: envelope close, victim's surprised face, Lustig's calm face, victim's relieved face.
+2. Scenes 4, 5, 6: the victim's body lay over the table with a round cut vest. The body stays behind the table, the table edge covers it in a straight line; hands may lie on the table.
+3. Scene 2: Lustig in the shadow must not look painted black. Face, hat and suit in the same dark blue dim shadow, only the eyes shine a little. In scene 3 the light shows the face.
+4. Scenes 4, 5, 6 not from the same angle: 4 = close on the victim's eyes and on the phone; 5 = close to the table; 6 = first the big pile of money, then wide the empty chair.
+5. Scene 7: the paper is called "PARIS NEWS". No (paper) cup on any table.
+Show before / after close up, then go on to C without waiting.
+C: first the whole video with sound and captions as a low resolution DRAFT. A new picture every 2-3 s, last frame joins the first without a seam. Check start, middle, end of every scene. Send the draft and WAIT. 4K final only after approval.
+
+## User note during step C (27 December 2026) — verbatim
+> Lustig'in gölgeli sahnesini düzelt (sahne 2 ve sahne 3'ün başı). Yüzü gri veya mavi boyanmış gibi durmasın.
+> - Kendi ten rengi ve bordo takımı görünsün.
+> - Masadaki lambanın sıcak ışığı yüzünün alt yarısını ve bir yanını aydınlatsın. Şapkasının gölgesi sadece alnına ve gözlerinin üstüne düşsün. Oda loş kalsın.
+> - "Only Victor Lustig" derken oda ışığı yansın, yüzü tam aydınlansın ve sırıtsın.
+>
+> Diğer sahneler ONAYLANDI, değiştirme. Bu sahneyi önce/sonra göster, sonra beklemeden sesli ve altyazılı düşük çözünürlüklü taslak videoyu tamamla. Taslağı bana gönder, 4K final için onayımı bekle.
+
+This replaces the "dark blue shadow" note above.
+
+## Newest user note (27 December 2026) — it cancels the lamp/shadow note above
+> Önceki gölge düzeltmesini iptal et. Lustig'in üstündeki gölgeyi tamamen kaldır (sahne 2 ve sahne 3'ün başı).
+> - Lustig normal ten rengi ve bordo takımıyla net görünsün. Oda loş ve gizli toplantı havasında kalsın.
+> - Sahne 2'de yüzü çok ciddi olsun, gerçek bir devlet görevlisi gibi dursun.
+> - "Only Victor Lustig" derken kamera yüzüne yaklaşsın, ciddi yüzü sinsi bir sırıtışa dönsün.
+>
+> Diğer sahneler ONAYLANDI, değiştirme. Bu sahneyi bir kere göster, sonra beklemeden sesli ve altyazılı düşük çözünürlüklü taslak videoyu tamamla. Taslağı bana gönder, 4K final için onayımı bekle.
