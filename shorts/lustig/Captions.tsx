@@ -13,7 +13,7 @@ if (typeof document !== "undefined" && fontHandle === null) {
 /** the word on screen at frame f: from its first frame until the next word starts (or 8 f after it ends, in a pause) */
 export const wordAt = (f: number) => {
   for (let i = words.length - 1; i >= 0; i--) {
-    const a = Math.round(words[i].a * FPS);
+    const a = Math.max(2, Math.round(words[i].a * FPS)); /* frames 0-1 without a caption: they are the picture on the wall of the cell */
     if (f >= a) { const next = i + 1 < words.length ? Math.round(words[i + 1].a * FPS) : Infinity, end = Math.min(next, Math.round(words[i].b * FPS) + 10); return f < end ? { i, a } : null; }
   }
   return null;

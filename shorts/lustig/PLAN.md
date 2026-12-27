@@ -59,6 +59,14 @@ B. Her sahneden birer kareyi toplu göster, onayımı bekle.
 C. Videoyu yap. Her sahnenin başını, ortasını ve sonunu yakından kontrol et. Önemli hataları saniyesiyle söyle, düzelt, yakın plan önce/sonra göster.
 D. Final: 4K çiz, 1080x1920'ye indir, 30 fps, CRF 14. Onayımdan sonra commit et ve main'e birleştir.
 
+## User notes after step A (27 December 2026): they win over the order above
+- Lustig and the victim are APPROVED and FROZEN: never drawn again, never changed.
+- First frame: base = last version with the pale clean balustrade. No wooden SOLD board anywhere in the film. A giant red price tag hangs on a rope from the Eiffel Tower, big white letters SOLD. Lustig points at the tower with that hand (round, no fingers). Tag, tower and his face never cover each other; HE SOLD THIS does not touch the top of the tower. On "Twice!" the stamp "x2" lands on the tag.
+- All worlds realistic and detailed: light, shadow, stone, wood, sea, trees never look artificial.
+- Scene 8 uses the same price tag. The picture in the last scene = the NEW first frame.
+- Five dealers, policeman, second buyer must not look like the people of the Brooklyn Bridge short (shorts/parker). Policeman young, no moustache. Among the dealers no old man with a white beard and nobody with a flat cap.
+- Check the first frame once, then step B: one frame of every scene together with the first frame, then wait.
+
 ## Measured voice (57.52 s = 1726 frames at 30 fps, tempo untouched)
 
 | Scene | from s | to s | text |
@@ -93,3 +101,10 @@ D. Final: 4K çiz, 1080x1920'ye indir, 30 fps, CRF 14. Onayımdan sonra commit e
 - [ ] B one frame per scene -> approval
 - [ ] C video, checks, before/after
 - [ ] D final 4K; after approval commit and merge into main
+
+## Step B (one frame of every scene) — drawn, waiting for the user's approval
+- Places: `places/rooms.ts` (salon 2-6, Capone 9b, cell 10, certificate 11a, picture on the wall 11b), `places/outside.ts` (café 7, second buyer 8a, policeman 8b, deck 9a). Compositions `S2` ... `S11b`; page: `tools/board.py`.
+- `public/ph/lustig_first.png` (not in git) = frame 0 of `First` at full size: draw it again before the final whenever the first frame changes.
+- Frames 0-1 have no caption, so that the picture on the wall and the first frame are the same.
+- Still to come in step C: ashamed face of the victim (1, 7), closing hotel door (2), eyes close up (2, 4), phone close up (4), relieved smile (5), pile of money (6).
+- `CAM_CLEAR` in the cell and on the deck is a false alarm (one box round the whole merged room).

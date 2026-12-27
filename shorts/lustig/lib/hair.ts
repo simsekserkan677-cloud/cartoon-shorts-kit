@@ -5,7 +5,7 @@ import { outline, rim, type Head } from "../../violet/lib/head";
 import * as H2 from "./hair2";
 import { clipTo, curve, ellipse, grad, inked, op, rnd, seg, stroke, tone, type Cx, type HairC, type P, type Turn } from "./draw";
 const PI = Math.PI, RAD = PI / 180, LW = 0.03;
-export type HairKind = "part" | "recede" | "bun" | "buzz" | "braids" | "wavy" | "topknot" | "crop" | "fuzz" | "fifties" | "ringlets" | "peek" | "coily" | "quiff" | "flop" | "bush" | "highpony" | "schoolgirl" | "wisps" | "ring" | "sides" | "slick" | "back" | "sparse" | "ginger" | "crew";
+export type HairKind = "part" | "recede" | "bun" | "buzz" | "braids" | "wavy" | "topknot" | "crop" | "fuzz" | "fifties" | "ringlets" | "peek" | "coily" | "quiff" | "flop" | "bush" | "highpony" | "schoolgirl" | "wisps" | "ring" | "sides" | "slick" | "back" | "sparse" | "bobcut" | "ginger" | "crew";
 export type HairL = HairC & { kind: HairKind; /** another colour at the temples (going grey) */ side?: HairC; /** ribbon or cord in the hair */ tie?: string; /** height of coily hair (D) */ vol?: number };
 type L3 = { lon: number; lat: number; /** how far it runs over the skull (degrees) */ dl: number; da: number; /** stands off the head at its tip (D) */ up: number; /** half width (D) */ w: number; /** bows sideways (degrees) */ b?: number; /** bows upwards (degrees): stays high first, then falls */ c?: number; /** blunt end 0..1 */ blunt?: number; /** thin at both ends (single hairs, tufts of an old man) */ thin?: boolean };
 /** place on the head (g = D off the skin) → x, y on the sheet and z towards the lens */
@@ -70,12 +70,12 @@ const plaits = (x: Cx, H: Head, T: Turn, h: HairL, front: boolean) => { for (con
 
 /** hat = something covers the top: knots and height are left out */
 export function hairBack(x: Cx, H: Head, h: HairL | undefined, T: Turn, hat = false) { if (!h) return;
-  if (["wisps", "ring", "sides", "slick", "back", "sparse", "ginger", "crew"].includes(h.kind)) return H2.hairBack(x, H, h as H2.HairL, T); if (h.kind === "ringlets") return ringlets(x, H, T, h, false); if (h.kind === "highpony") ponytail(x, H, T, h); if (h.kind === "schoolgirl") plaits(x, H, T, h, false); if (h.kind === "bun") { const q = on(H, T, 180, -12, 0.115); knot(x, h, q[0], q[1], 0.155, 0.135); } if (h.kind === "braids") plaits(x, H, T, h, false); const l = LISTS[h.kind]; if (l) locks(x, H, T, h, l, false);
+  if (["wisps", "ring", "sides", "slick", "back", "sparse", "bobcut", "ginger", "crew"].includes(h.kind)) return H2.hairBack(x, H, h as H2.HairL, T); if (h.kind === "ringlets") return ringlets(x, H, T, h, false); if (h.kind === "highpony") ponytail(x, H, T, h); if (h.kind === "schoolgirl") plaits(x, H, T, h, false); if (h.kind === "bun") { const q = on(H, T, 180, -12, 0.115); knot(x, h, q[0], q[1], 0.155, 0.135); } if (h.kind === "braids") plaits(x, H, T, h, false); const l = LISTS[h.kind]; if (l) locks(x, H, T, h, l, false);
   if (h.kind === "topknot" && !hat) { const q = on(H, T, 180, 80, 0.06); knot(x, h, q[0], q[1] - 0.045, 0.165, 0.115); } }
 export function hairFront(x: Cx, H: Head, h: HairL | undefined, T: Turn, hat = false) { if (!h) return; const l = LISTS[h.kind], bristle = (i: number) => ({ lon: -180 + 360 * rnd(i), lat: -30 + 116 * rnd(i * 3.1), dl: 5 * (rnd(i * 7) - 0.5), da: -9 });
   const woman = (top: number, side: number) => (lon: number) => { const a = Math.abs(lon); return a < 56 ? top : a < 78 ? top + (side - top) * S(56, 78, a) : a < 104 ? side : Math.min(side, 6) - 36 * S(104, 122, a); };
   switch (h.kind) {
-    case "wisps": case "ring": case "sides": case "slick": case "back": case "sparse": case "ginger": case "crew": H2.hairFront(x, H, h as H2.HairL, T, hat); break;
+    case "wisps": case "ring": case "sides": case "slick": case "back": case "sparse": case "bobcut": case "ginger": case "crew": H2.hairFront(x, H, h as H2.HairL, T, hat); break;
     case "ringlets": fill(x, cap(H, T, woman(54, 22), () => 0.05), h); ringlets(x, H, T, h, true); break;
     case "fifties": locks(x, H, T, h, l!, true, cap(H, T, woman(55, -20), () => 0.08), { lines: 6 }); break;
     case "flop": case "quiff": locks(x, H, T, h, l!, true, cap(H, T, manLine(53, h.kind === "quiff" ? -15 : -7, -28), () => 0.022), { lines: 6 }); break;
