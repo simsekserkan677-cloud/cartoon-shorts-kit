@@ -11,8 +11,13 @@ CANAVAR (özgün): tavana değecek kadar uzun, simsiyah, sıska gölge; çok uzu
 - 6-10 sn: Islak halıda ayağa kalkıp sakince etrafa bakıyor; arkada, köşeden canavarın gözleri beliriyor.
 Küçük detaylarla uğraşma, kredi boşa gitmesin. Önce karakterin ve canavarın yakın plan karesini göster.
 
+## Corrections of the user (29 December 2026), they win over the lines above
+1) SAÇ: çok kabarık olmuş. Kısalt ve yatır; sarı, hafif dalgalı ve dağınık kalsın, kafanın üstünde fazla yükselmesin.
+2) CANAVAR (yeni, özgün, verilen hiçbir tasarımı kopyalama): tavana değecek kadar uzun ve sıska; çatlaklı eski porselen maske gibi soluk yüz, çok geniş dişli sırıtış, simsiyah göz çukurlarında minik beyaz ışık; yana eğik, fazla uzun boyun; gövdesi birbirine dolanmış siyah kablolar gibi; çok uzun kollar, yuvarlak eller. Ürkütücü ama kan yok.
+Diğer her şey aynı kalsın. Eller parmaksız, iç içe geçme yok. Önce ikisinin yakın plan karesini (önce/sonra) göster, onaylamadan videoya geçme.
+
 ## Steps
-1. Close pictures of the hero and the shadow (`look.ts`) → WAITING FOR APPROVAL
+1. Close pictures of the hero and the shadow (`look.ts`) → hair and shadow drawn again, WAITING FOR APPROVAL
 2. 10 s draft at low resolution, silent, looked at in the first, middle and last frame → approval
 3. Final 2160x3840 → 1080x1920, CRF 14, 300 frames → commit, merge into main (the user asked for it in this order)
 

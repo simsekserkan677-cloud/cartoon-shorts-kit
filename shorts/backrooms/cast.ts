@@ -1,5 +1,5 @@
 // THE SMARTEST MAN IN THE WORLD: the hero of the whole series, the same in every episode (series rule of the user). And the shadow of episode 1.
-import { cloth, curve, dark, light, oval, rng, shape, stroke, type Ctx, type P } from "./lib/pen"; import type { Who } from "./lib/puppet";
+import { cloth, curve, dark, dot, light, oval, rng, shape, stroke, type Ctx, type P } from "./lib/pen"; import type { Who } from "./lib/puppet";
 const NAVY = "#26396F", BLOND = "#EDC04E", TIE = "#F6C928";
 /** a mass of hair with long waves that follow each other; lines = the partings between the waves */
 const mop = (c: Ctx, p: P[], lines: P[][], shade = 0) => {
@@ -21,36 +21,58 @@ export const GENIUS: Who = {
     for (const k of [-1, 1]) g.poly([[k * 0.42, 0.81, 1], [k * 0.86, 0.79, 1], [k * 0.86, 0.85, 1], [k * 0.42, 0.87, 1]], dark(NAVY, 0.12), 1.8);
     g.fold([[-0.8, 0.5], [-0.5, 0.6]], 0.25, 4); g.fold([[0.8, 0.52], [0.5, 0.62]], 0.25, 4);
   },
-  back: (h) => { const s = h.t * 5; mop(h.c, [[-50 - s, -34], [-61 - s, -18], [-56 - s, -4], [-61 - s, 9], [-52 - s, 17], [-49 - s, 27], [-36, 24], [0, 10], [36, 24], [49 - s, 26], [53 - s, 15], [61 - s, 8], [56 - s, -5], [61 - s, -18], [50 - s, -34], [0, -50]], [], 0.22); },
-  front: (h) => { const s = h.t * 9;
-    mop(h.c, [[-50, 2, 1], [-59, -8], [-56, -20], [-68, -29], [-64, -43], [-55, -50], [-63, -63], [-52, -74], [-38, -71], [-35, -86], [-18, -93], [-6, -84], [6, -97], [24, -95], [28, -82], [42, -87], [55, -76], [52, -62], [67, -57], [70, -42], [58, -33], [65, -21], [57, -10], [50, 2, 1],
-      [47, -13], [42 + s, -24, 1], [34 + s, -21], [25 + s, -27], [21 + s, -39, 1], [17 + s, -28], [5 + s, -22], [-7 + s, -25, 1], [-3 + s, -31], [-4 + s, -40, 1], [-12 + s, -28], [-24 + s, -21], [-38 + s, -23, 1], [-46, -12]],
-      [[[-4 + s, -40], [1 + s, -52], [-10 + s, -64], [-6, -84]], [[21 + s, -39], [25 + s, -53], [15 + s, -66], [28, -82]], [[-38 + s, -23], [-35 + s, -37], [-47, -47], [-38, -71]], [[42 + s, -24], [39 + s, -38], [50, -48], [52, -62]], [[-22 + s, -23], [-18 + s, -40], [-28 + s, -54], [-20, -74]]]);
+  back: (h) => { const s = h.t * 5; mop(h.c, [[-49 - s, -30], [-55 - s, -16], [-52 - s, -4], [-56 - s, 7], [-50 - s, 15], [-40, 18], [0, 10], [40, 18], [50 - s, 15], [56 - s, 6], [52 - s, -5], [55 - s, -16], [49 - s, -30], [0, -45]], [], 0.22); },
+  front: (h) => { const s = h.t * 9; // short and lying on the head: never more than 14 units above the skull
+    mop(h.c, [[-50, 1, 1], [-55, -9], [-52, -18], [-58, -26], [-51, -36], [-51, -45], [-40, -49], [-33, -58], [-20, -57], [-9, -63], [3, -59], [15, -64], [26, -57], [38, -55], [43, -46], [53, -41], [52, -31], [58, -23], [53, -13], [55, -6], [50, 1, 1],
+      [47, -13], [42 + s, -24, 1], [34 + s, -21], [25 + s, -26], [22 + s, -34, 1], [17 + s, -27], [5 + s, -22], [-7 + s, -25, 1], [-3 + s, -29], [-3 + s, -36, 1], [-12 + s, -28], [-24 + s, -21], [-38 + s, -23, 1], [-46, -12]],
+      [[[-3 + s, -36], [3 + s, -43], [0 + s, -50], [8, -59]], [[22 + s, -34], [27 + s, -41], [24 + s, -48], [31, -56]], [[-38 + s, -23], [-35 + s, -32], [-42, -40], [-36, -53]], [[42 + s, -24], [41 + s, -33], [47, -39]], [[-21 + s, -23], [-16 + s, -34], [-23 + s, -44], [-15, -58]]]);
   },
 };
 
-/** THE SHADOW: 398 units high = almost the ceiling. Origin between the feet. f = frame (it trembles), hands in units. */
+/** THE SHADOW: almost as high as the ceiling. A cracked porcelain mask on a much too long, crooked neck; body, arms and legs are black cables wound round each other. Origin between the feet. f = frame (it trembles, the cables creep), hands in units; bow > 0: the neck leans to the right. */
 export type Shadow = { f: number; bow?: number; tilt?: number; R: [number, number]; L: [number, number]; fR?: [number, number]; fL?: [number, number]; glow?: number; look?: [number, number]; shake?: number };
-export const SHADOW_H = 392;
+type Way = (t: number) => [x: number, y: number, half: number];
+const quad = (a: P, e: P, b: P, w: (t: number) => number): Way => (t) => { const m = 1 - t; return [m * m * a[0] + 2 * m * t * e[0] + t * t * b[0], m * m * a[1] + 2 * m * t * e[1] + t * t * b[1], w(t)]; };
+/** n cables wound round a way; the half turns behind are drawn first, the ones in front lie over them */
+const rope = (c: Ctx, way: Way, n: number, turns: number, w: number, ph: number) => {
+  const N = 90, at = (t: number, k: number): { p: P; z: number } => { const [x, y, h] = way(t), [x1, y1] = way(Math.min(1, t + 0.01)), [x0, y0] = way(Math.max(0, t - 0.01)), d = Math.hypot(x1 - x0, y1 - y0) || 1, a = ph + k / n * Math.PI * 2 + t * turns * Math.PI * 2 + 0.5 * Math.sin(t * 9 + k * 2), q = h * Math.sin(a) * (0.82 + 0.18 * Math.sin(k * 5)); return { p: [x - (y1 - y0) / d * q, y + (x1 - x0) / d * q], z: Math.cos(a) }; };
+  const runs: { z: number; p: P[] }[] = []; for (let k = 0; k < n; k++) { let r: P[] = [], s = 0; for (let i = 0; i <= N; i++) { const q = at(i / N, k), g = q.z >= 0 ? 1 : -1; if (s && g !== s) { r.push(q.p); runs.push({ z: s, p: r }); r = []; } s = g; r.push(q.p); } runs.push({ z: s, p: r }); }
+  for (const z of [-1, 1]) for (const r of runs) { if (r.z !== z || r.p.length < 2) continue; const line = (wd: number, col: string, dx = 0, dy = 0) => { c.beginPath(); r.p.forEach((v, i) => i ? c.lineTo(v[0] + dx, v[1] + dy) : c.moveTo(v[0] + dx, v[1] + dy)); c.lineCap = c.lineJoin = "round"; c.lineWidth = wd; c.strokeStyle = col; c.stroke(); }; line(w + 1.6, "#000000"); line(w, z > 0 ? "#17151B" : "#0A090C"); if (z > 0) line(w * 0.2, "rgba(172,170,188,.55)", -w * 0.2, -w * 0.12); }
+};
+/** the old porcelain mask, 56 wide, 72 high, its own middle at 0,0 */
+const mask = (c: Ctx, p: Shadow, j: (a: number) => number) => {
+  const O: P[] = [[0, -36], [17, -33], [27, -19], [28, -2], [24, 15], [14, 30], [0, 36], [-14, 30], [-24, 15], [-28, -2], [-27, -19], [-17, -33]];
+  const g = c.createRadialGradient(-8, -12, 4, 0, 0, 40); g.addColorStop(0, "#F3EDE0"); g.addColorStop(0.6, "#DDD4C2"); g.addColorStop(1, "#9E9584"); shape(c, O, g, 3.4, "#0B090D");
+  c.save(); c.beginPath(); curve(c, O, true); c.clip();
+  const r = rng(41); for (let i = 0; i < 34; i++) { const x = (r() - 0.5) * 54, y = (r() - 0.5) * 70, a = r() * 7; stroke(c, [[x, y], [x + Math.cos(a) * 5, y + Math.sin(a) * 5], [x + Math.cos(a + 0.7) * 10, y + Math.sin(a + 0.7) * 10]], 0.35, "rgba(70,62,54,.5)"); }
+  for (const [x, y, q, a] of [[20, 20, 22, 0.3], [-22, -26, 18, 0.26], [0, 38, 18, 0.3]]) { const z = c.createRadialGradient(x, y, 0, x, y, q); z.addColorStop(0, `rgba(72,68,60,${a})`); z.addColorStop(1, "rgba(72,68,60,0)"); c.fillStyle = z; c.fillRect(-40, -45, 80, 90); }
+  // a chip is gone at the edge, and the long cracks
+  shape(c, [[14, -40, 1], [30, -36, 1], [30, -20, 1], [22, -22, 1], [20, -27, 1], [15, -28, 1]], "#08070A", 0.9, "#6F675A");
+  const K = "#2A2420"; for (const [l, w] of [[[[16, -28], [13, -23], [15, -18], [12, -13]], 1.3], [[[13, -23], [6, -24], [3, -29], [-3, -30]], 0.9], [[[-12, -36], [-9, -29], [-13, -24], [-10, -18], [-12, -14]], 1.4], [[[-9, -29], [-3, -25], [-2, -19]], 0.8], [[[-28, 0], [-22, 2], [-20, 7]], 1], [[[-13, -24], [-20, -22], [-23, -17]], 0.8], [[[12, 1], [14, 4], [13, 7]], 1.1], [[[4, 36], [2, 31], [5, 27], [3, 24]], 1.1]] as [P[], number][]) stroke(c, l.map(([x, y]): P => [x, y, 1]), w, K);
+  c.restore();
+  // sockets: black holes; far inside a tiny white light
+  const G = p.glow ?? 1, [lx, ly] = p.look ?? [0, 0]; for (const k of [-1, 1]) { const x = k * 11.5, y = -6; shape(c, [[x - k * 7.5, y - 4], [x, y - 9.4], [x + k * 8.4, y - 5], [x + k * 9, y + 4], [x + k * 1, y + 8.4], [x - k * 7, y + 5]], "#020203", 1.2, "#3B342D"); const X = x + lx * 3 + j(0.25), Y = y + ly * 2.4 + j(0.25), z = c.createRadialGradient(X, Y, 0, X, Y, 7); z.addColorStop(0, `rgba(236,244,255,${0.7 * G})`); z.addColorStop(0.35, `rgba(214,228,255,${0.2 * G})`); z.addColorStop(1, "rgba(200,220,255,0)"); c.fillStyle = z; c.fillRect(X - 7, Y - 7, 14, 14); c.globalAlpha = G; dot(c, X, Y, 1.55, "#FFFFFF"); c.globalAlpha = 1; }
+  // the grin: from edge to edge, a row of long old teeth
+  const up = (x: number) => 7 + 7.5 * (1 - (x / 24) ** 2), lo = (x: number) => 6.4 + 19 * (1 - (x / 24) ** 2) ** 0.8, xs = Array.from({ length: 25 }, (_, i) => -24 + i * 2), M: P[] = [...xs.map((x): P => [x, up(x)]), ...xs.slice(1, -1).reverse().map((x): P => [x, lo(x)])]; M[0][2] = 1; M[24][2] = 1;
+  shape(c, M, "#070507", 0); c.save(); c.beginPath(); curve(c, M, true); c.clip(); const t = rng(8);
+  for (let i = -7; i <= 7; i++) { const x = i * 3.05, a = up(x), b = lo(x), m = a + (b - a) * (0.5 + (t() - 0.5) * 0.1), v = t(), col = v > 0.6 ? "#EDE4CC" : v > 0.25 ? "#DFD3B4" : "#CBBD9B"; for (const [y0, y1] of [[a - 2, m - 0.35], [m + 0.45, b + 2]]) { c.beginPath(); c.roundRect(x - 1.3, y0, 2.6, y1 - y0, 0.9); c.fillStyle = col; c.fill(); } }
+  c.restore(); shape(c, M, null, 1.7, "#1A1416"); for (const k of [-1, 1]) stroke(c, [[k * 24, 7], [k * 26, 3.4]], 1.3, "#2A2420");
+};
 export const drawShadow = (c: Ctx, p: Shadow) => {
-  const q = Math.floor(p.f / 2), r = rng(q * 31 + 7), K = p.shake ?? 1, j = (a: number) => (r() - 0.5) * 2 * a * K, BK = "#050407", bow = (p.bow ?? 0) + j(1.6);
-  c.save(); c.scale(1.045, 1.045); const hip: P = [j(1), -176], neck: P = [bow, -312 + j(1.2)], head: P = [bow * 1.7 + j(1.6), -357 + j(1.4)];
-  /** a thin black limb that gets thinner to the middle and thicker at the joints; a pale edge from behind keeps it readable in the dark */
-  const parts: (() => void)[] = [], tube = (a: P, e: P, b: P, w0: number, w1: number, s: number) => { const n = 26, L: P[] = [], R: P[] = [], z = rng(s + q * 13); for (let i = 0; i <= n; i++) { const t = i / n, m = 1 - t, x = m * m * a[0] + 2 * m * t * e[0] + t * t * b[0], y = m * m * a[1] + 2 * m * t * e[1] + t * t * b[1], dx = 2 * m * (e[0] - a[0]) + 2 * t * (b[0] - e[0]), dy = 2 * m * (e[1] - a[1]) + 2 * t * (b[1] - e[1]), d = Math.hypot(dx, dy) || 1, w = w0 + (w1 - w0) * t + 2.2 * Math.exp(-(((t - 0.5) / 0.1) ** 2)), k = (z() - 0.5) * 1.3 * K; L.push([x - dy / d * (w + k), y + dx / d * (w + k)]); R.unshift([x + dy / d * (w - k), y - dx / d * (w - k)]); } const o = [...L, ...R]; parts.push(() => { c.beginPath(); o.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1])); c.closePath(); }); };
-  const ball = (x: number, y: number, a: number, b = a, t = 0) => parts.push(() => { c.beginPath(); c.ellipse(x, y, a, b, t, 0, 7); });
-  const mid = (a: P, b: P, side: number, k: number): P => [(a[0] + b[0]) / 2 + side * k, (a[1] + b[1]) / 2 + k * 0.25];
-  const fR = p.fR ?? [-15, 0], fL = p.fL ?? [16, 0], A = (k: number): P => [k * 9, hip[1] + 4];
-  tube(A(-1), mid(A(-1), [fR[0], -fR[1]], -1, 12), [fR[0], -fR[1] - 4], 7, 4.4, 3); tube(A(1), mid(A(1), [fL[0], -fL[1]], 1, 12), [fL[0], -fL[1] - 4], 7, 4.4, 4); ball(fR[0] - 5, -fR[1] - 5, 13, 5.6); ball(fL[0] + 5, -fL[1] - 5, 13, 5.6);
-  // body: narrow, long ribs
-  const body: P[] = [[neck[0] - 5, neck[1]], [neck[0] - 27 + j(0.7), neck[1] - 3], [neck[0] * 0.7 - 20 + j(0.7), neck[1] + 52], [hip[0] - 11 + j(0.7), hip[1] - 40], [hip[0] - 15, hip[1] + 8], [hip[0] + 15, hip[1] + 8], [hip[0] + 11 + j(0.7), hip[1] - 40], [neck[0] * 0.7 + 21 + j(0.7), neck[1] + 52], [neck[0] + 27 + j(0.7), neck[1] - 3], [neck[0] + 5, neck[1]]];
-  parts.push(() => { c.beginPath(); c.moveTo(body[0][0], body[0][1]); for (let i = 1; i <= body.length; i++) { const a = body[i % body.length], b = body[(i + 1) % body.length]; c.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } c.closePath(); });
-  tube([neck[0], neck[1] + 8], [neck[0], neck[1] - 8], [head[0], head[1] + 18], 5, 3.8, 5);
-  const sR: P = [neck[0] - 23, neck[1] + 10], sL: P = [neck[0] + 23, neck[1] + 10]; ball(sR[0], sR[1], 7.4); ball(sL[0], sL[1], 7.4); ball(-8, hip[1] + 3, 6.6); ball(8, hip[1] + 3, 6.6); tube(sR, mid(sR, p.R, -1, 34), p.R, 6.4, 4, 6); tube(sL, mid(sL, p.L, 1, 34), p.L, 6.4, 4, 7); ball(p.R[0], p.R[1], 14); ball(p.L[0], p.L[1], 14);
-  const ht = (p.tilt ?? 0) + j(0.03); ball(head[0], head[1], 19, 30, ht);
-  c.lineJoin = "round"; for (const [w, a] of [[7, 0.08], [3, 0.3]] as const) for (const d of parts) { d(); c.lineWidth = w; c.strokeStyle = `rgba(126,122,134,${a})`; c.stroke(); }
-  for (const d of parts) { d(); c.fillStyle = BK; c.fill(); }
-  // it frays into smoke: thin black wisps that rise from the shoulders, the arms and the back of the head
-  const v = rng(99); for (let i = 0; i < 90; i++) { const arm = i % 3, sd = i % 2 ? 1 : -1, h = sd < 0 ? p.R : p.L, a = sd < 0 ? sR : sL, u = v(), life = ((p.f / (26 + v() * 20)) + v()) % 1, x0 = arm === 0 ? a[0] + (h[0] - a[0]) * u + sd * 13 * Math.sin(u * 3.14) : arm === 1 ? neck[0] * 0.8 + sd * (24 - u * 10) : head[0] + sd * 15 * u, y0 = arm === 0 ? a[1] + (h[1] - a[1]) * u : arm === 1 ? neck[1] + u * 120 : head[1] - 14 + u * 30, l = 10 + v() * 20, y = y0 - life * 8, w = (1 - life) * (2.4 + v() * 3), s1 = Math.sin(p.f * 0.12 + i) * 6 + sd * 7 * life; stroke(c, [[x0, y + 4], [x0 + s1 * 0.5 + sd * 3, y - l * 0.4], [x0 + s1 + sd * 2, y - l]], w, `rgba(5,4,7,${0.62 * (1 - life)})`); }
-  // eyes: small, white, glowing
-  const G = p.glow ?? 1, [lx, ly] = p.look ?? [0, 0]; if (G > 0) { c.save(); c.translate(head[0], head[1]); c.rotate(ht); for (const k of [-1, 1]) { const x = k * 8 + lx * 3, y = -2 + ly * 3, g = c.createRadialGradient(x, y, 0, x, y, 17); g.addColorStop(0, `rgba(236,244,255,${0.75 * G})`); g.addColorStop(0.3, `rgba(214,228,255,${0.26 * G})`); g.addColorStop(1, "rgba(200,220,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, 17, 0, 7); c.fill(); c.globalAlpha = G; oval(c, x, y, 3, 3.6, "#FFFFFF"); c.globalAlpha = 1; } c.restore(); } c.restore();
+  const q = Math.floor(p.f / 2), r = rng(q * 31 + 7), K = p.shake ?? 1, j = (a: number) => (r() - 0.5) * 2 * a * K, bow = p.bow ?? 0, S = bow < 0 ? -1 : 1, ph = p.f * 0.035;
+  c.save(); c.scale(1.045, 1.045);
+  const hip: P = [j(0.8), -166], sh: P = [bow * 0.5 + j(1.2), -256 + j(0.8)], ht = S * 0.36 + (p.tilt ?? 0) + j(0.025), head: P = [sh[0] + S * 25 + j(1.2), -349 + j(1)], chin: P = [head[0] - Math.sin(ht) * 27, head[1] + Math.cos(ht) * 27];
+  const fR = p.fR ?? [-15, 0], fL = p.fL ?? [16, 0], arm = (s: P, h: P, k: number) => quad(s, [(s[0] + h[0]) / 2 + k * 30, (s[1] + h[1]) / 2 + 6], h, (t) => 4.4 - 1.5 * t), sR: P = [sh[0] - 20, sh[1] + 9], sL: P = [sh[0] + 20, sh[1] + 9];
+  const neck: Way = (t) => { const m = 1 - t, a = sh, b: P = [sh[0] - S * 26, sh[1] - 26], d: P = [chin[0] - S * 24, chin[1] + 26], e = chin; return [m ** 3 * a[0] + 3 * m * m * t * b[0] + 3 * m * t * t * d[0] + t ** 3 * e[0], m ** 3 * a[1] + 3 * m * m * t * b[1] + 3 * m * t * t * d[1] + t ** 3 * e[1], 5.6 - 1.4 * Math.sin(t * 3.14)]; };
+  const leg = (k: number, f: [number, number]) => quad([hip[0] + k * 6, hip[1]], [(k * 6 + f[0]) / 2 + k * 9, (hip[1] - f[1]) / 2], [f[0], -f[1] - 6], (t) => 4.8 - 1.4 * t), trunk: Way = (t) => [sh[0] + (hip[0] - sh[0]) * t, sh[1] + 1 + (hip[1] + 4 - sh[1]) * t, 9 + 13 * Math.exp(-(((t - 0.2) / 0.3) ** 2)) + 2.5 * t];
+  // a pale breath behind everything keeps the black readable in the dark
+  const ways: [Way, number][] = [[leg(-1, fR), 11], [leg(1, fL), 11], [trunk, 26], [neck, 13], [arm(sR, p.R, -1), 11], [arm(sL, p.L, 1), 11]]; for (const [w, a] of [[9, 0.05], [4, 0.1]]) for (const [y, o] of ways) { c.beginPath(); for (let i = 0; i <= 30; i++) { const v = y(i / 30); if (i) c.lineTo(v[0], v[1]); else c.moveTo(v[0], v[1]); } c.lineCap = "round"; c.lineWidth = o + w; c.strokeStyle = `rgba(150,146,160,${a})`; c.stroke(); }
+  const foot = (f: [number, number], k: number) => { oval(c, f[0] + k * 5, -f[1] - 5.5, 13, 5.8, "#0C0B0F", 1.2, "#000000"); stroke(c, [[f[0] + k * 5 - 7, -f[1] - 8.4], [f[0] + k * 5 + 2, -f[1] - 9.6]], 1, "rgba(172,170,188,.5)"); };
+  rope(c, leg(-1, fR), 4, 3.2, 4.2, 1 + ph); rope(c, leg(1, fL), 4, -3.2, 4.2, 2 - ph); foot(fR, -1); foot(fL, 1);
+  // loose cable ends hang from the hips and the shoulders
+  for (const [x, y, l, k] of [[-13, -186, 30, -1], [12, -180, 24, 1], [-3, -168, 34, 1], [-15, -232, 26, -1], [15, -226, 32, 1]]) { const v = Math.sin(p.f * 0.13 + l) * 3 + j(0.8), w: P[] = [[x + hip[0], y], [x + k * 9, y + l * 0.4], [x + k * 5 + v, y + l * 0.8], [x + k * 9 + v, y + l]]; stroke(c, w, 3.8, "#000000"); stroke(c, w, 2.6, "#141217"); stroke(c, w.map(([a, b]): P => [a - 0.6, b]), 0.6, "rgba(172,170,188,.5)"); }
+  const yoke: Way = (t) => [sR[0] - 1 + (sL[0] - sR[0] + 2) * t, sR[1] - 6 * Math.sin(t * 3.14), 4.6]; rope(c, trunk, 9, 1.7, 5.4, ph); rope(c, trunk, 6, -1.3, 4.2, 2 - ph); rope(c, yoke, 4, 1.6, 4.6, ph);
+  rope(c, neck, 5, 2.4, 4, ph + 1);
+  for (const [s, h, k] of [[sR, p.R, -1], [sL, p.L, 1]] as [P, P, number][]) { rope(c, arm(s, h, k), 4, k * 3.6, 3.8, 1 + k * ph); dot(c, h[0], h[1], 13.6, "rgba(150,146,160,.14)", 0); dot(c, h[0], h[1], 12.6, "#0C0B0F", 1.6, "#000000"); stroke(c, [[h[0] - 8, h[1] - 2], [h[0] - 5.6, h[1] - 6.6], [h[0] - 1, h[1] - 8.6]], 1.3, "rgba(172,170,188,.55)"); }
+  c.save(); c.translate(head[0], head[1]); c.rotate(ht); mask(c, p, j); c.restore(); c.restore();
 };
