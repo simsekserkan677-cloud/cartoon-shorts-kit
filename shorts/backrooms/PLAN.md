@@ -16,10 +16,19 @@ Küçük detaylarla uğraşma, kredi boşa gitmesin. Önce karakterin ve canavar
 2) CANAVAR (yeni, özgün, verilen hiçbir tasarımı kopyalama): tavana değecek kadar uzun ve sıska; çatlaklı eski porselen maske gibi soluk yüz, çok geniş dişli sırıtış, simsiyah göz çukurlarında minik beyaz ışık; yana eğik, fazla uzun boyun; gövdesi birbirine dolanmış siyah kablolar gibi; çok uzun kollar, yuvarlak eller. Ürkütücü ama kan yok.
 Diğer her şey aynı kalsın. Eller parmaksız, iç içe geçme yok. Önce ikisinin yakın plan karesini (önce/sonra) göster, onaylamadan videoya geçme.
 
+## Approval and new order (29 December 2026): replaces the 10 seconds above
+"Karakter ve canavar onaylandı, bu tasarımlar bozulmasın." → `cast.ts` is FROZEN.
+Şimdi 15 saniyelik SESSİZ videoyu yap (ses, müzik, altyazı yok):
+- 0-4 sn: Zeki adam koridorda sana doğru koşuyor; arkasında canavar, geçtiği yerde ışıklar tek tek sönüyor. İlk kareden itibaren hareket olsun.
+- 4-8 sn: Yatak odası geri dönüşü: duvara yaslanıyor, duvarın içinden düşüyor.
+- 8-12 sn: Islak halıda ayağa kalkıp sakince etrafa bakıyor, sonsuz sarı koridorlar.
+- 12-15 sn: Arkada köşeden canavarın yüzü yavaşça beliriyor; adam gözünü kameraya çevirip hafifçe gülümsüyor.
+Koşarken bacaklar ve kollar doğal hareket etsin, kayıyor gibi görünmesin. Eller parmaksız, iç içe geçme yok, boş an yok. 1080x1920, 30fps. Bitince başı, ortası, sonu kontrol et, hata varsa saniyesiyle yaz. Sonunda commit + main'e birleştir.
+
 ## Steps
-1. Close pictures of the hero and the shadow (`look.ts`) → hair and shadow drawn again, WAITING FOR APPROVAL
-2. 10 s draft at low resolution, silent, looked at in the first, middle and last frame → approval
-3. Final 2160x3840 → 1080x1920, CRF 14, 300 frames → commit, merge into main (the user asked for it in this order)
+1. Close pictures of the hero and the shadow (`look.ts`) → APPROVED
+2. `film.ts`: 7 shots, 450 frames; low draft looked at by me, then the final drawing 2160x3840 → 1080x1920, CRF 14, silent
+3. Commit, merge into main
 
 ## Files
 Engine copied from `shorts/morgan/lib` (flat card people, three.js without Remotion). `cast.ts`: GENIUS (the hero of the series: later episodes use him unchanged), `drawShadow`. `hall.ts`: the corridor, lamps go out with `set(i, 0..1)`.

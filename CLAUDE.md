@@ -289,3 +289,7 @@ They apply to every new short unless the user says otherwise. When a later user 
 - **Everything fits its year** (no paper cups in 1925); names of newspapers and firms are invented.
 - **Cheapest order:** characters, one frame per scene, low resolution draft, sound approval, 4K last and only once. Warnings of the tools are read at the draft, not at the final.
 - Settings in numbers, all faults and the files to copy: `docs/DERSLER.md`, section 22.
+
+## 21. The series "The smartest man in the world" (user, 29 December 2026)
+- **The hero is the same in every episode:** `GENIUS` in `shorts/backrooms/cast.ts`, approved and frozen (short, flat, wavy blond hair). This wins over "new characters in every video"; everybody else is new.
+- Code, faults and settings: `docs/DERSLER.md`, section 23.

@@ -20,7 +20,8 @@ export type Body = { rx: number; ry: number; sq?: number; jaw?: number; W: numbe
 export type Head = { t: number; rx: number; ry: number; f: Face; e: Expr; c: Ctx };
 export type Who = { name: string; body: Body; face: Face; wear: Garment; /** behind the body and the head */ back?: (h: Head) => void; /** on the skin, under the eyes */ skin?: (h: Head) => void; /** over the face: hair, glasses, hats */ front?: (h: Head) => void; /** on the body, over the clothes, in body units */ over?: (g: G) => void };
 export type Arm = { h: [number, number]; /** side of the elbow: 1 = outwards */ b?: number; /** drawn behind the body */ z?: -1 };
-export type Pose = { e: Expr; R: Arm; L: Arm; /** feet: x and height over the ground; toes −1 left, 1 right */ fR?: [number, number, number?]; fL?: [number, number, number?]; kR?: number; kL?: number; hip?: [number, number]; lean?: number; turn?: number; tilt?: number; nod?: number; /** which arm is drawn first (under the other); default R */ first?: "L"; legs?: false };
+export type Pose = { e: Expr; R: Arm; L: Arm; /** feet: x and height over the ground; toes −1 left, 1 right */ fR?: [number, number, number?]; fL?: [number, number, number?]; kR?: number; kL?: number; hip?: [number, number]; lean?: number; turn?: number; tilt?: number; nod?: number; /** which arm is drawn first (under the other); default R */ first?: "L"; legs?: false; /** joints worked out in space and laid on the card (units, y down, origin between the feet) */ j?: Joints };
+export type Joints = { legs?: { k: P; a: P; toe: number; z: number }[]; legsOver?: boolean; arms?: { e: P; h: P; behind?: boolean }[] };
 /** what a check may ask: where everything ended up (in the drawing's own units, y up is negative) */
 export type Report = { over: number; hands: [number, number][]; head: [number, number, number, number] };
 
@@ -120,11 +121,12 @@ export const person = (c: Ctx, w: Who, p: Pose): Report => {
   const rot = (x: number, y: number): [number, number] => [hx + x * Math.cos(lean) - y * Math.sin(lean), hy + x * Math.sin(lean) + y * Math.cos(lean)];
   const head: Head = { c, t, rx: b.rx, ry: b.ry, f: w.face, e: p.e }, hyy = -b.H - b.ry * 0.84 + (p.nod ?? 0), inHead = (fn: () => void) => { c.save(); c.translate(t * 3, hyy + b.ry * 0.84); c.rotate(p.tilt ?? 0); c.translate(0, -b.ry * 0.84); fn(); c.restore(); };
   const sh = (k: number): P => { const [x, y] = [k * (g.hw(0.25 * b.H / g.L) - 4.5), -b.H * 0.76]; return [x, y]; };
-  const arm = (a: Arm, k: number) => { const s = sh(k), r = bend(s, [a.h[0], a.h[1]], b.arm / 2, b.arm / 2, -k * (a.b ?? 1)); rep.over = Math.max(rep.over, r.over); rep.hands[k < 0 ? 0 : 1] = rot(r.h[0], r.h[1]); limb(c, s, r.e, r.h, LIMB * L, b.cloth); cuff(c, r.e, r.h); hand(c, r.h[0], r.h[1]); };
+  const arm = (a: Arm, k: number) => { const J = p.j?.arms?.[k < 0 ? 0 : 1]; if (J) { const q = rot(...(sh(k) as [number, number])); c.save(); c.rotate(-lean); c.translate(-hx, -hy); limb(c, q, J.e, J.h, LIMB * L, b.cloth); cuff(c, J.e, J.h); hand(c, J.h[0], J.h[1]); c.restore(); rep.hands[k < 0 ? 0 : 1] = [J.h[0], J.h[1]]; return; } const s = sh(k), r = bend(s, [a.h[0], a.h[1]], b.arm / 2, b.arm / 2, -k * (a.b ?? 1)); rep.over = Math.max(rep.over, r.over); rep.hands[k < 0 ? 0 : 1] = rot(r.h[0], r.h[1]); limb(c, s, r.e, r.h, LIMB * L, b.cloth); cuff(c, r.e, r.h); hand(c, r.h[0], r.h[1]); };
   const body = (fn: () => void) => { c.save(); c.translate(hx, hy); c.rotate(lean); fn(); c.restore(); };
   // far things first
-  body(() => { if (w.back) inHead(() => w.back!(head)); if (p.R.z === -1) arm(p.R, -1); if (p.L.z === -1) arm(p.L, 1); });
-  if (p.legs !== false) for (const k of [-1, 1]) {
+  body(() => { if (w.back) inHead(() => w.back!(head)); if (p.R.z === -1 || p.j?.arms?.[0].behind) arm(p.R, -1); if (p.L.z === -1 || p.j?.arms?.[1].behind) arm(p.L, 1); });
+  const J = p.j?.legs, legs3 = () => { for (const i of J![0].z < J![1].z ? [0, 1] : [1, 0]) { const l = J![i], k = i ? 1 : -1; limb(c, rot(k * hipX, -6), l.k, l.a, LIMB * 1.06 * L, b.cloth); foot(c, l.a[0], l.a[1] + 8, l.toe, b.shoe); } };
+  if (J) { if (!p.j!.legsOver) legs3(); } else if (p.legs !== false) for (const k of [-1, 1]) {
     const f = (k < 0 ? p.fR : p.fL) ?? [k * (hipX + 5), 0, k], s: P = rot(k * hipX, -6) as unknown as P, an: P = [f[0], -f[1] - 8], r = bend(s, an, (b.leg - 8) / 2 + 3, (b.leg - 8) / 2 + 3, (k < 0 ? p.kR : p.kL) ?? k * -1);
     rep.over = Math.max(rep.over, r.over); limb(c, s, r.e, r.h, LIMB * 1.06 * L, b.cloth); foot(c, r.h[0], r.h[1] + 8, f[2] ?? k, b.shoe);
   }
@@ -134,7 +136,8 @@ export const person = (c: Ctx, w: Who, p: Pose): Report => {
     const m = Math.max(b.W, b.B, b.hem?.w ?? 0) + (b.belly ?? 0), q = c.createLinearGradient(-m, 0, m, 0); q.addColorStop(0, "rgba(255,248,232,.16)"); q.addColorStop(0.35, "rgba(255,248,232,0)"); q.addColorStop(0.62, "rgba(28,14,44,0)"); q.addColorStop(1, "rgba(28,14,44,.4)"); c.fillStyle = q; c.fillRect(-140, -b.H - 10, 280, g.L + 40);
     const s = c.createLinearGradient(0, -b.H + b.ry * 0.2, 0, -b.H + b.ry * 0.2 + 26); s.addColorStop(0, "rgba(24,12,36,.42)"); s.addColorStop(1, "rgba(24,12,36,0)"); c.fillStyle = s; c.fillRect(-140, -b.H - 10, 280, b.ry * 0.2 + 40);
     c.restore(); shape(c, o, null, 4.4); w.over?.(g);
-    for (const k of p.first === "L" ? [1, -1] : [-1, 1]) { const a = k < 0 ? p.R : p.L; if (a.z !== -1) arm(a, k); }
+    if (J && p.j!.legsOver) { c.save(); c.rotate(-lean); c.translate(-hx, -hy); legs3(); c.restore(); }
+    for (const k of p.first === "L" ? [1, -1] : [-1, 1]) { const a = k < 0 ? p.R : p.L; if (a.z !== -1 && !p.j?.arms?.[k < 0 ? 0 : 1].behind) arm(a, k); }
     inHead(() => {
       const hp = headPath(b), gr = c.createRadialGradient(-b.rx * 0.25, -b.ry * 0.2, b.rx * 0.5, 0, 0, b.rx * 1.12); gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(0.72, "#FAF8FC"); gr.addColorStop(1, "#DAD3E6"); shape(c, hp, gr, 4.8);
       w.skin?.(head); face(head, w); w.front?.(head);

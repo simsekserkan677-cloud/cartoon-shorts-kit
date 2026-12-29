@@ -12,7 +12,7 @@
 - Her maddenin düzeni: **ne oldu** → neden → çözüm → **bir daha:** kural.
 - "D" = karakter ölçüsü, 1 D = 0,5 metre. Saniyeler Parker videosunun saniyeleridir.
 
-İçindekiler: [Beğenilenler ve beğenilmeyenler](#0-kullanıcının-beğendiği-ve-beğenmediği) · [Çalışma düzeni](#1-çalışma-düzeni) · [Karakter](#2-karakter) · [Yüz ve ifade](#3-yüz-ve-ifade) · [El ve eşya](#4-el-ve-eşya) · [Kıyafet ve saç](#5-kıyafet-ve-saç) · [Hareket](#6-hareket) · [Kamera](#7-kamera) · [Işık](#8-işık) · [Mekân](#9-mekân) · [Su, duman, efekt](#10-su-duman-efekt) · [Altyazı](#11-altyazı) · [Ses ve müzik](#12-ses-ve-müzik) · [Render](#13-render) · [Açık kalan kusurlar](#14-açık-kalan-kusurlar) · [Kontrol listesi](#15-göstermeden-önce-kontrol-listesi) · [Savaş ve hassas konular](#16-savaş-ve-hassas-konular) · [Hikâye, sürpriz, kurgu](#17-hikâye-sürpriz-kurgu) · [Colditz hata listesi](#18-colditz-hata-listesi) · [Yamaguchi hata listesi](#19-yamaguchi-hata-listesi) · [Hodges](#20-hodges-ann-hodges-göktaşı--1-adım-karakterler-26-aralık-2026) · [Morgan](#21-morgan-bill-morgan-kazı-kazan-hata-listesi-26-aralık-2026) · [Lustig](#22-lustig-videosu-he-sold-the-eiffel-tower-twice-27-aralık-2026)
+İçindekiler: [Beğenilenler ve beğenilmeyenler](#0-kullanıcının-beğendiği-ve-beğenmediği) · [Çalışma düzeni](#1-çalışma-düzeni) · [Karakter](#2-karakter) · [Yüz ve ifade](#3-yüz-ve-ifade) · [El ve eşya](#4-el-ve-eşya) · [Kıyafet ve saç](#5-kıyafet-ve-saç) · [Hareket](#6-hareket) · [Kamera](#7-kamera) · [Işık](#8-işık) · [Mekân](#9-mekân) · [Su, duman, efekt](#10-su-duman-efekt) · [Altyazı](#11-altyazı) · [Ses ve müzik](#12-ses-ve-müzik) · [Render](#13-render) · [Açık kalan kusurlar](#14-açık-kalan-kusurlar) · [Kontrol listesi](#15-göstermeden-önce-kontrol-listesi) · [Savaş ve hassas konular](#16-savaş-ve-hassas-konular) · [Hikâye, sürpriz, kurgu](#17-hikâye-sürpriz-kurgu) · [Colditz hata listesi](#18-colditz-hata-listesi) · [Yamaguchi hata listesi](#19-yamaguchi-hata-listesi) · [Hodges](#20-hodges-ann-hodges-göktaşı--1-adım-karakterler-26-aralık-2026) · [Morgan](#21-morgan-bill-morgan-kazı-kazan-hata-listesi-26-aralık-2026) · [Backrooms](#23-backrooms-dünyanın-en-zeki-adamı-1-bölüm-29-aralık-2026) · [Lustig](#22-lustig-videosu-he-sold-the-eiffel-tower-twice-27-aralık-2026)
 
 ---
 
@@ -746,3 +746,19 @@ Kod taşınmadı. Bitmiş videonun dosyası **değiştirilmez**: gereken dosya y
 
 Her videoda ortak olan araçlar (kelime saatleri, final, karşılaştırma, ışık kontrolü): `kit/cards/tools/`, kullanımı `docs/ARACLAR.md`.
 **Dikkat:** `kit/cards/tools/sound.py` içindeki `mix` ve ondan yararlanan şablon hâlâ eski -6 dB ayarındadır. Yeni videoda onun yerine `mix_under` kopyalanır.
+
+## 23. Backrooms ("Dünyanın en zeki adamı", 1. bölüm, 29 Aralık 2026)
+Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
+**Bu bir seridir:** ana karakter (`cast.ts`, `GENIUS`) her bölümde AYNI kalır, "her videoda yeni karakter" kuralı onun için geçmez. Canavar 1. bölümündür. İkisi de onaylı ve donmuştur.
+
+| Hata | Sebep | Çözüm ve bir daha |
+|---|---|---|
+| Saç çok kabarık (**kullanıcı**) | saç kafanın 47 birim üstüne çıkıyordu | en çok 14 birim; saç önce kısa ve yatık çizilir |
+| Canavar düz siyah siluetti (**kullanıcı** yeni tasarım istedi) | yüzü, dokusu yoktu | akılda kalan bir yüz (maske, sırıtış) ve bir malzeme (kablo) |
+| Koşuda canavar adamın kafasının arkasında (2,1-4,0 s) | kamera, adam ve canavar aynı çizgide | ikinci plan ters yönden kurulur: adam sağda, canavar solda |
+| Adam duvardan geçince oda boş kaldı (6,2-6,9 s) | düşüş kısa sürdü | düşüş 36 kareye uzatıldı, kesme son ayakkabıdan hemen sonra |
+| Yerde yatan kişinin saçı ve ayakkabısı zeminde kesildi (7,5 s) | kart zemine giriyordu | yatan kişide başın yarıçapı kadar yükseklik, dönüş 86 derece |
+| Köşedeki yüz kadraj dışında (12-15 s) | koridor geniş, kadraj dar | koridora giren kısa duvar parçası (`stub`), köşe kadrajın içine gelir |
+
+**İşe yarayan:** düz kartta doğal koşu: eklemler metre olarak 3 boyutlu hesaplanır, kameranın gördüğü yere karta işlenir (`lib/space.ts`: `Card.on`, `joints`, `runAt`). Basan ayak, gövdenin hızıyla geri gider; bu yüzden kaymaz. 18 karede iki adım, saniyede 2,5 m.
+**Duvarın su gibi dalgalanması:** `room.ts`, `Ripple`. **Tek tek sönen lambalar:** `hall.ts`, `set(i, 0..1)`.
