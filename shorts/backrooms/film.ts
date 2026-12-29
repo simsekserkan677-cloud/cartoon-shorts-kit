@@ -18,7 +18,8 @@ const put = (b: THREE.Mesh, x: number, z: number, k: number, y = 0.006) => { b.p
 // ---------- 0-4 s: the run. One movement for both shots: the man's place depends only on the frame of the film.
 const manZ = (F: number) => -13.2 + F * RUN.V, manX = (F: number) => -0.26 + 0.05 * Math.sin(F * 0.05), GAP = 2.35, TN = 26, TS = 0.44;
 const thingAt = (F: number) => { const duty = 2 * TS / (TN * RUN.V), ft = (ph: number): [number, number] => { const q = ((ph % 1) + 1) % 1; if (q < duty) return [TS - q / duty * 2 * TS, 0]; const s = (q - duty) / (1 - duty), T = -TN * RUN.V * (1 - duty), h = s * s * (3 - 2 * s); return [-TS + 2 * TS * h + T * (2 * s ** 3 - 3 * s * s + s), 0.3 * Math.sin(Math.PI * s) ** 1.3]; }, p = F / TN; return { R: ft(p), L: ft(p + 0.5), sw: Math.cos((p - duty / 2) * 2 * Math.PI) }; };
-const lights = (h: Hall, F: number, z: number) => { for (let i = 0; i < LAMPS; i++) { const d = z - (lampZ(i) - 0.75), n = Math.floor(F / 2), fl = rng(n * 17 + i)(); let k = 1; if (d > 0) k = d > 0.62 ? 0 : fl > 0.5 ? 0.75 : 0.06; else if (d > -0.5) k = fl > 0.7 ? 0.45 : 1; h.set(i, k); } };
+/** each lamp goes out once and softly while the shadow walks under it: no flicker (it hurts the eyes) */
+const lights = (h: Hall, _F: number, z: number) => { for (let i = 0; i < LAMPS; i++) h.set(i, 1 - ramp(z - (lampZ(i) - 0.75), -0.45, 0.5)); };
 const run = (second: boolean) => async (cv: HTMLCanvasElement): Promise<Clip> => {
   const S = open(cv, second ? 50 : 54), { scene, cam } = S, h = hall(scene, [[-1, -4.4, -6.0], [1, -8.6, -10.6], [-1, -13, -14.8]]), a = second ? 62 : 0, man = new Man(scene), thing = new Thing(scene), b = spots(scene, 2), tb = spots(scene, 2, 0.4, 0.24), body = blob(scene, 0.7, 0.42, 0.5), v = veil(cam);
   const step = (f: number) => {
