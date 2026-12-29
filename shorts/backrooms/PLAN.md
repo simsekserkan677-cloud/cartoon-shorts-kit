@@ -28,7 +28,8 @@ Koşarken bacaklar ve kollar doğal hareket etsin, kayıyor gibi görünmesin. E
 ## Steps
 1. Close pictures of the hero and the shadow (`look.ts`) → APPROVED
 2. `film.ts`: 7 shots, 450 frames; low draft looked at by me, then the final drawing 2160x3840 → 1080x1920, CRF 14, silent
-3. Commit, merge into main
+   → DONE: draw with `tools/final.sh`, result `out/bk/backrooms_15s.mp4` (not in git)
+3. Commit, merge into main → DONE
 
 ## Files
 Engine copied from `shorts/morgan/lib` (flat card people, three.js without Remotion). `cast.ts`: GENIUS (the hero of the series: later episodes use him unchanged), `drawShadow`. `hall.ts`: the corridor, lamps go out with `set(i, 0..1)`.

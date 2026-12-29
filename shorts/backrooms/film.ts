@@ -45,7 +45,7 @@ const lean = async (cv: HTMLCanvasElement): Promise<Clip> => {
     const l = ramp(f, 2, 22), soft = ramp(f, 48, 60), fall = clamp((f - 57) / 36), g = fall * fall, x = X0 + 0.1 * soft + 1.15 * g, roll = -(0.1 * soft + 1.32 * g ** 0.8), fly = ramp(f, 55, 66);
     man.place(x, 0.42 * Math.sin(Math.PI * Math.min(1, g * 0.9)) * 0.5, Z, cam, roll, -0.2); const kick = Math.sin(f * 0.75), ex = f < 13 ? e("cool") : f < 48 ? e("smug") : f < 57 ? e("huh") : e("shock"), blink = f > 6 && f < 10;
     man.pose({ e: blink ? e("cool", { eye: "closed" }) : ex, hip: [lerp(0, 9, l), lerp(72, 70, l) - 1 * Math.sin(f * 0.2) * (1 - fly)], lean: lerp(0, 0.17, l) + 0.12 * fly, turn: lerp(0.1, -0.1, l) + 0.5 * (ramp(f, 46, 51) - ramp(f, 57, 62)), tilt: lerp(0, -0.12, l) - 0.1 * fly, nod: 1.2 * Math.sin(f * 0.2),
-      R: { h: [lerp(-41, -34, l) - 24 * fly + 5 * kick * fly, lerp(-3, -24, l) - 62 * fly + 10 * kick * fly], b: 1 }, L: { h: [lerp(40, 56, l) - 4 * fly, lerp(-6, -76, l) + 4 * fly], b: 1 }, fR: [-22 - 12 * fly, (16 + 10 * kick) * fly, -1], fL: [lerp(21, 15, l) + 4 * fly, (20 - 12 * kick) * fly, 1], kR: 1, kL: -1 });
+      R: { h: [lerp(-41, -34, l) - 24 * fly + 5 * kick * fly, lerp(-3, -24, l) - 62 * fly + 10 * kick * fly], b: 1 }, L: { h: [lerp(40, 49.5, l) + 2 * fly, lerp(-6, -76, l) + 4 * fly], b: 1 }, fR: [-22 - 12 * fly, (16 + 10 * kick) * fly, -1], fL: [lerp(21, 15, l) + 4 * fly, (20 - 12 * kick) * fly, 1], kR: 1, kL: -1 });
     rip.set(-Z, 1.0 - 1.3, f - 45, 0.032 * ramp(f, 45, 55)); glow.intensity = 3.2 * ramp(f, 48, 62); [-1, 1].forEach((k, i) => put(b[i], X0 + k * 0.13, Z + 0.03, 1 - fly)); v(1 - ramp(f, -3, 9), 0.55);
   }; return { ...S, step, man };
 };

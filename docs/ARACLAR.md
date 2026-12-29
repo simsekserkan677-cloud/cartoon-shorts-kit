@@ -219,3 +219,8 @@ Kopyala, bitmiş videoda değiştirme. Dosya dosya tam liste: `docs/DERSLER.md`,
 - **Döngü:** `Main.tsx` içindeki `Loop`; `public/ph/lustig_first.png` git'te yok. Yeniden çiz: `SHORT=lustig JOBS=1 node kit/cards/tools/sheets.mjs <klasör> 2 Lustig:0`, çıkan resmi bu adla kopyala.
 - **Kontrol sayfaları:** `tools/shots.sh` (her planın ilk, orta, son karesi), `tools/strip.sh` (çizilmiş parçalardan kare şeridi).
 - **Final:** `SHORT=lustig kit/cards/tools/final.sh out/lustig/final 1726 <onaylı taslak.mp4> 3:0-1725`; mekân değişince ara sıra "Context Lost" yazar, parça kendiliğinden yeniden çizilir.
+
+## 15. Backrooms'tan alınabilecek parçalar (`shorts/backrooms/`)
+- `cast.ts`: `GENIUS`, serinin ana karakteri (değiştirilmez); `lib/space.ts`: metre olarak hesaplanan koşu (`runAt`) ve eklemler; ayak kaymaz.
+- `hall.ts`: sarı koridor, tek tek sönen lambalar; `room.ts`: yatak odası, su gibi dalgalanan duvar (`Ripple`).
+- `tools/draft.sh [plan …]`: düşük çözünürlüklü deneme; `tools/final.sh`: 4K çizim ve sessiz MP4. Tek planı hızlı çizmek için parçalar yan yana: `PART=0-29 node shorts/backrooms/tools/clip.mjs shorts/backrooms/film.ts out/bk/final final 03_lean`.

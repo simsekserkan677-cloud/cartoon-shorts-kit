@@ -759,6 +759,7 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 | Adam duvardan geçince oda boş kaldı (6,2-6,9 s) | düşüş kısa sürdü | düşüş 36 kareye uzatıldı, kesme son ayakkabıdan hemen sonra |
 | Yerde yatan kişinin saçı ve ayakkabısı zeminde kesildi (7,5 s) | kart zemine giriyordu | yatan kişide başın yarıçapı kadar yükseklik, dönüş 86 derece |
 | Koşuda lamba sert yanıp sönüyordu (1,2-1,6 s) | rastgele titreme, iki karede bir | her lamba bir kez, 11 karede yumuşakça söner; finalden sonra kare farkı ölçülür |
+| Duvara dayanan elin kenarı duvarın içinde kaldı (4,8-5,6 s) | el hedefi 56 birim, duvar 53 birimde | hedef 49,5: elin dış çizgisi duvarın önünde biter; dayanan el yakından bakılır |
 | Köşedeki yüz kadraj dışında (12-15 s) | koridor geniş, kadraj dar | koridora giren kısa duvar parçası (`stub`), köşe kadrajın içine gelir |
 
 **İşe yarayan:** düz kartta doğal koşu: eklemler metre olarak 3 boyutlu hesaplanır, kameranın gördüğü yere karta işlenir (`lib/space.ts`: `Card.on`, `joints`, `runAt`). Basan ayak, gövdenin hızıyla geri gider; bu yüzden kaymaz. 18 karede iki adım, saniyede 2,5 m.
