@@ -39,7 +39,7 @@ Efektler: çay yudumu, zemin kapağı, "şşş", ışık "tık", su damlası, ko
 
 ## Steps (approval after each)
 1. The creature, one picture (`creature.ts`, `look.ts`) → APPROVED (30 Aralık 2026: "Yaratık onaylandı, böyle kalsın. Sahnelere geç, sırayla göster."), `creature.ts` is FROZEN
-2. Scenes in order, each group as a small draft with voice, approval after each: a) 0-13 s ← WAITING FOR APPROVAL · b) 13-29 · c) 29-44 (other creatures) · d) 44-56 (child, room) · e) 56-63
+2. Scenes in order, each group as a small draft with voice, approval after each: a) 0-13 s → APPROVED ("Her şey onaylı, bozma"), only the shhh and the socks changed once more · b) 13-29 · c) 29-44 (other creatures) · d) 44-56 (child, room) · e) 56-63
 3. Final 4K, commit, main
 
 ## Tools
@@ -64,3 +64,10 @@ Status: all done, second draft sent, WAITING FOR APPROVAL. In all later scenes: 
 4. Eldeki ayakkabılar tek parça fiyonk gibi. İki ayrı ayakkabı olduğu belli olsun.
 5. Çay içerken çıkan ayrı dudak ruj gibi duruyor. Kaldır, kupa ağzın önüne gelsin."
 Status: done, third draft sent, WAITING FOR APPROVAL. Never draw separate lips on him again.
+
+## Third notes (30 December 2026), word for word
+"Her şey onaylı, bozma. Sadece şunları düzelt, önce/sonra yakın plan göster:
+1. "şşş" sahnesi: parmağı tamamen kaldır. Yuvarlak elini dudağının önüne yaklaştırsın, ağzı büzük olsun, bir gözünü kırpsın, yanında küçük "şşş" yazısı çıksın, sesi kalsın.
+2. Çoraplar ayakkabı gibi durmasın: daha UZUN olsun (baldıra kadar), ince ve yumuşak, kalın taban ve burun bloğu yok, bacakla birleşik, sarı-lacivert yatay çizgili.
+Sonra sıradaki sahneye geç (13-18 sn)."
+Status: both done; 13-18 s (`above` in film.ts, `maze.ts`) sent as a draft, WAITING FOR APPROVAL. At 18.0 s: all lamps out except his own; he sits, the cup on the floor on his left, the shoes in his right hand.

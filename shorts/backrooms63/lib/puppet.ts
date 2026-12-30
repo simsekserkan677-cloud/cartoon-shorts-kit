@@ -5,7 +5,7 @@ import { curve, dark, dot, INK, light, oval, rrect, shape, soft, stroke, type Ct
 
 export type Eye = "dot" | "wide" | "closed" | "happy" | "half" | "squint";
 export type Mouth = "flat" | "smile" | "smirk" | "grin" | "laugh" | "gasp" | "o" | "wobble" | "frown" | "clench" | "pout" | "none";
-export type Expr = { eye: Eye; brow: [inner: number, outer: number, up: number]; mouth: Mouth; look?: [number, number]; tears?: number; sweat?: number; m?: number; shake?: number; joy?: boolean };
+export type Expr = { /** one eye closed: -1 left in the picture, 1 right */ wink?: -1 | 1; eye: Eye; brow: [inner: number, outer: number, up: number]; mouth: Mouth; look?: [number, number]; tears?: number; sweat?: number; m?: number; shake?: number; joy?: boolean };
 export const E: Record<string, Expr> = {
   calm: { eye: "dot", brow: [0, 0, 0], mouth: "smile", m: 0.8 }, kind: { eye: "dot", brow: [-2, 1, 1], mouth: "smile", m: 1.1 }, serious: { eye: "dot", brow: [2, -1, -1], mouth: "flat" },
   happy: { eye: "happy", brow: [-1, 1, 4], mouth: "laugh", m: 0.9 }, grin: { eye: "dot", brow: [-1, 1, 4], mouth: "grin", m: 1.1 }, proud: { eye: "happy", brow: [0, 1, 3], mouth: "grin", m: 1 }, laugh: { eye: "happy", brow: [-2, 2, 6], mouth: "laugh", m: 1.25 },
@@ -73,12 +73,16 @@ const cuff = (c: Ctx, e: P, h: P) => { const dx = h[0] - e[0], dy = h[1] - e[1],
 const hand = (c: Ctx, x: number, y: number) => { dot(c, x, y, HAND, "#FCFAFD", 3.2); };
 /** a leather shoe; d: toes -1 left, 0 to the lens, 1 right */
 export const SOCK = ["#26396F", "#F6C928"];
-/** thin soft sock: it goes on from the leg with the same width and bends into the foot; level yellow and navy stripes, no sole; k = the knee */
+/** long thin sock up to the calf: the leg itself goes on, the same width, and bends softly into a slim foot; level yellow and navy stripes, no sole, no cap at the toe; k = the knee */
 const sock = (c: Ctx, x: number, y: number, d: number, k: P) => {
-  const a: P = [x, y - 8], q = Math.hypot(k[0] - a[0], k[1] - a[1]) || 1, u = [(k[0] - a[0]) / q, (k[1] - a[1]) / q], s = d < 0 ? -1 : 1, W = 9.8, B: P[] = [[a[0] + u[0] * 25, a[1] + u[1] * 25], [x - s * 0.6, y - 9], [x - s * 2.2, y - 2.6], [x + s * 16.5, y - 5]], n = 48, p: P[] = [];
-  for (let i = 0; i <= n; i++) { const t = i / n, m = 1 - t, f = (h: 0 | 1) => m ** 3 * B[0][h] + 3 * m * m * t * B[1][h] + 3 * m * t * t * B[2][h] + t ** 3 * B[3][h]; p.push([f(0), f(1)]); }
-  const line = (from: number, to: number, w: number, col: string, cap: CanvasLineCap) => { c.beginPath(); c.moveTo(...(p[from] as [number, number])); for (let i = from + 1; i <= to; i++) c.lineTo(...(p[i] as [number, number])); c.lineCap = cap; c.lineJoin = "round"; c.lineWidth = w; c.strokeStyle = col; c.stroke(); };
-  line(0, n, W + 5.6, INK, "butt"); dot(c, ...(p[n] as [number, number]), W / 2 + 2.8, INK); dot(c, ...(p[n] as [number, number]), W / 2, SOCK[1]); line(0, n, W, SOCK[1], "butt"); for (let i = 5; i < n - 3; i += 11) line(i, i + 5, W, SOCK[0], "butt");
+  const a: P = [x, y - 8], q = Math.hypot(k[0] - a[0], k[1] - a[1]) || 1, up = q * 0.86, u = [(k[0] - a[0]) / q, (k[1] - a[1]) / q], s = d < 0 ? -1 : 1, W = 9.4, p: P[] = [], n = 60;
+  const put = (B: P[], m2: number) => { for (let i = p.length ? 1 : 0; i <= m2; i++) { const t = i / m2, m = 1 - t; p.push([0, 1].map((h) => m ** 3 * B[0][h] + 3 * m * m * t * B[1][h] + 3 * m * t * t * B[2][h] + t ** 3 * B[3][h]) as unknown as P); } }, top: P = [a[0] + u[0] * up, a[1] + u[1] * up], bend: P = [a[0] + u[0] * 6, a[1] + u[1] * 6];
+  put([top, [top[0] + (bend[0] - top[0]) / 3, top[1] + (bend[1] - top[1]) / 3], [top[0] + (bend[0] - top[0]) * 0.67, top[1] + (bend[1] - top[1]) * 0.67], bend], 30); put([bend, [bend[0] - u[0] * 7, bend[1] - u[1] * 7], [x + s * 1, y - 4.2], [x + s * 11.5, y - 3.9]], 30);
+  const wide = (i: number) => W * (1 - 0.24 * Math.max(0, (i - 42) / 18)), seg = (from: number, to: number, o: number, col: string) => { for (let i = from; i < to; i++) { c.beginPath(); c.moveTo(...(p[i] as [number, number])); const e = p[Math.min(n, i + 1)]; c.lineTo(...(e as [number, number])); c.lineCap = "butt"; c.lineWidth = wide(i) + o; c.strokeStyle = col; c.stroke(); if (i > 28) dot(c, ...(p[i] as [number, number]), (wide(i) + o) / 2, col); } };
+  const dist = [0]; for (let i = 1; i <= n; i++) dist.push(dist[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); const T = dist[n], bands = 11;
+  seg(0, n, 5.6, INK); dot(c, ...(p[n] as [number, number]), wide(n) / 2 + 2.8, INK); seg(0, n, 0, SOCK[1]); dot(c, ...(p[n] as [number, number]), wide(n) / 2, SOCK[1]);
+  // stripes as short cross pieces, so that they stay level round the bend
+  for (let b = 0; b < bands; b += 2) { const f = dist.findIndex((l) => l >= T * b / bands), g = dist.findIndex((l) => l >= T * (b + 1) / bands - 0.01); c.beginPath(); for (let i = f; i <= g; i++) { if (i === f) c.moveTo(...(p[i] as [number, number])); else c.lineTo(...(p[i] as [number, number])); } c.lineCap = "butt"; c.lineJoin = "round"; c.lineWidth = wide(f); c.strokeStyle = SOCK[0]; c.stroke(); }
 };
 /** a shoe that hangs by its heel from 0,0, toe down; m = 1 or -1: to which side its sole looks */
 export const hungShoe = (c: Ctx, m: number) => { const q = (a: number, b: number): P => [-m * (b + 7), a]; shape(c, [q(-2, 1), q(-3, -12), q(3, -15), q(9, -11.5), q(15, -10), q(24, -9), q(30, -4.5), q(30.5, 1)], "#8A512B", 3); shape(c, [q(0, -13.6), q(5, -12.6), q(3, -9.5), q(-0.5, -10)], "#3A2114", 1.6);
@@ -98,6 +102,7 @@ const face = (h: Head, w: Who) => {
   if (f.freckles) for (const k of [-1, 1]) for (const [a, b] of [[0, 0], [5, 3], [-5, 3.4], [1, 6]]) dot(c, side(k).x + k * 5 + a, ey + 14 + b, 1.15, "#C98A62");
   for (const k of [-1, 1]) {
     const { x, q } = side(k), a = 4.9 * S * q, b = 6.6 * S * (f.eye.tall ?? 1);
+    if (e.wink === k) { stroke(c, [[x - 8 * S * q, ey + 3], [x, ey - 3 * S], [x + 8 * S * q, ey + 3]], 3.3); } else
     if (e.eye === "dot" || e.eye === "half") {
       const px = x + look[0] * 3.4, py = ey + look[1] * 3, half = e.eye === "half"; c.save(); if (half) { c.beginPath(); c.rect(x - 16, py - b * 0.2, 32, 30); c.clip(); } oval(c, px, py, a, b, INK); oval(c, px - a * 0.32, py - b * 0.36, a * 0.34, b * 0.27, "#FFFFFF"); dot(c, px + a * 0.36, py + b * 0.4, a * 0.16, "rgba(255,255,255,.7)"); c.restore();
       if (half) { stroke(c, [[x - a * 1.75, py - b * 0.12], [x, py - b * 0.3], [x + a * 1.75, py - b * 0.12]], 2.7); }
