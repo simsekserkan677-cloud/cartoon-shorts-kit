@@ -1,0 +1,36 @@
+// Backrooms 2 · one picture = many passes with the lens, the lamps and the sky of light moved a little each time: real soft shadows, soft contact shadows, real depth of field, clean edges.
+import * as THREE from "three"; import type { V } from "./geo";
+const halton = (i: number, b: number) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+export type Lamp = { /** middle of the glowing panel */ at: V; to: V; size: [number, number]; power: number; color: number; angle?: number; vertical?: boolean };
+export type Shot = { cam: V; look: V; fov: number; /** distance that is sharp; lens = radius of the lens in metres (0 = everything sharp) */ focus: number; lens: number; roll?: number };
+export type Grade = { exposure: number; bloom: number; vignette: number };
+export class Accum {
+  r: THREE.WebGLRenderer; one: THREE.WebGLRenderTarget; sum: THREE.WebGLRenderTarget; small: THREE.WebGLRenderTarget[]; cam = new THREE.PerspectiveCamera(40, 9 / 16, 0.05, 90); spots: THREE.SpotLight[] = []; sky: THREE.DirectionalLight; quad: THREE.Mesh; qs = new THREE.Scene(); qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); add: THREE.ShaderMaterial; out: THREE.ShaderMaterial; blur: THREE.ShaderMaterial;
+  constructor(canvas: HTMLCanvasElement, public scene: THREE.Scene, public lamps: Lamp[], public ambient: { color: number; power: number; middle: V; reach: number }, map = 1024) {
+    const r = this.r = new THREE.WebGLRenderer({ canvas, preserveDrawingBuffer: true, antialias: false }); r.setPixelRatio(1); r.setSize(canvas.width, canvas.height, false); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NoToneMapping; const W = canvas.width, H = canvas.height, o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter } as const;
+    this.one = new THREE.WebGLRenderTarget(W, H, { ...o }); this.sum = new THREE.WebGLRenderTarget(W, H, { ...o, type: THREE.FloatType, depthBuffer: false }); this.small = [0, 1].map(() => new THREE.WebGLRenderTarget(W >> 2, H >> 2, { ...o, depthBuffer: false }));
+    for (const l of lamps) { const s = new THREE.SpotLight(l.color, l.power, 0, l.angle ?? 0.75, 0.6, 1.6); s.castShadow = true; s.shadow.mapSize.set(map, map); s.shadow.bias = -0.0006; s.shadow.normalBias = 0.012; s.shadow.radius = 2; s.shadow.camera.near = 0.3; s.shadow.camera.far = 14; scene.add(s, s.target); this.spots.push(s); }
+    const d = this.sky = new THREE.DirectionalLight(ambient.color, ambient.power); d.castShadow = true; d.shadow.mapSize.set(map, map); d.shadow.bias = -0.0008; d.shadow.normalBias = 0.015; d.shadow.radius = 3; const c = d.shadow.camera, q = ambient.reach; c.left = -q; c.right = q; c.top = q; c.bottom = -q; c.near = 0.1; c.far = 16; scene.add(d, d.target);
+    const vs = "varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }";
+    this.add = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: "uniform sampler2D t; uniform float k; varying vec2 u; void main(){ gl_FragColor = vec4(min(texture2D(t,u).rgb, vec3(12.))*k, 1.); }", uniforms: { t: { value: null }, k: { value: 1 } }, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, depthTest: false, depthWrite: false });
+    this.blur = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: "uniform sampler2D t; uniform vec2 d; uniform float cut; varying vec2 u; void main(){ vec3 s=vec3(0.); float w=0.; for(int i=-14;i<=14;i++){ float g=exp(-float(i*i)/70.); vec3 c=texture2D(t,u+d*float(i)).rgb; if(cut>0.) c=max(c-cut,0.); s+=c*g; w+=g; } gl_FragColor=vec4(s/w,1.); }", uniforms: { t: { value: null }, d: { value: new THREE.Vector2() }, cut: { value: 0 } }, depthTest: false });
+    this.out = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: `uniform sampler2D t, b; uniform float ex, bl, vi; varying vec2 u;
+      vec3 aces(vec3 v){ v = mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*v; vec3 a=v*(v+.0245786)-.000090537, c=v*(.983729*v+.4329510)+.238081; return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*(a/c),0.,1.); }
+      float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+      void main(){ vec3 c = texture2D(t,u).rgb + texture2D(b,u).rgb*bl; vec2 q=(u-.5)*vec2(.8,1.); c *= ex*(1.-vi*smoothstep(.16,.72,length(q))); c = aces(c); float l=dot(c,vec3(.21,.72,.07)); c = mix(vec3(l),c,1.05); c = pow(c,vec3(1./2.2)); c += (h(u*713.)-.5)/255.; gl_FragColor=vec4(c,1.); }`, uniforms: { t: { value: null }, b: { value: null }, ex: { value: 1 }, bl: { value: 0.1 }, vi: { value: 0.4 } }, depthTest: false });
+    this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.add); this.quad.frustumCulled = false; this.qs.add(this.quad);
+  }
+  pass(m: THREE.Material, to: THREE.WebGLRenderTarget | null) { this.quad.material = m; this.r.setRenderTarget(to); this.r.render(this.qs, this.qc); }
+  draw(s: Shot, n: number, g: Grade) {
+    const { r, cam } = this; cam.fov = s.fov; cam.aspect = this.one.width / this.one.height; const at = new THREE.Vector3(...s.cam); r.setRenderTarget(this.sum); r.setClearColor(0, 1); r.clear();
+    for (let i = 0; i < n; i++) {
+      const h = (b: number) => (halton(i + 1, b) + 0.5 / n) % 1, lr = Math.sqrt((i + 0.5) / n) * s.lens, la = i * 2.399963; cam.position.copy(at); cam.up.set(Math.sin(s.roll ?? 0), Math.cos(s.roll ?? 0), 0); cam.lookAt(...s.look); cam.updateMatrixWorld(); const dx = Math.cos(la) * lr, dy = Math.sin(la) * lr; cam.translateX(dx); cam.translateY(dy); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      const e = cam.projectionMatrix.elements; e[8] = -e[0] * dx / s.focus - (h(2) - 0.5) * 2 / this.one.width; e[9] = -e[5] * dy / s.focus - (h(3) - 0.5) * 2 / this.one.height; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+      this.lamps.forEach((l, k) => { const a = (h(5) + k * 0.37) % 1 - 0.5, b = (h(7) + k * 0.61) % 1 - 0.5, q = this.spots[k]; q.intensity = l.power; q.position.set(l.at[0] + a * l.size[0], l.at[1] + (l.vertical ? b * l.size[1] : 0), l.at[2] + (l.vertical ? 0 : b * l.size[1])); q.target.position.set(...l.to); });
+      const z = 0.12 + 0.88 * Math.sqrt(1 - ((i + 0.5) / n)), p = i * 2.399963 * 1.618 + 0.6, q = Math.sqrt(Math.max(0, 1 - z * z)), M = this.ambient.middle; this.sky.intensity = this.ambient.power; this.sky.color.set(this.ambient.color); this.sky.target.position.set(...M); this.sky.position.set(M[0] + Math.cos(p) * q * 8, M[1] + z * 8, M[2] + Math.sin(p) * q * 8);
+      r.setRenderTarget(this.one); r.clear(); r.render(this.scene, cam); this.add.uniforms.t.value = this.one.texture; this.add.uniforms.k.value = 1 / n; const ac = r.autoClear; r.autoClear = false; this.pass(this.add, this.sum); r.autoClear = ac;
+    }
+    const [a, b] = this.small, B = this.blur.uniforms; B.t.value = this.sum.texture; B.cut.value = 0.9; B.d.value.set(1.6 / a.width, 0); this.pass(this.blur, a); B.t.value = a.texture; B.cut.value = 0; B.d.value.set(0, 1.6 / a.height); this.pass(this.blur, b);
+    const O = this.out.uniforms; O.t.value = this.sum.texture; O.b.value = b.texture; O.ex.value = g.exposure; O.bl.value = g.bloom; O.vi.value = g.vignette; this.pass(this.out, null);
+  }
+}

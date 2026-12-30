@@ -1,0 +1,24 @@
+// Step 1: the new look. One picture: the man and the Listener in the yellow rooms; "man", "beast" and "test_*" are only for my own checks.
+import * as THREE from "three"; import { Accum, type Lamp, type Shot } from "./lib/accum"; import { Beast, type BeastPose } from "./beast"; import { CALM, Man, type Pose } from "./man"; import { GX, GZ, H, mirror, rooms, type Block } from "./rooms"; import { tex } from "./lib/geo";
+const N = () => (window as unknown as { PASSES?: number }).PASSES ?? 12;
+const BLOCKS: Block[] = [[-3.1, -1.2, 0.3, 5.2], [3.3, -2.6, 0.3, 4.4], [-4.6, -7.2, 4.6, 0.3], [2.9, -8.4, 2.6, 0.3], [4.6, -5.0, 2.6, 0.3], [-2.2, -11.4, 0.3, 4], [0.9, -14.6, 4.4, 0.3], [-6, -15, 3, 0.3], [5, -12.5, 0.3, 5], [-7.5, -11, 0.3, 6], [0, -21, 22, 0.3]];
+const scene = (cv: HTMLCanvasElement, o: { man?: { at: [number, number]; ry: number; p: Pose }; beast?: { at: [number, number]; ry: number; p: BeastPose }; shot: Shot; lamps?: Lamp[]; map?: number }) => {
+  const s = new THREE.Scene(); rooms(s, BLOCKS, [{ x: 0, z: 1, k: 1 }, { x: 0, z: -1, k: 0.55 }, { x: 0, z: -3, k: 0.9 }, { x: -1, z: -3, k: 0.4 }, { x: 0, z: -5, k: 0.5 }, { x: 1, z: -2, k: 0.5 }]); s.add(new THREE.HemisphereLight(0xffd48a, 0x7a5418, 0.35)); { const fill = new THREE.PointLight(0xffe6c4, 2.6, 7, 1.4); fill.position.set(-0.3, 0.55, 3.2); s.add(fill); }
+  const lamps = o.lamps ?? [{ at: [-0.9, H - 0.1, 2.7], to: [0, 1.1, 0], size: [1.3, 1.6], power: 72, color: 0xfff0da }, { at: [1.5, 3.1, -3.6], to: [0, 1.5, -0.4], size: [0.8, 0.7], power: 120, color: 0xffd08a, vertical: true }, { at: [-2.3, 2.9, -2.2], to: [-0.1, 1.2, 0.2], size: [0.6, 0.7], power: 85, color: 0xffe2b4, vertical: true }];
+  const a = new Accum(cv, s, lamps, { color: 0xffecd0, power: 1.3, middle: [0, 1.4, -0.6], reach: 2.6 }, o.map ?? 1024); s.environment = mirror(a.r); s.environmentIntensity = 0.42;
+  const spot = (x: number, z: number, w: number) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 1.15), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tex(128, 128, (c) => { const q = c.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(20,11,2,.75)'); q.addColorStop(0.45, 'rgba(20,11,2,.42)'); q.addColorStop(1, 'rgba(20,11,2,0)'); c.fillStyle = q; c.fillRect(0, 0, 128, 128); }) })); b.rotation.x = -Math.PI / 2; b.position.set(x, 0.006, z); s.add(b); }, under = (at: [number, number], ry: number, f: number[][], w: number) => { for (const [x, , z] of f) { const q = z + w * 0.2; spot(at[0] + x * Math.cos(ry) + q * Math.sin(ry), at[1] - x * Math.sin(ry) + q * Math.cos(ry), w); } };
+  if (o.man) under(o.man.at, o.man.ry, [o.man.p.fR ?? [-0.085, 0, 0], o.man.p.fL ?? [0.085, 0, 0]], 0.36); if (o.beast) under(o.beast.at, o.beast.ry, [o.beast.p.fR ?? [-0.2, 0, 0], o.beast.p.fL ?? [0.2, 0, 0]], 0.72);
+  if (o.man) { const m = new Man(); m.root.position.set(o.man.at[0], 0, o.man.at[1]); m.root.rotation.y = o.man.ry; m.pose(o.man.p); if (m.over > 0) console.error("REACH man " + m.over.toFixed(3)); s.add(m.root); }
+  if (o.beast) { const m = new Beast(); m.root.position.set(o.beast.at[0], 0, o.beast.at[1]); m.root.rotation.y = o.beast.ry; m.pose(o.beast.p); if (m.over > 0) console.error("REACH beast " + m.over.toFixed(3)); s.add(m.root); }
+  a.draw(o.shot, N(), { exposure: 1.0, bloom: 0.16, vignette: 0.45 });
+};
+const cool: Pose = { R: [-0.275, 0.52, 0.05], L: [0.235, 0.63, 0.085], eL: [1, 0.05, -0.5], eR: [-1, -0.1, -0.5], fR: [-0.1, 0, 0.0], fL: [0.105, 0, 0.03], head: { yaw: 0.02, pitch: 0.02, roll: -0.05 }, face: CALM };
+const loom: BeastPose = { R: [-0.98, 1.98, 0.3], eR: [-0.5, -1, -0.2], L: [0.47, 0.98, 0.3], lean: 0.3, twist: -0.06, fR: [-0.24, 0, 0.06], fL: [0.24, 0, -0.08], neck: { yaw: -0.22, pitch: 0.2, roll: 0.16 }, ears: [1, 0.92], claws: 0.5 };
+const P = (name: string, o: Parameters<typeof scene>[1], w = 1080, h = 1920) => ({ name, w, h, three: (cv: HTMLCanvasElement) => scene(cv, o) });
+export const SHEETS = [
+  P("man", { man: { at: [0, 0], ry: 0.18, p: cool }, shot: { cam: [0.1, 1.15, 2.9], look: [0, 0.82, 0], fov: 36, focus: 2.85, lens: 0.02 } }),
+  P("face", { man: { at: [0, 0], ry: 0.18, p: cool }, shot: { cam: [0.1, 1.3, 1.7], look: [0, 1.15, 0], fov: 34, focus: 1.5, lens: 0.012 } }),
+  P("beast", { beast: { at: [0, 0], ry: 0.15, p: { ...loom, lean: 0.14, neck: { pitch: 0.1, roll: 0.1 } } }, shot: { cam: [0.1, 1.6, 5], look: [0, 1.55, 0], fov: 38, focus: 4.8, lens: 0.02 } }),
+  P("beastface", { beast: { at: [0, 0], ry: 0.15, p: { ...loom, lean: 0.14, neck: { pitch: 0.1, roll: 0.1 } } }, shot: { cam: [0.1, 2.5, 2.6], look: [0, 2.62, 0], fov: 38, focus: 2.2, lens: 0.012 } }),
+  P("both", { man: { at: [-0.38, 0.55], ry: 0.12, p: cool }, beast: { at: [0.35, -0.55], ry: -0.1, p: loom }, shot: { cam: [0.0, 1.02, 5.1], look: [0.0, 1.56, 0], fov: 41, focus: 4.5, lens: 0.02 } }),
+]; void GX; void GZ;

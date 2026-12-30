@@ -764,3 +764,15 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 
 **İşe yarayan:** düz kartta doğal koşu: eklemler metre olarak 3 boyutlu hesaplanır, kameranın gördüğü yere karta işlenir (`lib/space.ts`: `Card.on`, `joints`, `runAt`). Basan ayak, gövdenin hızıyla geri gider; bu yüzden kaymaz. 18 karede iki adım, saniyede 2,5 m.
 **Duvarın su gibi dalgalanması:** `room.ts`, `Ripple`. **Tek tek sönen lambalar:** `hall.ts`, `set(i, 0..1)`.
+
+## 24. Backrooms, yeni sürüm (gerçek 3D, 30 Aralık 2026)
+Kod: `shorts/backrooms2/`. Düz kart yok. Görünüm onay bekliyor.
+
+| Hata (gösterilmeden önce düzeltildi) | Sebep | Çözüm ve bir daha |
+|---|---|---|
+| Gözbebeği görünmüyor | alt göz kapağı ters yöne dönüyordu | kapağın dönüş işareti önden bakılarak denenir |
+| Yaratık çıplak insan gibi, kalçadaki kürk peştamal gibi | düz ten, kürk tek yerde | bütün gövde, üst kol ve uyluk kürklü; kürk hiçbir zaman tek yama olmaz |
+| Göz yerindeki çizgi "uyuyan göz" gibi | kapalı göz çizgisi | çizgi yok, yalnız sığ çukur |
+| Takım ekose ve mavi göründü | dokumadaki uzun iplikler, ışık altında açılan renk | uzun iplik gücü 0,05; renk ışığın altında seçilir |
+
+**İşe yarayan:** `lib/accum.ts`: bir kare çok geçişle çizilir, her geçişte mercek, lamba ve gök ışığı biraz kayar. Yumuşak gölge, temas gölgesi ve alan derinliği birlikte gelir. Denemede 8, gösterimde 32 geçiş (1080x1920 kare yaklaşık 1,5 dakika).
