@@ -164,7 +164,7 @@ export const person = (c: Ctx, w: Who, p: Pose): Report => {
     p.prop?.(c); 
     for (const k of [-1, 1]) if (p.top?.[k < 0 ? 0 : 1]) arm(k < 0 ? p.R : p.L, k);
     if (p.finger) { // hand and finger are one piece: one outline round both, a soft short finger with a round tip
-      const [i, x, y] = p.finger, a = (i ? p.L : p.R).h, piece = (o: number, col: string) => { for (let q = 0; q <= 60; q++) { const t = q / 60, r = Math.max(3.2, 6.4 - 3.2 * Math.min(1, Math.max(0, (t - 0.25) / 0.16))); dot(c, a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, r + o, col); } dot(c, a[0], a[1], HAND - 1.6 + o, col); }; piece(3.2, INK); piece(0, "#FCFAFD"); }
+      const [i, x, y] = p.finger, a = (i ? p.L : p.R).h, piece = (o: number, col: string) => { for (let q = 0; q <= 60; q++) { const t = q / 60, r = 3.3 + 1.1 * Math.max(0, 1 - Math.max(0, t - 0.2) / 0.16); dot(c, a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, r + o, col); } dot(c, a[0], a[1], HAND - 1.6 + o, col); }; piece(3.2, INK); piece(0, "#FCFAFD"); }
   });
   const hh = rot(t * 3, hyy); rep.head = [hh[0], hh[1], b.rx, b.ry]; return rep;
 };
