@@ -38,5 +38,9 @@ Sadece ADAM yazan iki cümleyi biraz incelt (hız aynı), ağzı oynasın.
 Efektler: çay yudumu, zemin kapağı, "şşş", ışık "tık", su damlası, koklama, karın gurultusu, dolap kapağı.
 
 ## Steps (approval after each)
-1. The creature, one picture (`creature.ts`, `look.ts`) ← WAITING FOR APPROVAL
-2. Child, the other creatures and the places → 3. start / middle / end frame of every scene → 4. draft with voice and effects → 5. final 4K, commit, main
+1. The creature, one picture (`creature.ts`, `look.ts`) → APPROVED (30 Aralık 2026: "Yaratık onaylandı, böyle kalsın. Sahnelere geç, sırayla göster."), `creature.ts` is FROZEN
+2. Scenes in order, each group as a small draft with voice, approval after each: a) 0-13 s ← WAITING FOR APPROVAL · b) 13-29 · c) 29-44 (other creatures) · d) 44-56 (child, room) · e) 56-63
+3. Final 4K, commit, main
+
+## Tools
+`tools.sh <shot …>` draft + sheets in `out/b63/film` · `mix.py <seconds>` voice at the seconds of the table + effects → `out/b63/mix.wav` · `node shorts/backrooms/tools/clip.mjs shorts/backrooms63/film.ts out/b63/film qc <shot …>`
