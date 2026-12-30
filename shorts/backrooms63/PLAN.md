@@ -1,0 +1,39 @@
+# PLAN: "Dünyanın en zeki adamı – Backrooms", 63 s (exactly 1890 frames, 30 fps)
+Read first. The orders of the user are kept word for word (Turkish). Hero = `GENIUS` in `shorts/backrooms/cast.ts` (approved, frozen: import, never edit). Voice: `out/b63/voice/voice.mp3` (55.14 s, not in git).
+
+## KURALLAR (30 Aralık 2026)
+- Kontrol: her planın başını, ortasını, sonunu yakın plan incele; hatayı saniyesiyle bildir, önce/sonra göster.
+- Eller yuvarlak, parmak ve çizgi yok. TEK istisna 10-13 sn "şşş": tek parmak, normal boyutta. Eller üst üste binmesin, kesilmesin, eşya ele otursun.
+- Ana karakter onaylı haliyle: takım elbise, dağınık sarı saç. Hiç korkmuyor: ter yok, sakin, hafif sırıtıyor.
+- Yaratıklar ve çocuk yeni, pozlar farklı.
+- KAMERA: adamı karşıdan çekiyor ve onunla birlikte hareket ediyor. Tek istisna 13-18 sn tepeden.
+- Boş an yok, ilk 25 sn çok dikkat çekici, kamera hızlı değil, detaylı sahne, iç içe geçme yok, altyazı yüzü kapatmasın, gerçek foto/şarkı/logo yok.
+- Sırayla ilerle, her adımda onayımı al. Onaylanan sahne bozulmasın.
+- Final: 4K çiz, 1080x1920, 30fps, CRF 14. Sonunda commit + main'e birleştir.
+- Kredi harcama, basit tut. MÜZİK YOK, sadece ses dosyası ve efektler.
+
+## YARATIK (önce tek resim çiz, onay al)
+3 metre, kambur, soluk yeşil-gri, yukarı uzanan seğiren yarasa kulakları, buğulu gözler (mozaik/bant yok), normal yerde küçük sivri dişli ağız, kaburgalar belli, düz karın, yere değen uzun kollar. Kanlı değil.
+
+## SAHNELER
+0-5: Gece, balkon, ay, yıldızlar, ışıklı evler. Adam sandalyede desenli kupadan çay yudumluyor.
+5-10: Zemin kapak gibi açılıyor, adam sandalyeyle düşüyor, kamera da onunla birlikte aşağı düşüyor. Oturur halde iniyor, yanında az moloz, bir yudum daha, çay dökülmüyor.
+10-13: Kupayı bırakıp ayakkabılarını çıkarıyor, sarı-lacivert çoraplar görünüyor, kameraya "şşş" diyor (ağzı oynasın, kısa "şşş" sesi). Sonra ayakkabılar elinde.
+13-18: Kamera tepeden. Uçsuz bucaksız odalar; yaratık uzakta kısa süre görünüyor, ışıklar adama kadar tek tek sönüyor, yaratık karanlıkta kayboluyor. Sönenler kapalı kalıyor.
+18-29: Kamera yine karşıdan, göz hizasında. Yaratık adamın yanına geliyor. Tavandan su damlıyor, kafasını oraya çeviriyor, sonra adamı kokluyor ve yoluna devam ediyor.
+29-34: Adam çorapla, normal ve yavaş adımlarla yaratığı takip ediyor. İkisi kameraya doğru yürüyor: yaratık önde ve hafif yanda, adam arkasında, yüzü hep açık. Kamera geri geri gidiyor.
+34-38: Başka yaratıklar çıkıyor, büyüğünü görünce yol veriyor.
+38-44: Yaratık karnını tutuyor, karnı gurulduyor, adam fısıldıyor, yaratık duvardan geçiyor, adam peşinde.
+44-52: Dolaptan, bizim tarzda ama farklı bir çocuğun odasına çıkıyorlar. Çocuk bu videoyu izliyor. Telefon 2 sn görünüyor: ekranda adamın dolabı aralayıp baktığı an (odadakiyle aynı). "Behind you" sözünde çocuk dönüp yaratığı fark ediyor.
+52-56: Adam ayakkabısını dolaba atıyor, yaratık sese gidip içeri giriyor, adam kapağı kapatıyor.
+56-59: Yanında dikey ses çubuğu (altında nota). Yuvarlak eliyle tutup biraz aşağı çekiyor, ses azalıyor.
+59-63: Adam kameraya bakıp sırıtıyor.
+
+## SES (dosyadaki aralık → videodaki saniye)
+0.0-4.1 → 0.5 · 4.1-8.1 → 5.0 · 8.1-11.0 → 10.0 · 11.0-15.5 → 13.5 · 15.5-25.3 → 18.5 · 25.3-30.0 → 29.0 · 30.0-33.6 → 34.2 · 33.6-37.4 → 38.2 · 37.4-39.0 → 42.2 (ADAM, fısıltı) · 39.0-46.0 → 44.5 · 46.0-49.6 → 51.8 · 49.6-52.1 → 56.0 (ADAM) · 52.1-55.1 → 59.5
+Sadece ADAM yazan iki cümleyi biraz incelt (hız aynı), ağzı oynasın.
+Efektler: çay yudumu, zemin kapağı, "şşş", ışık "tık", su damlası, koklama, karın gurultusu, dolap kapağı.
+
+## Steps (approval after each)
+1. The creature, one picture (`creature.ts`, `look.ts`) ← WAITING FOR APPROVAL
+2. Child, the other creatures and the places → 3. start / middle / end frame of every scene → 4. draft with voice and effects → 5. final 4K, commit, main
