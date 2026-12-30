@@ -44,3 +44,14 @@ Efektler: çay yudumu, zemin kapağı, "şşş", ışık "tık", su damlası, ko
 
 ## Tools
 `tools.sh <shot …>` draft + sheets in `out/b63/film` · `mix.py <seconds>` voice at the seconds of the table + effects → `out/b63/mix.wav` · `node shorts/backrooms/tools/clip.mjs shorts/backrooms63/film.ts out/b63/film qc <shot …>`
+
+## Notes of the user on 0-13 s (30 December 2026), word for word
+"Balkon ve karakter onaylı, bozma. Sadece şunları düzelt, önce/sonra yakın plan göster:
+1. 5-10 sn: Zemin altında kapak gibi açılsın; sandalye hafif yana yatsın, saçı ve kravatı yukarı uçsun, moloz yanından yukarı aksın, sonra "güm" diye insin. Adam sakin kalsın, çay dökülmesin.
+2. Çoraplar ayakkabıya benzemesin: yumuşak çorap şekli, burnu ve topuğu belli, kalın taban çizgisi yok, sarı-lacivert çizgili.
+3. Ayakkabılar kupadan ayrı dursun, iki ayakkabıyı bir yuvarlak eliyle net tutsun.
+4. Kupa: yuvarlak el KULPTAN tutsun, kulp elin içinde kalsın, kupa elle birlikte hareket etsin. İçerken kupa ağza hafif eğilsin, gözler ve burun açık kalsın.
+5. "şşş" parmağı: elden tek parça çıksın (arada çizgi yok), kısa, yumuşak, yuvarlak uçlu; çubuk gibi durmasın. Dudakların önünde dursun, ağız küçük büzülsün, parmak ağza girmesin. Çoraplar kadrajda görünsün.
+6. Gökyüzünde ay olsun."
+"Balkonda adamın yanında küçük bir masa olsun. Masa ve çiçek saksıları DÜŞMESİN, balkonda kalsın. Backrooms'ta çiçek, saksı ve gri kutu olmasın; sadece birkaç küçük moloz. Adam kupayı yere, sandalyenin yanına koysun."
+Status: all done, second draft sent, WAITING FOR APPROVAL. In all later scenes: no flowers, pots or grey box; the cup stands on the floor on his left side; he is in socks, the shoes are in his hand.

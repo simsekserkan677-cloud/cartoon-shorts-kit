@@ -21,7 +21,7 @@ def shh(l=.42): n=int(l*SR); t=np.arange(n)/SR; return fade(band(n,2300,7500)*np
 def thud(f0=80,d=.16,l=.6): n=int(l*SR); t=np.arange(n)/SR; return np.sin(2*np.pi*(f0*t+f0*.05*(1-np.exp(-t*30))))*np.exp(-t/d)*1.6+band(n,200,1800)*np.exp(-t/.03)*.8
 def trap():
     n=int(.95*SR); t=np.arange(n)/SR; x=np.zeros(n); f=95+70*t; ph=np.cumsum(f)/SR; cr=(np.abs(np.modf(ph)[0]-.5)*4-1)**5*np.exp(-((t-.13)/.11)**2)*1.2; x+=cr+band(n,600,2600)*np.exp(-((t-.13)/.1)**2)*.25; a=thud(70,.15,.6); i=int(.32*SR); x[i:i+len(a)]+=a*1.1; j=int(.41*SR); b=thud(95,.09,.4); x[j:j+len(b)]+=b*.5; c=band(int(.03*SR),2000,6000)*np.exp(-np.arange(int(.03*SR))/SR/.006); x[:len(c)]+=c*.9; return x
-FX=[(sip(),.42,.30),(sip(.36),3.58,.22),(trap(),5.8,.55),(sip(),9.42,.26),(shh(),12.68,.30)]
+FX=[(sip(),.42,.30),(sip(.36),3.58,.22),(trap(),5.82,.6),(thud(46,.26,1.0),8.6,.95),(thud(120,.05,.3),8.72,.3),(sip(),9.42,.26),(shh(),12.68,.30)]
 for x,t,g in FX: put(x,t,g*vr)
 g=10**(-15.2/20)/max(1e-9,np.sqrt(np.mean(out[np.abs(out)>.02]**2))); y=np.tanh(out*g/.72)*.72
 y[:int(T*SR)].astype("<f4").tofile("out/b63/m.f32"); subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar",str(SR),"-ac","1","-i","out/b63/m.f32","out/b63/mix.wav"],check=True); print("peak dB",20*np.log10(np.abs(y).max()))

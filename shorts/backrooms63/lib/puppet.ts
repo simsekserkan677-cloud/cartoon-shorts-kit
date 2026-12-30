@@ -20,7 +20,7 @@ export type Body = { rx: number; ry: number; sq?: number; jaw?: number; W: numbe
 export type Head = { t: number; rx: number; ry: number; f: Face; e: Expr; c: Ctx };
 export type Who = { name: string; body: Body; face: Face; wear: Garment; /** behind the body and the head */ back?: (h: Head) => void; /** on the skin, under the eyes */ skin?: (h: Head) => void; /** over the face: hair, glasses, hats */ front?: (h: Head) => void; /** on the body, over the clothes, in body units */ over?: (g: G) => void };
 export type Arm = { h: [number, number]; /** side of the elbow: 1 = outwards */ b?: number; /** drawn behind the body */ z?: -1 };
-export type Pose = { e: Expr; R: Arm; L: Arm; /** feet: x and height over the ground; toes −1 left, 1 right */ fR?: [number, number, number?]; fL?: [number, number, number?]; kR?: number; kL?: number; hip?: [number, number]; lean?: number; turn?: number; tilt?: number; nod?: number; /** which arm is drawn first (under the other); default R */ first?: "L"; legs?: false; /** only for one gesture ("shhh") */ finger?: [side: 0 | 1, x: number, y: number]; /** arms drawn over the head */ top?: [boolean, boolean]; /** body units: things between the head and the top arms */ prop?: (c: Ctx) => void; /** bare of shoes: striped socks */ sock?: [boolean, boolean]; /** joints worked out in space and laid on the card (units, y down, origin between the feet) */ j?: Joints };
+export type Pose = { e: Expr; R: Arm; L: Arm; /** feet: x and height over the ground; toes −1 left, 1 right */ fR?: [number, number, number?]; fL?: [number, number, number?]; kR?: number; kL?: number; hip?: [number, number]; lean?: number; turn?: number; tilt?: number; nod?: number; /** which arm is drawn first (under the other); default R */ first?: "L"; legs?: false; /** only for one gesture ("shhh") */ finger?: [side: 0 | 1, x: number, y: number]; /** arms drawn over the head */ top?: [boolean, boolean]; /** body units: things between the head and the top arms */ prop?: (c: Ctx) => void; /** the tie flies: drawn before the head, in body units; the tie of the suit is covered */ tie?: (c: Ctx) => void; /** hair blown upwards: [0..1, phase] */ blow?: [number, number]; /** bare of shoes: striped socks */ sock?: [boolean, boolean]; /** joints worked out in space and laid on the card (units, y down, origin between the feet) */ j?: Joints };
 export type Joints = { legs?: { k: P; a: P; toe: number; z: number }[]; legsOver?: boolean; arms?: { e: P; h: P; behind?: boolean }[] };
 /** what a check may ask: where everything ended up (in the drawing's own units, y up is negative) */
 export type Report = { over: number; hands: [number, number][]; head: [number, number, number, number] };
@@ -56,6 +56,7 @@ export class G {
   shine(p: UV[], a = 0.3, w = 7) { soft(this.c, this.pts(p), w, "#FFFFFF", a); }
 }
 
+const lerpN = (a: number, b: number, t: number) => a + (b - a) * t;
 const LIMB = 4.4, HAND = 10.2;
 /** two bones of fixed length, drawn as one bent rubber line */
 const bend = (s: P, h: P, l1: number, l2: number, side: number): { e: P; h: P; over: number } => {
@@ -75,8 +76,9 @@ export const SOCK = ["#26396F", "#F6C928"];
 /** yellow and navy striped sock; a = the ankle, k = the knee */
 const sock = (c: Ctx, x: number, y: number, d: number, k: P) => {
   const a: P = [x, y - 8], q = Math.hypot(k[0] - a[0], k[1] - a[1]) || 1, u: P = [(k[0] - a[0]) / q, (k[1] - a[1]) / q], at = (l: number): P => [a[0] + u[0] * l, a[1] + u[1] * l], bar = (l0: number, l1: number, w: number, col: string) => { const A = at(l0), B = at(l1); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.lineCap = "butt"; c.lineWidth = w; c.strokeStyle = col; c.stroke(); };
-  bar(-2, 20, 14.6, INK); for (let i = 0; i < 4; i++) bar(i * 4.6, i * 4.6 + 4.7, 9.6, SOCK[(i + 1) % 2]);
-  const w = 10.5 + Math.abs(d) * 4, x0 = x + d * 6, p: P[] = [[x0 - w, y - 3], [x0 - w * 0.9, y - 10], [x0 - d * w * 0.35, y - 15], [x0 + w * 0.9, y - 10], [x0 + w, y - 3], [x0, y - 0.4]]; shape(c, p, SOCK[0]); c.save(); c.beginPath(); curve(c, p, true); c.clip(); c.fillStyle = SOCK[1]; for (const [y0, h] of [[-17, 4.6], [-8.6, 3.8]]) c.fillRect(x0 - 20, y + y0, 40, h); c.restore(); shape(c, p, null, 3.2);
+  const s = d < 0 ? -1 : 1, q2 = (x0: number, y0: number): P => [x + s * x0, y + y0], F: P[] = [q2(-6.4, -15), q2(-9.6, -7.5), q2(-7.4, -1.6), q2(0, -1.4), q2(8, -2.6), q2(17, -1), q2(23.4, -5.4), q2(20.5, -11.4), q2(12, -12), q2(6.6, -17)], top = at(21);
+  shape(c, F, INK, 5.4); bar(-1, 21, 17.6, INK); bar(-3, 19, 12.4, SOCK[0]); shape(c, F, SOCK[0]); for (const l of [2.5, 11]) bar(l, l + 4.4, 12.4, SOCK[1]); bar(17, 19.4, 12.4, "#FFE27A");
+  c.save(); c.beginPath(); curve(c, F, true); c.clip(); dot(c, ...(q2(-9, -5) as [number, number]), 6.6, SOCK[1]); dot(c, ...(q2(24.5, -6) as [number, number]), 9, SOCK[1]); stroke(c, [q2(7.5, -19), q2(9.6, -9), q2(7.4, 2)], 4, SOCK[1]); c.restore(); stroke(c, [q2(-2, -14.5), q2(2, -11.6), q2(5.6, -12.6)], 1.4, "rgba(10,14,40,.55)"); stroke(c, [q2(18.5, -9.6), q2(21, -8.4)], 1.6, "rgba(255,255,255,.7)"); void top;
 };
 export const shoe = (c: Ctx, x: number, y: number, d: number, col = "#8A512B") => foot(c, x, y, d, col);
 const foot = (c: Ctx, x: number, y: number, d: number, col: string) => {
@@ -123,6 +125,10 @@ const face = (h: Head, w: Who) => {
   if (e.sweat) for (let i = 0; i < e.sweat; i++) { const k = (t > 0 ? -1 : 1) * (i ? -1 : 1); drop(sx * 0.4 + k * rx * 0.78, ey - 1 + i * 3, 0.95); }
 };
 
+/** locks that stand up in the wind of the fall, the colours of his own hair; the roots are hidden by the hair itself */
+const blown = (c: Ctx, k: number, ph: number) => { const L = [[-45, 22, 10, 0], [-33, 36, 11.5, 1.1], [-18, 46, 12.5, 2.3], [-2, 52, 13, 3.1], [15, 47, 12.5, 4.2], [31, 38, 11.5, 5], [44, 24, 10, 6.1]], N = 12, at = (l: number[], t: number, d = 0): [number, number] => [l[0] + d * (1 - 0.6 * t) + l[0] * 0.1 * t + t * k * (5.5 * Math.sin(ph + l[3] - t * 3.2) + 3.4 * Math.sin(t * 7 + l[3])), -36 - 15 * (1 - (l[0] / 50) ** 2) - l[1] * k * t], body = (w: number, col: (t: number) => string) => { for (let i = 0; i < N; i++) for (const l of L) { const a = at(l, i / N), b = at(l, (i + 1) / N); c.lineCap = "round"; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.lineWidth = 2 * l[2] * (1 - 0.62 * ((i + 0.5) / N) ** 1.5) + w; c.strokeStyle = col(i / N); c.stroke(); } };
+  body(8.4, () => INK); body(0, (t) => t < 0.35 ? "#E9B64A" : t < 0.7 ? "#F1C763" : "#F8D67C"); for (const l of L) for (const [d, col, w] of [[-4, "#FFF3BE", 2.6], [1, "#94611C", 2], [5.5, "#C98F30", 1.8]] as const) { const p: P[] = []; for (let i = 0; i <= 8; i++) p.push(at(l, i / 8 * 0.86, d)); stroke(c, p, w, col); } };
+
 /** draws one person; returns where the hands and the head are, and how far a hand missed its aim (must be 0) */
 export const person = (c: Ctx, w: Who, p: Pose): Report => {
   const b = w.body, t = p.turn ?? 0, g = new G(c, b, t), L = b.limb ?? 1, hx = p.hip?.[0] ?? 0, hipX = Math.min(b.B * 0.42, 17), wide = Math.max(Math.abs((p.fR?.[0] ?? -hipX - 5) - hx + hipX), Math.abs((p.fL?.[0] ?? hipX + 5) - hx - hipX)) + 4, st = Math.sqrt((b.leg * 0.99) ** 2 - wide * wide), hy = -(p.hip?.[1] ?? st), lean = p.lean ?? 0, rep: Report = { over: 0, hands: [], head: [0, 0, 0, 0] };
@@ -139,19 +145,23 @@ export const person = (c: Ctx, w: Who, p: Pose): Report => {
     rep.over = Math.max(rep.over, r.over); limb(c, s, r.e, r.h, LIMB * 1.06 * L, b.cloth); foot(c, r.h[0], r.h[1] + 8, f[2] ?? k, b.shoe);
   }
   body(() => {
-    const o = g.outline(); c.save(); c.beginPath(); curve(c, o, true); c.clip(); w.wear(g);
+    const o = g.outline(); c.save(); c.beginPath(); curve(c, o, true); c.clip(); w.wear(g); if (p.tie) { g.poly([[-0.17, 0.23, 1], [0.17, 0.23, 1], [0.21, 0.55], [0.07, 0.68], [-0.07, 0.68], [-0.21, 0.55]], "#FFFFFF", 0); g.button(0, 0.36, 1.5, "#E8E4EE"); g.button(0, 0.54, 1.5, "#E8E4EE"); }
     // light from the upper left, the shadow of the head on the chest
     const m = Math.max(b.W, b.B, b.hem?.w ?? 0) + (b.belly ?? 0), q = c.createLinearGradient(-m, 0, m, 0); q.addColorStop(0, "rgba(255,248,232,.16)"); q.addColorStop(0.35, "rgba(255,248,232,0)"); q.addColorStop(0.62, "rgba(28,14,44,0)"); q.addColorStop(1, "rgba(28,14,44,.4)"); c.fillStyle = q; c.fillRect(-140, -b.H - 10, 280, g.L + 40);
     const s = c.createLinearGradient(0, -b.H + b.ry * 0.2, 0, -b.H + b.ry * 0.2 + 26); s.addColorStop(0, "rgba(24,12,36,.42)"); s.addColorStop(1, "rgba(24,12,36,0)"); c.fillStyle = s; c.fillRect(-140, -b.H - 10, 280, b.ry * 0.2 + 40);
     c.restore(); shape(c, o, null, 4.4); w.over?.(g);
     if (J && p.j!.legsOver) { c.save(); c.rotate(-lean); c.translate(-hx, -hy); legs3(); c.restore(); }
     for (const k of p.first === "L" ? [1, -1] : [-1, 1]) { const a = k < 0 ? p.R : p.L; if (a.z !== -1 && !p.top?.[k < 0 ? 0 : 1] && !p.j?.arms?.[k < 0 ? 0 : 1]?.behind) arm(a, k); }
+    p.tie?.(c);
     inHead(() => {
+      if (p.blow && p.blow[0] > 0.02) blown(c, p.blow[0], p.blow[1]);
       const hp = headPath(b), gr = c.createRadialGradient(-b.rx * 0.25, -b.ry * 0.2, b.rx * 0.5, 0, 0, b.rx * 1.12); gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(0.72, "#FAF8FC"); gr.addColorStop(1, "#DAD3E6"); shape(c, hp, gr, 4.8);
       w.skin?.(head); face(head, w); w.front?.(head);
     });
-    p.prop?.(c); if (p.finger) { const [i, x, y] = p.finger, a = (i ? p.L : p.R).h; for (const [w, col] of [[11.4, INK], [7, "#FCFAFD"]] as const) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(x, y); c.lineCap = "round"; c.lineWidth = w; c.strokeStyle = col; c.stroke(); } }
+    p.prop?.(c); 
     for (const k of [-1, 1]) if (p.top?.[k < 0 ? 0 : 1]) arm(k < 0 ? p.R : p.L, k);
+    if (p.finger) { // hand and finger are one piece: one outline round both, a soft short finger with a round tip
+      const [i, x, y] = p.finger, a = (i ? p.L : p.R).h, piece = (o: number, col: string) => { for (let q = 0; q <= 40; q++) { const t = q / 40, r = 4.3 + (HAND - 1.6 - 4.3) * Math.max(0, 1 - t / 0.62) ** 1.7; dot(c, a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, r + o, col); } }; piece(3.2, INK); piece(0, "#FCFAFD"); }
   });
   const hh = rot(t * 3, hyy); rep.head = [hh[0], hh[1], b.rx, b.ry]; return rep;
 };
