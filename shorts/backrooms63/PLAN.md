@@ -55,3 +55,12 @@ Efektler: çay yudumu, zemin kapağı, "şşş", ışık "tık", su damlası, ko
 6. Gökyüzünde ay olsun."
 "Balkonda adamın yanında küçük bir masa olsun. Masa ve çiçek saksıları DÜŞMESİN, balkonda kalsın. Backrooms'ta çiçek, saksı ve gri kutu olmasın; sadece birkaç küçük moloz. Adam kupayı yere, sandalyenin yanına koysun."
 Status: all done, second draft sent, WAITING FOR APPROVAL. In all later scenes: no flowers, pots or grey box; the cup stands on the floor on his left side; he is in socks, the shoes are in his hand.
+
+## Second notes on 0-13 s (30 December 2026), word for word
+"Balkon, düşüş, masa ve kupa onaylı, bozma. Sadece şunları düzelt, önce/sonra yakın plan göster:
+1. İnerken adam sandalyeden kayıp yana devriliyor. Sandalyede dik otursun, sadece hafif sarsılsın.
+2. "şşş": parmak ağzını kapatan beyaz bir balon gibi duruyor. Yuvarlak el çenenin altında görünsün, elden çıkan kısa ince TEK parmak dudağın önünde dik dursun.
+3. Çoraplar hâlâ ayakkabı gibi. İnce, yumuşak çorap olsun: kalın taban yok, bacakla birleşik, sarı-lacivert yatay çizgili.
+4. Eldeki ayakkabılar tek parça fiyonk gibi. İki ayrı ayakkabı olduğu belli olsun.
+5. Çay içerken çıkan ayrı dudak ruj gibi duruyor. Kaldır, kupa ağzın önüne gelsin."
+Status: done, third draft sent, WAITING FOR APPROVAL. Never draw separate lips on him again.

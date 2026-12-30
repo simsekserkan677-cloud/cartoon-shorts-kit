@@ -73,13 +73,16 @@ const cuff = (c: Ctx, e: P, h: P) => { const dx = h[0] - e[0], dy = h[1] - e[1],
 const hand = (c: Ctx, x: number, y: number) => { dot(c, x, y, HAND, "#FCFAFD", 3.2); };
 /** a leather shoe; d: toes -1 left, 0 to the lens, 1 right */
 export const SOCK = ["#26396F", "#F6C928"];
-/** yellow and navy striped sock; a = the ankle, k = the knee */
+/** thin soft sock: it goes on from the leg with the same width and bends into the foot; level yellow and navy stripes, no sole; k = the knee */
 const sock = (c: Ctx, x: number, y: number, d: number, k: P) => {
-  const a: P = [x, y - 8], q = Math.hypot(k[0] - a[0], k[1] - a[1]) || 1, u: P = [(k[0] - a[0]) / q, (k[1] - a[1]) / q], at = (l: number): P => [a[0] + u[0] * l, a[1] + u[1] * l], bar = (l0: number, l1: number, w: number, col: string) => { const A = at(l0), B = at(l1); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.lineCap = "butt"; c.lineWidth = w; c.strokeStyle = col; c.stroke(); };
-  const s = d < 0 ? -1 : 1, q2 = (x0: number, y0: number): P => [x + s * x0, y + y0], F: P[] = [q2(-6.4, -15), q2(-9.6, -7.5), q2(-7.4, -1.6), q2(0, -1.4), q2(8, -2.6), q2(17, -1), q2(23.4, -5.4), q2(20.5, -11.4), q2(12, -12), q2(6.6, -17)], top = at(21);
-  shape(c, F, INK, 5.4); bar(-1, 21, 17.6, INK); bar(-3, 19, 12.4, SOCK[0]); shape(c, F, SOCK[0]); for (const l of [2.5, 11]) bar(l, l + 4.4, 12.4, SOCK[1]); bar(17, 19.4, 12.4, "#FFE27A");
-  c.save(); c.beginPath(); curve(c, F, true); c.clip(); dot(c, ...(q2(-9, -5) as [number, number]), 6.6, SOCK[1]); dot(c, ...(q2(24.5, -6) as [number, number]), 9, SOCK[1]); stroke(c, [q2(7.5, -19), q2(9.6, -9), q2(7.4, 2)], 4, SOCK[1]); c.restore(); stroke(c, [q2(-2, -14.5), q2(2, -11.6), q2(5.6, -12.6)], 1.4, "rgba(10,14,40,.55)"); stroke(c, [q2(18.5, -9.6), q2(21, -8.4)], 1.6, "rgba(255,255,255,.7)"); void top;
+  const a: P = [x, y - 8], q = Math.hypot(k[0] - a[0], k[1] - a[1]) || 1, u = [(k[0] - a[0]) / q, (k[1] - a[1]) / q], s = d < 0 ? -1 : 1, W = 9.8, B: P[] = [[a[0] + u[0] * 25, a[1] + u[1] * 25], [x - s * 0.6, y - 9], [x - s * 2.2, y - 2.6], [x + s * 16.5, y - 5]], n = 48, p: P[] = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, m = 1 - t, f = (h: 0 | 1) => m ** 3 * B[0][h] + 3 * m * m * t * B[1][h] + 3 * m * t * t * B[2][h] + t ** 3 * B[3][h]; p.push([f(0), f(1)]); }
+  const line = (from: number, to: number, w: number, col: string, cap: CanvasLineCap) => { c.beginPath(); c.moveTo(...(p[from] as [number, number])); for (let i = from + 1; i <= to; i++) c.lineTo(...(p[i] as [number, number])); c.lineCap = cap; c.lineJoin = "round"; c.lineWidth = w; c.strokeStyle = col; c.stroke(); };
+  line(0, n, W + 5.6, INK, "butt"); dot(c, ...(p[n] as [number, number]), W / 2 + 2.8, INK); dot(c, ...(p[n] as [number, number]), W / 2, SOCK[1]); line(0, n, W, SOCK[1], "butt"); for (let i = 5; i < n - 3; i += 11) line(i, i + 5, W, SOCK[0], "butt");
 };
+/** a shoe that hangs by its heel from 0,0, toe down; m = 1 or -1: to which side its sole looks */
+export const hungShoe = (c: Ctx, m: number) => { const q = (a: number, b: number): P => [-m * (b + 7), a]; shape(c, [q(-2, 1), q(-3, -12), q(3, -15), q(9, -11.5), q(15, -10), q(24, -9), q(30, -4.5), q(30.5, 1)], "#8A512B", 3); shape(c, [q(0, -13.6), q(5, -12.6), q(3, -9.5), q(-0.5, -10)], "#3A2114", 1.6);
+  stroke(c, [q(-2.5, 2.2), q(8, 2), q(15, 1.4), q(31, 2.2)], 4.6, "#24130C"); stroke(c, [q(7.2, 2.2), q(-0.5, 2.6)], 2, "#6B3A20"); for (const l of [9.5, 13, 16.5]) stroke(c, [q(l, -11), q(l + 1.4, -6.4)], 1.7, "#F2E3C4"); stroke(c, [q(23, -6.4), q(27.4, -3.6)], 1.8, "rgba(255,226,190,.75)"); };
 export const shoe = (c: Ctx, x: number, y: number, d: number, col = "#8A512B") => foot(c, x, y, d, col);
 const foot = (c: Ctx, x: number, y: number, d: number, col: string) => {
   const w = 10 + Math.abs(d) * 5, x0 = x + d * 7, p: P[] = [[x0 - w, y - 1.5], [x0 - w * 0.92, y - 9], [x0 - d * w * 0.35, y - 14.5], [x0 + w * 0.92, y - 9], [x0 + w, y - 1.5], [x0, y - 0.4]];
@@ -161,7 +164,7 @@ export const person = (c: Ctx, w: Who, p: Pose): Report => {
     p.prop?.(c); 
     for (const k of [-1, 1]) if (p.top?.[k < 0 ? 0 : 1]) arm(k < 0 ? p.R : p.L, k);
     if (p.finger) { // hand and finger are one piece: one outline round both, a soft short finger with a round tip
-      const [i, x, y] = p.finger, a = (i ? p.L : p.R).h, piece = (o: number, col: string) => { for (let q = 0; q <= 40; q++) { const t = q / 40, r = 4.3 + (HAND - 1.6 - 4.3) * Math.max(0, 1 - t / 0.62) ** 1.7; dot(c, a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, r + o, col); } }; piece(3.2, INK); piece(0, "#FCFAFD"); }
+      const [i, x, y] = p.finger, a = (i ? p.L : p.R).h, piece = (o: number, col: string) => { for (let q = 0; q <= 60; q++) { const t = q / 60, r = Math.max(3.2, 6.4 - 3.2 * Math.min(1, Math.max(0, (t - 0.25) / 0.16))); dot(c, a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, r + o, col); } dot(c, a[0], a[1], HAND - 1.6 + o, col); }; piece(3.2, INK); piece(0, "#FCFAFD"); }
   });
   const hh = rot(t * 3, hyy); rep.head = [hh[0], hh[1], b.rx, b.ry]; return rep;
 };
