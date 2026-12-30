@@ -15,6 +15,9 @@ Read first. The orders of the user are kept word for word (Turkish). Hero = `GEN
 ## YARATIK (önce tek resim çiz, onay al)
 3 metre, kambur, soluk yeşil-gri, yukarı uzanan seğiren yarasa kulakları, buğulu gözler (mozaik/bant yok), normal yerde küçük sivri dişli ağız, kaburgalar belli, düz karın, yere değen uzun kollar. Kanlı değil.
 
+### Düzeltme (30 Aralık 2026), üsttekinden önce gelir
+Yaratığın gövdesi, kulakları, kolları aynı kalsın. Sadece yüzü düzelt: Gözler buğulu: koyu, yumuşak kenarlı, bulanık iki leke; göz çizgisi, göz kapağı ve göz bebeği yok. Kaşları kaldır. Ağız biraz daha geniş, küçük sivri dişler belli. Kafa biraz yukarıda dursun, kaburgaları daha az kapatsın. Önce/sonra göster.
+
 ## SAHNELER
 0-5: Gece, balkon, ay, yıldızlar, ışıklı evler. Adam sandalyede desenli kupadan çay yudumluyor.
 5-10: Zemin kapak gibi açılıyor, adam sandalyeyle düşüyor, kamera da onunla birlikte aşağı düşüyor. Oturur halde iniyor, yanında az moloz, bir yudum daha, çay dökülmüyor.
