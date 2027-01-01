@@ -88,3 +88,7 @@ To watch when it moves: the far empty seat touches the left edge as the row turn
 ## User note on scene 1 (frame approved as it is, only the fall gets stronger)
 Nothing else changes: the row turns and sways gently in the air; clouds rush upwards fast; hair and skirt move in the wind; the camera comes slowly nearer, never fast; her face goes from surprise to fear (expression only, no sound); hands stay without fingers. Then show the first, middle and last frame and wait for the approval.
 State: built as composition `S1` (frames 0-265, `falling` in `places/fall.ts`), near clouds thinned, looked at 6 frames/s and close up; frames 0, 133 and 265 go to the user, waiting for approval. Draft clip: `tools/seq.mjs` + `tools/toclip.sh`.
+
+## Second user note on scene 1: only her face
+Clearly afraid from the very first frame, but still sweet: not ugly, not exaggerated. Eyes a little wider, inner ends of the brows raised, mouth slightly open with fear; expression only, no sound. Nothing else changes. Show before / after close up and wait for the approval.
+State: done (`Expr.scared` in `lib/face.ts`), only pixels of the face differ, cast sheets identical; before / after sent, waiting for approval.
