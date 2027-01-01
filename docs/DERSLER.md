@@ -769,3 +769,5 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 - **Yüzü ve gövdesi bize dönük duran kişi merdivenden iniyor gibi görünür.** Binme, çıkma ve gitme anlarında gövde gidilen yöne dönük olur, kamera arkadan ya da yandan bakar; kişi istenirse bir an omzunun üstünden geri bakar.
 - **Tek parça dev zemin bazı karelerde kaybolur** (yazılım çizicisi çok büyük üçgenleri kırpıyor). Zemin küçük parçalara bölünür: `PlaneGeometry(260, 260, 65, 65)`.
 - **Basamak çıkarken diz eteğin yanından çıkar:** `over.skirtY` bacağı kumaşın içinde tutar (`shorts/juliane/lib/climb.ts`).
+- **Bir uçağa ya da eve girildiği ilk bakışta belli olsun isteniyorsa kamera içeride durur ve açık kapıya bakar:** insanlar eşikten içeri, kameraya doğru yürür; kapının ardında merdiven, korkuluk ve gökyüzü görünür. Kafalar dönmez, yalnızca gözler gezer (`shorts/juliane/places/boarding.ts`).
+- **Onaylı sahnenin dosyası değiştirilmez, kopyası açılır** (`seats.ts` → `cabinseats.ts`); ortak dosya değiştiyse onaylı sahnenin karesi yeniden çizilir, fark 0 olmalı ve kullanıcıya gösterilir.
