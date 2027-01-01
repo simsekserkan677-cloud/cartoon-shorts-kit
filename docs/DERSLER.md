@@ -771,3 +771,12 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 - **Basamak çıkarken diz eteğin yanından çıkar:** `over.skirtY` bacağı kumaşın içinde tutar (`shorts/juliane/lib/climb.ts`).
 - **Bir uçağa ya da eve girildiği ilk bakışta belli olsun isteniyorsa kamera içeride durur ve açık kapıya bakar:** insanlar eşikten içeri, kameraya doğru yürür; kapının ardında merdiven, korkuluk ve gökyüzü görünür. Kafalar dönmez, yalnızca gözler gezer (`shorts/juliane/places/boarding.ts`).
 - **Onaylı sahnenin dosyası değiştirilmez, kopyası açılır** (`seats.ts` → `cabinseats.ts`); ortak dosya değiştiyse onaylı sahnenin karesi yeniden çizilir, fark 0 olmalı ve kullanıcıya gösterilir.
+
+### Juliane, 3. sahne: fırtına ve kopma
+- **Asılı saçı rüzgarda savurmak için `blow.up` yarım verilmez** (saç kırık ve sivri çıkar). `blow: { up: 0, f, sway }` kullanılır: tutamlar biçimini korur, uçlar yüzden dışa doğru yumuşakça gider (`shorts/juliane/lib/hair3.ts`). `sway` verilmeyince hiçbir şey değişmez.
+- **Onaylı kare hareketin ortasındaki an olur:** bütün hareketler o karede sıfırdan geçer (`q0 = f - KEY_F`), böylece onaylanan görünüm bozulmaz.
+- **Uçuşan eşya yüzü kapatmasın:** hepsinin derinliği başların arkasında kalır (z < -0,35 m); hediye koltukların arkasından yükselir.
+- **Sarsılan kamerada kenara yakın kol:** kamera vuruşla birlikte biraz geri gider (yüz payı 0,083 → 0,079), kol hiçbir karede kesilmez.
+- **Yıldırımın tepesi hep kadrajın dışında başlar;** gökte ortadan başlayan çizgi sahte durur. Uçak kadrajın %70-75'ini doldurur.
+- **Başın tam arkasına süs, raf ucu, çubuk gelmez:** kızın başından boynuz çıkmış gibi göründü. Her açıda başın üstüne bakılır.
+- **Şimşek yanıp sönmesi saniyede 2'yi geçmez,** her biri 2 karede yükselir, yumuşakça söner.

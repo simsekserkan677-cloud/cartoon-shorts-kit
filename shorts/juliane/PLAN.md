@@ -117,3 +117,5 @@ When scene 3 is set in motion (user's notes):
 4. Arms are never cut by the edge of the picture, also while the camera shakes.
 5. Scenes 1 and 2 are not touched; after any change of a shared file prove it with a frame (difference 0).
 Still valid from before: faces from the front, heads do not turn, round hands, no sound from the characters, no blood, wound or body.
+User: set scene 3 in motion now, keep to the notes, show it when it is ready. Shots (local frame 0 = 15.5 s, 180 frames): A 0 plane flies into the storm · B 40 cabin whole, shaking · C 80 bolt hits on "strikes" · D 118 the approved picture, in motion.
+Scene 3 moves: composition `S3` (180 frames), code in `places/storm.ts` (outside / shaking / broken), `flying()` and `openCabin(true)` in `lib/wreck.ts`, hair `sway` in `lib/hair3.ts`. Sent as a silent clip, waiting for approval.
