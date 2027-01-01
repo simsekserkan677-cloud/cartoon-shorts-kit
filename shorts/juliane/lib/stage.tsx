@@ -23,7 +23,7 @@ export type Actor = { m: Member; pose: Pose3; over?: Partial<Extras>; faceCam?: 
 /** a point that must stay out of the YouTube safe area; `must`: it must also be inside the frame */
 export type Keep = { p: V3; name: string; must?: boolean };
 /** hero: the cast member who must fill at least minH of the frame height (head top to feet, clipped to the frame) */
-export type FrameOut = { /** the characters throw real shadows on the set (the scenes; not the cast sheets) */ solid?: boolean; /** height of the flat shadow under the characters (D) */ ground?: number; /** smallest allowed radius of the biggest head (screen height) */ minFace?: number; hero?: { i: number; minH: number }; keep?: Keep[]; /** aeroplanes that must be whole on the screen and clear of each other */ planes?: { g: THREE.Object3D; name: string; close?: boolean }[]; cam: Cam; cast: Actor[]; /** key light direction (towards the light), world */ light: V3; site?: SiteLight; shadow?: string; shadowStrength?: number; /** characters' group (scaled to D) */ chars: THREE.Object3D };
+export type FrameOut = { /** the characters throw real shadows on the set (the scenes; not the cast sheets) */ solid?: boolean; /** height of the flat shadow under the characters (D) */ ground?: number; /** smallest allowed radius of the biggest head (screen height) */ /** how far a face may turn from the lens (rad, 0.6): people seen from behind or from the side while they walk */ maxTurn?: number; minFace?: number; hero?: { i: number; minH: number }; keep?: Keep[]; /** aeroplanes that must be whole on the screen and clear of each other */ planes?: { g: THREE.Object3D; name: string; close?: boolean }[]; cam: Cam; cast: Actor[]; /** key light direction (towards the light), world */ light: V3; site?: SiteLight; shadow?: string; shadowStrength?: number; /** characters' group (scaled to D) */ chars: THREE.Object3D };
 export type Place = { /** pure camera function (QC CAM_STATIC); cuts = first frames of the shots */ camAt?: (f: number) => Cam; cuts?: number[]; last?: number; frame: (f: number) => FrameOut; dispose?: () => void };
 export type PlaceBuilder = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => Promise<Place>;
 
@@ -95,7 +95,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
       if (rx > 0.012 && featIn && s.y - ry < 0.735 && s.y + ry * 1.05 > 0.605 && s.x + rx * tear > 0.12 && s.x - rx * tear < 0.88) fail.push(`FACE_VS_CAPTION ${i} (${s.y.toFixed(2)} r${ry.toFixed(2)})`);
       // FACE_TOWARD_CAM: the face looks at the camera (head turn vs the direction to the camera)
       const hp = a.pose.head?.turn ?? a.pose.turn, dc = new THREE.Vector3().subVectors(p, c), /* somebody who tumbles: her head turns in her own space */ dl = a.tf ? dc.transformDirection(a.tf.clone().invert()) : dc, toC = Math.atan2(dl.x, dl.z), rel = Math.abs(Math.atan2(Math.sin(hp - toC), Math.cos(hp - toC)));
-      if (featIn && rel > 0.6) fail.push(`FACE_TOWARD_CAM ${i} (${(rel * 57.3).toFixed(0)} deg)`);
+      if (featIn && rel > (o.maxTurn ?? 0.6)) fail.push(`FACE_TOWARD_CAM ${i} (${(rel * 57.3).toFixed(0)} deg)`);
       // FACE_BLOCKED: rays from the camera to the brows, eyes, mouth and cheeks: nothing (hat brims included) may come first
       if (featIn && rx > 0.012) { const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), toward = p.clone().sub(c).normalize();
         const front = c.clone().addScaledVector(toward, r * 0.8);

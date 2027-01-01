@@ -764,3 +764,8 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 
 **İşe yarayan:** düz kartta doğal koşu: eklemler metre olarak 3 boyutlu hesaplanır, kameranın gördüğü yere karta işlenir (`lib/space.ts`: `Card.on`, `joints`, `runAt`). Basan ayak, gövdenin hızıyla geri gider; bu yüzden kaymaz. 18 karede iki adım, saniyede 2,5 m.
 **Duvarın su gibi dalgalanması:** `room.ts`, `Ripple`. **Tek tek sönen lambalar:** `hall.ts`, `set(i, 0..1)`.
+
+### Juliane, 2. sahne: merdiven
+- **Yüzü ve gövdesi bize dönük duran kişi merdivenden iniyor gibi görünür.** Binme, çıkma ve gitme anlarında gövde gidilen yöne dönük olur, kamera arkadan ya da yandan bakar; kişi istenirse bir an omzunun üstünden geri bakar.
+- **Tek parça dev zemin bazı karelerde kaybolur** (yazılım çizicisi çok büyük üçgenleri kırpıyor). Zemin küçük parçalara bölünür: `PlaneGeometry(260, 260, 65, 65)`.
+- **Basamak çıkarken diz eteğin yanından çıkar:** `over.skirtY` bacağı kumaşın içinde tutar (`shorts/juliane/lib/climb.ts`).
