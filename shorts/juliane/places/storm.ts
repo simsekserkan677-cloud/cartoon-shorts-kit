@@ -1,0 +1,38 @@
+// Juliane short · SCENE 3, THE STORM: lightning has struck, the plane breaks apart. Mother and girl sit in their seats, belts on; behind them the cabin is torn open and the tail drifts away into the thunderclouds.
+import * as THREE from "three";
+import { D_SCALE, keyLight, setEnv, type Cam, type Place, type PlaceBuilder } from "../lib/stage";
+import { contact, shot, sit, toD } from "../lib/act";
+import { type Ctx, type Expr, type Member } from "../lib/chars";
+import { ball, belt } from "../lib/stormbits";
+import { parcel, star } from "../lib/airfield";
+import { SILL } from "../lib/electra";
+import { seatRow } from "../lib/cabinseats";
+import { bolt, puffs, rain, sparks, stormSky, type Puff } from "../lib/storm";
+import { openCabin, shard, tail } from "../lib/wreck";
+import { skyJpg } from "../../violet/lib/sky";
+import type { V3 } from "../../../kit/character/skeleton";
+import { JULIANE, MOTHER } from "../cast";
+const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), rnd = (s: number) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, KEY: V3 = [-0.38, 0.62, 0.78];
+/** half the distance of the two seats, height of the cushions */
+const PX = 0.335, SEAT = 0.245;
+/** the break of the tail: where it is, and how it has turned */
+const TAIL = { at: V(-3.6, SILL + 8.4, -24), rot: [0.5, -0.52, 0.3] as V3 }, HIT = V(-2.9, SILL + 9.6, -24.4), TOP = V(4.2, SILL + 31, -33);
+const scared = (k: number, gaze: [number, number], o: Expr = {}): Expr => ({ eye: "wide", brow: { ang: 0.56 * k, h: 0.066 }, scared: k, gaze, ...o });
+export const storm = (camera: (f: number) => Cam, from = 0): PlaceBuilder => async (scene, gl): Promise<Place> => { const env = (await skyJpg("overcast_soil_puresky")).clone(); env.mapping = THREE.EquirectangularReflectionMapping; env.needsUpdate = true; setEnv(scene, gl, env, { intensity: 0.34 });
+  const sky = stormSky(), C = await openCabin(), T = tail(), chars = new THREE.Group(), B = bolt(TOP, HIT, 11, 0.085, 5), B2 = bolt(V(-60, 74, -190), V(-34, -14, -200), 5, 0.28, 5), wet = rain(V(-9, -15, -46)); chars.scale.setScalar(D_SCALE); T.position.copy(TAIL.at); scene.add(sky.g, C.g, T, chars, B.g, B2.g, wet.q); sky.u.uA.value.copy(TOP); sky.u.uB.value.copy(HIT);
+  const row = await seatRow(0, 2, true); row.g.position.set(0, SILL + SEAT, 0); row.g.scale.x = (2 * PX) / 0.57; scene.add(row.g); const ct = contact(4); scene.add(ct.g);
+  /* light: the cabin lamps and the sky in front of them keep the faces clear; the bolt draws a cold edge from behind; fire glows at the break */ keyLight(scene, { dir: KEY, color: "#FFF1DE", intensity: 2.5, size: 3.2, mapSize: 4096 }).aim([0, SILL + 0.9, -0.6]); const cold = new THREE.PointLight("#9DB2FF", 5, 7, 1.5); cold.position.set(0.1, SILL + 2.1, -1.7); scene.add(cold); const back = new THREE.DirectionalLight("#A9BCFF", 3.4), lamp = new THREE.PointLight("#FFD9A6", 2.6, 6, 1.5); lamp.position.set(-0.2, SILL + 1.7, 1.1); scene.add(lamp); back.position.set(3, SILL + 12, -14); back.target.position.set(0, SILL + 0.5, 0); scene.add(back, back.target, new THREE.HemisphereLight("#B9C6EE", "#4A4152", 0.85)); const fire = new THREE.PointLight("#FF9A4A", 16, 22, 1.7); fire.position.copy(HIT).add(V(0.4, -1, 2.4)); scene.add(fire); const boltL = new THREE.PointLight("#C4D0FF", 80, 60, 1.6); boltL.position.copy(HIT).add(V(1.5, 3.5, 5)); scene.add(boltL);
+  /* smoke and fire at the break, blown away from us */ { const L: Puff[] = []; for (let i = 0; i < 34; i++) { const t = i / 33, s = (k: number) => rnd(i * 3.7 + k) - 0.5; L.push({ at: HIT.clone().add(V(-0.6 - 7 * t + 2.2 * s(1) * (0.3 + t), 0.4 + 3.0 * t + 2.0 * s(2) * (0.3 + t), -1 - 9 * t + s(3))), s: 1.7 + 5.5 * t, a: 0.5 * (1 - t) ** 0.7, r: 6 * rnd(i), col: new THREE.Color("#3A3C4C").lerp(new THREE.Color("#6E7796"), t).getStyle() }); } for (let i = 0; i < 12; i++) { const s = (k: number) => rnd(i * 5.1 + k) - 0.5; L.push({ at: HIT.clone().add(V(1.5 * s(1), 1.2 * s(2) - 0.3, 0.9 + s(3))), s: 1.0 + 1.3 * rnd(i * 7), a: 0.3, r: 6 * rnd(i * 2), col: i % 3 ? "#FF7A2A" : "#FFC46A", add: true }); } L.push({ at: HIT.clone().add(V(0, 0, 1.2)), s: 7, a: 0.26, r: 1, col: "#9FB0FF", add: true }); scene.add(puffs(L)); }
+  scene.add(sparks(HIT.clone().add(V(0, 0, 1)), V(0.5, 2, 5), 170, 13, 4, 1.25, 1.5));
+  /* things that fly: sheet metal far behind, Christmas things near */ const fly: { o: THREE.Object3D; p: THREE.Vector3; r: V3; w: V3 }[] = [], add = (o: THREE.Object3D, p: [number, number, number], r: V3, w: V3) => { o.traverse((m) => { m.userData.noClear = true; }); scene.add(o); fly.push({ o, p: V(p[0], SILL + p[1], p[2]), r, w }); };
+  for (let i = 0; i < 15; i++) { const z = -7 - 15 * rnd(i * 2.3); add(shard(0.3 + 0.6 * rnd(i), 0.2 + 0.4 * rnd(i * 5), i + 2), [(rnd(i * 11 + 2) - 0.56) * 0.62 * -z, 2.0 + (0.12 + 0.34 * rnd(i * 9)) * -z, z], [6 * rnd(i * 3), 6 * rnd(i * 4), 0], [0.05 * (rnd(i) - 0.5), 0.1, 0.08]); }
+  add(ball(0.05, "#C4332B"), [0.0, 2.14, -1.2], [0.4, 0, 0.5], [0.05, 0, 0.1]); add(ball(0.05, "#E0A93A"), [0.5, 2.02, -0.9], [0.9, 0, -0.5], [0.05, 0, 0.1]); add(ball(0.045, "#2F7E62"), [-0.34, 1.78, -1.2], [0.2, 0, 0.9], [0.05, 0, 0.1]); add(star(0.09), [-0.9, 1.6, -1.3], [0.2, -0.5, 0.8], [0.02, 0.06, 0.03]); add(parcel(0.27, 0.19, 0.16), [0.04, 1.9, -0.8], [0.5, 0.5, 0.4], [0.03, 0.02, 0.03]);
+  return { frame: (f0) => { const f = f0 + from, cam = camera(f), sh = (s: number, a: number) => a * (Math.sin(f * 1.9 + s) + 0.6 * Math.sin(f * 3.1 + s * 2.3)), fl = 0.86 + 0.14 * Math.sin(f * 2.1); sky.u.uFl.value = fl; sky.u.uFar.value = 0.55; sky.u.uDr.value = f * 2.2; B.on.value = fl; B2.on.value = 0.55; wet.u.uF.value = f; wet.u.uC.value.set(...cam.pos); C.loose(f); T.rotation.set(TAIL.rot[0] + 0.004 * f, TAIL.rot[1] + 0.003 * f, TAIL.rot[2] + 0.005 * f); for (const q of fly) { q.o.position.copy(q.p); q.o.rotation.set(q.r[0] + q.w[0] * f, q.r[1] + q.w[1] * f, q.r[2] + q.w[2] * f); }
+    const arm = toD(PX), draw = (c: Ctx) => belt(c);
+    /* seated, her jacket ends at the hips and the skirt lies on the thighs */ const mumM: Member = { ...MOTHER, top: { ...MOTHER.top, hem: 0.14, flare: 0.02 } };
+    const jul = sit({ m: JULIANE, x: PX, y: SILL, z: 0, seat: SEAT, turn: 0, seed: 1, ex: scared(1, [-0.05, -0.02]), lean: [0.05 + sh(1, 0.01), -0.02], tilt: 0.05 + sh(2, 0.012), R: [0.2, 0.3, 0.86], L: [arm - 0.04, 0.36, 0.34], elbowR: [1.2, -0.2, -0.5], elbowL: [1.2, -0.2, -0.5], over: { line: 0.045, draw, lap: { f, wind: 0.8 } } }, f, cam.pos);
+    const mum = sit({ m: mumM, x: -PX, y: SILL, z: 0, seat: SEAT, turn: 0, seed: 2, ex: scared(0.85, [0.1, 0]), lean: [-0.05 + sh(4, 0.01), 0.02], tilt: -0.05 + sh(5, 0.012), R: [0.3, 0.62, 0.62], L: { w: [PX - 0.13, SILL + SEAT + 0.505, 0.36] }, elbowR: [0.9, -0.9, 0], elbowL: [0.5, -0.9, 0.3], over: { line: 0.045, draw, lap: { f, wind: 0.5 } } }, f, cam.pos);
+    ct.set([]); for (const a of [jul, mum]) for (const k of ["footR", "footL"] as const) { const p = a.pose[k].p; ct.put(p[0] / 2, SILL, p[2] / 2 + 0.01, 0.27, 0.3); }
+    return { cam, cast: [jul, mum], solid: true, light: KEY, chars, shadow: "#232842", shadowStrength: 0, site: { color: "#FFF8EE", ambient: "#EEF0FA" }, hero: { i: 0, minH: 0.3 } }; } }; };
+/** the lens before the two, a little below their eyes, thrown about by the blow */
+export const still = storm((f) => { const q = (s: number) => Math.sin(f * 1.7 + s) + 0.5 * Math.sin(f * 2.9 + s * 3); return shot([0, SILL + SEAT + 0.93, 0.05], { az: -0.06 + 0.006 * q(1), el: -0.06 + 0.006 * q(2), ry: 0.083, fx: 0.475 + 0.004 * q(3), fy: 0.455 + 0.003 * q(4), fov: 60, roll: -7 + 0.8 * q(5) }); });
