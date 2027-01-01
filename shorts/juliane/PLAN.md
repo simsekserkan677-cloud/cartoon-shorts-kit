@@ -84,3 +84,7 @@ Arms: whole from shoulder to hand, one length, never in the body, no hand on a h
 ## Scene 1 (one frame sent, waiting for approval)
 Code: `places/fall.ts` (pose, belt, camera), `lib/world.ts` (forest, river, clouds, storm roof), `lib/seats.ts` (row of three seats), `lap` in `lib/chars.ts` (seated skirt), `plume` in `lib/hair3.ts` (hair streaming up). Frame = composition `Fall` 10.
 To watch when it moves: the far empty seat touches the left edge as the row turns (frame 80); the rain and hair at 6 frames/s. Elbow is 0.8 in this pose (0.45 cracks in the crook).
+
+## User note on scene 1 (frame approved as it is, only the fall gets stronger)
+Nothing else changes: the row turns and sways gently in the air; clouds rush upwards fast; hair and skirt move in the wind; the camera comes slowly nearer, never fast; her face goes from surprise to fear (expression only, no sound); hands stay without fingers. Then show the first, middle and last frame and wait for the approval.
+State: built as composition `S1` (frames 0-265, `falling` in `places/fall.ts`), being checked. To do: near clouds a little thinner so the forest stays clear; look at 6 frames/s; draw the three frames big. Draft clip: `tools/seq.mjs` + `tools/toclip.sh`.

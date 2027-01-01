@@ -94,7 +94,7 @@ const Inner: React.FC<{ build: PlaceBuilder; from: number; words: W[] }> = ({ bu
       // FACE_VS_CAPTION: no part of the face disc (tears included) in the caption band
       if (rx > 0.012 && featIn && s.y - ry < 0.735 && s.y + ry * 1.05 > 0.605 && s.x + rx * tear > 0.12 && s.x - rx * tear < 0.88) fail.push(`FACE_VS_CAPTION ${i} (${s.y.toFixed(2)} r${ry.toFixed(2)})`);
       // FACE_TOWARD_CAM: the face looks at the camera (head turn vs the direction to the camera)
-      const hp = a.pose.head?.turn ?? a.pose.turn, toC = Math.atan2(p.x - c.x, p.z - c.z), rel = Math.abs(Math.atan2(Math.sin(hp - toC), Math.cos(hp - toC)));
+      const hp = a.pose.head?.turn ?? a.pose.turn, dc = new THREE.Vector3().subVectors(p, c), /* somebody who tumbles: her head turns in her own space */ dl = a.tf ? dc.transformDirection(a.tf.clone().invert()) : dc, toC = Math.atan2(dl.x, dl.z), rel = Math.abs(Math.atan2(Math.sin(hp - toC), Math.cos(hp - toC)));
       if (featIn && rel > 0.6) fail.push(`FACE_TOWARD_CAM ${i} (${(rel * 57.3).toFixed(0)} deg)`);
       // FACE_BLOCKED: rays from the camera to the brows, eyes, mouth and cheeks: nothing (hat brims included) may come first
       if (featIn && rx > 0.012) { const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), toward = p.clone().sub(c).normalize();
