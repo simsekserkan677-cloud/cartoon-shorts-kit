@@ -10,12 +10,12 @@ import { mesh, std } from "../../goddard/lib/set";
 import { local, type V3 } from "../../../kit/character/skeleton";
 const LIGHT: V3 = [-0.5, 0.8, 0.75], SITE = { color: "#FFF8EC", ambient: "#FBFDFF" };
 /** the first one is the resting face */
-export const X6: Record<string, Expr[]> = { Juliane: [E.warm, E.calm, E.startled, E.glad, E.uneasy, E.curious], Jungle: [E.firm, E.dazed, E.sad, E.tired, E.worry, E.relief], Mother: [E.warm, E.calm, E.worry, E.glad, E.startled, E.moved], Father: [E.warm, E.calm, E.tell, E.think, E.firm, E.moved], Boss: [E.calm, E.startled, E.warm, E.worry, E.curious, E.glad], Young: [E.glad, E.startled, E.curious, E.worry, E.warm, E.moved], Third: [E.neutral, E.startled, E.warm, E.think, E.worry, E.relief] };
+export const X6: Record<string, Expr[]> = { Juliane: [E.warm, E.calm, E.startled, E.glad, E.uneasy, E.curious], Jungle: [E.firm, E.dazed, E.sad, E.tired, E.worry, E.relief], Mother: [E.warm, E.calm, E.worry, E.glad, E.startled, E.moved], Father: [E.neutral, E.warm, E.tell, E.think, E.firm, E.moved], Boss: [E.calm, E.startled, E.warm, E.worry, E.curious, E.glad], Young: [E.glad, E.startled, E.curious, E.worry, E.warm, E.moved], Third: [E.neutral, E.startled, E.warm, E.think, E.worry, E.relief] };
 /** how everybody stands on the sheets */
 export const own = (m: Member, x: number, turn: number, f: number, seed: number, o: { z?: number; ex?: Expr; over?: Extras; bare?: boolean } = {}): Actor => { const b = m.body, br = 0.008 * Math.sin(f / 9 + seed), at: [number, number] = [x, o.z ?? 0], sh = side(b, SH_S), hp = stand(m, { at, turn }).hips, props: Prop[] = [], P = (r: number, u: number, d: number): V3 => local(hp, turn, r, u, d), n = m.name; let R: Hand | undefined, L: Hand | undefined, eR: V3 | undefined, eL: V3 | undefined, w: 1 | -1 = 1, lean: [number, number] | undefined; const hipR = () => { R = P(side(b, 0.12) + 0.2, 0.16, 0.14); eR = [1.4, 0.1, -0.35]; }, hipL = () => { L = P(-side(b, 0.12) - 0.2, 0.16, 0.14); eL = [1.4, 0.1, -0.35]; }, t = b.torso, a = b.arm;
   if (!o.bare) {
-    if (n === "Juliane") { R = P(sh + 0.26, 0.1, 0.24); w = -1; L = P(-sh - 0.46, 0.34 + br, 0.34); eL = [1.3, -0.6, -0.2]; }
-    if (n === "Jungle") { L = P(-sh - 0.12, 0.34 + br, 0.6); eL = [1.5, -0.5, -0.3]; R = P(sh + 0.24, 0.02, 0.16); w = -1; lean = [0.02, 0.03]; }
+    if (n === "Juliane") { R = P(sh + 0.26, 0.1, 0.24); w = -1; hipL(); }
+    if (n === "Jungle") { L = P(-sh - 0.34, 0.16 + br, 0.3); eL = [1.3, -0.5, -0.4]; R = P(sh + 0.24, 0.02, 0.16); w = -1; lean = [0.02, 0.03]; }
     if (n === "Mother") { L = P(-sh - 0.42, 0.42 + br, 0.36); eL = [1.3, -0.7, -0.2]; R = P(sh + 0.2, 0.06, 0.2); }
     if (n === "Father") { R = P(sh + 0.46, 0.66 * t + br, 0.34); eR = [1.2, -0.9, -0.1]; L = P(-sh - 0.2, 0.06, 0.2); }
     if (n === "Boss") { hipR(); hipL(); }

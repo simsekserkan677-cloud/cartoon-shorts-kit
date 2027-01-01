@@ -77,3 +77,6 @@ Arms: whole from shoulder to hand, one length, never in the body, no hand on a h
 
 ## 16. Backlog
 - None.
+
+## User notes on the cast, round 1 (done, waiting for approval)
+1. Boss: brim not wider than the shoulders; no point at the back of the shirt (`shape.flat`). 2. Jungle: natural light dust or mud, tangled hair, no round spots, clearly different from the flight version. 3. Juliane: natural elbow (`body.elbow`). 4. Father: resting face calm, mouth closed (`E.neutral`). 5. Third: no scarf, no thick jacket, a thin shirt for a hot country. 6. Young: the bandana wraps forehead and head, no gap to the hair, from every side. Nothing else changes.
