@@ -92,3 +92,9 @@ State: built as composition `S1` (frames 0-265, `falling` in `places/fall.ts`), 
 ## Second user note on scene 1: only her face
 Clearly afraid from the very first frame, but still sweet: not ugly, not exaggerated. Eyes a little wider, inner ends of the brows raised, mouth slightly open with fear; expression only, no sound. Nothing else changes. Show before / after close up and wait for the approval.
 State: done (`Expr.scared` in `lib/face.ts`), only pixels of the face differ, cast sheets identical; before / after sent, waiting for approval.
+
+## Scene 1 APPROVED and FROZEN (user): nothing in it may change any more
+Proof pictures: out/jk/f3 (0, 133, 265 at scale 2). Next: one frame of scene 2, wait for approval.
+
+## Scene 2 (one frame sent, waiting for approval)
+Code: `places/board.ts` (pose, camera, evening light), `lib/electra.ts` (the aeroplane, also for scene 3), `lib/airfield.ts` (stairs, garland, parcel, cart, terminal, palms, hills). Frame = composition `Board` 0; `BoardSee` 0-2 shows the whole model. Still to come in this scene: the other shots (window seat, father with the lamp) and the movement; the parcel for the father is at y 0.7, keep the caption off it.
