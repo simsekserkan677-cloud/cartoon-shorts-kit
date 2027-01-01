@@ -1,6 +1,6 @@
 # PLAN · Juliane Koepcke, "The girl who fell from the sky"
 
-Status: **scene plan + cast sent, waiting for the user's approval.** Next: one frame of scene 1.
+Status: **cast approved and frozen (round 1 corrections in).** Scene 1: one frame is being made for approval.
 
 ## The order (verbatim)
 > Yeni video: Juliane Koepcke, "Gökten Düşen Kız". Dikey Short, süre eklediğim Liam ses dosyası kadar (~59 sn).
@@ -80,3 +80,7 @@ Arms: whole from shoulder to hand, one length, never in the body, no hand on a h
 
 ## User notes on the cast, round 1 (done, waiting for approval)
 1. Boss: brim not wider than the shoulders; no point at the back of the shirt (`shape.flat`). 2. Jungle: natural light dust or mud, tangled hair, no round spots, clearly different from the flight version. 3. Juliane: natural elbow (`body.elbow`). 4. Father: resting face calm, mouth closed (`E.neutral`). 5. Third: no scarf, no thick jacket, a thin shirt for a hot country. 6. Young: the bandana wraps forehead and head, no gap to the hair, from every side. Nothing else changes.
+
+## Scene 1 (one frame sent, waiting for approval)
+Code: `places/fall.ts` (pose, belt, camera), `lib/world.ts` (forest, river, clouds, storm roof), `lib/seats.ts` (row of three seats), `lap` in `lib/chars.ts` (seated skirt), `plume` in `lib/hair3.ts` (hair streaming up). Frame = composition `Fall` 10.
+To watch when it moves: the far empty seat touches the left edge as the row turns (frame 80); the rain and hair at 6 frames/s. Elbow is 0.8 in this pose (0.45 cracks in the crook).
