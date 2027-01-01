@@ -119,3 +119,16 @@ When scene 3 is set in motion (user's notes):
 Still valid from before: faces from the front, heads do not turn, round hands, no sound from the characters, no blood, wound or body.
 User: set scene 3 in motion now, keep to the notes, show it when it is ready. Shots (local frame 0 = 15.5 s, 180 frames): A 0 plane flies into the storm · B 40 cabin whole, shaking · C 80 bolt hits on "strikes" · D 118 the approved picture, in motion.
 Scene 3 moves: composition `S3` (180 frames), code in `places/storm.ts` (outside / shaking / broken), `flying()` and `openCabin(true)` in `lib/wreck.ts`, hair `sway` in `lib/hair3.ts`. Sent as a silent clip, waiting for approval.
+
+## User, after scene 3
+- **Scene 3 APPROVED + FROZEN** (`S3`, `places/storm.ts`, `lib/storm.ts`, `lib/wreck.ts`, `lib/stormbits.ts`, hair `sway`). Scenes 1, 2, 3 are never touched again.
+- Scenes 4-9 are made one after the other WITHOUT waiting for approval; ONE frame of each is shown. **THEN STOP and ask: "Videoyu yapayım mı?" Without "evet": no render of the video, no joining, no merge into main.**
+- 4 wakes alone in the jungle, a packet of sweets beside her · 5 remembers her father's advice "follow the water" · 6 follows the stream, caimans · 7 pours petrol on her wound (no wound, blood, maggots) · 8 boat and hut, the forest workers find her · 9 the only survivor of 92. Round hands without fingers, no sounds, clean faces; every frame checked and corrected by myself first.
+
+## Scenes 4-9: one still each drawn (waiting for the user's "evet")
+Compositions `Awake` (4), `Memory` (5), `Wade` (6), `Treat` (7), `Found` (8), `Only` (9), frame 0; approved pictures = `out/jk/b4` (scale 2). Draw them with `shorts/juliane/tools/some.sh <outdir> <scale> <Comp…>`.
+- Code: `lib/jungle.ts` (forest), `lib/water.ts` (river with mirror), `lib/caiman.ts`, `lib/candy.ts`, `lib/riverbits.ts` (boat, hut, can, lanterns, bowl), `places/awake.ts`, `places/river.ts`.
+- New person on screen: `KID` = Juliane as a child, only in the memory (5), yellow dress.
+- 9: 91 lanterns gone out + 1 burning = 92. Some of the 91 are hidden behind her.
+- No video, no joining, no merge into main before the user says "evet".
+- To do in motion: `fore()` plants stand still in the world (near the lens: watch the camera path), leaf wind runs on `wind.value`, caiman 2 swims slowly, water rings follow the legs, stick goes with the hand.

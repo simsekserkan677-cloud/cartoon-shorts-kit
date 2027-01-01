@@ -780,3 +780,12 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 - **Yıldırımın tepesi hep kadrajın dışında başlar;** gökte ortadan başlayan çizgi sahte durur. Uçak kadrajın %70-75'ini doldurur.
 - **Başın tam arkasına süs, raf ucu, çubuk gelmez:** kızın başından boynuz çıkmış gibi göründü. Her açıda başın üstüne bakılır.
 - **Şimşek yanıp sönmesi saniyede 2'yi geçmez,** her biri 2 karede yükselir, yumuşakça söner.
+
+### Juliane, 4-9. sahneler (orman ve nehir kareleri)
+- **Boş zemin:** alt %25 çıplak toprak kalıyordu. `fore()` (shorts/juliane/lib/jungle.ts) kadrajın alt kenarına gerçek yaprak koyar; yüzlere ve altyazı bandına çıkmaz.
+- **Rüzgârsız yerde havada duran kemer:** düşüş sahnesinden gelen kemerler ormanda da yukarı uçuyordu. Parça başka sahneye taşınınca hareketli her parçasına tek tek bak.
+- **Su plastik göründü:** kıyıda saydam, derinde koyu olmalı; yansıma güçlü, en ince dalga zayıf (0,2). Çok ince dalga yansımada leke yapar.
+- **Ayna gibi tekrarlayan gökyüzü:** doku kameranın tam ortasında aynalanıyordu; duvar 45° döndürüldü.
+- **Gövdeden çıkan yaprak:** bitkiler ağaç gövdesine yakın dikilmez (`free`).
+- **Göbekli kişinin eşyası:** ince kâse göbeğin içinde kaldı. Eller 0,86 D önde, kâse ellerin arasında ve biraz daha önde.
+- **Dört kişilik kadraj:** oturan öne ve aşağı, ayaktakiler arkaya; kamera 0,15 rad yukarıdan. Böylece hiçbir yüz kapanmaz.
