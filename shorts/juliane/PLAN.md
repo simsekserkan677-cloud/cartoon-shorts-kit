@@ -1,0 +1,79 @@
+# PLAN · Juliane Koepcke, "The girl who fell from the sky"
+
+Status: **scene plan + cast sent, waiting for the user's approval.** Next: one frame of scene 1.
+
+## The order (verbatim)
+> Yeni video: Juliane Koepcke, "Gökten Düşen Kız". Dikey Short, süre eklediğim Liam ses dosyası kadar (~59 sn).
+> Önce docs/DERSLER.md'yi ve CLAUDE.md'yi oku.
+> 
+> SES: Müzik YOK. Sahneye uygun ses efektleri olsun (kız düşerken rüzgar, fırtınada gök gürültüsü ve yağmur, ormanda kuş ve böcek, derede su, sonda tekne). Efektler kısık olsun, Liam'ın sesini asla bastırmasın.
+> 
+> EN AZ HATA:
+> - docs/DERSLER.md'deki eski hataların listesini çıkar ve hiçbirini tekrarlama.
+> - Önce kısa bir sahne planı göster.
+> - Her sahneyi bana göstermeden önce kendin kare kare kontrol et, hataları düzelt, sonra göster.
+> - Bir şeyi düzeltince diğer sahnelerin bozulmadığını tekrar kontrol et.
+> - Finalden önce tüm videoyu baştan sona bir daha tara.
+> 
+> TARZ: Yamaguchi videosundaki gibi: gerçekçi 3D dünya + bizim karakter tarzımız.
+> 
+> KALİTE: Video ÇOK KALİTELİ olacak; şimdiye kadarki en iyi videomuzdan aşağı kalmasın. Orman, uçak, fırtına, su ve ışık zengin ve detaylı olsun; derinlik, gölge, yağmur, sis ve yaprak hareketi olsun. Düz ve boş arka plan yok.
+> 
+> KARAKTERLER: Önceki videolardaki hiçbir karakteri kullanma. Juliane, annesi, babası ve ormancılar sıfırdan yeni tasarlansın; yüz, saç, kıyafet ve boyları birbirinden belirgin farklı olsun. Önce karakterleri yan yana gösterip onayımı al.
+> 
+> KURALLAR
+> - Hata kontrolü: her planın baş/orta/son karesini yakın plan incele, hatayı saniyesiyle bildir, önce/sonra göster.
+> - Eller yuvarlak; parmak ve çizgi yok. Eller üst üste binmesin, kesilmesin, eşya ele otursun.
+> - Saç/şapka/sakal doğal, pozlar farklı.
+> - Karakterler sadece yüz ifadesi yapsın, ses çıkarmasın. Sadece Liam konuşsun.
+> - Boş an yok. İlk 25 sn çok dikkat çekici, sonuna kadar merak sürsün. Kamera hareketli ama hızlı değil.
+> - İç içe geçme yok; altyazı yüzü kapatmasın; gerçek foto/şarkı/logo yok.
+> - Kan, yara yakın planı, kurtçuk ve ceset gösterme.
+> - Sırayla ilerle, her adımda onayımı al. Onaylanan sahne bozulmasın.
+> - Final: 4K çiz → 1080x1920, 30fps, CRF 14. Sonunda commit + main'e birleştir.
+> 
+> SAHNELER
+> 1. Kanca: kız koltuğuna bağlı gökten düşüyor, aşağıda dev orman.
+> 2. 1971 Noel arifesi, annesiyle uçağa biniyor.
+> 3. Fırtına, yıldırım, uçak parçalanıyor.
+> 4. Ormanda tek başına uyanıyor, elinde şeker paketi.
+> 5. Babasının öğüdünü hatırlıyor (anı sahnesi).
+> 6. Dereyi buluyor; yürüyor, yüzüyor, timsahlar.
+> 7. Yarasına benzin döküyor (yara görünmeden).
+> 8. Tekne ve kulübe, ormancılar onu buluyor.
+> 9. Son: "92 kişiden tek kurtulan" vurgusu.
+> 
+> Anlatım (İngilizce, ses dosyasında):
+> This girl is falling three kilometers from the sky, still strapped to her seat. No parachute. Below her, only the Amazon jungle. It's Christmas Eve, 1971. Seventeen-year-old Juliane boards a plane with her mother to visit her father. Then they fly into a violent storm. Lightning strikes, and the plane breaks apart in midair! When Juliane opens her eyes, she's alone. Her collarbone is broken, her arm is badly cut, and all she has is a bag of candy. Then she remembers her father's advice: if you're lost in the jungle, follow the water. It will lead you to people. So she finds a tiny stream. For days, she walks and swims, past caimans. Maggots grow inside her wound, so she pours gasoline on it, just like she once saw her father do. And when her strength is almost gone, she sees a boat and a small hut! Forest workers find her. After eleven days, she's saved. Of the ninety-two people on that plane, she was the only survivor.
+> 
+> Önce sahne planını ve karakterleri göster, onaydan sonra ilk sahnenin bir karesini göster.
+
+## Rules that differ from CLAUDE.md
+- **No music at all**, effects only, quiet under the narrator: wind (1), thunder + rain (3), birds + insects (4-7), stream (6), motor boat (8). No human sound.
+- No blood, no close wound, no maggots, no body: a clean cloth on her arm; while the gasoline is poured her body or the canister hides the place.
+- 59.5 s, 1784 frames, 30 fps, captions at y = 0.67.
+
+## Facts
+24 December 1971, four-engined turboprop (drawn without airline name, logo or flag), seat row of three, fall of about 3 km, 11 days, three forest workers at a hut by a river. No likeness of the real people.
+
+## Scenes (times from words_en.json; cut every 2-3 s, up to 25 s the fastest)
+| # | s | shots | surprise first seen |
+|---|---|---|---|
+| 1 Hook | 0.0-8.9 | her row of seats spins slowly through storm clouds, hair and dress blown up, camera falls with her · close: face and belt ("still strapped") · from above: clouds tear open, endless jungle below ("Below her") | jungle at 5.9 |
+| 2 Christmas Eve | 8.9-15.5 | airfield in the evening sun, mother and daughter on the stairs · window seat, small Christmas star, mother and daughter · short cut to the father waiting with a lamp | - |
+| 3 Storm | 15.5-21.5 | dark cloud wall, rain on the window, things slide · lightning hits the wing ("strikes") · the plane breaks in the cloud, seen from far away, no people seen ("breaks apart") | lightning 18.4, break 19.6 |
+| 4 Awake | 21.5-30.1 | eye level on the forest floor, light shafts, she opens her eyes · crane up: tiny under giant trees ("alone") · she holds her arm · the bag of candy in her hand, big ("candy") | candy 28.6 |
+| 5 Advice | 30.1-36.4 | warm memory: father and Juliane at a small stream, he points along the water · paper boat floats away, match cut to the real water | - |
+| 6 Water | 36.4-42.0 | big leaves part, the stream · wading, day and night pass · swimming, caimans on the bank, eyes above the water | caimans 40.7 |
+| 7 Gasoline | 42.0-47.5 | her face, teeth together, canister in the hand (wound not seen) · flash of the father with a dog and a bottle ("just like") | canister 44.2 |
+| 8 Found | 47.5-55.6 | she sinks down on the bank, looks up: boat, hut with lamp · evening: three men stop in the rain · warm blanket, face big ("saved") | boat 50.0, men 51.9 |
+| 9 End | 55.6-59.5 | 92 small lights in the night sky go out one after another, one stays ("only") · it becomes her face in the morning sun, soft end in light | one light 58.4 |
+
+## Cast (`cast.ts`)
+Juliane (flight / jungle), mother, father, Boss, Young, Third.
+
+## Old faults that must not come back (from docs/DERSLER.md)
+Arms: whole from shoulder to hand, one length, never in the body, no hand on a hand or before a face (`arms_qc`). Hands: round balls, things sit in them. Feet do not slide; seated hips on the seat. Nobody cut by the frame edge (first, middle, last frame). Nothing floats or passes through anything; contact shadows. Hair fits, never over the face, no straight cut end. Hat brim above the brows. Caption on no face or hand. No surprise before its word. No empty floor, flat background or floor hole. Camera 0.004-0.6 heights/s, never inside a thing. No flicker, one-frame jump, missing light after a cut, z-fighting. Smoke and cloud never round balls. Rain and water seen at 6 frames/s. Result never before its cause. Approved scenes frozen; whole film looked through again before the final.
+
+## 16. Backlog
+- None.
