@@ -1,11 +1,12 @@
 // the whole film as a preview, one part per shot, several browsers at once; finished parts are kept, so a changed shot is drawn alone again (delete its part)
 //   SHORT=lustig DRAFT=1 node shorts/juliane/tools/film.mjs <outdir> <scale> [lanes=2] [shot,shot,…]      -> <outdir>/p0000.mp4 …, QC of every frame in <outdir>/qc.log
+process.env.SHORT ??= "juliane";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderMedia, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
 import path from "node:path";
-import { entryPoint } from "../../violet/tools/short.mjs";
-const [out, sc, J = "2", only = ""] = process.argv.slice(2), chromiumOptions = { gl: "swangle" }, envVariables = process.env.DRAFT ? { REMOTION_DRAFT: process.env.DRAFT } : {}, t0 = Date.now(), logLevel = "error", timeoutInMilliseconds = 600000, id = "Lustig"; fs.mkdirSync(out, { recursive: true });
+const { entryPoint } = await import("../../violet/tools/short.mjs");
+const [out, sc, J = "2", only = ""] = process.argv.slice(2), chromiumOptions = { gl: "swangle" }, envVariables = process.env.DRAFT ? { REMOTION_DRAFT: process.env.DRAFT } : {}, t0 = Date.now(), logLevel = "error", timeoutInMilliseconds = 600000, id = "Juliane"; fs.mkdirSync(out, { recursive: true });
 // the shots, read from timing.ts, so the parts always end at a cut; long shots in pieces of at most 46 frames
 const src = fs.readFileSync(new URL("../timing.ts", import.meta.url), "utf8"), T = [...src.match(/T = \{([\s\S]*?)\}/)[1].matchAll(/(\w+):\s*(\d+)/g)].map((m) => [m[1], +m[2]]), end = +src.match(/FRAMES = (\d+)/)[1], S = T.filter((q) => q[0] !== "end").sort((a, b) => a[1] - b[1]), want = only ? only.split(",") : null, queue = [];
 S.forEach(([n, a], i) => { if (want && !want.includes(n)) return; const b = i + 1 < S.length ? S[i + 1][1] : end, k = Math.ceil((b - a) / 46); for (let j = 0; j < k; j++) queue.push([n, a + Math.round(((b - a) * j) / k), a + Math.round(((b - a) * (j + 1)) / k) - 1]); });

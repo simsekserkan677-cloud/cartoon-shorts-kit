@@ -132,3 +132,8 @@ Compositions `Awake` (4), `Memory` (5), `Wade` (6), `Treat` (7), `Found` (8), `O
 - 9: 91 lanterns gone out + 1 burning = 92. Some of the 91 are hidden behind her.
 - No video, no joining, no merge into main before the user says "evet".
 - To do in motion: `fore()` plants stand still in the world (near the lens: watch the camera path), leaf wind runs on `wind.value`, caiman 2 swims slowly, water rings follow the legs, stick goes with the hand.
+
+## User: "Evet, videoyu yap" (1 January 2027)
+> Evet, videoyu yap. Sahneleri olduğu gibi bırak, 9 sahneyi Liam'ın sesiyle sözlere göre birleştir, kısık ses efektleri ekle (müzik yok, sesi bastırmasın). Bitince videoyu bana göster; ben onaylamadan main'e birleştirme.
+
+Plan: preview 1080x1920 with sound → user's approval → 4K final, merge into main. Scenes 1-3 play from their frozen compositions. Scenes 4-9 = the approved places and people, each with a few camera angles (`places/live.ts`), the approved picture is one of them. Cuts: `T` in `timing.ts`. Caimans, boat, hut and men are seen only from their word on.

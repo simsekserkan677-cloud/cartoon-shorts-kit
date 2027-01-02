@@ -10,5 +10,5 @@ for (n,a),(_,b) in zip(T,T[1:]):
     F+= [ (a+b)//2 ] if sys.argv[1]=='m' else [a,(a+b)//2,b-1]
 print(','.join(map(str,F)))
 P
-); DRAFT=${DRAFT:-} SHORT=lustig JOBS=3 timeout 570 node kit/cards/tools/sheets.mjs "$o" "$2" "Lustig:$l" 2>&1 | cut -c1-330 | sort -u
-p=(); for f in ${l//,/ }; do p+=("$o/Lustig$(printf %03d "$f").png"); done; montage -label '%t' "${p[@]}" -tile "${N:-9}x" -geometry "${W:-230}x+3+3" "$o/sheet.jpg"
+); DRAFT=${DRAFT:-} SHORT=juliane JOBS=3 timeout 570 node kit/cards/tools/sheets.mjs "$o" "$2" "Juliane:$l" 2>&1 | cut -c1-330 | sort -u
+p=(); for f in ${l//,/ }; do p+=("$o/Juliane$(printf %04d "$f").png"); done; montage -label '%t' "${p[@]}" -tile "${N:-9}x" -geometry "${W:-230}x+3+3" "$o/sheet.jpg"

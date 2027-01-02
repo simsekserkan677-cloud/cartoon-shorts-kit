@@ -789,3 +789,12 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 - **Gövdeden çıkan yaprak:** bitkiler ağaç gövdesine yakın dikilmez (`free`).
 - **Göbekli kişinin eşyası:** ince kâse göbeğin içinde kaldı. Eller 0,86 D önde, kâse ellerin arasında ve biraz daha önde.
 - **Dört kişilik kadraj:** oturan öne ve aşağı, ayaktakiler arkaya; kamera 0,15 rad yukarıdan. Böylece hiçbir yüz kapanmaz.
+
+### Juliane, filmin birleştirilmesi
+- **Onaylı kareyi bozmadan hareket:** yer kurucularına isteğe bağlı bir "canlı" girdi eklendi (`memoryOf(dir)` …, `places/live.ts`). Girdi yoksa eski kare aynen çıkar.
+- **Kişi gizlenince elindeki eşya havada kalıyordu** (baba yokken defter, çocuk yokken kâğıt gemi). Kişiyle birlikte elindeki de gizlenir.
+- **Sürpriz kenardan görünüyordu:** şeker paketi "candy"den, FUEL yazısı "gasoline"dan önce kadrajın kenarındaydı. Kadraj kaydırılır ya da eşya sözüne kadar gizlenir.
+- **92 ışık** (`lib/lights92.ts`): 91 fener tek tek söner, sonuncusu "only"den hemen önce. Bir sayıyı göstermenin en açık yolu.
+- **Yüzme:** kişi suya indirilir (ayak -0,86 m), dere yatağı alt bedeni kendisi örter; halkalar gövdeye ve ellere bağlanır.
+- **Müziksiz ses** (`shorts/juliane/sound.py`): efekt yatakları konuşmanın 17-29 dB altında, tek sesler 12-23 dB altında, yalnız yıldırım ve kopma 6-7 dB altında.
+- **`violet/tools` kullanan her araç `SHORT=juliane` ister,** yoksa Violet açılır. `film.mjs` artık bunu kendisi koyar.
