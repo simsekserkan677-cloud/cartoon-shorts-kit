@@ -137,3 +137,4 @@ Compositions `Awake` (4), `Memory` (5), `Wade` (6), `Treat` (7), `Found` (8), `O
 > Evet, videoyu yap. Sahneleri olduğu gibi bırak, 9 sahneyi Liam'ın sesiyle sözlere göre birleştir, kısık ses efektleri ekle (müzik yok, sesi bastırmasın). Bitince videoyu bana göster; ben onaylamadan main'e birleştirme.
 
 Plan: preview 1080x1920 with sound → user's approval → 4K final, merge into main. Scenes 1-3 play from their frozen compositions. Scenes 4-9 = the approved places and people, each with a few camera angles (`places/live.ts`), the approved picture is one of them. Cuts: `T` in `timing.ts`. Caimans, boat, hut and men are seen only from their word on.
+**Preview with sound sent, waiting for approval** (`out/jk/Juliane_video_onay.mp4`, not in git). Stills of 4-9 compared with the approved ones: same picture; files of 1-3 unchanged. After the approval: 4K final (`kit/cards/tools/final.sh`, SHORT=juliane), then merge into main.
