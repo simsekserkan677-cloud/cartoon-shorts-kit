@@ -224,3 +224,13 @@ Kopyala, bitmiş videoda değiştirme. Dosya dosya tam liste: `docs/DERSLER.md`,
 - `cast.ts`: `GENIUS`, serinin ana karakteri (değiştirilmez); `lib/space.ts`: metre olarak hesaplanan koşu (`runAt`) ve eklemler; ayak kaymaz.
 - `hall.ts`: sarı koridor, tek tek sönen lambalar; `room.ts`: yatak odası, su gibi dalgalanan duvar (`Ripple`).
 - `tools/draft.sh [plan …]`: düşük çözünürlüklü deneme; `tools/final.sh`: 4K çizim ve sessiz MP4. Tek planı hızlı çizmek için parçalar yan yana: `PART=0-29 node shorts/backrooms/tools/clip.mjs shorts/backrooms/film.ts out/bk/final final 03_lean`.
+
+## 16. Juliane'den alınabilecek parçalar (`shorts/juliane/`)
+Kopyala, bitmiş videoda değiştirme. Dersler ve ayarlar: `docs/DERSLER.md`, bölüm 24. Karakterler (`cast.ts`) tekrar kullanılmaz.
+- **Orman ve su:** `lib/jungle.ts` (yağmur ormanı; `fore()` alt kenara yaprak koyar, `free` bitkiyi gövdeden uzak tutar), `lib/water.ts` (orman yansımalı dere, kıyıda saydam), `lib/caiman.ts`, `lib/riverbits.ts` (kâğıt gemi, defter, sopa, bidon ve ince akış, tekne, kulübe, fener), `lib/candy.ts`, `lib/lights92.ts` (tek tek sönen fenerler).
+- **Uçak ve fırtına:** `lib/electra.ts` (1971 uçağı), `lib/cabin.ts` (Noel süslü kabin), `lib/airfield.ts`, `lib/storm.ts` (bulut, yıldırım, yağmur, kıvılcım), `lib/wreck.ts` (kopan kabin ve kuyruk), `lib/world.ts` (yukarıdan Amazon), `lib/seats.ts`.
+- **Kişi:** `lib/hair3.ts` (`plume`: yukarı uçan saç, `sway`: yumuşak savrulma), `lap` (oturan etek), `skirtY` (diz etekte kalır), `body.elbow`, `Expr.scared`, `lib/climb.ts` (merdiven çıkma).
+- **Canlı sahne, donmuş kare:** `places/live.ts` ile `memoryOf`, `wadeOf` …: aynı yer hem onaylı kare hem hareketli plan.
+- **Müziksiz ses:** `python3 shorts/juliane/sound.py <ses.mp3> <klasör>` → `mix.wav`, `fx.wav`; her saniye için efektin konuşmaya uzaklığını yazar.
+- **Araçlar:** `tools/film.mjs <klasör> <ölçek> [tarayıcı] [planlar]` (eksik parçaları çizer; parça silinirse yalnız o yeniden çizilir), `tools/pick.mjs` (hızlı seçme kareler), `tools/look6.sh <parça klasörü> <resim> <ilk> <son> [adım] [genişlik] [sütun]` (kontrol sayfası), `tools/some.sh <klasör> <ölçek> <Comp …>` (onaylı kareleri yeniden çizip karşılaştırmak için), `tools/seq.mjs` + `tools/toclip.sh` (sessiz hareket denemesi), `tools/arms_qc.mjs`.
+- **Birleştirme ve final:** `kit/cards/tools/preview.sh <mix.wav> <video.mp4> <parça klasörü>`; `SHORT=juliane kit/cards/tools/final.sh <klasör> 1784 <onaylı önizleme.mp4> 3:0-1783` (3 tarayıcı, yaklaşık 6 GB bellek).

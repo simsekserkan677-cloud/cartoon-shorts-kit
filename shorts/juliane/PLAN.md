@@ -1,6 +1,6 @@
 # PLAN · Juliane Koepcke, "The girl who fell from the sky"
 
-Status: **cast approved and frozen (round 1 corrections in).** Scene 1: one frame is being made for approval.
+Status: **film approved (2 January 2027), frozen. Nothing in this folder is changed any more; copy what you need.**
 
 ## The order (verbatim)
 > Yeni video: Juliane Koepcke, "Gökten Düşen Kız". Dikey Short, süre eklediğim Liam ses dosyası kadar (~59 sn).

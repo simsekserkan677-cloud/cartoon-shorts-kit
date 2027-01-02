@@ -203,7 +203,7 @@ They apply to every new short unless the user says otherwise. When a later user 
 **Start a short with `node scripts/new_short.mjs <name>`; take everything from `kit/cards`.** How to use it: `docs/ARACLAR.md`.
 - `kit/cards/index.ts`: the newest engine (Parker short): characters, round hands, clothes brush, expressions, movement, camera, light, surfaces, sea, sky, smoke, snow, ships, horse, town. It does not export the old casts, on purpose. `kit/cards/light.ts`: the four approved lights in numbers.
 - `kit/cards/walk.ts`: the walk whose feet do not slide at the stop. Do not use the older one in `shorts/parker/lib/play.ts`.
-- **Never edit the code of a finished short** (`shorts/goddard, mitchell, violet, parker, colditz`): its video could not be drawn again. Copy the file into the new short's `lib/` and change it there.
+- **Never edit the code of a finished short** (`shorts/goddard, mitchell, violet, parker, colditz, yamaguchi, hodges, morgan, lustig, backrooms, juliane`): its video could not be drawn again. Copy the file into the new short's `lib/` and change it there.
 - **Tools, all with `SHORT=<folder>`:** `kit/cards/tools/` (`words.py`, `film_qc.mjs`, `motion_qc.mjs`, `sheets.mjs`, `look.mjs`, `six.sh`, `bad.py`, `sound.py`, `preview.sh`, `final.sh`, `watch.sh`, `compare.py`) and `shorts/violet/tools/` (`stills.mjs`, `clip.mjs`, `final.mjs`, `check_frames.py`, `encode.sh`, `check_mp4.py`). `DRAFT=1` only for previews.
 - **Older parts still useful:** `shorts/violet/lib/`: `liner.ts` (liners, lifeboats), `ice.ts`, `blast.ts`, `world.ts` (`dayWorld`, `nightWorld`); smoke out of funnels: `funnels` in `places/ships.ts`. Pass the short's own `words` to `<Stage>`, or `HAND_VS_CAPTION` checks against old captions.
 - **Parts of the Colditz short** (snow on roofs, snow that flies up, the living blueprint, a house cut open, a seated pilot, the path of a flying thing, soft end): list in `docs/ARACLAR.md`, section 9. Copy, never edit.
@@ -293,3 +293,16 @@ They apply to every new short unless the user says otherwise. When a later user 
 ## 21. The series "The smartest man in the world" (user, 29 December 2026)
 - **The hero is the same in every episode:** `GENIUS` in `shorts/backrooms/cast.ts`, approved and frozen (short, flat, wavy blond hair). This wins over "new characters in every video"; everybody else is new.
 - Code, faults and settings: `docs/DERSLER.md`, section 23.
+
+## 22. Rules of the Juliane short (user, 1-2 January 2027)
+- **Before every new video read `docs/DERSLER.md`** from start to end; the newest lessons are in section 24.
+- **Her cast is never used again** and `shorts/juliane/` is frozen: copy a part into the new short, change it there. (Only `GENIUS` of the series in section 21 comes back.)
+- **The feeling is read from the first frame, and a frightened face stays sweet:** eyes a little wider, inner ends of the brows up, a small soft mouth; no teeth, no hard mouth. A resting face has closed lips.
+- **Where somebody is going must be clear at the first look.** Going into a plane or house: the camera stands inside and looks at the open door, they walk towards it. Faces from the front, heads do not turn, only the eyes wander.
+- **Clothes fit the climate;** a hat brim is never wider than the shoulders; a bandana wraps the head without a gap; dirt is a soft smear, never round spots. Look at every person from the front, the side and behind.
+- **"Only change this" means only this:** draw the approved frame again at the same scale and prove a difference of 0. New options in shared files are off by default. If the same shot comes back twice, move the camera instead of repairing the drawing.
+- **When the user says stop, note or ask first:** stop. No render, no joining, no merge before the "evet".
+- **Small previews hide faults.** Before a film is shown look at every shot at full size: hands, hair over hands, eyelids, hat and hands at the edges, feet, corners (things of another shot), captions on hands.
+- **A person who is hidden takes the things in their hands along.** In a close view of a thing a person is whole or not there at all.
+- **Films without music:** beds of effects 17-31 dB under the voice, single sounds 12-23 dB, only the strike and the break 6-7 dB (`shorts/juliane/sound.py`).
+- **A number or a death is told with light:** 92 lanterns, 91 go out one by one, one stays.

@@ -7,6 +7,7 @@
 - Colditz bitince kullanıcının o oturumdaki bütün mesajları baştan sona yeniden tarandı. Konulara eklenenlerin dışında üç yeni bölüm var: 16 (savaş ve hassas konular), 17 (hikâye, sürpriz, kurgu), 18 (Colditz'in bütün hata listesi).
 - **"Yamaguchi" yazan maddeler** "İki Bombadan Sağ Kurtulan Adam" videosundan (25-26 Aralık 2026); saniyeler o videonundur. Bütün hata listesi: bölüm 19.
 - **Lustig** videosunun ("Eyfel Kulesi'ni Satan Adam", 27 Aralık 2026) bütün dersleri, ayarları ve kodlarının yeri: bölüm 22.
+- **Juliane** videosunun ("Gökten Düşen Kız", 1-2 Ocak 2027) bütün dersleri, ayarları ve kodlarının yeri: bölüm 24.
 - Goddard, Mitchell ve Violet videolarının dersleri `CLAUDE.md`'nin 1-13. bölümlerinde durur; hepsi hâlâ geçerlidir.
 - Yeni bir videoda yeni bir ders çıkınca buraya, kendi konusunun altına yazılır. Eski ders silinmez.
 - Her maddenin düzeni: **ne oldu** → neden → çözüm → **bir daha:** kural.
@@ -765,6 +766,10 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 **İşe yarayan:** düz kartta doğal koşu: eklemler metre olarak 3 boyutlu hesaplanır, kameranın gördüğü yere karta işlenir (`lib/space.ts`: `Card.on`, `joints`, `runAt`). Basan ayak, gövdenin hızıyla geri gider; bu yüzden kaymaz. 18 karede iki adım, saniyede 2,5 m.
 **Duvarın su gibi dalgalanması:** `room.ts`, `Ripple`. **Tek tek sönen lambalar:** `hall.ts`, `set(i, 0..1)`.
 
+## 24. Juliane ("Gökten Düşen Kız", 1-2 Ocak 2027)
+Kod: `shorts/juliane/`. 59,47 saniye, 1784 kare, 9 sahne, müzik yok. Saniyeler bu videonundur.
+**Kadro tekrar kullanılmaz** (Juliane, çocuk hali, anne, baba, üç ormancı); yalnız çizim motoru kullanılır. **Video bitti, `shorts/juliane/` donmuştur:** bir parçası gerekirse yeni videonun klasörüne kopyalanır, değişiklik orada yapılır.
+
 ### Juliane, 2. sahne: merdiven
 - **Yüzü ve gövdesi bize dönük duran kişi merdivenden iniyor gibi görünür.** Binme, çıkma ve gitme anlarında gövde gidilen yöne dönük olur, kamera arkadan ya da yandan bakar; kişi istenirse bir an omzunun üstünden geri bakar.
 - **Tek parça dev zemin bazı karelerde kaybolur** (yazılım çizicisi çok büyük üçgenleri kırpıyor). Zemin küçük parçalara bölünür: `PlaneGeometry(260, 260, 65, 65)`.
@@ -798,3 +803,100 @@ Kod: `shorts/backrooms/`, düz kart kişiler, Morgan motoru, Remotion yok.
 - **Yüzme:** kişi suya indirilir (ayak -0,86 m), dere yatağı alt bedeni kendisi örter; halkalar gövdeye ve ellere bağlanır.
 - **Müziksiz ses** (`shorts/juliane/sound.py`): efekt yatakları konuşmanın 17-29 dB altında, tek sesler 12-23 dB altında, yalnız yıldırım ve kopma 6-7 dB altında.
 - **`violet/tools` kullanan her araç `SHORT=juliane` ister,** yoksa Violet açılır. `film.mjs` artık bunu kendisi koyar.
+
+### 24.1 Kullanıcının beğendikleri (onay sözüyle)
+| Ne | Nasıl onaylandı | Neden iyiydi |
+|---|---|---|
+| Altı yeni karakter | bir düzeltme turundan sonra "Karakterler onaylandı" | yüz, saç, boy, kıyafet tek bakışta ayrılıyor; iki Juliane (uçak, orman) birbirinden belli |
+| Düşüş sahnesi | iki küçük istekten sonra onay | ilk kareden hareket var; yüz korkmuş **ama sevimli** |
+| Uçağa biniş, kamera içeride | üçüncü denemede onay | "biniyorlar" ilk bakışta belli; yüzler önden ve düz, kafalar dönmüyor |
+| Fırtına ve kopma | kare ve hareket ilk seferde onay | yıldırım "strikes", kopma "breaks" sözünde; saç yumuşak savruluyor |
+| 4-9. sahnelerin kareleri | hepsi birden, "Sahneleri olduğu gibi bırak" | her karede ön, orta, arka var; yara yok; 92 fener bir bakışta anlaşılıyor |
+| Sesli önizleme | düzeltme istemeden "Onaylıyorum" | bütün film önce kendim tarandı, 8 kusur gösterilmeden düzeltildi |
+
+### 24.2 Beğenmedikleri, düzelttirdikleri
+| Ne | Neden oldu | Doğrusu, bir daha |
+|---|---|---|
+| Ormancı 1'in şapkası çok büyük | kenar omuzdan genişti | şapka kenarı **omuz genişliğini geçmez** |
+| Gömleğin arkasında sivri çıkıntı (yandan) | etek ucu dışa kıvrılıyordu | sırt düz iner (`shape.flat`); her kıyafete yandan ve arkadan bak |
+| Yüzde yuvarlak çamur benekleri | leke daire olarak çizildi | kir, elle silinmiş gibi **hafif, yumuşak iz** olur; yuvarlak benek çil ya da hastalık gibi durur |
+| Ormandaki kız uçaktakine çok benziyordu | yalnız renk değişmişti | dağınık saç, uçuşan teller, yırtık etek, tek sandalet: aynı kişinin iki hali ilk bakışta ayrılır |
+| Belde duran kolda dirsek yoktu | kol tek yay gibi bükülüyordu | `body.elbow`; otururken 0,8 (0,45'te dirsek içinde siyah çatlak çıkıyor) |
+| Babanın sakin yüzünde ağzı açıktı | nötr ağız aralık çizilmişti | nötr yüz = **kapalı dudak**, sakin |
+| Ormancı 3'te atkı ve kalın ceket | iklim düşünülmedi | kıyafet **yerin iklimine** uyar: tropikte ince, kısa kollu |
+| Bandana havada duruyordu | kumaş saçtan ayrı halka gibiydi | alnı ve başı sarar, ensede düğüm; önden, yarım yandan, yandan, arkadan bakılır |
+| 1. sahnede düşüş hissi zayıf | tek kare güzeldi ama hareket planı eksikti | dönme + sallanma + yukarı akan bulut + saç ve etek + yavaş yaklaşan kamera birlikte |
+| Kızın yüzü ilk karede korkmuş değildi | ifade şaşkınlıktan korkuya sonradan geçiyordu | hikâyenin duygusu **ilk kareden** okunur; korku = açık göz, kaşın iç ucu yukarı, küçük yumuşak ağız; dişli ya da sert ağız yok (`Expr.scared`) |
+| Anne ve kız uçaktan iniyor gibi | yüzleri ve gövdeleri bize dönüktü | gidilen yön gövdeden okunur; en açık çözüm: kamera varılan yerin **içinde**, kişiler kapıdan ona doğru yürür |
+| Arkadan ve omuz üstünden görünüş | yüz az görünüyordu, dönen kafa kalın duruyordu | yüzler önden, **kafa dönmez, yalnız gözler gezer** |
+
+**Kalıp:** kullanıcı önce "sadece şunu değiştir" der. Yalnız o değişir, gerisi fark 0 ile kanıtlanır. Aynı sahne iki kez geri gelirse çizimi onarmak yerine **kameranın yeri** değiştirilir.
+
+### 24.3 Kendi bulduğum hatalar, sebepleri, çözümleri
+| Nerede | Hata | Sebep | Çözüm, bir daha |
+|---|---|---|---|
+| 1. sahne | saç diken gibi | tutamlar düz ve sivriydi | dalgalı tutam (`plume`, `lib/hair3.ts`), sürekli yumuşak salınım |
+| 1. sahne | ağaçlar brokoli gibi | iri, yuvarlak, eşit taçlar | küçük, düzensiz, koyu taçlar, aralarda sis |
+| 1. sahne | yakın bulut gri perde oldu | tek büyük bulut | ayrı, seyrek parçalar; arada orman görünür |
+| 1. sahne | elbise kenarı kemer tokasını kapattı | kumaş kemerin önündeydi | hikâyeyi anlatan parça (kemer) her zaman önde ve tam |
+| 1. sahne | boş koltuk dönerken kenara değdi | yalnız orta kareye bakılmıştı | dönen şeyin en geniş anı ölçülür |
+| 2. sahne | korkuluk direği sacdan, turuncu köşe gövdeden taştı | parçalar birbirinin içinden başlıyordu | parça, dayandığı yüzeyin **kenarından** başlar |
+| 2. sahne, 14-15,5 s | annenin çantalı eli koltuk kolçağına girdi | yürüyüş söze göre uzayınca fazla ilerledi | süre uzarsa **yol da yeniden hesaplanır** (hız 0,65, sonra 0,5) |
+| 3. sahne | dizler etekten çıktı, ayaklar havada | oturma ölçüsü kabine uymuyordu | `lap` her oturan etekli kişide; ayak tabanı ölçülür |
+| 3. sahne | kızın başında boynuz gibi süs | süs tam başın arkasında | her açıda başın üstüne ve arkasına bakılır |
+| 3. sahne, 17,6 s | annenin kolu gövdeye değdi | sarsıntıda gövde fazla yattı | gövdenin eğimi azaltıldı; kolu değil sebebi düzelt |
+| 3. sahne, 15,5-23 s | altyazı ellerin üstünde | eller y 0,64-0,70'te | onaylı görüntüye dokunmadan **yalnız altyazı** indi: 0,67 → 0,775 |
+| 4. sahne, 28,4 s | şekerin yanında yarım dirsek | yakın planda kişinin ucu kaldı | eşya yakın planında kişi ya bütün ya hiç yok |
+| 5. sahne, 32,2 s | babanın işaret eden eli kenarda kesildi | kamera yaklaşırken el dışarı kaydı | uzanan kol varsa yüz ölçüsü küçülür: 0,100-0,109 → 0,094-0,100 |
+| 5. sahne | çocuğun yüzü kenarda yarım | iki kişiden birine yakın plan | yakın planda tek kişi; öteki elindekiyle birlikte gizlenir |
+| 6. sahne, 39,7 s | yüzerken saç eli örttü | kulaç çok dardı | kollar açıldı (x 0,78 → 0,95 D), yüz 0,096-0,104 |
+| 7. sahne, 44 s | benzin dökerken bıkkın bakış | göz kapağı %42 inikti | acı ve endişe = kaş yukarı, ağız `worry`, kapak en çok %18 |
+| 7. sahne, 46 s | köşede kâğıt geminin ucu | önceki planın eşyası yüzmeye devam ediyordu | her planda "burada olmaması gereken ne var" diye köşelere bakılır |
+| 8. sahne, 48 s | ayaklar kesildi, saç elin üstünde | kamera çok yakın | yüz 0,112-0,132 → 0,102-0,116, sopalı kol yana açıldı |
+| 8. sahne, 55 s | ormancının şapkası sol kenara değdi | iki kişi ortalanmamıştı | şapkanın kenarı da kadraj hesabına girer |
+| 8. sahne | kulübe planında teknenin ucu | geniş mekân | kamera sola |
+| 9. sahne | gökyüzü bulanık, kendini tekrar ediyor | küçük doku büyütüldü | yeniden çizildi, duvar 45° döndürüldü |
+| Araç | yanlış video açıldı | `SHORT` verilmemişti | araç kendi adını kendisi koyar |
+| Mesaj | bir mesaja anlamsız bir cümle ("77 derece") karıştı | gönderilmeden okunmadı | her mesaj gönderilmeden önce okunur; yanlış varsa hemen söylenir |
+
+### 24.4 Hikâye ve kurgu
+- **En çarpıcı an başta:** "gökten düşen kız" ilk kare; Noel sonra gelir.
+- **Her sahne için tek anlaşılır görüntü:** koltukta düşmek, yanındaki şeker, su üstünde kâğıt gemi, 92 fener.
+- **Sayı, ışıkla anlatılır:** 91 fener tek tek söner, "only" denince yalnız elindeki yanar. Böylece ölüm gösterilmeden anlatılır.
+- **Anı sahnesi** ayrı bir ışıkla belli olur: altın renk, yumuşak açık kenar. Aynı renk ikinci anıda (benzin) yine kullanılır.
+- **Acı konu:** yara yerine temiz sargı, benzin yerine bidon ve ince akış; kopan uçakta başka insan görünmez.
+- **Sürpriz sözünden önce görünmez:** şeker 28,4 · timsah 40,7 · FUEL yazısı 43,9 · tekne 49,5 · ormancılar 51,8 · fener sönüşü 56,3 s.
+- Kişisiz plan en çok 2 saniye ve yalnız bir keşif anında (tekne, kulübe). Küçük kişi yalnız "alone" gibi anlamı olan sözde.
+- Hediye kutusu, çorba kâsesi gibi **benim eklediğim her şey mesajda söylenir,** istenmezse kalkar.
+
+### 24.5 İşe yarayan ayarlar (sayılar)
+| Ne | Ayar |
+|---|---|
+| Kesmeler | `timing.ts`, `T`: 32 plan, ortalama 1,9 s; en uzun plan açılış (8,9 s), sürekli hareketli |
+| Altyazı | y 0,67; eller oradaysa 0,775 |
+| Yüz ölçüsü (`ry`, yarıçap / kadraj yüksekliği) | tek kişi 0,094-0,116; iki kişi 0,092-0,097; plan boyunca en çok %15 büyür |
+| Sarsılan kabin | yüz 0,079; kamera vuruşla geri gider |
+| Şimşek | saniyede en çok 2, 2 karede yükselir |
+| Yüzme | kişi suda 0,86 m aşağıda |
+| Bitiş | son 13 karede sıcak ışığa erir |
+| Ses, toplam | konuşma -16,3 LUFS, efektlerin tümü onun 17,5 dB altında, karışım -14,0 LUFS, tepe -1,5 dBTP; sese filtre yok |
+| Efekt yatakları (konuşmaya göre dB) | rüzgâr -17 · pervane -23/-25 · yağmur -20 · böcek -27/-31 · dere -21/-26 · göl -22/-25 · motor -22 |
+| Tek sesler (dB) | yıldırım -6 · kopma -7 · uzak gök gürültüsü -12/-16 · kuş -20/-23 · şıpırtı -16/-20 · adım -23 · dökülme -16 |
+| Çizim hızı | tam boy önizleme: 3 tarayıcı, 1515 kare 72 dakika; 4K final: 3 tarayıcı, kare başına yaklaşık 11 s, aynı anda 3 kare |
+| Gönderilen önizleme | CRF 23, 69 MB |
+
+### 24.6 Çalışma sırası, bu videoda işe yarayan
+1. Karakter sayfası → onay. 2. Zor sahneler (1-3) tek tek: kare → onay → hareket → onay. 3. Güven oluşunca kalan sahneler birlikte, her birinden bir kare. 4. Bütün film sesli önizleme. 5. 4K final.
+- **Önce düşük boy, sonra büyük boy.** Yarım yamalak "iyi" denmiş düşük boy 8 kusuru sakladı (el, saç, göz kapağı, şapka kenarı). Büyük boyda her plan 7-9 karede bir, kenarlar ve eller büyütülerek bakılır.
+- **Kusurlu parça silinir, yalnız o yeniden çizilir** (`film.mjs` eksik parçaları çizer). Parçalar hep kesmede biter.
+- **Onaylı karenin aynı kaldığı ölçülür, söylenmez:** aynı ölçekte yeniden çiz, piksel farkına bak. 1-3, 4, 5, 8, 9: fark 0. Dosya adıyla `git diff` yetmez: yanlış ad yazılırsa boş sonuç "aynı" sanılır.
+- **Birleşen videoda ani sıçrama ölçülür** (komşu kare farkı): yalnız yıldırım karelerinde çıkmalı.
+- Bir ortak dosyaya yeni ayar eklenirse **varsayılanı kapalıdır.**
+
+### 24.7 Oturumun sonunda yeniden taranan istekler
+Bütün mesajlar baştan sona yeniden okundu. Listelerde olmayan, unutulmaması gereken istekler:
+- "**Şimdi video yapma, sadece not al**" dendiğinde yalnız not alınır, sonra beklenir. "**SONRA DUR VE BANA SOR**" dendiğinde gerçekten durulur; "evet" demeden çizim, birleştirme, main yok.
+- "Şimdiye kadarki en iyi videomuzdan aşağı kalmasın": kalite ölçüsü her zaman bir önceki en iyi videodur.
+- "Bir şeyi düzeltince diğer sahnelerin bozulmadığını tekrar kontrol et", "Finalden önce tüm videoyu baştan sona bir daha tara": ikisi de her videoda standart adımdır.
+- "Kamera hareketli ama hızlı değil", "İlk 25 sn çok dikkat çekici, sonuna kadar merak sürsün".
+- Bir sonraki video da aynı biçimde sipariş edilebilir: ses dosyası, anlatım, sahne listesi, kurallar. Önce plan ve karakterler, sonra ilk kare.
