@@ -141,3 +141,5 @@ Plan: preview 1080x1920 with sound → user's approval → 4K final, merge into 
 
 **User, 2 January 2027 (verbatim):** «Onaylıyorum, 4K finali çiz (1080x1920, 30fps, CRF 14), videoyu bana gönder ve main'e birleştir. Ardından bu videoda öğrendiğin HER ŞEYİ kaydet: docs/DERSLER.md'ye bütün hataları, nedenlerini, çözümlerini, beğendiğim ve beğenmediğim şeyleri konu konu yaz; işe yarayan araç ve ayarları sayılarıyla ekle. CLAUDE.md'ye en önemli kuralları kısaca ve "her yeni videodan önce docs/DERSLER.md'yi oku" yaz. Eski dersleri silme. Karakterler tekrar kullanılmasın, biten video bozulmasın. Oturumdaki mesajlarımı tekrar tarayıp atlanan ders var mı bak. Commit + push + main'e birleştir ve öğrendiklerinin kısa listesini göster.»
 Everything is frozen now: the final draws the approved commit, nothing is changed.
+
+**FINAL DONE, 2 January 2027:** 1784 frames drawn at 2160x3840, 1080x1920 30 fps, CRF 14, 241 MB, 59.47 s, -14.0 LUFS, voice drift 0 ms, `check_mp4.py` PASS; sent to the user (`out/jfinal/Juliane_final.mp4`, not in git). Merged into main. The folder is frozen.

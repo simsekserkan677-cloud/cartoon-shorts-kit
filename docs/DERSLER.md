@@ -884,6 +884,11 @@ Kod: `shorts/juliane/`. 59,47 saniye, 1784 kare, 9 sahne, müzik yok. Saniyeler 
 | Tek sesler (dB) | yıldırım -6 · kopma -7 · uzak gök gürültüsü -12/-16 · kuş -20/-23 · şıpırtı -16/-20 · adım -23 · dökülme -16 |
 | Çizim hızı | tam boy önizleme: 3 tarayıcı, 1515 kare 72 dakika; 4K final: 3 tarayıcı, kare başına yaklaşık 11 s, aynı anda 3 kare |
 | Gönderilen önizleme | CRF 23, 69 MB |
+| 4K final, ölçülen | 1784 kare 2 saat 11 dakika (3 tarayıcı), tek seferde, bozuk kare yok; MP4 241 MB, 32 Mbit/s; ses kayması 0 ms |
+| Onaylı önizlemeyle fark | ortalama 2,5/255, en çok 3,4; tek karelik fark en çok 4,5 (sınır 8) |
+| Finalde zararsız uyarılar | `ZFIGHT` kâğıt teknenin katları · `CHAR_VISIBLE` tekne yakın planı (33,7-34,8 s) · `HAND_COVERED` el feneri/hediyeyi tutarken · `light_steps` yalnız kesmelerde · `FLASH` yağmur, şimşek, su, altyazı. Yine de her türden bir kareye gözle bakılır |
+| MP4'ten kare alıp PNG ile ölçmek | `scale=in_color_matrix=bt709` ve tam kare numarası (`select=eq(n,F)`) ile; yoksa renk matrisi yüzünden %4-7 sahte fark çıkar (doğrusu %1) |
+| Uzun bekleme | arka plan komutu en çok 2 saat yaşar; çizim ayrı sürer, yalnız bekleyen komut yeniden başlatılır |
 
 ### 24.6 Çalışma sırası, bu videoda işe yarayan
 1. Karakter sayfası → onay. 2. Zor sahneler (1-3) tek tek: kare → onay → hareket → onay. 3. Güven oluşunca kalan sahneler birlikte, her birinden bir kare. 4. Bütün film sesli önizleme. 5. 4K final.
