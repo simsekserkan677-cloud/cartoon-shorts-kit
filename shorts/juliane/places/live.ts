@@ -19,7 +19,8 @@ const pan = (X: V3, f: number, a: number, b: number, p: O, q: Partial<O>): Cam =
 const blink = (f: number, e: Expr, ...at: number[]): Expr => (at.some((q) => f >= q && f < q + 3) ? { ...e, eye: "shut" } : e);
 
 // ---- 2: one walk in from the door, first the approved view, then closer in front of the two (the place counts its own frames) ----
-const pace = (f: number) => f * 0.72;
+/** slower in the second view, so the mother stops short of the first seats (her bag went into an armrest) */
+const pace = (f: number) => (f < T.b2 - T.b1 ? f * 0.65 : 40 + (f - T.b2 + T.b1) * 0.5);
 export const boarding: PlaceBuilder = async (scene, gl) => { let real = 0; const p = await board((u) => { if (real < T.b2 - T.b1) { const t = ramp(u, -30, 120); return { pos: [0.02 + 0.04 * t, SILL + 1.1 + 0.2 * t, -3.3 - 0.32 * t], target: [0.0, SILL + 1.14 - 0.13 * t, 1.6], fov: 54, near: 0.12 }; }
   const z = 1.5 - (2.22 * u) / 90, k = go(real, T.b2 - T.b1, T.c1 - T.b1); return { pos: [mix(-0.06, -0.12, k), SILL + mix(1.12, 1.2, k), z - mix(2.75, 2.55, k)], target: [mix(0.02, 0.0, k), SILL + mix(0.85, 0.86, k), z + 0.4], fov: 50, near: 0.12 }; })(scene, gl); return { ...p, frame: (f) => { real = f; return p.frame(pace(f)); } }; };
 
@@ -65,7 +66,7 @@ export const fuelFilm = treatOf((f) => {
 const P = (pos: V3, target: V3, fov: number): Cam => ({ pos, target, fov, near: 0.12 });
 export const foundFilm = foundOf((f) => {
   if (f < T.h3) return { fore: false, only: [], cam: () => between(go(f, T.h2, T.h3), P([1.3, 1.75, 3.5], [1.12, 0.78, -3.0], 50), P([1.2, 1.62, 2.8], [1.12, 0.82, -3.0], 50)) };
-  if (f < T.h4) return { fore: false, only: [], cam: () => between(go(f, T.h3, T.h4), P([0.9, 1.25, 2.6], [-0.5, 1.72, -4.9], 50), P([0.6, 1.3, 1.6], [-0.55, 1.7, -4.9], 50)) };
+  if (f < T.h4) return { fore: false, only: [], cam: () => between(go(f, T.h3, T.h4), P([0.45, 1.25, 2.6], [-0.66, 1.72, -4.9], 50), P([0.3, 1.3, 1.6], [-0.66, 1.7, -4.9], 50)) };
   const men = { B: { ex: blink(f, { low: 0.1, mouth: "slight", brow: { ang: 0.24, h: 0.045 }, gaze: [0.5, 0.4] } as Expr, 1574, 1622) }, Y: { ex: blink(f, { eye: "wide", mouth: "slight", brow: { ang: 0.18, h: 0.07 }, gaze: [-0.1, 0.5] } as Expr, 1586) }, T: { ex: blink(f, { mouth: "slight", brow: { ang: 0.28, h: 0.035 }, gaze: [-0.5, 0.35] } as Expr, 1567, 1610) } };
   const sweet = ramp(f, 1634, 1644), J = { ex: blink(f, { droop: 0.18 - 0.1 * sweet, mouth: f >= 1634 ? "smile" : "slight", well: 0.5, low: 0.12 * sweet, brow: { ang: 0.32 - 0.12 * sweet, h: 0.036 }, gaze: [tr(f, [1560, -0.1], [1570, -0.3], [1600, -0.3], [1633, 0]), tr(f, [1560, 0.3], [1570, -0.3], [1633, 0])] } as Expr, 1564, 1605, 1633) };
   if (f < T.h6) return { a: { ...men, J }, cam: () => between(go(f, T.h4, T.h6), shot([0, 1.3, -0.1], { az: 0.03, el: 0.15, ry: 0.0575, fx: 0.455, fy: 0.345, fov: 46 }), shot([0, 1.3, -0.1], { az: -0.03, el: 0.13, ry: 0.0625, fx: 0.45, fy: 0.345, fov: 46 })) };
